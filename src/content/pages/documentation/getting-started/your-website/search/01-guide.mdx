@@ -38,7 +38,43 @@ Open the URL printed by the dev server and search for a phrase from one of your 
 
 ### Add search to an existing website
 
-Updating the npm package leaves your website files as they are. If `src/search/integration.ts` is missing, create a reference website with the current generator in a separate directory. Ask your website team or coding agent to merge the search files and header changes into your project. The [Pagefind integration guide](/documentation/getting-started/contributing/search/) lists the files and checks.
+If your project is missing `src/search/integration.ts` or `src/components/SiteSearch/`, it still needs the search files. Updating Sproutsite and enabling the YAML setting alone won't add the search button.
+
+1. Create a reference website in a separate directory with `npm create sproutsite@latest search-reference`. Check that your existing project uses Sproutsite 0.5.37 or later. Add the `pagefind` and `yaml` development dependencies from the reference project's `package.json`, then run `npm install` in your project.
+2. Copy `src/search/integration.ts` and `src/components/SiteSearch/` from the reference. In your `astro.config.ts`, merge the shared `site.yaml` read and the conditional `siteSearch()` registration. Keep your existing integrations, theme settings, and redirects. If Astro emits HTML redirect pages for old addresses, use the integration's optional `includePage` callback to keep those paths out of the index.
+3. Merge the search button and dialog from the reference's `src/components/Header.astro` into your active header. If you already wrap the default header, add the `before-separator` and `mobile-tools` slots and render the dialog after the header. If your project uses the default header directly, register the reference wrapper as a [Header override](/documentation/getting-started/your-website/header-and-footer/).
+4. Enable search in your shared `site.yaml`, stop any running dev server, then run `npm run check`, `npm run build`, and `npm run preview`. Look for `Indexed … pages` in the build log and `dist/pagefind/pagefind.js` in the output. In the preview, open the magnifying glass on desktop and mobile and try a search in each language.
+
+The [Pagefind integration guide](/documentation/getting-started/contributing/search/) explains the shared implementation and its checks.
+
+### Position the search button in the navigation
+
+**With the starter's default header wrapper**, the desktop search button is inserted immediately before the first `type: separator` entry in `header.links`. If there is no separator, the button appears at the end of the desktop navigation. Keep your existing links and place the first separator where the search button should appear. This excerpt puts it before the language switcher:
+
+```yaml
+header:
+    links:
+        # Keep your existing links above this entry.
+        - type: separator
+        - type: language-switcher
+        - type: cta
+          label: Contact
+          href: /contact/
+```
+
+On mobile, the `mobile-tools` slot places the search button before the language switcher and menu button. In a multilingual project, check every locale file that defines its own `header.links` list. A localized list replaces the shared list.
+
+**With a custom header**, place `SearchTrigger` wherever you render your navigation. For example, to put it immediately after the contact button without adding a separator, insert this item after the contact button's `<li>` in your desktop navigation list:
+
+```astro
+{site.search?.enabled && (
+    <li>
+        <SearchTrigger label={searchLabel} />
+    </li>
+)}
+```
+
+Use the `SearchTrigger` import and localized `searchLabel` from the starter's `src/components/Header.astro`. Move the existing desktop trigger to its new position and keep a reachable trigger in the mobile header. Render `SiteSearch` once after the header so both buttons open the same dialog. See [how to register your own header](/documentation/getting-started/your-website/header-and-footer/).
 
 ### Read and open results
 

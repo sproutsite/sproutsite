@@ -38,7 +38,43 @@ Astro erzeugt zuerst die HTML-Seiten. Danach indexiert Pagefind den Hauptinhalt 
 
 ### Sucheinbindung in einer bestehenden Website ergänzen
 
-Ein Update des npm-Pakets allein ergänzt keine Dateien in deinem Website-Projekt. Wenn `src/search/integration.ts` fehlt, erstelle mit dem aktuellen Generator eine Referenz-Website in einem separaten Ordner. Bitte dein Website-Team oder deinen Coding-Agenten, die Suchdateien und die Header-Anpassung aus der Referenz in dein Projekt zu übernehmen. Der [Leitfaden zur Pagefind-Integration](/dokumentation/einstieg/mitarbeiten/suche/) nennt die Dateien und Prüfschritte.
+Wenn `src/search/integration.ts` oder `src/components/SiteSearch/` fehlen, musst du die Suchdateien noch übernehmen. Ein Paketupdate und die Einstellung in YAML allein ergänzen die Lupe nicht.
+
+1. Erstelle mit `npm create sproutsite@latest search-reference` eine Referenz-Website in einem separaten Ordner. Prüfe, ob dein bestehendes Projekt Sproutsite 0.5.37 oder neuer verwendet. Übernimm die Entwicklungsabhängigkeiten `pagefind` und `yaml` aus der `package.json` der Referenz und führe in deinem Projekt `npm install` aus.
+2. Kopiere `src/search/integration.ts` und `src/components/SiteSearch/` aus der Referenz. Ergänze in deiner `astro.config.ts` das Einlesen der gemeinsamen `site.yaml` und die bedingte Registrierung von `siteSearch()`. Behalte bestehende Integrationen, Theme-Einstellungen und Weiterleitungen bei. Wenn Astro für alte Adressen HTML-Weiterleitungsseiten erzeugt, kannst du diese Pfade mit dem optionalen `includePage` der Integration vom Index ausschließen.
+3. Übernimm Suchbutton und Dialog aus `src/components/Header.astro` der Referenz in deinen aktiven Header. Wenn du den Default-Header bereits über eine eigene Komponente einbindest, ergänze darin die Slots `before-separator` und `mobile-tools` und rendere den Dialog nach dem Header. Wenn du den Default-Header direkt verwendest, registriere die Komponente aus der Referenz als [Header-Ersatz](/dokumentation/einstieg/deine-website/header-und-footer/).
+4. Aktiviere die Suche in deiner gemeinsamen `site.yaml` und beende einen eventuell laufenden Dev-Server. Führe dann `npm run check`, `npm run build` und `npm run preview` aus. Prüfe die Meldung `Indexed … pages` im Build-Log und die Datei `dist/pagefind/pagefind.js`. Öffne in der Vorschau die Lupe auf Desktop und Mobilgeräten und teste die Suche in jeder Sprache.
+
+Der [Leitfaden zur Pagefind-Integration](/dokumentation/einstieg/mitarbeiten/suche/) erklärt den gemeinsamen Aufbau und die Prüfungen.
+
+### Die Lupe in der Navbar positionieren
+
+**Wenn du den Default-Header wie im Starter einbindest**, erscheint die Desktop-Lupe direkt vor dem ersten Eintrag mit `type: separator` in `header.links`. Gibt es keinen Trenner, steht die Lupe am Ende der Desktop-Navigation. Behalte deine bisherigen Links bei und verschiebe den ersten Trenner an die gewünschte Stelle. In diesem Ausschnitt steht die Lupe vor der Sprachauswahl:
+
+```yaml
+header:
+    links:
+        # Die bisherigen Links bleiben oberhalb dieses Eintrags.
+        - type: separator
+        - type: language-switcher
+        - type: cta
+          label: Kontakt
+          href: /kontakt/
+```
+
+Auf Mobilgeräten platziert der Slot `mobile-tools` die Lupe vor der Sprachauswahl und dem Menübutton. Prüfe bei einer mehrsprachigen Website jede Sprachdatei, die eine eigene Liste unter `header.links` definiert. Die sprachspezifische Liste ersetzt die gemeinsame Liste.
+
+**In einem eigenen Header** setzt du `SearchTrigger` direkt an die gewünschte Stelle im Markup. Soll die Lupe ohne Trenner direkt hinter dem Kontaktbutton stehen, füge diesen Eintrag in deiner Desktop-Navigationsliste nach dem `<li>` des Kontaktbuttons ein:
+
+```astro
+{site.search?.enabled && (
+    <li>
+        <SearchTrigger label={searchLabel} />
+    </li>
+)}
+```
+
+Übernimm den Import von `SearchTrigger` und das übersetzte `searchLabel` aus `src/components/Header.astro` des Starters. Verschiebe die bisherige Desktop-Lupe an ihre neue Stelle und halte die mobile Lupe erreichbar. Rendere `SiteSearch` einmal nach dem Header, damit beide Buttons denselben Dialog öffnen. Die [Anleitung für einen eigenen Header](/dokumentation/einstieg/deine-website/header-und-footer/) zeigt, wie du ihn registrierst.
 
 ### Treffer lesen und öffnen
 
