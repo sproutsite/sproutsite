@@ -1,0 +1,25 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>On your website</Eyebrow>
+
+## Connect the contact form to your endpoint
+
+Set `forms.contact` in `src/content/site.yaml` to the path or HTTPS URL that accepts the submissions. In a numbered MDX section, import `Form` and add the contact variant.
+
+```mdx
+import { Form } from 'sproutsite/components';
+
+## Contact
+
+<Form variant="contact" />
+```
+
+The default theme supplies labeled fields and browser validation. Your endpoint receives the submission as an HTTP POST and handles delivery. If it sends email, configure the recipient and credentials on that service.
+
+[Connect a form on your own website](/documentation/getting-started/your-website/forms/)

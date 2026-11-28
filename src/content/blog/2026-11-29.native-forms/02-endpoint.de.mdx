@@ -1,0 +1,25 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Auf deiner Website</Eyebrow>
+
+## Das Kontaktformular an deinen Endpunkt anbinden
+
+Hinterlege unter `forms.contact` in `src/content/site.yaml` den Pfad oder die HTTPS-Adresse, die Anfragen entgegennimmt. Importiere `Form` in einer nummerierten MDX-Section und setze dort die Kontaktvariante ein.
+
+```mdx
+import { Form } from 'sproutsite/components';
+
+## Kontakt
+
+<Form variant="contact" />
+```
+
+Das Default-Theme liefert beschriftete Felder und nutzt die Formularprüfung des Browsers. Dein Endpunkt nimmt die Anfrage per HTTP-POST entgegen und übernimmt die Zustellung. Wenn er E-Mails verschickt, hinterlegst du Empfänger und Zugangsdaten bei diesem Dienst.
+
+[Ein Formular auf deiner eigenen Website anbinden](/dokumentation/einstieg/deine-website/formulare/)

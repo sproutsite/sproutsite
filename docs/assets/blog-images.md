@@ -77,3 +77,18 @@ Output: `src/content/blog/_assets/redirects-for-moved-pages.png`
 ```text
 Create a brand-new original landscape 16:9 editorial card illustration in the Sproutsite image family. Use the attached buttons illustration as the primary reference for the subtle lighting, the pale cool studio wall around #d9e3eb and the large foreground scale. Match the second attached existing blog card’s background wave profile and colors. The top portion above the wave is LIGHT pale gray-blue from left to right, including the top corners. A broad continuous deep navy and muted teal organic wave crosses behind the subject. Its crest is well defined against the pale wall and its lower edge diffuses smoothly into the pale blue-gray studio floor, with no visible hard horizon line. Use matte white ceramic, navy #0B1F3A, muted blue #134B70, petrol #0F766E, small pale cyan accents, soft upper-left studio light, light contact shadows. A single low rounded white plinth and a small muted green sprig at one side match the series. Frame a prominent close foreground group, centered with its key objects inside the central 72 percent of the frame width and with no tightly cropped details. No readable text, letters, numbers, logos, people, chrome, neon or glow. Subject: Two distinct ceramic browser panels, an older pale-blue panel with a minimal outlined page on the left and a white destination panel with simple navy page blocks on the right. A substantial teal bent directional arrow visibly connects them, pointing right. Present this as one compact close assembly with the arrow unmistakable, not an illustration of network hardware.
 ```
+
+## November 29, 2026 — native forms
+
+Output: `src/content/blog/_assets/native-forms.png`
+
+OpenAI's built-in image-generation tool generated the illustration from the existing Showcase buttons and MCP page editing illustrations. The English and German blog cards share the resulting PNG.
+
+```text
+Generate a brand-new 16:9 landscape editorial illustration for the Sproutsite blog post about native contact, image upload, and data forms. Match the attached first-party illustrations in matte white ceramic surfaces, rounded edges, diffuse upper-left lighting and gentle shadows. Use the first reference for close framing and the second for the blog card family. Show one prominent white browser panel with two embossed input rows and a compact teal send button, alongside a slightly overlapping small white photo-upload tile with a navy mountain thumbnail and a teal upward arrow. Center the readable silhouettes on a single low white rounded plinth, filling about 80% of image width and 70% of height, with a small muted green sprig to one side. Above the wave keep both upper corners a pale cool gray-blue around #d9e3eb. Across the background put one broad organic navy-to-petrol-teal wave with a defined crest and a softly feathered lower fade into a pale blue-gray studio floor. Use #0b1f3a, #134b70, #0f766e and restrained pale cyan. No hard floor horizon, dark upper wall, gloss, text, letters, numbers, brands, people or neon.
+```
+
+Reference inputs:
+
+- `src/content/pages/showcase/_assets/buttons.png`
+- `src/content/blog/_assets/mcp-page-editing.png`
