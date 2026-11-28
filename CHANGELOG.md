@@ -7,6 +7,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.5.39] - 2026-11-29
+
+### Added
+
+- Added a native `Form` component for contact, image upload, and test value storage and retrieval. Configure submission endpoints in `site.yaml`. The bilingual Showcase, Storybook, and MCP export include form examples.
+- Added permanent redirects configured in `src/content/redirects.yaml`. Astro applies them during local development, and the build generates Nginx and Apache rules.
+
+### Changed
+
+- Reorganized the bilingual documentation around two paths for website owners and framework contributors. Expanded the guides for upgrading an existing website, adding Pagefind search, and deploying redirects.
+- Added bilingual blog posts on static site search, MCP-assisted editing, and keeping old URLs working when pages move.
+
 ## [0.5.38] - 2026-11-28
 
 ### Added
