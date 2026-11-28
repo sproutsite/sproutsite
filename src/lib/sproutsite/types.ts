@@ -1,4 +1,5 @@
 import type { Branding } from './branding.js';
+import type { FormVariant } from './forms.js';
 import type { SiteColors } from './site-colors.js';
 
 export const tones = ['default', 'muted', 'brand'] as const;
@@ -74,6 +75,7 @@ export interface SiteConfig {
     };
     header: { links: HeaderItem[] };
     search?: { enabled: boolean };
+    forms?: Partial<Record<FormVariant, string>>;
     footer: BackgroundPositionSettings & {
         text: string;
         'background-image'?: string | null;

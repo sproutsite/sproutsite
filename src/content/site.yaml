@@ -167,3 +167,9 @@ blog:
         description: Project updates, decisions, and milestones in building Sproutsite, an agent-first, Markdown-first static CMS.
     articles:
         heading: Sproutsite development journal
+
+forms:
+    contact: https://api.sproutsite.dev/contact
+    image: https://api.sproutsite.dev/test/images
+    store: https://api.sproutsite.dev/test/values
+    lookup: https://api.sproutsite.dev/test/values/lookup

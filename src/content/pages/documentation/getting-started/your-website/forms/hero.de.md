@@ -1,8 +1,7 @@
 ---
 title: Kontaktformulare
-eyebrow: Geplante Nachrichtenfunktion
-type: small
+eyebrow: Deine Website
 tone: brand
 ---
 
-Ein funktionierendes Kontaktformular benötigt neben sichtbaren Feldern auch eine Zustellung. Sproutsite stellt derzeit kein Versand-Backend bereit; die Anleitung beschreibt die Anforderungen und den bereits nutzbaren E-Mail-Link.
+Binde ein natives Kontaktformular in eine MDX-Section ein und lege fest, welcher Dienst die Anfragen entgegennimmt.

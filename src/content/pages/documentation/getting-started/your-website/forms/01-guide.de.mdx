@@ -1,33 +1,38 @@
----
-tone:
-    odd: default
-    even: muted
----
-
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>Deine Website</Eyebrow>
 
-## Besuchern das Schreiben ermöglichen
+## Ein Formular an einen Endpunkt anbinden
 
-<Alert variant="warning" style="soft">
-    Offen – zukünftige Erweiterung. Diese Seite beschreibt das Ziel; eine
-    unterstützte Umsetzung für deine Website steht noch aus.
-</Alert>
+Wähle einen Dienst, der native Formularanfragen per POST verarbeitet. Trage seinen Endpunkt für das Kontaktformular in `src/content/site.yaml` ein.
 
-Ein Kontaktformular würde Besuchern erlauben, direkt auf der Website eine Nachricht zu schreiben. Sproutsite erzeugt derzeit statische Seiten und bietet weder einen Endpunkt zum Absenden noch ein Postfach.
+```yaml
+forms:
+    contact: /api/contact
+```
 
-### Was du heute nutzen kannst
+Füge das Formular in einer nummerierten MDX-Section ein.
 
-Veröffentliche einen E-Mail-Link auf deiner [Kontaktseite](/dokumentation/einstieg/deine-website/kontakt-und-betreiberangaben/). Er nutzt das E-Mail-Programm des Besuchers. Stelle kein dekoratives Formular und keinen Absende-Button als funktionierenden Nachrichtendienst dar.
+```mdx
+import { Form } from 'sproutsite/components';
 
-### Was eine zukünftige Lösung benötigt
+## Kontakt
 
-Ein unterstütztes Formular benötigt ein bewusst gewähltes Backend oder einen externen Dienst, serverseitige Validierung, eine geregelte Zustellung und Schutz vor Missbrauch. Auf der Seite braucht es verständliche Erfolgs- und Fehlermeldungen, zugängliche Feldbeschriftungen und hilfreiche Hinweise.
+<Form variant="contact" />
+```
 
-Als Website-Betreiber musst du wissen, welche Angaben übertragen werden, wer sie erhält und wie lange sie aufbewahrt werden. Datenschutzhinweise müssen genau diesen tatsächlichen Aufbau beschreiben.
+Das Default-Theme liefert die Beschriftungen und nutzt die Formularprüfung des Browsers. Diese Variante sendet `name`, `email`, `message` und `locale`. Als Ziel kannst du einen Pfad ab der Website-Wurzel oder eine vollständige HTTPS-URL angeben. Bei einem Pfad ergänzt Sproutsite den Basispfad der Veröffentlichung automatisch. Mit `action="/api/contact"` überschreibst du die Einstellung für ein einzelnes Formular.
 
-Die Einbindung bleibt offen. Lege vor der Dienstauswahl die nötigsten Felder und die Zuständigkeit für Antworten fest. Die bloße Darstellung eines Formulars macht aus einer statischen Website noch keinen Nachrichtenempfänger.
+### Antwortseite und Zustellung festlegen
 
-[Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/deine-website/)
+Nach dem Absenden öffnet der Browser die Antwort des Endpunkts. Dein Dienst prüft die Eingaben und liefert die Erfolgs- oder Fehlerseite. Für den E-Mail-Versand konfigurierst du Empfänger und Zugangsdaten bei diesem Dienst. Falls deine Website eine Content Security Policy setzt, muss `form-action` den Ursprung des Endpunkts erlauben.
+
+### Die Sproutsite-Test-API ausprobieren
+
+Im [Showcase für Formulare](/showcase/formulare/) findest du die Varianten `contact`, `image`, `store` und `lookup`. Mit dem Schalter `test` erscheint ein Passwortfeld, in das du den Testschlüssel manuell eingibst. Hinterlege den Schlüssel weder in der Site-Konfiguration noch in MDX oder im erzeugten HTML. Verwende nur Beispieldaten. Wenn du den Showcase mit eingeschränkter CSP veröffentlichst, erlaube den Testdienst mit `form-action 'self' https://api.sproutsite.dev`.
+
+Die Test-API bestätigt die Anfrage. Für echte Kontaktanfragen richtest du einen eigenen Endpunkt ein oder nutzt einen passenden Dienst.
+
+Wenn du am Sproutsite-Framework mitarbeitest, kannst du den serverseitigen Smoke-Test mit `npm run test:forms` ausführen. Hinterlege den Testschlüssel dafür als `CONTACT_TEST_KEY` in der von Git ignorierten `.env`. Der Befehl sendet Beispieldaten an die Sproutsite-Test-API. Im Browser gibst du den Schlüssel direkt in das Passwortfeld ein.
+
+[Zurück zum Einstieg](/dokumentation/einstieg/deine-website/)

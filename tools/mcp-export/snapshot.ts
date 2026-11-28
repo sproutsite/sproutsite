@@ -30,6 +30,7 @@ const componentPages: Record<string, string> = {
     Feature: 'showcase/features',
     LegalIdentity: 'documentation/content',
     PrivacyInfrastructure: 'documentation/content',
+    Form: 'showcase/forms',
     Accordion: 'showcase/accordions',
     AccordionItem: 'showcase/accordions',
     Column: 'showcase/layout',

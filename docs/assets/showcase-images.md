@@ -146,3 +146,16 @@ The overview card for the header/footer guide uses an unchanged local copy of
 The local copy follows the content contract's same-page image import convention.
 No new image was generated or edited; the source illustration's provenance and
 terms remain unchanged.
+
+## Forms
+
+On 2026-11-28, OpenAI's built-in image-generation tool generated `src/content/pages/showcase/_assets/forms.png` with the existing Showcase buttons and website-guide search illustrations as visual inputs. Both localized cards share the same image.
+
+```text
+Generate an original landscape 16:9 Sproutsite showcase card illustration for native web forms. The attached images define the existing illustration series: use the buttons reference especially for the color and scale. Prominent centered compact group filling roughly 80 percent width and 70 percent height, large matte white rounded ceramic panel showing two embossed horizontal form fields, one multiline field and a teal submit button with a simple white forward arrow. A small white tile beside it shows a teal upload arrow. Everything sits on one low rounded white plinth, with a restrained small green sprig at the edge. Pale cool upper wall in #d9e3eb; broad navy to petrol teal wave with a defined organic crest behind the panel and a soft downward fade into the light studio floor. Keep both top corners light pale blue-gray above the wave. No separate hard horizon, dark upper wall, neon or reflections. Use #0B1F3A, #134B70, #0F766E, and restrained pale cyan, white matte surfaces, soft upper-left diffuse lighting and soft shadows. Keep essential objects centered for card crops. Language-neutral bars and symbols only, with no readable text, people, logos or numbers.
+```
+
+Reference inputs:
+
+- `src/content/pages/showcase/_assets/buttons.png`
+- `src/content/pages/documentation/getting-started/your-website/_assets/search.png`

@@ -10,6 +10,7 @@ import {
 } from './hero-background.js';
 import { brandingSchema, validateBrandingFiles } from './branding.js';
 import { siteColorsSchema } from './site-colors.js';
+import { formVariants, isFormAction } from './forms.js';
 
 const linkSchema = z.object({
     label: z.string().trim().min(1),
@@ -64,6 +65,17 @@ const fontSelectionSchema = z
     .default({ family: 'serif', weight: 500 });
 
 const siteSchema = z.object({
+    forms: z
+        .partialRecord(
+            z.enum(formVariants),
+            z
+                .string()
+                .refine(
+                    isFormAction,
+                    'must be an HTTPS URL or a website-root path without credentials, a query, or a fragment',
+                ),
+        )
+        .optional(),
     branding: brandingSchema.optional(),
     colors: siteColorsSchema.optional(),
     typography: z

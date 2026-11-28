@@ -1,0 +1,170 @@
+---
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+import {
+    formVariants,
+    isFormAction,
+    type FormVariant,
+} from '../../../../../lib/sproutsite/forms.js';
+import { withBase } from '../../../../../lib/sproutsite/urls.js';
+
+interface Props {
+    variant: FormVariant;
+    action?: string;
+    locale?: 'en' | 'de';
+    test?: boolean;
+}
+
+const { variant, action, locale, test = false } = Astro.props;
+if (!formVariants.includes(variant)) throw new Error('Unknown Form variant.');
+const site = loadSiteConfig(Astro.currentLocale);
+const language = locale ?? (site.i18n.locale.startsWith('de') ? 'de' : 'en');
+const endpoint = action ?? site.forms?.[variant];
+if (!endpoint || !isFormAction(endpoint))
+    throw new Error(
+        `Form "${variant}" needs a valid action or forms.${variant} setting in site.yaml.`,
+    );
+
+const german = language === 'de';
+const text = german
+    ? {
+          name: 'Name',
+          email: 'E-Mail-Adresse',
+          message: 'Nachricht',
+          image: 'Bilddatei',
+          imageHint:
+              'JPEG, PNG oder WebP. Höchstens 5 MiB am Sproutsite-Testendpunkt.',
+          value: 'Testwert',
+          id: 'ID des gespeicherten Werts',
+          key: 'Testschlüssel',
+          testHint:
+              'Verwende nur Beispieldaten. Nach dem Absenden öffnet sich die Antwort des Testdienstes.',
+          contact: 'Nachricht senden',
+          upload: 'Bild prüfen',
+          store: 'Wert speichern',
+          lookup: 'Wert abrufen',
+      }
+    : {
+          name: 'Name',
+          email: 'Email address',
+          message: 'Message',
+          image: 'Image file',
+          imageHint:
+              'JPEG, PNG, or WebP. Up to 5 MiB at the Sproutsite test endpoint.',
+          value: 'Test value',
+          id: 'Stored value ID',
+          key: 'Test key',
+          testHint:
+              'Use sample data only. After submitting, the test service opens its response page.',
+          contact: 'Send message',
+          upload: 'Check image',
+          store: 'Save value',
+          lookup: 'Retrieve value',
+      };
+const multipart = variant === 'image';
+const submitLabel = multipart ? text.upload : text[variant];
+---
+
+<form
+    class="ss-form not-prose"
+    action={withBase(endpoint, site.base)}
+    method="post"
+    enctype={multipart ? 'multipart/form-data' : undefined}
+    aria-label={submitLabel}
+    data-pagefind-ignore
+>
+    <input type="hidden" name="locale" value={language} />
+    {test && <p class="ss-form__hint">{text.testHint}</p>}
+    {variant === 'contact' && (
+        <>
+            <label class="ss-form__field">
+                <span>{text.name}</span>
+                <input
+                    class="input"
+                    name="name"
+                    autocomplete={test ? 'off' : 'name'}
+                    maxlength="120"
+                    required
+                />
+            </label>
+            <label class="ss-form__field">
+                <span>{text.email}</span>
+                <input
+                    class="input"
+                    type="email"
+                    name="email"
+                    autocomplete={test ? 'off' : 'email'}
+                    maxlength="254"
+                    required
+                />
+            </label>
+            <label class="ss-form__field">
+                <span>{text.message}</span>
+                <textarea
+                    class="textarea"
+                    name="message"
+                    maxlength="4000"
+                    rows="5"
+                    required
+                ></textarea>
+            </label>
+        </>
+    )}
+    {multipart && (
+        <label class="ss-form__field">
+            <span>{text.image}</span>
+            <input
+                class="file-input"
+                type="file"
+                name="image"
+                accept="image/jpeg,image/png,image/webp"
+                required
+            />
+            {test && <small class="ss-form__hint">{text.imageHint}</small>}
+        </label>
+    )}
+    {variant === 'store' && (
+        <label class="ss-form__field">
+            <span>{text.value}</span>
+            <textarea
+                class="textarea"
+                name="value"
+                maxlength="4000"
+                rows="3"
+                required
+            ></textarea>
+        </label>
+    )}
+    {variant === 'lookup' && (
+        <label class="ss-form__field">
+            <span>{text.id}</span>
+            <input
+                class="input"
+                name="id"
+                minlength="32"
+                maxlength="32"
+                pattern="[a-f0-9]{32}"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+            />
+        </label>
+    )}
+    {test && (
+        <label class="ss-form__field">
+            <span>{text.key}</span>
+            <input
+                class="input"
+                type="password"
+                name="test_key"
+                minlength="64"
+                maxlength="64"
+                pattern="[a-f0-9]{64}"
+                autocomplete="off"
+                required
+            />
+        </label>
+    )}
+    <button class="ss-button btn btn-primary btn-md" type="submit">
+        {submitLabel}
+    </button>
+</form>

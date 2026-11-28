@@ -20,3 +20,4 @@ export { default as Column } from '#sproutsite/column';
 export { default as Columns } from '#sproutsite/columns';
 export { default as DefaultHeader } from '../themes/default/components/organisms/Header/Header.astro';
 export { default as DefaultFooter } from '../themes/default/components/organisms/Footer/Footer.astro';
+export { default as Form } from '../themes/default/components/molecules/Form/Form.astro';

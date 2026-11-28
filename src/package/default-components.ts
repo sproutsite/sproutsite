@@ -29,3 +29,4 @@ export { default as ErrorPage } from '../themes/default/layouts/ErrorPage/ErrorP
 export { default as BrandLogo } from '../themes/default/components/atoms/BrandLogo/BrandLogo.astro';
 export { default as HeroBackground } from '../themes/default/components/atoms/HeroBackground/HeroBackground.astro';
 export { default as LanguageSwitcher } from '../themes/default/components/molecules/LanguageSwitcher/LanguageSwitcher.astro';
+export { default as Form } from '../themes/default/components/molecules/Form/Form.astro';

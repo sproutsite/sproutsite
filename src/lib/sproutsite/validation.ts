@@ -24,6 +24,7 @@ import {
     normalizeCardBadges,
 } from './badges.js';
 import { routeFromPageId } from './urls.js';
+import { formVariants, isFormAction } from './forms.js';
 
 const pageSchema = z.object({
     title: z.string().trim().min(1),
@@ -127,6 +128,8 @@ const iconComponentImport =
     /^import\s*\{\s*Icon\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const featureComponentImport =
     /^import\s*\{\s*Feature\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const formComponentImport =
+    /^import\s*\{\s*Form\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const accordionComponentImport =
     /^import\s*\{\s*Accordion\s*,\s*AccordionItem\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
@@ -261,6 +264,7 @@ function validateMdxLayout(
     let legalIdentityCount = 0;
     let privacyInfrastructureCount = 0;
     let accordionCount = 0;
+    let formCount = 0;
     const validatedAccordionItems = new Set<MdxNode>();
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
@@ -295,7 +299,8 @@ function validateMdxLayout(
                     !badgeComponentImport.test(importValue) &&
                     !iconComponentImport.test(importValue) &&
                     !featureComponentImport.test(importValue) &&
-                    !accordionComponentImport.test(importValue)
+                    !accordionComponentImport.test(importValue) &&
+                    !formComponentImport.test(importValue)
                 )
                     fail(
                         contentRoot,
@@ -314,7 +319,38 @@ function validateMdxLayout(
             mdxNode.type === 'mdxJsxFlowElement' ||
             mdxNode.type === 'mdxJsxTextElement'
         ) {
-            if (mdxNode.name === 'Accordion') {
+            if (mdxNode.name === 'Form') {
+                formCount += 1;
+                const attributes = mdxNode.attributes ?? [];
+                const variant = attributes.find(
+                    (attribute) => attribute.name === 'variant',
+                )?.value;
+                if (
+                    mdxNode.type !== 'mdxJsxFlowElement' ||
+                    mdxNode.children?.length ||
+                    !formVariants.some((name) => name === variant) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    attributes.some(
+                        ({ name, value, type }) =>
+                            type !== 'mdxJsxAttribute' ||
+                            !(
+                                name === 'variant' ||
+                                (name === 'action' &&
+                                    typeof value === 'string' &&
+                                    isFormAction(value)) ||
+                                (name === 'locale' &&
+                                    (value === 'en' || value === 'de')) ||
+                                (name === 'test' && value === null)
+                            ),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Form requires a valid variant and may use a literal action, locale, or the bare test flag. Form does not accept children.',
+                    );
+            } else if (mdxNode.name === 'Accordion') {
                 accordionCount += 1;
                 const attributes = mdxNode.attributes ?? [];
                 const children = mdxNode.children ?? [];
@@ -1278,7 +1314,8 @@ function validateMdxLayout(
             featureCount === 0 &&
             legalIdentityCount === 0 &&
             privacyInfrastructureCount === 0 &&
-            accordionCount === 0)
+            accordionCount === 0 &&
+            formCount === 0)
     )
         fail(
             contentRoot,
