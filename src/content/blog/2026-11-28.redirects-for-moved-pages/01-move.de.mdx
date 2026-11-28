@@ -1,0 +1,21 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Wenn sich eine Adresse ändert</Eyebrow>
+
+## Alten Pfad und Ziel eintragen
+
+Hinterlege den alten und den neuen Pfad in `src/content/redirects.yaml`. Wenn deine Leistungsseite etwa in einen neuen Bereich umzieht, sieht der Eintrag so aus.
+
+```yaml
+redirects:
+    - from: /leistungen/
+      to: /angebot/leistungen/
+```
+
+Jede Regel antwortet mit HTTP 301. Der alte Pfad muss exakt übereinstimmen, einschließlich eines abschließenden Schrägstrichs. Wenn auch eine Übersetzung umzieht, leite ihre alte Adresse mit einer eigenen Regel auf die neue Seite in derselben Sprache weiter.

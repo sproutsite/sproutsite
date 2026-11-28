@@ -1,0 +1,21 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>When an address changes</Eyebrow>
+
+## Record the old path and its destination
+
+Add the old and new paths to `src/content/redirects.yaml`. For example, if you move your services page into a new section:
+
+```yaml
+redirects:
+    - from: /services/
+      to: /what-we-do/services/
+```
+
+Each rule returns HTTP 301. Paths match exactly, including their trailing slash. If a translation moves too, give its old path a rule pointing to the new page in the same language.

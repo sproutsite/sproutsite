@@ -1,0 +1,15 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>On the web server</Eyebrow>
+
+## Include the generated rules at deployment
+
+The build writes the server rules to `artifacts/redirects/nginx.conf` and `artifacts/redirects/apache.conf`. Include the file for your server in its configuration, check the configuration, and reload the server. Verify an old public URL after deploying.
+
+[Publish with Nginx or Apache](/documentation/deployment/)

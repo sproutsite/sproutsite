@@ -1,0 +1,5 @@
+title: Keep old links working when pages move
+description: How Sproutsite records permanent redirects and generates rules for Nginx and Apache.
+pubDate: 2026-11-28
+image: ../_assets/redirects-for-moved-pages.png
+imageAlt: Two browser panels connected by a teal arrow pointing to the destination

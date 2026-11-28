@@ -1,0 +1,15 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Generated with the site</Eyebrow>
+
+## Build the index from the finished pages
+
+Astro builds the HTML first. Pagefind then reads the main content and writes the index and its browser files to `dist/pagefind/`. Publish that folder with the rest of `dist/` so the index matches the pages it links to. The search runs in the visitor's browser using files from your website.
+
+The integration also accounts for the deployment path. On a website published under `/demo/`, the browser loads the index and opens results under `/demo/`.
