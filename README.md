@@ -721,11 +721,11 @@ Storybook is a local developer tool and not part of the published website. It re
 
 The product identity is consistently Sproutsite: package imports use `sproutsite/*`, public helpers use `createSproutsiteCollections()`, `createSproutsiteConfig()` and `getSproutsiteStaticPaths()`, and theme classes use the `ss-` prefix. Update local consumers' dependency, imports, environment variables and custom theme overrides together.
 
-### Search the Sproutsite documentation and Showcase
+### Search the Sproutsite website
 
 For a website created with create-sproutsite 0.4.0 or later, see the [website search guide](https://sproutsite.dev/documentation/getting-started/your-website/search/) to enable search and publish its index.
 
-The Sproutsite website enables search with `search.enabled: true` in `src/content/site.yaml`. Click the magnifying glass in the navigation to search the documentation and Showcase in the active language. The build creates the Pagefind bundle in `dist/pagefind/`. Deploy it with the rest of `dist/`.
+The Sproutsite website enables search with `search.enabled: true` in `src/content/site.yaml`. Click the magnifying glass in the navigation to search the website in the active language. The build creates the Pagefind bundle in `dist/pagefind/`. Deploy it with the rest of `dist/`.
 
 If the production server sets a Content Security Policy, include `'wasm-unsafe-eval'` in `script-src` so Pagefind can run WebAssembly. [Pagefind hosting requirements](https://pagefind.app/docs/hosting/)
 

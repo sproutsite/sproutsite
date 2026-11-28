@@ -1,10 +1,8 @@
 ---
 import type { HeaderProps } from 'sproutsite';
 import Header from '../../starters/minimal/common/src/components/Header.astro';
-import { contentHref } from '../lib/sproutsite/urls.js';
 
 type Props = HeaderProps;
-const { site } = Astro.props;
 ---
 
-<Header {...Astro.props} showcasePath={contentHref('/showcase/', site)} />
+<Header {...Astro.props} />
