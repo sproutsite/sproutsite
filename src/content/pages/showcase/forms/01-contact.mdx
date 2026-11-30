@@ -2,6 +2,8 @@ import { Form } from 'sproutsite/components';
 
 ## Contact form
 
-Enter sample data and the test key. The API checks the submission and discards it after the test.
+Enter sample data. The API checks the submission and discards it after the test.
 
-<Form variant="contact" test />
+To submit examples locally, open the Showcase with `npm run dev` and set `CONTACT_TEST_KEY` in the private `.env`. Hosted submissions require the [Showcase form service](/documentation/getting-started/your-website/forms/).
+
+<Form variant="contact" action="/_showcase/forms/contact" test />

@@ -1,11 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { parseEnv } from 'node:util';
+import { readFormTestKey } from '../tools/forms/proxy.js';
 import { formVariants, type FormVariant } from '../src/lib/sproutsite/forms.js';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
 
-const local = existsSync('.env') ? parseEnv(readFileSync('.env', 'utf8')) : {};
-const key = process.env.CONTACT_TEST_KEY ?? local.CONTACT_TEST_KEY ?? '';
-if (!/^[a-f0-9]{64}$/.test(key))
+const key = (await readFormTestKey()) ?? '';
+if (!key)
     throw new Error(
         'Set CONTACT_TEST_KEY in the private .env before testing the Showcase forms.',
     );

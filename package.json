@@ -90,6 +90,7 @@
         "check": "npm run validate && astro check",
         "validate": "node --import tsx scripts/validate-content.ts",
         "test": "node --import tsx --test tests/**/*.test.ts",
+        "serve:forms": "node --import tsx tools/forms/serve.ts",
         "test:forms": "node --import tsx scripts/test-forms.ts",
         "test:a11y": "npm run build && node --import tsx scripts/test-a11y.ts",
         "test:source": "node --import tsx scripts/check-source-files.ts",

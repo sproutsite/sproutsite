@@ -29,10 +29,10 @@ Nach dem Absenden öffnet der Browser die Antwort des Endpunkts. Dein Dienst pr�
 
 ### Die Sproutsite-Test-API ausprobieren
 
-Im [Showcase für Formulare](/showcase/formulare/) findest du die Varianten `contact`, `image`, `store` und `lookup`. Mit dem Schalter `test` erscheint ein Passwortfeld, in das du den Testschlüssel manuell eingibst. Hinterlege den Schlüssel weder in der Site-Konfiguration noch in MDX oder im erzeugten HTML. Verwende nur Beispieldaten. Wenn du den Showcase mit eingeschränkter CSP veröffentlichst, erlaube den Testdienst mit `form-action 'self' https://api.sproutsite.dev`.
+Im [Showcase für Formulare](/showcase/formulare/) findest du die Varianten `contact`, `image`, `store` und `lookup`. Hinterlege `CONTACT_TEST_KEY` im Sproutsite-Checkout in der von Git ignorierten `.env`. Starte `npm run dev` oder `npm run storybook` auf localhost und verwende Beispieldaten. Der lokale Server ergänzt den Schlüssel beim Weiterleiten der Anfrage. Auch `npm run test:forms` verwendet diesen Schlüssel.
 
-Die Test-API bestätigt die Anfrage. Für echte Kontaktanfragen richtest du einen eigenen Endpunkt ein oder nutzt einen passenden Dienst.
+Für einen veröffentlichten Showcase starte `npm run serve:forms` im selben Checkout mit einer privaten `.env`. Der Dienst lauscht lokal auf Port 4372 und erwartet den Ursprung aus `site.yaml`. Leite die Anfragen unter `/_showcase/forms/` über deinen Webserver an ihn weiter und erhalte dabei Pfad und Origin-Header. Beschränke den Zugriff auf berechtigte Tester, etwa per HTTP Basic Authentication über HTTPS. In einem Unterverzeichnis gehört der Basispfad zum weitergeleiteten Pfad. Die Website kann `form-action 'self'` beibehalten.
 
-Wenn du am Sproutsite-Framework mitarbeitest, kannst du den serverseitigen Smoke-Test mit `npm run test:forms` ausführen. Hinterlege den Testschlüssel dafür als `CONTACT_TEST_KEY` in der von Git ignorierten `.env`. Der Befehl sendet Beispieldaten an die Sproutsite-Test-API. Im Browser gibst du den Schlüssel direkt in das Passwortfeld ein.
+Für echte Kontaktanfragen richtest du einen eigenen Endpunkt ein oder nutzt einen passenden Dienst.
 
 [Zurück zum Einstieg](/dokumentation/einstieg/deine-website/)

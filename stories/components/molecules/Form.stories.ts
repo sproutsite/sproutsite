@@ -5,7 +5,12 @@ export default {
     component: Form,
     tags: ['autodocs'],
     parameters: { layout: 'padded' },
-    args: { variant: 'contact', test: true, locale: 'en' },
+    args: {
+        variant: 'contact',
+        action: '/_showcase/forms/contact',
+        test: true,
+        locale: 'en',
+    },
     argTypes: {
         action: { control: 'text' },
         variant: {
@@ -18,7 +23,13 @@ export default {
 };
 
 export const Contact = {};
-export const ImageUpload = { args: { variant: 'image' } };
-export const StoreValue = { args: { variant: 'store' } };
-export const RetrieveValue = { args: { variant: 'lookup' } };
+export const ImageUpload = {
+    args: { variant: 'image', action: '/_showcase/forms/image' },
+};
+export const StoreValue = {
+    args: { variant: 'store', action: '/_showcase/forms/store' },
+};
+export const RetrieveValue = {
+    args: { variant: 'lookup', action: '/_showcase/forms/lookup' },
+};
 export const GermanContact = { args: { locale: 'de' } };

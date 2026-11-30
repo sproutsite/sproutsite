@@ -29,10 +29,10 @@ The browser opens the endpoint's response after submission. Your service validat
 
 ### Try the Sproutsite test API
 
-The [Forms showcase](/showcase/forms/) demonstrates `contact`, `image`, `store`, and `lookup`. With the `test` flag, each form adds a password field for the manually entered test key. Keep keys out of site YAML, MDX, and generated HTML. Use sample data for the tests. If you deploy the Showcase with a restrictive CSP, allow the test origin with `form-action 'self' https://api.sproutsite.dev`.
+The [Forms showcase](/showcase/forms/) demonstrates `contact`, `image`, `store`, and `lookup`. In the Sproutsite checkout, set `CONTACT_TEST_KEY` in the ignored `.env` file. Start `npm run dev` or `npm run storybook` on localhost. Enter sample data in the form. The local server adds the key when it forwards the submission. The same key is used by `npm run test:forms`.
 
-A hosted test API can confirm the submission without providing production delivery. Use your own endpoint or a service you have chosen for real contact requests.
+To enable submissions on a deployed Showcase, run `npm run serve:forms` from the same checkout with its own private `.env`. The service listens on loopback port 4372 and expects the origin configured in `site.yaml`. Route the same-origin `/_showcase/forms/` paths to it through your web server, preserving the path and Origin header. Restrict that route to authorized testers, for example with HTTP Basic authentication over HTTPS. On a subpath deployment, include the base in the forwarded path. The website can keep `form-action 'self'`.
 
-When working in the Sproutsite framework checkout, keep the test key in its ignored `.env` as `CONTACT_TEST_KEY` to run the server-side `npm run test:forms` smoke test. That command sends sample requests to the Sproutsite API. In the browser, enter the key in the displayed password field.
+Use your own endpoint or a service you have chosen for real contact requests.
 
 [Back to the quick start](/documentation/getting-started/your-website/)
