@@ -7,6 +7,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.5.40] - 2026-11-30
+
+### Added
+
+- Added inline form responses with `response="inline"` and an HTML fallback when JavaScript is unavailable. The bilingual Showcase and Storybook demonstrate the four form variants.
+- Added a bilingual blog post on building native forms for static websites.
+
+### Changed
+
+- Route Showcase and Storybook form submissions through a server-side proxy that adds the test key from the private environment.
+- Index the whole website with Pagefind and document how to add search and position its button in an existing project's navigation.
+
 ## [0.5.39] - 2026-11-29
 
 ### Added
