@@ -3,9 +3,22 @@ tone: muted
 ---
 
 import { Form } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
 
 ## Bildupload
 
 Wähle ein Beispielbild. Die API meldet Format, Größe und Abmessungen und verwirft die Datei nach der Prüfung.
 
-<Form variant="image" action="/_showcase/forms/image" test />
+<Tabs label="Bildupload">
+    <Tab title="Vorschau">
+        <Form variant="image" action="/_showcase/forms/image" test />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Form } from 'sproutsite/components';
+
+        <Form variant="image" action="/_showcase/forms/image" test />
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,4 +1,5 @@
 import { Form } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
 
 ## Kontaktformular
 
@@ -6,4 +7,18 @@ Gib Beispieldaten ein. Die API prüft die Eingaben und verwirft sie anschließen
 
 Zum lokalen Absenden öffnest du den Showcase mit `npm run dev` und hinterlegst `CONTACT_TEST_KEY` in der privaten `.env`. Auf einem Webserver brauchst du den [Showcase-Formulardienst](/dokumentation/einstieg/deine-website/formulare/).
 
-<Form variant="contact" action="/_showcase/forms/contact" test />
+Die Codebeispiele verwenden den Formulardienst des Showcases. Für deine eigene Website kannst du ein Formular an [deinen eigenen Endpunkt anbinden](/dokumentation/einstieg/deine-website/formulare/).
+
+<Tabs label="Kontaktformular">
+    <Tab title="Vorschau">
+        <Form variant="contact" action="/_showcase/forms/contact" test />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Form } from 'sproutsite/components';
+
+        <Form variant="contact" action="/_showcase/forms/contact" test />
+        ```
+    </Tab>
+
+</Tabs>

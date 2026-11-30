@@ -3,9 +3,22 @@ tone: muted
 ---
 
 import { Form } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
 
 ## Image upload
 
 Choose a sample image. The API reports its format, size, and dimensions and discards the file after validation.
 
-<Form variant="image" action="/_showcase/forms/image" test />
+<Tabs label="Image upload">
+    <Tab title="Preview">
+        <Form variant="image" action="/_showcase/forms/image" test />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Form } from 'sproutsite/components';
+
+        <Form variant="image" action="/_showcase/forms/image" test />
+        ```
+    </Tab>
+
+</Tabs>

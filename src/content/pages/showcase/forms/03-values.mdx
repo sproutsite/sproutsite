@@ -1,4 +1,5 @@
 import { Form } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
 
 ## Save and retrieve a value
 
@@ -6,10 +7,34 @@ Save a sample value, copy the ID from the response page, and return here to retr
 
 ### Save a value
 
-<Form variant="store" action="/_showcase/forms/store" test />
+<Tabs label="Save a value">
+    <Tab title="Preview">
+        <Form variant="store" action="/_showcase/forms/store" test />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Form } from 'sproutsite/components';
+
+        <Form variant="store" action="/_showcase/forms/store" test />
+        ```
+    </Tab>
+
+</Tabs>
 
 ### Retrieve a value
 
-<Form variant="lookup" action="/_showcase/forms/lookup" test />
+<Tabs label="Retrieve a value">
+    <Tab title="Preview">
+        <Form variant="lookup" action="/_showcase/forms/lookup" test />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Form } from 'sproutsite/components';
+
+        <Form variant="lookup" action="/_showcase/forms/lookup" test />
+        ```
+    </Tab>
+
+</Tabs>
 
 [Connect a form on your own website](/documentation/getting-started/your-website/forms/)
