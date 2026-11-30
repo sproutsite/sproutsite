@@ -35,6 +35,13 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
     ) => {
         const endpoint = actions.get(request.url ?? '');
         if (!endpoint) return next();
+        const { variant, action } = endpoint;
+        const json = (request.headers.accept ?? '')
+            .split(',')
+            .some(
+                (type) => type.trim().split(';', 1)[0] === 'application/json',
+            );
+        const responseType = json ? 'application/json' : 'text/html';
 
         function reply(
             status: number,
@@ -46,6 +53,7 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
                     'Content-Type': type,
                     'Content-Security-Policy': responsePolicy,
                     'Cache-Control': 'no-store',
+                    Vary: 'Accept',
                     'X-Content-Type-Options': 'nosniff',
                 })
                 .end(message);
@@ -73,8 +81,8 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
                     'Open the Showcase on its configured website to submit this form.',
                 );
 
-            const { variant, action } = endpoint!;
-            if (!action || new URL(action, site.url).origin !== upstream)
+            const target = action ? new URL(action, site.url) : undefined;
+            if (!target || target.origin !== upstream)
                 return reply(
                     503,
                     'The Showcase test API endpoint is not configured.',
@@ -122,15 +130,46 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
             } catch {
                 return reply(400, 'The form submission could not be read.');
             }
-            body.set('test_key', key);
+            const headers = new Headers({ Accept: responseType });
+            let payload: BodyInit | undefined = body;
+            let method = 'POST';
 
-            const result = await fetch(new URL(action, site.url), {
-                method: 'POST',
-                body,
+            if (json) {
+                headers.set('Authorization', 'Bearer ' + key);
+                body.delete('test_key');
+                if (variant === 'lookup') {
+                    // Version 0.1.3 exposes JSON retrieval as GET /test/values/{id}.
+                    const id = body.get('id');
+                    if (typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id))
+                        return reply(422, 'The test value ID is invalid.');
+                    const path = target.pathname.replace(
+                        /\/lookup\/?$/,
+                        '/' + id,
+                    );
+                    if (path === target.pathname)
+                        return reply(
+                            503,
+                            'The Showcase lookup endpoint is not configured.',
+                        );
+                    target.pathname = path;
+                    method = 'GET';
+                    payload = undefined;
+                } else if (body instanceof URLSearchParams) {
+                    headers.set('Content-Type', 'application/json');
+                    payload = JSON.stringify(Object.fromEntries(body));
+                }
+            } else {
+                body.set('test_key', key);
+            }
+
+            const result = await fetch(target, {
+                method,
+                headers,
+                body: payload,
                 redirect: 'error',
                 signal: AbortSignal.timeout(15000),
             });
-            if (!result.headers.get('content-type')?.startsWith('text/html'))
+            if (!result.headers.get('content-type')?.startsWith(responseType))
                 return reply(
                     result.ok ? 502 : result.status,
                     'The test API did not return a form response.',
@@ -138,7 +177,7 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
             reply(
                 result.status,
                 await result.text(),
-                'text/html; charset=utf-8',
+                responseType + '; charset=utf-8',
             );
         }
 

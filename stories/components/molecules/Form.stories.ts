@@ -9,6 +9,7 @@ export default {
         variant: 'contact',
         action: '/_showcase/forms/contact',
         test: true,
+        response: 'inline',
         locale: 'en',
     },
     argTypes: {
@@ -19,6 +20,7 @@ export default {
         },
         locale: { control: 'select', options: ['en', 'de'] },
         test: { control: 'boolean' },
+        response: { control: 'select', options: ['page', 'inline'] },
     },
 };
 

@@ -3,19 +3,19 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Save and retrieve a value
 
-Save a sample value, copy the ID from the response page, and return here to retrieve it. Test values are available for 24 hours.
+Save a sample value, copy the ID from the result below the form, and paste it into the retrieval form. Test values are available for 24 hours.
 
 ### Save a value
 
 <Tabs label="Save a value">
     <Tab title="Preview">
-        <Form variant="store" action="/_showcase/forms/store" test />
+        <Form variant="store" action="/_showcase/forms/store" response="inline" test />
     </Tab>
     <Tab title="Code">
         ```mdx
         import { Form } from 'sproutsite/components';
 
-        <Form variant="store" action="/_showcase/forms/store" test />
+        <Form variant="store" action="/_showcase/forms/store" response="inline" test />
         ```
     </Tab>
 
@@ -25,13 +25,13 @@ Save a sample value, copy the ID from the response page, and return here to retr
 
 <Tabs label="Retrieve a value">
     <Tab title="Preview">
-        <Form variant="lookup" action="/_showcase/forms/lookup" test />
+        <Form variant="lookup" action="/_showcase/forms/lookup" response="inline" test />
     </Tab>
     <Tab title="Code">
         ```mdx
         import { Form } from 'sproutsite/components';
 
-        <Form variant="lookup" action="/_showcase/forms/lookup" test />
+        <Form variant="lookup" action="/_showcase/forms/lookup" response="inline" test />
         ```
     </Tab>
 

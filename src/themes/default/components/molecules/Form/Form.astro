@@ -12,9 +12,18 @@ interface Props {
     action?: string;
     locale?: 'en' | 'de';
     test?: boolean;
+    response?: 'page' | 'inline';
 }
 
-const { variant, action, locale, test = false } = Astro.props;
+const {
+    variant,
+    action,
+    locale,
+    test = false,
+    response = 'page',
+} = Astro.props;
+if (response !== 'page' && response !== 'inline')
+    throw new Error('Form response must be page or inline.');
 if (!formVariants.includes(variant)) throw new Error('Unknown Form variant.');
 const site = loadSiteConfig(Astro.currentLocale);
 const language = locale ?? (site.i18n.locale.startsWith('de') ? 'de' : 'en');
@@ -36,7 +45,9 @@ const text = german
           value: 'Testwert',
           id: 'ID des gespeicherten Werts',
           testHint:
-              'Verwende nur Beispieldaten. Nach dem Absenden öffnet sich die Antwort des Testdienstes.',
+              response === 'inline'
+                  ? 'Verwende nur Beispieldaten.'
+                  : 'Verwende nur Beispieldaten. Nach dem Absenden öffnet sich die Antwort des Testdienstes.',
           contact: 'Nachricht senden',
           upload: 'Bild prüfen',
           store: 'Wert speichern',
@@ -52,7 +63,9 @@ const text = german
           value: 'Test value',
           id: 'Stored value ID',
           testHint:
-              'Use sample data only. After submitting, the test service opens its response page.',
+              response === 'inline'
+                  ? 'Use sample data only.'
+                  : 'Use sample data only. After submitting, the test service opens its response page.',
           contact: 'Send message',
           upload: 'Check image',
           store: 'Save value',
@@ -68,6 +81,8 @@ const submitLabel = multipart ? text.upload : text[variant];
     method="post"
     enctype={multipart ? 'multipart/form-data' : undefined}
     aria-label={submitLabel}
+    data-inline-form={response === 'inline' ? variant : undefined}
+    data-test-form={test ? '' : undefined}
     data-pagefind-ignore
 >
     <input type="hidden" name="locale" value={language} />
@@ -150,4 +165,16 @@ const submitLabel = multipart ? text.upload : text[variant];
     <button class="ss-button btn btn-primary btn-md" type="submit">
         {submitLabel}
     </button>
+    {response === 'inline' && (
+        <div
+            class="ss-form__feedback"
+            role="status"
+            aria-atomic="true"
+            data-form-feedback
+        ></div>
+    )}
 </form>
+
+<script>
+    import './inline-response.js';
+</script>

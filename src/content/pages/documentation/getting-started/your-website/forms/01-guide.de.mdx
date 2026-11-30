@@ -25,7 +25,9 @@ Das Default-Theme liefert die Beschriftungen und nutzt die Formularprüfung des 
 
 ### Antwortseite und Zustellung festlegen
 
-Nach dem Absenden öffnet der Browser die Antwort des Endpunkts. Dein Dienst prüft die Eingaben und liefert die Erfolgs- oder Fehlerseite. Für den E-Mail-Versand konfigurierst du Empfänger und Zugangsdaten bei diesem Dienst. Falls deine Website eine Content Security Policy setzt, muss `form-action` den Ursprung des Endpunkts erlauben.
+Standardmäßig öffnet der Browser die Antwortseite des Endpunkts. Mit `response="inline"` erscheint die Rückmeldung unter dem Formular. Die Komponente sendet dieselben Formularfelder mit `Accept: application/json`. Der Endpunkt muss dafür ein JSON-Objekt und einen passenden HTTP-Status liefern. Ohne JavaScript öffnet der Browser die HTML-Antwortseite. Dein Dienst prüft die Eingaben und liefert die Erfolgs- oder Fehlerseite. Für den E-Mail-Versand konfigurierst du Empfänger und Zugangsdaten bei diesem Dienst. Liegt der Endpunkt auf einem anderen Ursprung, muss er deine Website per CORS zulassen. Falls deine Website eine Content Security Policy setzt, erlaube den Endpunkt unter `form-action` für die HTML-Antwort und unter `connect-src` für die Anfrage mit direkter Rückmeldung.
+
+Für eine erfolgreiche Kontaktanfrage reichen ein JSON-Objekt und ein erfolgreicher HTTP-Status. Beim Bildupload enthält die Antwort `mimeType`, `sizeBytes`, `width` und `height`. Beim Speichern enthält sie `id`, beim Abrufen `value`.
 
 ### Die Sproutsite-Test-API ausprobieren
 

@@ -341,6 +341,8 @@ function validateMdxLayout(
                                     isFormAction(value)) ||
                                 (name === 'locale' &&
                                     (value === 'en' || value === 'de')) ||
+                                (name === 'response' &&
+                                    (value === 'page' || value === 'inline')) ||
                                 (name === 'test' && value === null)
                             ),
                     )
@@ -348,7 +350,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'Form requires a valid variant and may use a literal action, locale, or the bare test flag. Form does not accept children.',
+                        'Form requires a valid variant and may use a literal action, locale, response, or the bare test flag. Form does not accept children.',
                     );
             } else if (mdxNode.name === 'Accordion') {
                 accordionCount += 1;

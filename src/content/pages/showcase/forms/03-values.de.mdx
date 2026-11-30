@@ -3,19 +3,19 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Wert speichern und abrufen
 
-Speichere einen Beispielwert, kopiere die ID von der Antwortseite und kehre hierher zurück, um den Wert abzurufen. Testwerte sind 24 Stunden abrufbar.
+Speichere einen Beispielwert, kopiere die ID aus der Rückmeldung unter dem Formular und füge sie in das Abrufformular ein. Testwerte sind 24 Stunden abrufbar.
 
 ### Wert speichern
 
 <Tabs label="Wert speichern">
     <Tab title="Vorschau">
-        <Form variant="store" action="/_showcase/forms/store" test />
+        <Form variant="store" action="/_showcase/forms/store" response="inline" test />
     </Tab>
     <Tab title="Code">
         ```mdx
         import { Form } from 'sproutsite/components';
 
-        <Form variant="store" action="/_showcase/forms/store" test />
+        <Form variant="store" action="/_showcase/forms/store" response="inline" test />
         ```
     </Tab>
 
@@ -25,13 +25,13 @@ Speichere einen Beispielwert, kopiere die ID von der Antwortseite und kehre hier
 
 <Tabs label="Wert abrufen">
     <Tab title="Vorschau">
-        <Form variant="lookup" action="/_showcase/forms/lookup" test />
+        <Form variant="lookup" action="/_showcase/forms/lookup" response="inline" test />
     </Tab>
     <Tab title="Code">
         ```mdx
         import { Form } from 'sproutsite/components';
 
-        <Form variant="lookup" action="/_showcase/forms/lookup" test />
+        <Form variant="lookup" action="/_showcase/forms/lookup" response="inline" test />
         ```
     </Tab>
 

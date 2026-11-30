@@ -25,7 +25,9 @@ The default theme provides the labels and native browser validation. This preset
 
 ### Choose the response and destination
 
-The browser opens the endpoint's response after submission. Your service validates the submission and supplies the success or error page. For email delivery, configure the recipient and credentials on that service. If your website sets a Content Security Policy, allow the endpoint origin in `form-action`.
+By default, the browser opens the endpoint’s response page. Set `response="inline"` to show the result below the form. In this mode, the component sends the same form fields with `Accept: application/json`. The endpoint must return a JSON object and an appropriate HTTP status. Without JavaScript, the browser opens the HTML response page. Your service validates the submission and supplies the success or error page. For email delivery, configure the recipient and credentials on that service. If the endpoint is on a different origin, it must allow your website through CORS. If your website sets a Content Security Policy, allow the endpoint in `form-action` for the HTML fallback and in `connect-src` for the inline request.
+
+For a successful contact request, the component only needs a JSON object and a successful HTTP status. For an image upload, the response includes `mimeType`, `sizeBytes`, `width`, and `height`. For storing a value, it includes `id`. For retrieving a value, it includes `value`.
 
 ### Try the Sproutsite test API
 
