@@ -7,6 +7,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.5.41] - 2026-12-01
+
+### Added
+
+- Added a working contact form to the English and German contact pages. The form service sends submissions to the mail API with a separate server-side `FORM_KEY`. Updated the privacy notice and deployment instructions.
+- Added three vertical padding options to the Alert component, with bilingual Showcase examples and a Storybook control.
+
+### Changed
+
+- Show compact, color-coded feedback for pending, successful, and failed form submissions. Align submit buttons with the form fields.
+- Use `FORM_TEST_KEY` for the Showcase form service, with `CONTACT_TEST_KEY` supported as a fallback.
+
 ## [0.5.40] - 2026-11-30
 
 ### Added
