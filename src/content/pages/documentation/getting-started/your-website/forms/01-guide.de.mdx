@@ -39,4 +39,10 @@ Für einen veröffentlichten Showcase starte `npm run serve:forms` im selben Che
 
 Für echte Kontaktanfragen richtest du einen eigenen Endpunkt ein oder nutzt einen passenden Dienst.
 
+### E-Mail-Versand auf sproutsite.dev
+
+Die öffentliche Kontaktseite sendet an `/_forms/contact` auf derselben Domain. Der Formulardienst leitet die Anfrage mit dem separaten, serverseitigen `FORM_KEY` an die [Sproutsite API](https://github.com/sproutsite/sproutsite-api#send-contact-email) weiter. Empfängeradresse und SMTP-Zugangsdaten werden nur in der API-Installation gepflegt.
+
+Hinterlege beim Deployment von sproutsite.dev denselben `FORM_KEY` in der privaten Umgebung des Formulardienstes und der API. Leite `/_forms/contact` mit unverändertem Pfad und Origin-Header an den Formulardienst weiter. Begrenze die Anfragen auf dieser öffentlichen Route. Teste mit Beispieldaten, ob die Nachricht im konfigurierten Postfach ankommt.
+
 [Zurück zum Einstieg](/dokumentation/einstieg/deine-website/)

@@ -9,7 +9,7 @@ const upstream = 'https://api.sproutsite.dev';
 const responsePolicy =
     "sandbox; default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
 
-export async function readFormTestKey(): Promise<string | undefined> {
+async function readKey(name: 'FORM_TEST_KEY' | 'FORM_KEY') {
     const local = await readFile('.env', 'utf8').catch(
         (error: NodeJS.ErrnoException) => {
             if (error.code === 'ENOENT') return '';
@@ -18,14 +18,23 @@ export async function readFormTestKey(): Promise<string | undefined> {
     );
     const env = parseEnv(local);
     const key =
-        process.env.FORM_TEST_KEY ||
-        env.FORM_TEST_KEY ||
-        process.env.CONTACT_TEST_KEY ||
-        env.CONTACT_TEST_KEY;
+        process.env[name] ||
+        env[name] ||
+        (name === 'FORM_TEST_KEY'
+            ? process.env.CONTACT_TEST_KEY || env.CONTACT_TEST_KEY
+            : undefined);
     return key && /^[a-f0-9]{64}$/.test(key) ? key : undefined;
 }
 
-export function showcaseFormProxy(site: SiteConfig, local: boolean) {
+export const readFormTestKey = () => readKey('FORM_TEST_KEY');
+export const readFormKey = () => readKey('FORM_KEY');
+
+export function formProxy(
+    site: SiteConfig,
+    local: boolean,
+    contactMail = false,
+) {
+    const mailPath = withBase('/_forms/contact', site.base);
     const actions = new Map(
         formVariants.map((variant) => [
             withBase('/_showcase/forms/' + variant, site.base),
@@ -37,7 +46,10 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
         response: ServerResponse,
         next: () => void,
     ) => {
-        const endpoint = actions.get(request.url ?? '');
+        const liveContact = contactMail && request.url === mailPath;
+        const endpoint = liveContact
+            ? { variant: 'contact', action: upstream + '/contact/send' }
+            : actions.get(request.url ?? '');
         if (!endpoint) return next();
         const { variant, action } = endpoint;
         const json = (request.headers.accept ?? '')
@@ -66,7 +78,7 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
         async function submit() {
             if (request.method !== 'POST') {
                 response.setHeader('Allow', 'POST');
-                return reply(405, 'Submit the Showcase form using POST.');
+                return reply(405, 'Submit the form using POST.');
             }
 
             const origin = request.headers.origin;
@@ -82,7 +94,7 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
             if (!allowed)
                 return reply(
                     403,
-                    'Open the Showcase on its configured website to submit this form.',
+                    'Open the form on its configured website to submit it.',
                 );
 
             const target = action ? new URL(action, site.url) : undefined;
@@ -92,11 +104,13 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
                     'The Showcase test API endpoint is not configured.',
                 );
 
-            const key = await readFormTestKey();
+            const key = await (liveContact ? readFormKey() : readFormTestKey());
             if (!key)
                 return reply(
                     503,
-                    'Set FORM_TEST_KEY on the Showcase server to enable submissions.',
+                    liveContact
+                        ? 'The contact form is unavailable.'
+                        : 'Set FORM_TEST_KEY on the Showcase server to enable submissions.',
                 );
 
             const image = variant === 'image';
@@ -138,7 +152,7 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
             let payload: BodyInit | undefined = body;
             let method = 'POST';
 
-            if (json) {
+            if (json || liveContact) {
                 headers.set('Authorization', 'Bearer ' + key);
                 body.delete('test_key');
                 if (variant === 'lookup') {
@@ -158,7 +172,7 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
                     target.pathname = path;
                     method = 'GET';
                     payload = undefined;
-                } else if (body instanceof URLSearchParams) {
+                } else if (json && body instanceof URLSearchParams) {
                     headers.set('Content-Type', 'application/json');
                     payload = JSON.stringify(Object.fromEntries(body));
                 }
@@ -171,12 +185,12 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
                 headers,
                 body: payload,
                 redirect: 'error',
-                signal: AbortSignal.timeout(15000),
+                signal: AbortSignal.timeout(liveContact ? 25000 : 15000),
             });
             if (!result.headers.get('content-type')?.startsWith(responseType))
                 return reply(
                     result.ok ? 502 : result.status,
-                    'The test API did not return a form response.',
+                    'The API did not return a form response.',
                 );
             reply(
                 result.status,
@@ -186,7 +200,7 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
         }
 
         void submit().catch(() =>
-            reply(502, 'The Showcase test service is unavailable.'),
+            reply(502, 'The form service is unavailable.'),
         );
     };
 }

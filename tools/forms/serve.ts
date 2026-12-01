@@ -1,15 +1,15 @@
 import { createServer } from 'node:http';
 import { loadSiteConfig } from '../../src/lib/sproutsite/site-config.js';
-import { readFormTestKey, showcaseFormProxy } from './proxy.js';
+import { readFormKey, readFormTestKey, formProxy } from './proxy.js';
 
-if (!(await readFormTestKey()))
+if (!(await readFormTestKey()) && !(await readFormKey()))
     throw new Error(
-        'Set FORM_TEST_KEY in the private .env before starting the Showcase form service.',
+        'Set FORM_TEST_KEY or FORM_KEY in the private .env before starting the form service.',
     );
 
-const submit = showcaseFormProxy(loadSiteConfig(), false);
+const submit = formProxy(loadSiteConfig(), false, true);
 createServer({ requestTimeout: 20000 }, (request, response) => {
     submit(request, response, () => response.writeHead(404).end());
 }).listen(4372, '127.0.0.1', () => {
-    console.log('Showcase form service listening on http://127.0.0.1:4372.');
+    console.log('Form service listening on http://127.0.0.1:4372.');
 });

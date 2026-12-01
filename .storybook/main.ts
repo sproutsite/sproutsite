@@ -1,6 +1,6 @@
 import type { StorybookConfig } from '@storybook-astro/framework';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
-import { showcaseFormProxy } from '../tools/forms/proxy.js';
+import { formProxy } from '../tools/forms/proxy.js';
 
 const config = {
     viteFinal(config, { configType }) {
@@ -9,9 +9,7 @@ const config = {
             config.plugins.push({
                 name: 'sproutsite/storybook-form-proxy',
                 configureServer(server) {
-                    server.middlewares.use(
-                        showcaseFormProxy(loadSiteConfig(), true),
-                    );
+                    server.middlewares.use(formProxy(loadSiteConfig(), true));
                 },
             });
         }

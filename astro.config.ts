@@ -4,7 +4,7 @@ import { createSproutsiteConfig } from 'sproutsite/config';
 import theme from './src/themes/website/theme';
 import { siteSearch } from './starters/minimal/common/src/search/integration';
 import { loadSiteConfig } from './src/lib/sproutsite/site-config';
-import { showcaseFormProxy } from './tools/forms/proxy';
+import { formProxy } from './tools/forms/proxy';
 
 const site = loadSiteConfig();
 const config = createSproutsiteConfig({
@@ -50,7 +50,7 @@ export default defineConfig({
             name: 'sproutsite/showcase-form-proxy',
             hooks: {
                 'astro:server:setup': ({ server }) => {
-                    server.middlewares.use(showcaseFormProxy(site, true));
+                    server.middlewares.use(formProxy(site, true, true));
                 },
             },
         },
