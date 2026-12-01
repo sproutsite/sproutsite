@@ -1,2 +1,2 @@
 title: Automate repository checks
-description: Prepare a CI workflow using the existing checks.
+description: Check formatting, content, tests, and the website build on pull requests.

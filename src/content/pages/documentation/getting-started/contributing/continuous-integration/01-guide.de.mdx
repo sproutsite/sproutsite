@@ -5,33 +5,32 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>An Sproutsite mitarbeiten</Eyebrow>
 
-## Die lokal vorhandenen Prüfungen automatisieren
+## Einen Pull Request prüfen
 
-<Alert variant="warning" style="soft">
-    Offen – zukünftige Erweiterung. Diese Seite beschreibt das Ziel; eine
-    unterstützte Umsetzung steht noch aus.
-</Alert>
+Der Job **CI / Website checks** läuft, wenn ein Pull Request geöffnet, wieder geöffnet oder aktualisiert wird. Im Tab **Checks** findest du das Ergebnis und das Protokoll jedes Schritts.
 
-In diesem Repository ist unter `.github/workflows/` noch kein CI-Workflow eingecheckt. Die npm-Befehle stellen die Prüfungen bereit; dieses Thema hält ihre automatische Ausführung für Beiträge als Ziel fest.
+### Eine Prüfung lokal nachvollziehen
 
-### Den Repository-Ablauf wiederverwenden
+Der Workflow verwendet Node.js 24 und installiert die Abhängigkeiten aus dem Lockfile. Im Sproutsite-Checkout kannst du dieselben Befehle ausführen:
 
-Ein zukünftiger Job soll die unterstützte Node-LTS-Version wählen, aus dem Lockfile installieren und dieselben Format-, Quell-, Typ-, Unit-, Build- und Paketprüfungen wie lokal ausführen. Storybook und Barrierefreiheitskontrollen kommen nach vereinbartem Prüfumfang hinzu.
+```sh
+npm ci
+npm run format:check
+npm run test:source
+npm run check
+npm test
+npm run build
+```
 
-### Die Umgebungsvoraussetzung klären
+`npm run check` validiert die Inhalte und führt die Astro-Prüfung aus. `npm run build` erzeugt die statische Demo und prüft die Ausgabe.
 
-Ein Produktionsbuild der Demo benötigt Betreiber- und Datenschutzkonfiguration. CI braucht dafür einen abgestimmten Aufbau mit nicht geheimen Testdaten oder eine andere ausdrücklich unterstützte Teststrategie. Private Betreiberangaben dürfen nicht veröffentlicht und Validierung nicht still deaktiviert werden. `.env.dist` ist keine fertige Produktionskonfiguration.
+### Mit synthetischen Daten bauen
 
-Der Pakettest erzeugt bereits temporäre Nutzer-Testprojekte. Prüfe Wiederverwendungsmöglichkeiten, ohne Consumer-Prüfungen mit dem Demo-Build gleichzusetzen.
+CI kopiert `.github/fixtures/build.env` als `.env` in den Checkout des Runners. Die Vorlage enthält synthetische Betreiber- und Hostingangaben für den Demo-Build. In einem separaten lokalen Checkout ohne `.env` kannst du dieselbe Vorlage vor dem Build kopieren. Behalte in deinem regulären Checkout die vorhandene `.env`.
 
-### Veröffentlichung getrennt halten
-
-Ein automatischer Prüfablauf ist keine Freigabe zum Veröffentlichen von npm-Paketen, Pushen von Tags oder Anlegen von Releases. Dafür wären ein gesondert freigegebener Prozess und passende Authentifizierung nötig.
-
-Als Abnahme gelten nachvollziehbare Ergebnisse, verständliche Fehlerprotokolle und dokumentierte Voraussetzungen. Externe Dienste können unabhängig existieren; diese Seite beschreibt nur den fehlenden Workflow im Repository.
+Führe bei Änderungen an Paket-Exports oder Starter-Vorlagen zusätzlich `npm run test:package` und `npm run test:starter` aus. Der Pull-Request-Workflow führt ausschließlich Prüfungen aus. Veröffentlichung und Deployment erfolgen separat.
 
 [Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/mitarbeiten/)

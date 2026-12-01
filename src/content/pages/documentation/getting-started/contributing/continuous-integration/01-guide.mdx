@@ -5,33 +5,32 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>Contribute to Sproutsite</Eyebrow>
 
-## Automate the checks already available locally
+## Check a pull request
 
-<Alert variant="warning" style="soft">
-    Open – future extension. This page describes the goal; a supported
-    implementation is not yet available.
-</Alert>
+The **CI / Website checks** job runs when a pull request is opened, reopened, or updated. Open the **Checks** tab on the pull request to see the result and the log for each step.
 
-There is no CI workflow committed under `.github/workflows/` in this repository. Existing npm commands provide the checks; this topic records the goal of running them automatically for contributions.
+### Reproduce a check locally
 
-### Reuse the repository workflow
+The workflow uses Node.js 24 and installs dependencies from the lockfile. Run the same commands in the Sproutsite checkout:
 
-A future job should select the supported Node LTS version, install from the lockfile and run the same formatting, source, type, unit, build and package checks used locally. Add Storybook and accessibility checks according to the agreed review scope.
+```sh
+npm ci
+npm run format:check
+npm run test:source
+npm run check
+npm test
+npm run build
+```
 
-### Resolve the environment prerequisite
+`npm run check` validates content and runs Astro’s checks. `npm run build` generates the static demo and verifies the output.
 
-A production demo build needs operator and privacy configuration. CI must use an agreed non-secret test setup or another explicitly supported fixture strategy. Do not expose private operator details, silently disable validation or pretend `.env.dist` is production-ready.
+### Build with synthetic data
 
-The package test already creates temporary consumer fixtures; review what can be reused without confusing consumer tests with the demo build.
+CI copies `.github/fixtures/build.env` to `.env` in the runner’s checkout. The fixture supplies synthetic legal and hosting details for the demo build. In a separate local checkout without a `.env`, you can copy the same fixture before running the build. Keep your existing `.env` in your regular checkout.
 
-### Keep publication separate
-
-An automated check workflow is not permission to publish npm packages, push tags or create releases. Publishing would need a separately approved process and an appropriate authentication setup.
-
-Acceptance means reproducible results, clear failure logs and documented requirements. External services may exist independently; this page only describes the missing workflow in the repository.
+Run `npm run test:package` and `npm run test:starter` separately when changing package exports or starter templates. The pull request workflow runs checks only. Publication and deployment are separate processes.
 
 [Back to the quick start and more topics](/documentation/getting-started/contributing/)
