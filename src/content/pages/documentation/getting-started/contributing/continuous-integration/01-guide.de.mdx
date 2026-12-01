@@ -31,6 +31,10 @@ npm run build
 
 CI kopiert `.github/fixtures/build.env` als `.env` in den Checkout des Runners. Die Vorlage enthält synthetische Betreiber- und Hostingangaben für den Demo-Build. In einem separaten lokalen Checkout ohne `.env` kannst du dieselbe Vorlage vor dem Build kopieren. Behalte in deinem regulären Checkout die vorhandene `.env`.
 
+### Kontaktversand testen
+
+Der Workflow führt außerdem `npm run test:contact` mit Sproutsite API 0.1.6 und einem lokalen SMTP-Testserver mit TLS aus. Er prüft ungültige Eingaben, die erfolgreiche Annahme und die Ablehnung durch den SMTP-Server. Dafür nutzt er synthetische Formularschlüssel und Mail-Einstellungen. Installiere für einen lokalen Test die Composer-Abhängigkeiten in einem separaten API-Checkout und übergib dessen Pfad mit `npm run test:contact -- ../sproutsite-api`. Der Test benötigt PHP 8.4 oder neuer und OpenSSL.
+
 Führe bei Änderungen an Paket-Exports oder Starter-Vorlagen zusätzlich `npm run test:package` und `npm run test:starter` aus. Der Pull-Request-Workflow führt ausschließlich Prüfungen aus. Veröffentlichung und Deployment erfolgen separat.
 
 [Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/mitarbeiten/)

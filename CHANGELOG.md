@@ -7,6 +7,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.5.43] - 2026-12-02
+
+### Added
+
+- Run repository checks on pull requests with GitHub Actions and document the workflow in English and German.
+- Verify contact form validation, mail acceptance, and delivery failure with an isolated TLS SMTP test in CI.
+
 ## [0.5.42] - 2026-12-02
 
 ### Changed
