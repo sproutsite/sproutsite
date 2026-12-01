@@ -1,8 +1,8 @@
 ---
 title: Formulare absenden
-eyebrow: Geplante Formularanbindung
+eyebrow: Zustellung von Kontaktanfragen
 type: small
 tone: brand
 ---
 
-Sproutsite besitzt keinen eingebauten Endpunkt für Formularnachrichten. Plane Zustellung, Eingabeprüfung und zugängliche Rückmeldungen, ohne Zugangsdaten im Browsercode offenzulegen.
+Verfolge, wie eine Nachricht von der statischen Website über den Formulardienst und die Sproutsite API ins Postfach gelangt.

@@ -5,31 +5,30 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>Contribute to Sproutsite</Eyebrow>
 
-## Design a form integration with a real delivery path
+## Follow a contact form submission
 
-<Alert variant="warning" style="soft">
-    Open – future extension. This page describes the goal; a supported
-    implementation is not yet available.
-</Alert>
+For instructions on adding a form to your own website, see the [contact form setup guide](/documentation/getting-started/your-website/forms/). This page explains the integration used on sproutsite.dev.
 
-Sproutsite currently produces static files and has no built-in form submission endpoint. The goal is to let website teams add message submission without presenting a non-functional form as a working service.
+1. The [contact page](/contact/) submits the name, email address, and message to `POST /_forms/contact` on the same origin. The form shows feedback below the fields. With JavaScript disabled, the browser opens the HTML response.
+2. Nginx forwards the request to the website’s form service (`npm run serve:forms` on loopback port 4372). The service checks the request origin and forwards the submission to `POST /contact/send` on `api.sproutsite.dev` with a server-side Bearer token.
+3. The separate Sproutsite API validates the key and input, then sends the message over authenticated SMTP. The mail server handles delivery. The API uses the configured recipient and sender, and puts the visitor’s validated email address in `Reply-To`.
 
-### Define the boundary first
+### Configure the keys and SMTP
 
-Decide whether a selected external service or a separately operated backend receives messages. Do not place service credentials in public content or browser code. Adding a server dependency would need an explicit architectural decision rather than silently changing the static-site model.
+Set the same `FORM_KEY` in the private `.env` files of the website’s form service and the API. The browser never receives this key. `FORM_TEST_KEY` is separate and is used by the Showcase test endpoints.
 
-### User-visible behavior
+Keep `CONTACT_MAIL_TO`, `CONTACT_MAIL_FROM`, and the `CONTACT_SMTP_*` settings in the API’s private `.env`. Apply a rate limit to the public contact route in Nginx. The [API setup guide](https://github.com/sproutsite/sproutsite-api#send-contact-email) lists the SMTP settings.
 
-The form needs accessible labels, appropriate validation, a clear submission state, a useful success message and recoverable errors. Visitors must be able to complete it with the keyboard.
+### Verify delivery and diagnose failures
 
-### Data and verification
+- **Success.** Submit one message with sample data and a unique reference. Expect HTTP 200 with `status: "sent"` and a green confirmation. This means the SMTP server accepted the message. Check the recipient’s inbox for the reference to confirm delivery.
+- **Invalid input (422).** Check the fields, including the email address. An intentionally invalid email address can be used to verify the API’s validation without sending a message.
+- **Routing or authentication (404 or 401).** For a 404, check the Nginx route to the form service and the API’s route to `/contact/send`. For a 401, check that the running form service and API use the same `FORM_KEY`.
+- **Limits or delivery errors (429, 502, or 503).** Wait for the rate limit to clear on a 429. For a 502, check the form service’s connection to the API and the API’s SMTP logs. For a 503, check the form key and mail configuration. After a timeout, check whether SMTP already accepted the message before sending again.
 
-Define required fields, delivery ownership, abuse protection and the actual data handling. Documentation must describe the chosen arrangement rather than copying the demo’s hosting facts.
-
-Test the UI and the real integration boundary, including failed delivery. Until this feature exists, ordinary email links are the available contact mechanism. This page records future work, not an implemented backend.
+Use a local SMTP test server when testing delivery failures. The [Showcase](/showcase/forms/) uses test endpoints and does not send email.
 
 [Back to the quick start and more topics](/documentation/getting-started/contributing/)

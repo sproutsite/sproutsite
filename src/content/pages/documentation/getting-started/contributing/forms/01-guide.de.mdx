@@ -5,31 +5,30 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>An Sproutsite mitarbeiten</Eyebrow>
 
-## Eine Formulareinbindung mit echter Zustellung entwerfen
+## Den Versand einer Kontaktanfrage nachvollziehen
 
-<Alert variant="warning" style="soft">
-    Offen – zukünftige Erweiterung. Diese Seite beschreibt das Ziel; eine
-    unterstützte Umsetzung steht noch aus.
-</Alert>
+Wie du ein Formular in deine eigene Website einbindest, steht in der [Anleitung für Kontaktformulare](/dokumentation/einstieg/deine-website/formulare/). Hier geht es um die Anbindung auf sproutsite.dev.
 
-Sproutsite erzeugt derzeit statische Dateien und enthält keinen Endpunkt zum Absenden von Formularen. Ziel ist eine Nachrichteneinbindung für Website-Teams, ohne eine funktionslose Formularansicht als Nachrichtendienst darzustellen.
+1. Die [Kontaktseite](/kontakt/) sendet Name, E-Mail-Adresse und Nachricht per `POST /_forms/contact` an dieselbe Domain. Die Rückmeldung erscheint unter den Formularfeldern. Ohne JavaScript öffnet der Browser die HTML-Antwort.
+2. Nginx leitet die Anfrage an den Formulardienst der Website weiter (`npm run serve:forms`, lokal auf Port 4372). Der Dienst prüft den Ursprung und sendet die Anfrage mit einem serverseitigen Bearer-Token an `POST /contact/send` auf `api.sproutsite.dev`.
+3. Die separate Sproutsite API prüft Schlüssel und Eingaben und versendet die Nachricht per authentifiziertem SMTP. Der Mailserver übernimmt die Zustellung. Die API verwendet die konfigurierten Empfänger- und Absenderadressen und setzt die geprüfte Adresse aus dem Formular als `Reply-To`.
 
-### Zuerst die Zuständigkeit klären
+### Schlüssel und SMTP einrichten
 
-Lege fest, ob ein ausgewählter externer Dienst oder ein getrennt betriebenes Backend Nachrichten empfängt. Zugangsdaten gehören weder in öffentliche Inhalte noch in Browser-Code. Eine Serverabhängigkeit benötigt eine bewusste Architekturentscheidung statt einer stillen Änderung des statischen Modells.
+Hinterlege denselben `FORM_KEY` in den privaten `.env`-Dateien des Formulardienstes und der API. Der Browser erhält den Schlüssel nicht. Der separate `FORM_TEST_KEY` gehört zu den Testendpunkten des Showcases.
 
-### Sichtbares Verhalten
+`CONTACT_MAIL_TO`, `CONTACT_MAIL_FROM` und die `CONTACT_SMTP_*`-Einstellungen stehen in der privaten `.env` der API. Begrenze die Anfragen auf der öffentlichen Kontaktformularroute in Nginx. Die [API-Anleitung](https://github.com/sproutsite/sproutsite-api#send-contact-email) listet die SMTP-Einstellungen auf.
 
-Das Formular benötigt zugängliche Beschriftungen, passende Validierung, einen verständlichen Absendezustand, eine klare Erfolgsmeldung und behebbare Fehler. Besucher müssen es vollständig mit der Tastatur bedienen können.
+### Zustellung prüfen und Fehler eingrenzen
 
-### Daten und Prüfung
+- **Erfolg.** Sende eine Nachricht mit Beispieldaten und einer eindeutigen Kennung. Erwartet werden HTTP 200 mit `status: "sent"` und eine grüne Bestätigung. Damit hat der SMTP-Server die Nachricht angenommen. Ob sie zugestellt wurde, prüfst du anhand der Kennung im Empfängerpostfach.
+- **Ungültige Eingaben (422).** Prüfe die Felder, insbesondere die E-Mail-Adresse. Eine absichtlich ungültige E-Mail-Adresse eignet sich, um die Prüfung der API ohne Mailversand zu testen.
+- **Weiterleitung oder Anmeldung (404 oder 401).** Prüfe bei 404 die Nginx-Weiterleitung zum Formulardienst und das Routing der API für `/contact/send`. Prüfe bei 401, ob der laufende Formulardienst und die API denselben `FORM_KEY` verwenden.
+- **Anfragelimit oder Versandfehler (429, 502 oder 503).** Warte bei 429, bis wieder Anfragen möglich sind. Prüfe bei 502 die Verbindung vom Formulardienst zur API und die SMTP-Protokolle der API. Prüfe bei 503 den Formularschlüssel und die Mail-Konfiguration. Kläre nach einem Timeout vor einem erneuten Versand, ob der SMTP-Server die Nachricht bereits angenommen hat.
 
-Definiere Pflichtfelder, Zustellungsverantwortung, Missbrauchsschutz und den tatsächlichen Umgang mit Angaben. Die Dokumentation beschreibt diesen Aufbau und übernimmt keine pauschalen Hosting-Angaben aus der Demo.
-
-Prüfe Oberfläche und echte Anbindung einschließlich fehlgeschlagener Zustellung. Bis die Funktion existiert, stehen normale E-Mail-Links zur Kontaktaufnahme bereit. Diese Seite beschreibt zukünftige Arbeit, kein implementiertes Backend.
+Prüfe Versandfehler mit einem lokalen SMTP-Testserver. Der [Showcase](/showcase/formulare/) nutzt Testendpunkte und verschickt keine E-Mails.
 
 [Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/mitarbeiten/)

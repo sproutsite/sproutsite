@@ -1,8 +1,8 @@
 ---
 title: Form submission
-eyebrow: Planned submission integration
+eyebrow: Contact form delivery
 type: small
 tone: brand
 ---
 
-Sproutsite has no built-in form submission endpoint. Plan where messages will be delivered, how input will be validated and how visitors receive accessible feedback without exposing credentials in browser code.
+Follow a contact submission from the static website through the form service and Sproutsite API to the recipient’s mailbox.
