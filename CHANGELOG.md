@@ -7,6 +7,16 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.5.42] - 2026-12-02
+
+### Changed
+
+- Document the live contact form flow, SMTP configuration, and delivery troubleshooting in English and German.
+
+### Security
+
+- Update Storybook's transitive `ws` dependency to 8.23.1.
+
 ## [0.5.41] - 2026-12-01
 
 ### Added
