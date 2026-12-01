@@ -65,3 +65,54 @@ jobs:
 
             - name: Test contact delivery
               run: npm run test:contact -- .ci-api
+
+    package-and-starter:
+        name: Package and starter checks
+        runs-on: ubuntu-24.04
+
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+                  fetch-depth: 2
+
+            - name: Check for package or starter changes
+              id: changes
+              shell: bash
+              run: |
+                  # The first parent of the pull request merge commit is the base branch.
+                  if git diff --quiet --no-renames HEAD^1 HEAD -- \
+                      src/lib/sproutsite/ src/package/ src/themes/ starters/ scripts/ \
+                      .agents/skills/sproutsite-edit-page/ .codex/config.toml .mcp.json \
+                      .env.dist .gitignore .npmignore .npmrc \
+                      astro.config.ts tsconfig.json package.json package-lock.json \
+                      README.md VERSION CHANGELOG.md LICENSE NOTICE THIRD_PARTY_NOTICES.md \
+                      third-party-licenses/ .github/workflows/ci.yml; then
+                      echo "run=false" >> "$GITHUB_OUTPUT"
+                  else
+                      status=$?
+                      if [[ "$status" -ne 1 ]]; then
+                          exit "$status"
+                      fi
+                      echo "run=true" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Set up Node.js
+              if: steps.changes.outputs.run == 'true'
+              uses: actions/setup-node@v7
+              with:
+                  node-version: '24'
+                  cache: npm
+
+            - name: Install dependencies
+              if: steps.changes.outputs.run == 'true'
+              run: npm ci
+
+            - name: Test the installed package
+              if: steps.changes.outputs.run == 'true'
+              run: npm run test:package
+
+            - name: Test starter variants
+              if: steps.changes.outputs.run == 'true'
+              run: npm run test:starter

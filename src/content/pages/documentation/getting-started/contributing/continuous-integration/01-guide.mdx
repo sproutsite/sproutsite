@@ -35,6 +35,13 @@ CI copies `.github/fixtures/build.env` to `.env` in the runner’s checkout. The
 
 The workflow also runs `npm run test:contact` with Sproutsite API 0.1.6 and a local TLS SMTP fixture. It checks invalid input, successful acceptance, and an SMTP rejection using synthetic form keys and mail settings. To run it locally, install the API's Composer dependencies in a separate checkout and pass its path to `npm run test:contact -- ../sproutsite-api`. PHP 8.4 or newer and OpenSSL are required.
 
-Run `npm run test:package` and `npm run test:starter` separately when changing package exports or starter templates. The pull request workflow runs checks only. Publication and deployment are separate processes.
+### Test the package and starter
+
+The **CI / Package and starter checks** job runs both suites when a pull request changes the package, framework code, theme, starter templates, or their test and build configuration. The job skips the suites for changes limited to website content.
+
+- `npm run test:package` packs Sproutsite locally, installs the archive in a fresh Astro project, and builds it at `/` and `/demo/`.
+- `npm run test:starter` builds the English and German single-language starters and both bilingual variants. It also checks a build with search disabled.
+
+Run the same commands locally after `npm ci`. Publication and deployment are separate processes.
 
 [Back to the quick start and more topics](/documentation/getting-started/contributing/)
