@@ -1,5 +1,6 @@
 # Sproutsite
 
+[![Pull request checks](https://github.com/sproutsite/sproutsite/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/sproutsite/sproutsite/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/sproutsite?logo=npm)](https://www.npmjs.com/package/sproutsite)
 [![License](https://img.shields.io/npm/l/sproutsite)](LICENSE)
 [![Node.js version](https://img.shields.io/node/v/sproutsite?logo=nodedotjs)](https://www.npmjs.com/package/sproutsite)
