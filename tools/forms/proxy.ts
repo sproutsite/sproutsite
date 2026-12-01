@@ -16,8 +16,12 @@ export async function readFormTestKey(): Promise<string | undefined> {
             throw error;
         },
     );
+    const env = parseEnv(local);
     const key =
-        process.env.CONTACT_TEST_KEY ?? parseEnv(local).CONTACT_TEST_KEY;
+        process.env.FORM_TEST_KEY ||
+        env.FORM_TEST_KEY ||
+        process.env.CONTACT_TEST_KEY ||
+        env.CONTACT_TEST_KEY;
     return key && /^[a-f0-9]{64}$/.test(key) ? key : undefined;
 }
 
@@ -92,7 +96,7 @@ export function showcaseFormProxy(site: SiteConfig, local: boolean) {
             if (!key)
                 return reply(
                     503,
-                    'Set CONTACT_TEST_KEY on the Showcase server to enable submissions.',
+                    'Set FORM_TEST_KEY on the Showcase server to enable submissions.',
                 );
 
             const image = variant === 'image';

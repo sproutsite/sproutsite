@@ -31,7 +31,9 @@ For a successful contact request, the component only needs a JSON object and a s
 
 ### Try the Sproutsite test API
 
-The [Forms showcase](/showcase/forms/) demonstrates `contact`, `image`, `store`, and `lookup`. In the Sproutsite checkout, set `CONTACT_TEST_KEY` in the ignored `.env` file. Start `npm run dev` or `npm run storybook` on localhost. Enter sample data in the form. The local server adds the key when it forwards the submission. The same key is used by `npm run test:forms`.
+The [Forms showcase](/showcase/forms/) demonstrates `contact`, `image`, `store`, and `lookup`. In the Sproutsite checkout, set `FORM_TEST_KEY` in the ignored `.env` file. Start `npm run dev` or `npm run storybook` on localhost. Enter sample data in the form. The local server adds the key when it forwards the submission. The same key is used by `npm run test:forms`.
+
+Existing installations can still use `CONTACT_TEST_KEY`. If both are set, `FORM_TEST_KEY` takes precedence.
 
 To enable submissions on a deployed Showcase, run `npm run serve:forms` from the same checkout with its own private `.env`. The service listens on loopback port 4372 and expects the origin configured in `site.yaml`. Route the same-origin `/_showcase/forms/` paths to it through your web server, preserving the path and Origin header. Restrict that route to authorized testers, for example with HTTP Basic authentication over HTTPS. On a subpath deployment, include the base in the forwarded path. The website can keep `form-action 'self'`.
 

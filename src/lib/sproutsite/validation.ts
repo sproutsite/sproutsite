@@ -930,13 +930,20 @@ function validateMdxLayout(
                 );
                 const variantValue = variant?.value;
                 const styleValue = style?.value;
+                const spacing = attributes.find(
+                    (attribute) =>
+                        attribute.type === 'mdxJsxAttribute' &&
+                        attribute.name === 'spacing',
+                );
+                const spacingValue = spacing?.value;
                 if (
-                    attributes.length > 2 ||
+                    attributes.length > 3 ||
                     attributes.some(
                         (attribute) =>
                             attribute.type !== 'mdxJsxAttribute' ||
                             (attribute.name !== 'variant' &&
-                                attribute.name !== 'style'),
+                                attribute.name !== 'style' &&
+                                attribute.name !== 'spacing'),
                     ) ||
                     (variantValue !== undefined &&
                         variantValue !== 'info' &&
@@ -947,12 +954,16 @@ function validateMdxLayout(
                         styleValue !== 'normal' &&
                         styleValue !== 'soft' &&
                         styleValue !== 'outline' &&
-                        styleValue !== 'dash')
+                        styleValue !== 'dash') ||
+                    (spacingValue !== undefined &&
+                        spacingValue !== 'small' &&
+                        spacingValue !== 'default' &&
+                        spacingValue !== 'big')
                 )
                     fail(
                         contentRoot,
                         path,
-                        'Alert accepts optional variant (info, success, warning, error) and style (normal, soft, outline, dash) props',
+                        'Alert accepts optional variant (info, success, warning, error), style (normal, soft, outline, dash), and spacing (small, default, big) props',
                     );
             } else if (mdxNode.name === 'Button') {
                 buttonCount += 1;

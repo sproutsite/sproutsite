@@ -46,6 +46,13 @@ const details = {
     contact: [],
 } as const;
 
+const alertClasses = {
+    pending: ['alert-info', 'alert-soft'],
+    success: ['alert-success'],
+    error: ['alert-error'],
+} as const;
+const feedbackClasses = Object.values(alertClasses).flat();
+
 document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (
@@ -55,10 +62,17 @@ document.addEventListener('submit', async (event) => {
         return;
     const variant = form.dataset.inlineForm;
     const feedback = form.querySelector<HTMLElement>('[data-form-feedback]');
+    const feedbackContent = feedback?.querySelector('.ss-alert__content');
     const button = form.querySelector<HTMLButtonElement>(
         'button[type="submit"]',
     );
-    if (!feedback || !button || !variant || !Object.hasOwn(details, variant))
+    if (
+        !feedback ||
+        !feedbackContent ||
+        !button ||
+        !variant ||
+        !Object.hasOwn(details, variant)
+    )
         return;
     event.preventDefault();
     if (button.disabled) return;
@@ -73,8 +87,21 @@ document.addEventListener('submit', async (event) => {
         }
     }
 
-    feedback.dataset.state = 'pending';
-    feedback.textContent = copy.pending;
+    const showFeedback = (
+        state: keyof typeof alertClasses,
+        message: string,
+        detailList?: HTMLDListElement,
+    ) => {
+        feedback.classList.remove(...feedbackClasses);
+        feedback.classList.add(...alertClasses[state]);
+        feedback.dataset.state = state;
+        feedbackContent.replaceChildren(
+            message,
+            ...(detailList?.childElementCount ? [detailList] : []),
+        );
+    };
+
+    showFeedback('pending', copy.pending);
     button.disabled = true;
 
     try {
@@ -94,8 +121,7 @@ document.addEventListener('submit', async (event) => {
                     422: copy.invalid,
                     429: copy.rateLimit,
                 }[result.status] ?? copy.error;
-            feedback.dataset.state = 'error';
-            feedback.textContent = text;
+            showFeedback('error', text);
             return;
         }
         if (!result.headers.get('content-type')?.startsWith('application/json'))
@@ -119,15 +145,15 @@ document.addEventListener('submit', async (event) => {
             list.append(term, description);
         }
 
-        feedback.dataset.state = 'success';
-        feedback.textContent =
+        showFeedback(
+            'success',
             kind === 'contact' && form.hasAttribute('data-test-form')
                 ? copy.testContact
-                : copy[kind];
-        if (list.childElementCount) feedback.append(list);
+                : copy[kind],
+            list,
+        );
     } catch {
-        feedback.dataset.state = 'error';
-        feedback.textContent = copy.error;
+        showFeedback('error', copy.error);
     } finally {
         button.disabled = false;
     }

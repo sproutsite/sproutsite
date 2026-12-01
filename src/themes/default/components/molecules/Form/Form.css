@@ -21,14 +21,18 @@
         font-weight: 400;
     }
 
-    .ss-form__feedback[data-state] {
-        border: 1px solid currentColor;
-        border-radius: 0.5rem;
-        padding: 0.75rem 1rem;
+    .ss-form__feedback {
+        margin: 0;
         overflow-wrap: anywhere;
 
-        &[data-state='error'] {
-            border-color: var(--color-error);
+        &:not([data-state]) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            min-height: 0;
+            padding: 0;
+            border: 0;
+            clip-path: inset(50%);
         }
 
         dl {
@@ -45,11 +49,8 @@
         }
     }
 
-    .ss-form__feedback:empty {
-        position: absolute;
-    }
-
     .ss-button {
         justify-self: start;
+        margin-inline-start: 0;
     }
 }

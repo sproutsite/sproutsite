@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Alert } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Kompakte und hohe Hinweise</Eyebrow>
+
+## Vertikaler Innenabstand
+
+Mit `small` ist der Innenabstand auf allen Seiten gleich. `default` gibt dem Hinweistext oben und unten mehr Platz. `big` verwendet die bisherige hohe Darstellung.
+
+<Tabs label="Vertikaler Innenabstand" variant="border">
+    <Tab title="Vorschau">
+        <Alert variant="info" style="soft" spacing="small">
+            Kleiner Abstand
+        </Alert>
+
+        <Alert variant="info" style="soft" spacing="default">
+            Standardabstand
+        </Alert>
+
+        <Alert variant="info" style="soft" spacing="big">
+            Großer Abstand
+        </Alert>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Alert } from 'sproutsite/components';
+
+        <Alert variant="info" style="soft" spacing="small">
+            Kleiner Abstand
+        </Alert>
+
+        <Alert variant="info" style="soft" spacing="default">
+            Standardabstand
+        </Alert>
+
+        <Alert variant="info" style="soft" spacing="big">
+            Großer Abstand
+        </Alert>
+        ```
+    </Tab>
+
+</Tabs>

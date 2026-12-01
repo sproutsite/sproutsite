@@ -167,11 +167,13 @@ const submitLabel = multipart ? text.upload : text[variant];
     </button>
     {response === 'inline' && (
         <div
-            class="ss-form__feedback"
+            class="ss-form__feedback ss-alert ss-alert--spacing-small alert"
             role="status"
             aria-atomic="true"
             data-form-feedback
-        ></div>
+        >
+            <div class="ss-alert__content"></div>
+        </div>
     )}
 </form>
 

@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Alert } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Compact and spacious alerts</Eyebrow>
+
+## Vertical padding
+
+`small` uses the same padding on every side. `default` gives the message more room above and below. `big` uses the original tall alert.
+
+<Tabs label="Vertical padding" variant="border">
+    <Tab title="Preview">
+        <Alert variant="info" style="soft" spacing="small">
+            Small spacing
+        </Alert>
+
+        <Alert variant="info" style="soft" spacing="default">
+            Default spacing
+        </Alert>
+
+        <Alert variant="info" style="soft" spacing="big">
+            Large spacing
+        </Alert>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Alert } from 'sproutsite/components';
+
+        <Alert variant="info" style="soft" spacing="small">
+            Small spacing
+        </Alert>
+
+        <Alert variant="info" style="soft" spacing="default">
+            Default spacing
+        </Alert>
+
+        <Alert variant="info" style="soft" spacing="big">
+            Large spacing
+        </Alert>
+        ```
+    </Tab>
+
+</Tabs>

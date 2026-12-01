@@ -11,3 +11,28 @@
         }
     }
 }
+
+/* Use padding alone at the edges of compact alert content. */
+.ss-alert {
+    &:is(.ss-alert--spacing-small, .ss-alert--spacing-default) {
+        @apply min-h-0;
+
+        .ss-alert__content {
+            > :first-child {
+                margin-block-start: 0;
+            }
+
+            > :last-child {
+                margin-block-end: 0;
+            }
+        }
+    }
+
+    &.ss-alert--spacing-small {
+        @apply py-4;
+    }
+
+    &.ss-alert--spacing-default {
+        @apply py-6;
+    }
+}

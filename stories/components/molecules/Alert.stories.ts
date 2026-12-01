@@ -13,6 +13,10 @@ export default {
             control: 'select',
             options: ['normal', 'soft', 'outline', 'dash'],
         },
+        spacing: {
+            control: 'select',
+            options: ['small', 'default', 'big'],
+        },
     },
 };
 
@@ -43,6 +47,17 @@ export const Warning = {
         slots: {
             default:
                 '<strong>Warning:</strong> Review content and links before publishing.',
+        },
+    },
+};
+
+export const Spacing = {
+    args: {
+        variant: 'info',
+        spacing: 'default',
+        slots: {
+            default:
+                'Use the spacing control to change the vertical space inside the alert.',
         },
     },
 };

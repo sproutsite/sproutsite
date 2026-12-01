@@ -31,7 +31,9 @@ Für eine erfolgreiche Kontaktanfrage reichen ein JSON-Objekt und ein erfolgreic
 
 ### Die Sproutsite-Test-API ausprobieren
 
-Im [Showcase für Formulare](/showcase/formulare/) findest du die Varianten `contact`, `image`, `store` und `lookup`. Hinterlege `CONTACT_TEST_KEY` im Sproutsite-Checkout in der von Git ignorierten `.env`. Starte `npm run dev` oder `npm run storybook` auf localhost und verwende Beispieldaten. Der lokale Server ergänzt den Schlüssel beim Weiterleiten der Anfrage. Auch `npm run test:forms` verwendet diesen Schlüssel.
+Im [Showcase für Formulare](/showcase/formulare/) findest du die Varianten `contact`, `image`, `store` und `lookup`. Hinterlege `FORM_TEST_KEY` im Sproutsite-Checkout in der von Git ignorierten `.env`. Starte `npm run dev` oder `npm run storybook` auf localhost und verwende Beispieldaten. Der lokale Server ergänzt den Schlüssel beim Weiterleiten der Anfrage. Auch `npm run test:forms` verwendet diesen Schlüssel.
+
+Bestehende Installationen können weiterhin `CONTACT_TEST_KEY` verwenden. Sind beide Variablen gesetzt, hat `FORM_TEST_KEY` Vorrang.
 
 Für einen veröffentlichten Showcase starte `npm run serve:forms` im selben Checkout mit einer privaten `.env`. Der Dienst lauscht lokal auf Port 4372 und erwartet den Ursprung aus `site.yaml`. Leite die Anfragen unter `/_showcase/forms/` über deinen Webserver an ihn weiter und erhalte dabei Pfad und Origin-Header. Beschränke den Zugriff auf berechtigte Tester, etwa per HTTP Basic Authentication über HTTPS. In einem Unterverzeichnis gehört der Basispfad zum weitergeleiteten Pfad. Die Website kann `form-action 'self'` beibehalten.
 

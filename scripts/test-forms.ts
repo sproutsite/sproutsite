@@ -5,7 +5,7 @@ import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
 const key = (await readFormTestKey()) ?? '';
 if (!key)
     throw new Error(
-        'Set CONTACT_TEST_KEY in the private .env before testing the Showcase forms.',
+        'Set FORM_TEST_KEY in the private .env before testing the Showcase forms.',
     );
 
 const site = loadSiteConfig();

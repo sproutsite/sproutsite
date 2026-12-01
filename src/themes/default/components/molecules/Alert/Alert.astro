@@ -1,6 +1,7 @@
 ---
 type AlertVariant = 'default' | 'info' | 'success' | 'warning' | 'error';
 type AlertStyle = 'normal' | 'soft' | 'outline' | 'dash';
+type AlertSpacing = 'small' | 'default' | 'big';
 
 /** A DaisyUI alert with a default slot for a concise status message. */
 interface Props {
@@ -8,9 +9,15 @@ interface Props {
     variant?: AlertVariant;
     /** Visual treatment independent of the status variant. */
     style?: AlertStyle;
+    /** Vertical space inside the alert. */
+    spacing?: AlertSpacing;
 }
 
-const { variant = 'default', style = 'normal' } = Astro.props;
+const {
+    variant = 'default',
+    style = 'normal',
+    spacing = 'default',
+} = Astro.props;
 const variantClasses: Record<AlertVariant, string> = {
     default: '',
     info: 'alert-info',
@@ -24,6 +31,11 @@ const styleClasses: Record<AlertStyle, string> = {
     outline: 'alert-outline',
     dash: 'alert-dash',
 };
+const spacingClasses: Record<AlertSpacing, string> = {
+    small: 'ss-alert--spacing-small',
+    default: 'ss-alert--spacing-default',
+    big: '',
+};
 ---
 
 <div
@@ -33,6 +45,7 @@ const styleClasses: Record<AlertStyle, string> = {
         'alert',
         variantClasses[variant],
         styleClasses[style],
+        spacingClasses[spacing],
     ]}
 >
     <div class="ss-alert__content">

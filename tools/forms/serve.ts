@@ -4,7 +4,7 @@ import { readFormTestKey, showcaseFormProxy } from './proxy.js';
 
 if (!(await readFormTestKey()))
     throw new Error(
-        'Set CONTACT_TEST_KEY in the private .env before starting the Showcase form service.',
+        'Set FORM_TEST_KEY in the private .env before starting the Showcase form service.',
     );
 
 const submit = showcaseFormProxy(loadSiteConfig(), false);
