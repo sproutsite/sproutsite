@@ -8,6 +8,7 @@ fullWidth: true
 import layoutImage from './_assets/layout-landscape.png';
 import sectionsImage from './_assets/sections.png';
 import navigationImage from './_assets/navigation.png';
+import heroImage from './_assets/hero-variants.png';
 import { Card, CardActions } from 'sproutsite/components';
 import { Column, Columns } from 'sproutsite/components';
 import { Eyebrow } from 'sproutsite/components';
@@ -17,8 +18,6 @@ import { Eyebrow } from 'sproutsite/components';
 ## Seiten aufbauen
 
 Lege fest, wie du Inhalte in Spalten und Abschnitte gliederst und wie Besucher zwischen deinen Seiten wechseln.
-
-Für den Einstieg in eine Landingpage kannst du den [Vollbild-Hero](/showcase/hero/) verwenden.
 
 <Columns>
     <Column span={4}>
@@ -53,6 +52,18 @@ Für den Einstieg in eine Landingpage kannst du den [Vollbild-Hero](/showcase/he
 
             <CardActions>
                 [Navigation und Links ansehen](/showcase/navigation/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={heroImage} imageAlt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen.">
+            ### Hero-Varianten
+
+            Kompakte, große und bildschirmfüllende Seiteneinstiege mit passender Konfiguration.
+
+            <CardActions>
+                [Varianten ansehen](/showcase/heroes/)
             </CardActions>
         </Card>
     </Column>

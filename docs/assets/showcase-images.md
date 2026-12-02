@@ -159,3 +159,13 @@ Reference inputs:
 
 - `src/content/pages/showcase/_assets/buttons.png`
 - `src/content/pages/documentation/getting-started/your-website/_assets/search.png`
+
+## Hero variants
+
+Generated on 2026-12-02 with the built-in ImageGen tool. The edit uses the [website-guide hero illustration](../../src/content/pages/documentation/getting-started/your-website/_assets/hero.png) as its source. The three previews show different hero heights within the existing scene.
+
+Output: `src/content/pages/showcase/_assets/hero-variants.png`
+
+```text
+Create a new Sproutsite Showcase card illustration by editing the supplied Your Website hero guide image. Treat the input as a locked photograph: preserve the exact landscape canvas and camera, pale blue-gray upper wall, the existing navy-to-teal wave crest in precisely its original position and shape, its color transition and soft fade to the floor, studio lighting, shadows, white plinth, little green leaves, and the white rounded browser frame. Keep every visible pixel outside the inner teal display as close to the source as possible. Change only what is shown inside the browser display. Replace the single hero mockup with three equally wide and clearly separated miniature website previews in a horizontal row, like three size examples, on a softly lit pale ceramic panel. Give each preview a tiny navy navigation bar and two short legible visual placeholder lines, with no text. Below the navigation, use progressively taller dark-blue, petrol, and teal hero areas, with the tall third hero reaching the bottom of its preview. Put pale page content below the shorter hero areas so the height progression is clear. Use subtle soft shadows and rounded beveled edges, restrained matte 3D clay materials, and the same deep blue, petrol, and muted cyan accents as the reference. Keep all three size examples prominent and inside the central card crop, without tiny details. Wide landscape 16:9. No letters, words, numbers, watermarks, logos, extra objects, or color shifts in the backdrop.
+```

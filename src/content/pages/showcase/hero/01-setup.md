@@ -17,4 +17,4 @@ actions:
 Use the full opening screen for a landing page introduction, a background image, and a clear next action.
 ```
 
-For a shorter opening, use `type: small` or `type: big`. See [how to choose a size and background](/documentation/getting-started/your-website/hero/).
+[All hero variants](/showcase/heroes/) · [Choose a size and background](/documentation/getting-started/your-website/hero/)

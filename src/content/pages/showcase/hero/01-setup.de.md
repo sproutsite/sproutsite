@@ -17,4 +17,4 @@ actions:
 Nutze den ersten Bildschirm für die Einleitung einer Landingpage, ein Hintergrundbild und eine klare nächste Aktion.
 ```
 
-Für einen kürzeren Einstieg wähle `type: small` oder `type: big`. Die Anleitung zeigt, [wie du Größe und Hintergrund festlegst](/dokumentation/einstieg/deine-website/hero/).
+[Alle Hero-Varianten](/showcase/heroes/) · [Größe und Hintergrund festlegen](/dokumentation/einstieg/deine-website/hero/)

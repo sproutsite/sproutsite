@@ -1,6 +1,6 @@
 /* Website-owned CSS, loaded after the complete default theme.
  * Use site.yaml for supported colors, typography and branding settings.
- * This demo keeps its existing design; uncomment the example to try a change.
+ * Uncomment the example to try a change.
  *
  * .ss-card {
  *     border-radius: 1.25rem;
@@ -8,3 +8,22 @@
  *
  * Further files can be listed in astro.config.ts or imported here, before rules.
  */
+
+/* The Hero showcase card has one destination. Extend its existing link over the card. */
+.ss-card:has(.ss-card-actions a[href$='/showcase/heroes/']) {
+    position: relative;
+
+    .ss-card-actions a {
+        /* The button's pressed translation would contain the stretched link. */
+        &:active {
+            translate: none;
+        }
+
+        &::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            content: '';
+        }
+    }
+}
