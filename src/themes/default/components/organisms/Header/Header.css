@@ -38,6 +38,10 @@
             .ss-header__cta .ss-button {
                 min-height: 2.75rem;
             }
+
+            .ss-language-switcher > summary {
+                @apply text-lg;
+            }
         }
 
         .ss-header__links {
