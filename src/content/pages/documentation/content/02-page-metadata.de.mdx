@@ -12,6 +12,8 @@ import { Eyebrow } from 'sproutsite/components';
 
 Ein Ordner mit `page.yaml` definiert eine Seite. Ohne `url` wird sein Ordnerpfad zur URL. Das optionale `url` ersetzt nur das Segment des eigenen Ordners. Für die deutsche Variante legt `documentation/page.de.yaml` mit `url: dokumentation` das übergeordnete Segment fest; `documentation/content/page.de.yaml` mit `url: inhalte` ergibt darunter `/de/dokumentation/inhalte/`. Die englischen Dateien ergeben ohne Überschreibungen `/documentation/content/`.
 
+Für einen Ordner ohne eigene Seite kannst du das URL-Segment in `site.yaml` unter `i18n.directoryUrls.<locale>` festlegen. Als Schlüssel dient der Ordnerpfad relativ zu `src/content/pages/`. Mit `documentation/getting-started: einstieg` unter `de` beginnen die URLs der deutschen Unterseiten mit `/de/dokumentation/einstieg/`. Ein direkt an einer Seite gesetztes `url` hat Vorrang.
+
 ```yaml
 title: Inhalte und Frontmatter
 description: Der Inhaltsvertrag von Sproutsite für globale Einstellungen, Seiten, Heroes und Sections.

@@ -7,7 +7,7 @@ tone: brand
 claim: Your ideas. Your agent. Your website.
 actions:
     - label: Get started
-      href: /documentation/getting-started/
+      href: /documentation/
       variant: primary
     - label: View on GitHub
       href: https://github.com/sproutsite/sproutsite

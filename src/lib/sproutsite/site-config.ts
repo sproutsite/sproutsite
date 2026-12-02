@@ -121,6 +121,15 @@ const siteSchema = z.object({
                     (locales) => new Set(locales).size === locales.length,
                     'must contain unique locales',
                 ),
+            directoryUrls: z
+                .record(
+                    z.string(),
+                    z.record(
+                        z.string().regex(/^[a-z0-9]+(?:[/-][a-z0-9]+)*$/),
+                        z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+                    ),
+                )
+                .optional(),
         })
         .strict()
         .superRefine((value, context) => {
@@ -129,6 +138,13 @@ const siteSchema = z.object({
                     context.addIssue({
                         code: 'custom',
                         path: [field],
+                        message: 'must be included in i18n.locales',
+                    });
+            for (const locale of Object.keys(value.directoryUrls ?? {}))
+                if (!value.locales.includes(locale))
+                    context.addIssue({
+                        code: 'custom',
+                        path: ['directoryUrls', locale],
                         message: 'must be included in i18n.locales',
                     });
         }),
@@ -384,7 +400,11 @@ export function loadSiteConfig(
             throw new Error(
                 `Invalid src/content/${filename}: i18n.locale must be ${target}`,
             );
-        for (const field of ['defaultLocale', 'locales'] as const)
+        for (const field of [
+            'defaultLocale',
+            'locales',
+            'directoryUrls',
+        ] as const)
             if (
                 JSON.stringify(config.i18n[field]) !==
                 JSON.stringify(primary.i18n[field])

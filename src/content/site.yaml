@@ -5,6 +5,9 @@ url: https://sproutsite.dev
 base: /
 
 i18n:
+    directoryUrls:
+        de:
+            documentation/getting-started: einstieg
     locale: en
     defaultLocale: en
     locales:

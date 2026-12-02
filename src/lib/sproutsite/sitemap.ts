@@ -69,6 +69,7 @@ export function createSitemapMetadata(root = process.cwd()) {
             [],
             undefined,
             (entry) => logicalId(entry.id),
+            site.i18n.directoryUrls?.[locale],
         )) {
             entries.push({
                 key: `page:${logicalId(page.entry.id)}`,

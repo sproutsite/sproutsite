@@ -1,5 +1,6 @@
 import { assemblePages } from './pages.js';
 import { blogRouteFromId } from './urls.js';
+import type { SiteConfig } from './types.js';
 
 export function localeOf(id: string): 'en' | 'de' {
     return id.endsWith('.de') ? 'de' : 'en';
@@ -21,6 +22,7 @@ export function languageLinks(
     locales: readonly string[],
     currentLocale: string,
     currentRoute: string,
+    directoryUrls?: SiteConfig['i18n']['directoryUrls'],
 ) {
     const routes = locales.flatMap((locale) => {
         const localizedPages = assemblePages(
@@ -28,6 +30,7 @@ export function languageLinks(
             [],
             undefined,
             (entry) => logicalId(entry.id),
+            directoryUrls?.[locale],
         ).map((page) => ({
             key: `page:${logicalId(page.entry.id)}`,
             locale,
