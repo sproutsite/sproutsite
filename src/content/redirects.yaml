@@ -1,6 +1,10 @@
 redirects:
+    - from: /documentation/getting-started
+      to: /documentation/
     - from: /documentation/getting-started/
       to: /documentation/
+    - from: /de/dokumentation/einstieg
+      to: /de/dokumentation/
     - from: /de/dokumentation/einstieg/
       to: /de/dokumentation/
     - from: /redirect-test
