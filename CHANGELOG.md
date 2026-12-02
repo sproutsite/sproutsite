@@ -7,6 +7,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.5.44] - 2026-12-02
+
+### Added
+
+- Register website-owned Astro components for use in MDX sections. Validate imports and literal props, and document a reusable price list in English and German.
+- Run package and starter tests in GitHub Actions for relevant pull request changes. Document both checks and show the CI status in the README.
+
 ## [0.5.43] - 2026-12-02
 
 ### Added
