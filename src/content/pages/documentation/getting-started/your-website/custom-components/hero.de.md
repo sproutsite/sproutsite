@@ -1,8 +1,8 @@
 ---
 title: Deine eigenen Bausteine
-eyebrow: Geplante Inhaltserweiterung
+eyebrow: Deine Website
 type: small
 tone: brand
 ---
 
-Prüfe vor einem neuen Baustein, ob vorhandene Spalten, Karten und Features dein Layout abdecken. Zusätzliche websiteeigene Astro-Komponenten in Inhalts-MDX zu importieren ist noch kein unterstützter Erweiterungsweg.
+Lege einen Baustein wie eine Preisliste im Website-Projekt an. Registriere ihn einmal und gib die Inhalte für jede Seite in MDX an.

@@ -5,29 +5,64 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>Deine Website</Eyebrow>
 
 ## Einen wiederverwendbaren Baustein planen
 
-<Alert variant="warning" style="soft">
-    Offen – zukünftige Erweiterung. Diese Seite beschreibt das Ziel; eine
-    unterstützte Umsetzung für deine Website steht noch aus.
-</Alert>
+Baue eine Komponente, wenn dieselbe Preisliste, dasselbe Programm oder dieselben Produktdetails auf mehreren Seiten erscheinen. Das Website-Team pflegt die Astro-Datei. Redakteure und Coding-Agenten geben in MDX die Werte für die jeweilige Seite an.
 
-Vielleicht benötigst du eine Preisliste, einen Veranstaltungskalender oder einen Produktdetailbereich, den die vorhandenen Komponenten nicht abdecken. Prüfe zuerst den [Showcase](/showcase/): Eventuell reicht bereits die Kombination aus Columns, Cards und Features.
+### Astro-Komponente erstellen
 
-### Aktuelle Grenze
+Speichere das Beispiel im Website-Projekt als `src/components/PriceList.astro`. Die MDX-Section liefert die Überschrift. Die Komponente gibt die Tarife und Preise als Liste aus.
 
-Inhalts-MDX erlaubt dokumentierte Sproutsite-Komponenten und relative Bildimporte. Beliebige lokale Astro-Komponenten zu importieren gehört nicht zum aktuellen Inhaltsvertrag. Eine neue Datei in deiner Website wird dadurch nicht automatisch zu einer freigegebenen Inhaltskomponente.
+```astro
+---
+interface Props {
+    firstPlan: string;
+    firstPrice: string;
+    secondPlan: string;
+    secondPrice: string;
+}
 
-### Geplante Erweiterung
+const { firstPlan, firstPrice, secondPlan, secondPrice } = Astro.props;
+---
 
-Ein zukünftiger unterstützter Ablauf soll deinem Website-Team erlauben, eine typisierte Astro-Komponente zu bauen, sie über einen validierten Einstieg bereitzustellen und ihre Inhaltsparameter zu dokumentieren. Dazu gehören nachvollziehbare Styles, mobiles Verhalten und Prüfungen der Barrierefreiheit.
+<dl>
+    <dt>{firstPlan}</dt>
+    <dd>{firstPrice}</dd>
+    <dt>{secondPlan}</dt>
+    <dd>{secondPrice}</dd>
+</dl>
+```
 
-Beschreibe vor der Umsetzung Inhalte, Beispiele, benötigte Interaktionen und Wiederverwendung. Der Baustein soll unabhängig von konkreten Demoseiten bleiben. Redaktionelle Nutzer sollen dafür weder beliebiges Markup noch Skripte schreiben müssen.
+Alle vier Parameter sind Texte. Gib Preise bereits formatiert an, zum Beispiel `"19 €"`. So kannst du das Währungsformat pro Sprache wählen.
 
-Das ist eine zukünftige Möglichkeit, keine Voraussetzung zum Start deiner Website. Fehlt einem vorhandenen Baustein eine allgemein nützliche Option, kann dein Website-Team sie auch über den [Mitwirkungsablauf](/dokumentation/einstieg/mitarbeiten/) vorschlagen.
+### Komponente registrieren und verwenden
+
+Lege in deinem Website-Projekt `src/content-components.yaml` an. Jeder Eintrag ordnet einen Namen in PascalCase einer lokalen `.astro`-Datei unter `src/components/` zu.
+
+```yaml
+PriceList: ./src/components/PriceList.astro
+```
+
+Verwende den gleichnamigen Standardimport in einer nummerierten `.mdx`-Section wie `src/content/pages/03-preise.mdx`. Wähle die nächste freie Abschnittsnummer der Seite.
+
+```mdx
+import PriceList from '@site-components/PriceList';
+
+## Tarife und Preise
+
+<PriceList
+    firstPlan="Starter"
+    firstPrice="19 €"
+    secondPlan="Studio"
+    secondPrice="49 €"
+/>
+```
+
+Verwende ein eigenständiges Tag ohne Kindinhalte und übergib Text, Zahlenliterale wie `{19}` oder Wahrheitswerte wie `{false}`. Ein Parameter ohne Wert steht für wahr. Halte die unterstützten Parameter, ihre Werte und ein Beispiel neben der Astro-Datei fest, damit dein Team und Coding-Agenten den Baustein wiederverwenden können.
+
+Starte `npm run dev` nach Änderungen an der Registrierung neu. Prüfe die Seite in der Vorschau und führe im Website-Projekt `npm run check` und `npm run build` aus. Bei ungültigen Importen und nicht unterstützter MDX-Syntax nennt Sproutsite die Quelldatei. Die Komponente definiert ihre Parametertypen und prüft bei Bedarf fachliche Regeln.
 
 [Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/deine-website/)

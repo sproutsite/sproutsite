@@ -1,8 +1,8 @@
 ---
 title: Eigene Komponenten anbinden
-eyebrow: Geplante Erweiterung
+eyebrow: An Sproutsite mitarbeiten
 type: small
 tone: brand
 ---
 
-Eine websiteeigene Astro-Datei lässt sich derzeit nicht beliebig in Inhalts-MDX importieren. Diese Anleitung beschreibt, welche Registrierung, Prop-Validierung und Dokumentation ein unterstützter Erweiterungspunkt benötigt.
+Sproutsite löst registrierte lokale Astro-Komponenten beim Build auf. Erfahre, wie die MDX-Validierung deren Importe prüft und welche Parameter Redakteure übergeben können.

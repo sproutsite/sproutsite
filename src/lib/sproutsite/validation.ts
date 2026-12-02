@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, relative, resolve } from 'node:path';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import GithubSlugger from 'github-slugger';
 import type { Root } from 'mdast';
 import type { Expression, Program, SpreadElement } from 'estree';
@@ -25,6 +25,10 @@ import {
 } from './badges.js';
 import { routeFromPageId } from './urls.js';
 import { formVariants, isFormAction } from './forms.js';
+import {
+    contentComponentPrefix,
+    loadContentComponents,
+} from './content-components.js';
 
 const pageSchema = z.object({
     title: z.string().trim().min(1),
@@ -247,6 +251,7 @@ function validateMdxLayout(
     contentRoot: string,
     path: string,
     tree: Root,
+    contentComponents: ReadonlyMap<string, string>,
 ): void {
     let hasComponentImport = false;
     let columnsCount = 0;
@@ -270,15 +275,47 @@ function validateMdxLayout(
     const validatedColumns = new Set<MdxNode>();
     const validatedTabs = new Set<MdxNode>();
     const validatedCardActions = new Set<MdxNode>();
+    const siteImports = new Set<string>();
+    let hasSiteComponent = false;
 
-    visit(tree, (node) => {
-        const mdxNode = node as MdxNode;
-        if (mdxNode.type === 'mdxjsEsm') {
-            const imports = (mdxNode.value?.trim() ?? '')
-                .split('\n')
-                .map((statement) => statement.trim())
-                .filter(Boolean);
-            for (const importValue of imports) {
+    visit(tree, 'mdxjsEsm', (node) => {
+        const program = node.data?.estree;
+        for (const statement of program?.body ?? []) {
+            if (statement.type === 'ImportDeclaration') {
+                const source = statement.source.value;
+                if (
+                    typeof source === 'string' &&
+                    source.startsWith(contentComponentPrefix)
+                ) {
+                    const name = source.slice(contentComponentPrefix.length);
+                    if (!contentComponents.has(name))
+                        fail(
+                            contentRoot,
+                            path,
+                            `unregistered MDX component ${source}; register it in src/content-components.yaml`,
+                        );
+                    const [binding] = statement.specifiers;
+                    if (
+                        statement.specifiers.length !== 1 ||
+                        binding?.type !== 'ImportDefaultSpecifier' ||
+                        binding.local.name !== name
+                    )
+                        fail(
+                            contentRoot,
+                            path,
+                            `use a matching default import: import ${name} from '${source}'`,
+                        );
+                    siteImports.add(name);
+                    continue;
+                }
+
+                const offset = program?.range?.[0] ?? 0;
+                const importValue = statement.range
+                    ? node.value.slice(
+                          statement.range[0] - offset,
+                          statement.range[1] - offset,
+                      )
+                    : '';
                 const localImageMatch = importValue.match(localImageImport);
                 if (localImageMatch) {
                     localImageImports.add(localImageMatch[1]);
@@ -305,11 +342,17 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'MDX may only import supported components from sproutsite/components and local relative images',
+                        'MDX may only import supported components from sproutsite/components, registered @site-components imports, and local relative images',
                     );
                 hasComponentImport = true;
+                continue;
             }
+            fail(contentRoot, path, 'MDX only supports import statements');
         }
+    });
+
+    visit(tree, (node) => {
+        const mdxNode = node as MdxNode;
         if (
             mdxNode.type === 'mdxFlowExpression' ||
             mdxNode.type === 'mdxTextExpression'
@@ -319,7 +362,24 @@ function validateMdxLayout(
             mdxNode.type === 'mdxJsxFlowElement' ||
             mdxNode.type === 'mdxJsxTextElement'
         ) {
-            if (mdxNode.name === 'Form') {
+            if (mdxNode.name && siteImports.has(mdxNode.name)) {
+                const attributes = mdxNode.attributes ?? [];
+                if (
+                    mdxNode.type !== 'mdxJsxFlowElement' ||
+                    mdxNode.children?.length ||
+                    new Set(attributes.map(({ name }) => name)).size !==
+                        attributes.length ||
+                    attributes.some(
+                        (attribute) => !isContentComponentProp(attribute),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        `${mdxNode.name} must be a standalone component without children and only accepts unique props with literal text, numbers, or booleans`,
+                    );
+                hasSiteComponent = true;
+            } else if (mdxNode.name === 'Form') {
                 formCount += 1;
                 const attributes = mdxNode.attributes ?? [];
                 const variant = attributes.find(
@@ -1312,34 +1372,77 @@ function validateMdxLayout(
     });
 
     if (
-        !hasComponentImport ||
-        (columnsCount === 0 &&
-            tabsCount === 0 &&
-            contentTableCount === 0 &&
-            foundationSampleCount === 0 &&
-            alertCount === 0 &&
-            contentImageCount === 0 &&
-            cardCount === 0 &&
-            eyebrowCount === 0 &&
-            buttonCount === 0 &&
-            badgeCount === 0 &&
-            iconCount === 0 &&
-            featureCount === 0 &&
-            legalIdentityCount === 0 &&
-            privacyInfrastructureCount === 0 &&
-            accordionCount === 0 &&
-            formCount === 0)
+        !hasSiteComponent &&
+        (!hasComponentImport ||
+            (columnsCount === 0 &&
+                tabsCount === 0 &&
+                contentTableCount === 0 &&
+                foundationSampleCount === 0 &&
+                alertCount === 0 &&
+                contentImageCount === 0 &&
+                cardCount === 0 &&
+                eyebrowCount === 0 &&
+                buttonCount === 0 &&
+                badgeCount === 0 &&
+                iconCount === 0 &&
+                featureCount === 0 &&
+                legalIdentityCount === 0 &&
+                privacyInfrastructureCount === 0 &&
+                accordionCount === 0 &&
+                formCount === 0))
     )
         fail(
             contentRoot,
             path,
-            'MDX section requires a supported Sproutsite component and its import',
+            'MDX section requires a supported Sproutsite or registered website component and its import',
         );
+}
+
+function isContentComponentProp({ type, name, value }: MdxAttribute): boolean {
+    if (
+        type !== 'mdxJsxAttribute' ||
+        !name ||
+        !/^[a-zA-Z][a-zA-Z0-9_]*$/.test(name)
+    )
+        return false;
+    if (value === null || typeof value === 'string') return true;
+    const body = value?.data?.estree?.body;
+    const statement = body?.length === 1 ? body[0] : undefined;
+    const expression =
+        statement?.type === 'ExpressionStatement'
+            ? statement.expression
+            : undefined;
+    return (
+        expression?.type === 'Literal' &&
+        (typeof expression.value === 'boolean' ||
+            (typeof expression.value === 'number' &&
+                Number.isFinite(expression.value)) ||
+            typeof expression.value === 'string')
+    );
+}
+
+/** Apply the same section checks after edits during Astro development. */
+export function remarkValidateContentMdx(
+    contentComponents: ReadonlyMap<string, string>,
+) {
+    const directory = resolve('src/content');
+    return (tree: Root, file: { path?: string }) => {
+        if (!file.path?.endsWith('.mdx')) return;
+        const path = resolve(file.path);
+        const localPath = relative(directory, path);
+        if (isAbsolute(localPath)) return;
+        if (
+            localPath.startsWith(`pages${sep}`) ||
+            localPath.startsWith(`blog${sep}`)
+        )
+            validateMdxLayout(directory, path, tree, contentComponents);
+    };
 }
 
 /** Validates Sproutsite's file-based content contract in the current Astro project. */
 export function validateSproutsiteContent(
     contentRoot = resolve(process.cwd(), 'src/content/pages'),
+    contentComponents: ReadonlyMap<string, string> = loadContentComponents(),
 ): void {
     const site = loadSiteConfig();
     const allFiles = filesIn(contentRoot);
@@ -1454,7 +1557,8 @@ export function validateSproutsiteContent(
                 }
             }
         }
-        if (path.endsWith('.mdx')) validateMdxLayout(contentRoot, path, tree);
+        if (path.endsWith('.mdx'))
+            validateMdxLayout(contentRoot, path, tree, contentComponents);
         const route = routeForDirectory(directory);
         const seen = headingsByRoute.get(route)!;
         const headingSlugger = new GithubSlugger();
@@ -1585,6 +1689,17 @@ export function validateSproutsiteContent(
             numbers.add(number);
         }
     }
+    const blogRoot = resolve(process.cwd(), 'src/content/blog');
+    if (
+        contentRoot === resolve(process.cwd(), 'src/content/pages') &&
+        existsSync(blogRoot)
+    )
+        for (const path of filesIn(blogRoot).filter((file) =>
+            file.endsWith('.mdx'),
+        )) {
+            const { tree } = frontmatterAndTree(path);
+            validateMdxLayout(blogRoot, path, tree, contentComponents);
+        }
     if (site.base !== '/' && !site.base.endsWith('/'))
         fail(
             contentRoot,

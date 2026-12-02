@@ -5,29 +5,64 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>Your website</Eyebrow>
 
 ## Plan a reusable block for your website
 
-<Alert variant="warning" style="soft">
-    Open – future capability. This page describes the goal; a supported
-    implementation for your website is still missing.
-</Alert>
+Build a component once when the same price list, program, or product details appear on several pages. The website team owns the Astro component. Editors and coding agents supply the values for each page in MDX.
 
-You may need a price list, event schedule or product detail block that the supplied components do not cover. First check the [showcase](/showcase/): combining existing Columns, Cards and Features may already solve the layout.
+### Create the Astro component
 
-### Current boundary
+In your website project, save this example as `src/components/PriceList.astro`. The MDX section supplies the heading. The component renders a list of plans and prices.
 
-Content MDX accepts documented Sproutsite components and relative image imports. Arbitrary local Astro component imports are not part of the current content contract. Simply adding a file to your website does not make it an approved content component.
+```astro
+---
+interface Props {
+    firstPlan: string;
+    firstPrice: string;
+    secondPlan: string;
+    secondPrice: string;
+}
 
-### Intended extension
+const { firstPlan, firstPrice, secondPlan, secondPrice } = Astro.props;
+---
 
-A future supported workflow should let your website team build a typed Astro component, expose it through a validated integration point and document its content parameters. It needs predictable styles, mobile behavior and accessibility checks.
+<dl>
+    <dt>{firstPlan}</dt>
+    <dd>{firstPrice}</dd>
+    <dt>{secondPlan}</dt>
+    <dd>{secondPrice}</dd>
+</dl>
+```
 
-Describe the block's content, examples, required interactions and reuse before implementation. Keep it independent of specific demo pages. The component should not require editorial users to write arbitrary markup or scripts.
+All four props are text. Pass a formatted price such as `"$19"` so each language can display the appropriate currency format.
 
-This is a future capability, not a requirement for starting your website. If an existing block is missing a generally useful option, your website team can also propose it through the [contributor workflow](/documentation/getting-started/contributing/).
+### Register and use the component
+
+Create `src/content-components.yaml` in your website project. Each entry maps a PascalCase name to a local `.astro` file under `src/components/`.
+
+```yaml
+PriceList: ./src/components/PriceList.astro
+```
+
+In a numbered `.mdx` section such as `src/content/pages/03-prices.mdx`, use the matching default import. Choose the next free section number on the page.
+
+```mdx
+import PriceList from '@site-components/PriceList';
+
+## Plans and prices
+
+<PriceList
+    firstPlan="Starter"
+    firstPrice="$19"
+    secondPlan="Studio"
+    secondPrice="$49"
+/>
+```
+
+Use a standalone tag without children. Pass text, numeric literals such as `{19}`, or booleans such as `{false}`. A bare prop represents true. Document the component's supported props, expected values, and an example next to the file so your team and coding agents can reuse it.
+
+Restart `npm run dev` after changing the registry. Preview the page, then run `npm run check` and `npm run build` in your website project. Sproutsite reports invalid imports and unsupported MDX prop syntax with the source file. The component defines its prop types and checks any domain rules it needs.
 
 [Back to the quick start and more topics](/documentation/getting-started/your-website/)

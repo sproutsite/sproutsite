@@ -5,31 +5,21 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>An Sproutsite mitarbeiten</Eyebrow>
 
 ## Eigene Website-Bausteine bewusst unterstützen
 
-<Alert variant="warning" style="soft">
-    Offen – zukünftige Erweiterung. Diese Seite beschreibt das Ziel; eine
-    unterstützte Umsetzung steht noch aus.
-</Alert>
+Ein Website-Team registriert jede lokale Astro-Komponente in `src/content-components.yaml`. Das [Beispiel mit der Preisliste](/dokumentation/einstieg/deine-website/eigene-bausteine/) zeigt die Dateien, die Redakteure in einer generierten Website brauchen.
 
-Ziel ist, dass ein Website-Team eine lokale wiederverwendbare Komponente über eine dokumentierte Anbindung bereitstellen kann und dabei Inhaltsvertrag und nachvollziehbare Validierung erhält.
+### Registrierung und Validierung
 
-### Aktuelle Grenze
+Die Node-Konfiguration löst die registrierten Dateien auf und prüft, ob ihre tatsächlichen Pfade unter `src/components/` des Projekts liegen. Astros Vite-Konfiguration löst exakte Aliase der Form `@site-components/Name` auf. Die Inhaltsvalidierung verwendet für die Prüfung des MDX-Importbaums dieselbe Registrierung. Alias und Name des Standardimports müssen übereinstimmen.
 
-Inhalts-MDX erlaubt dokumentierte Paketkomponenten und lokale Rasterbild-Imports. Eine beliebige lokale Astro-Komponente wird nicht bereits dadurch akzeptiert, dass ihre Datei in der Website liegt.
+Ein registriertes Tag steht als eigener Block ohne Kindinhalte. Es akzeptiert eindeutige Parameter mit Text, Zahlenliteralen oder Wahrheitswerten. Parametertypen, semantisches Markup, Styles und fachliche Prüfungen liegen in der Komponente. Die Parameterdokumentation gehört neben die Astro-Datei im Website-Repository.
 
-Mitwirkende können über den [vorhandenen Komponentenablauf](/dokumentation/einstieg/mitarbeiten/komponenten/) einen wiederverwendbaren Baustein zu Sproutsite selbst hinzufügen. Eine unterstützte lokale Erweiterung im Nutzerprojekt ist eine getrennte Funktion.
+### Mit dem installierten Paket prüfen
 
-### Zu klärende Fragen
-
-Lege fest, wie eine Komponente bekannt gemacht wird, welche Props und Kinder erlaubt sind, wie Fehler die Quelldatei benennen und wie das installierte Paket sie auflöst. TypeScript, Astro-Verarbeitung und statische Ausgabe bleiben erhalten.
-
-Ziel ist weder eine unbegrenzte Templatesprache noch eine allgemeine Plugin-Registry. Eine schmale Erweiterung benötigt klare Regeln für Imports, sichere Inhalte, Style-Zuständigkeit und öffentliche Kompatibilität.
-
-Beschreibe vor der Implementierung einen echten Komponentenfall und die kleinste dafür nötige API. Die Prüfung muss gültige Verwendung, ungültige Syntax, Nutzerinstallation, Basispfade und dokumentierte Beispiele abdecken.
+`npm test` prüft die Registrierung und die MDX-Validierung. `npm run test:package` prüft die Preisliste in einem Projekt mit installiertem Paket, in beiden Sprachen und unter beiden Basispfaden. Wenn ein Baustein ins gemeinsame Sproutsite-Paket gehört, nutze den [Ablauf für Komponenten](/dokumentation/einstieg/mitarbeiten/komponenten/).
 
 [Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/mitarbeiten/)

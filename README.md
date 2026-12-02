@@ -362,6 +362,8 @@ The file would be named `01-introduction.mdx`. Areas stack on mobile; from deskt
 
 Common balanced distributions are `12` (one column), `6 + 6` (two columns), `4 + 4 + 4` (three columns), and `3 + 3 + 3 + 3` (four columns). Asymmetric distributions such as `8 + 4` or `7 + 5` are equally valid. New layout components always require an Astro component, a documented export, and documented usage.
 
+Website teams can register local Astro files from `src/components/` in `src/content-components.yaml` and import them in numbered MDX sections as `@site-components/Name`. See the [price list example](https://sproutsite.dev/documentation/getting-started/your-website/custom-components/) for the component, registration, and MDX files.
+
 The first DaisyUI component is `Alert`. Import it in an MDX section; it accepts optional `variant="info|success|warning|error"` and `style="normal|soft|outline|dash"` props:
 
 ```mdx

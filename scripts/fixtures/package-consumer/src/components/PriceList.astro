@@ -1,0 +1,17 @@
+---
+interface Props {
+    firstPlan: string;
+    firstPrice: string;
+    secondPlan: string;
+    secondPrice: string;
+}
+
+const { firstPlan, firstPrice, secondPlan, secondPrice } = Astro.props;
+---
+
+<dl>
+    <dt>{firstPlan}</dt>
+    <dd>{firstPrice}</dd>
+    <dt>{secondPlan}</dt>
+    <dd>{secondPrice}</dd>
+</dl>

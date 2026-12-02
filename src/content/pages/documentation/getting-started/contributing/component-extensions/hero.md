@@ -1,8 +1,8 @@
 ---
 title: Local component extensions
-eyebrow: Planned extension
+eyebrow: Contribute to Sproutsite
 type: small
 tone: brand
 ---
 
-A website-owned Astro file cannot currently be imported freely into content MDX. This guide outlines the registration, prop validation and documentation needed for a supported extension point.
+Sproutsite resolves registered local Astro components at build time. See how the MDX validator checks their imports and which props editors can supply.

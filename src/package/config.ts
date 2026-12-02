@@ -15,7 +15,14 @@ import { rehypeContentTables } from '../lib/sproutsite/rehype-tables.js';
 import { rehypeExternalLinks } from '../lib/sproutsite/rehype-links.js';
 import { remarkContentLinks } from '../lib/sproutsite/remark-links.js';
 import { loadSiteConfig } from '../lib/sproutsite/site-config.js';
-import { validateSproutsiteContent } from '../lib/sproutsite/validation.js';
+import {
+    remarkValidateContentMdx,
+    validateSproutsiteContent,
+} from '../lib/sproutsite/validation.js';
+import {
+    contentComponentPrefix,
+    loadContentComponents,
+} from '../lib/sproutsite/content-components.js';
 import { createSitemapMetadata } from '../lib/sproutsite/sitemap.js';
 import { validateBrandingImages } from '../lib/sproutsite/branding.js';
 import { validatePublicBackgroundImage } from '../lib/sproutsite/hero-background.js';
@@ -50,11 +57,16 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
         process.cwd(),
         theme.styles,
     );
+    const contentComponents = loadContentComponents();
     const componentAliases = [
         ...resolveComponentAliases(options.components),
         ...themeAliases(theme),
+        ...[...contentComponents].map(([name, replacement]) => ({
+            find: new RegExp(`^${contentComponentPrefix}${name}$`),
+            replacement,
+        })),
     ];
-    validateSproutsiteContent();
+    validateSproutsiteContent(undefined, contentComponents);
     const site = loadSiteConfig();
     if (theme.colors === 'default') {
         for (const locale of site.i18n.locales)
@@ -216,7 +228,10 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
                 langs: tsx,
             } satisfies ShikiConfig,
             processor: unified({
-                remarkPlugins: [[remarkContentLinks, site]],
+                remarkPlugins: [
+                    [remarkValidateContentMdx, contentComponents],
+                    [remarkContentLinks, site],
+                ],
                 rehypePlugins: [
                     rehypeHeadingIds,
                     rehypeUniqueHeadingIds,

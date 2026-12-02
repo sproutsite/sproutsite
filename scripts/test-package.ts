@@ -809,6 +809,8 @@ const { site, route } = Astro.props;
         );
         assert.ok(home.includes('ss-package-global'));
         assert.ok(german.includes('ss-package-global-de'));
+        assert.match(home, /<dt>Starter plan<\/dt>\s*<dd>\$19<\/dd>/);
+        assert.match(german, /<dt>Starter-Tarif<\/dt>\s*<dd>19 €<\/dd>/);
         if (base === '/demo/') {
             assert.ok(home.includes('data-custom-header-route="/"'));
             assert.ok(german.includes('data-custom-header-locale="de"'));
