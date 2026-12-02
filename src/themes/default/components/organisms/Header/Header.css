@@ -17,12 +17,21 @@
         color: var(--color-brand-content);
         @apply absolute inset-x-0 top-0 z-40 border-b border-transparent bg-transparent transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200;
 
+        .ss-header__brand,
+        .ss-header__dialog-brand {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                color: var(--ss-brand-highlight, var(--color-hero-cyan));
+            }
+        }
+
         .ss-header__inner {
             @apply flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-[2.1875rem] transition-[padding] duration-200;
 
             .ss-header__brand {
-                @apply inline-flex items-center gap-3 text-lg font-bold no-underline hover:underline;
-                color: inherit;
+                @apply inline-flex items-center gap-3 text-lg font-bold;
             }
 
             .ss-header__link,
@@ -103,13 +112,8 @@
                 --ss-language-hover: var(--color-primary);
                 --ss-language-focus: var(--color-primary);
 
-                .ss-header__brand,
                 .ss-header__link {
                     @apply !text-base-content;
-                }
-
-                .ss-header__brand {
-                    color: var(--color-base-content) !important;
                 }
             }
         }
@@ -187,8 +191,6 @@
 
             .ss-header__dialog-brand {
                 display: inline-flex;
-                color: inherit;
-                text-decoration: none;
             }
 
             .ss-header__dialog-content {
