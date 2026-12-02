@@ -254,22 +254,7 @@ function validateMdxLayout(
     contentComponents: ReadonlyMap<string, string>,
 ): void {
     let hasComponentImport = false;
-    let columnsCount = 0;
-    let tabsCount = 0;
-    let contentTableCount = 0;
-    let foundationSampleCount = 0;
-    let alertCount = 0;
-    let contentImageCount = 0;
-    let cardCount = 0;
-    let eyebrowCount = 0;
-    let buttonCount = 0;
-    let badgeCount = 0;
-    let iconCount = 0;
-    let featureCount = 0;
-    let legalIdentityCount = 0;
-    let privacyInfrastructureCount = 0;
-    let accordionCount = 0;
-    let formCount = 0;
+    const usedComponents = new Set<string>();
     const validatedAccordionItems = new Set<MdxNode>();
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
@@ -380,7 +365,7 @@ function validateMdxLayout(
                     );
                 hasSiteComponent = true;
             } else if (mdxNode.name === 'Form') {
-                formCount += 1;
+                usedComponents.add('Form');
                 const attributes = mdxNode.attributes ?? [];
                 const variant = attributes.find(
                     (attribute) => attribute.name === 'variant',
@@ -413,7 +398,7 @@ function validateMdxLayout(
                         'Form requires a valid variant and may use a literal action, locale, response, or the bare test flag. Form does not accept children.',
                     );
             } else if (mdxNode.name === 'Accordion') {
-                accordionCount += 1;
+                usedComponents.add('Accordion');
                 const attributes = mdxNode.attributes ?? [];
                 const children = mdxNode.children ?? [];
                 const items = children.filter(
@@ -541,7 +526,7 @@ function validateMdxLayout(
                         'AccordionItem must be a direct child of Accordion with a non-empty title, optional PascalCase icon, semantic or hex color, hex backgroundColor/surfaceColor/openSurfaceColor/openBorderColor, and boolean open.',
                     );
             } else if (mdxNode.name === 'Feature') {
-                featureCount += 1;
+                usedComponents.add('Feature');
                 const attributes = mdxNode.attributes ?? [];
                 const value = (name: string) =>
                     attributes.find((attribute) => attribute.name === name)
@@ -616,7 +601,7 @@ function validateMdxLayout(
                         'Feature requires a canonical PascalCase icon and non-empty title; layout is horizontal, vertical, or card, iconSize is xs, sm, md, lg, or xl, variant is soft, solid, or plain, color is a semantic theme color or valid CSS hex color, and headingLevel is a numeric literal from 2 to 6',
                     );
             } else if (mdxNode.name === 'Icon') {
-                iconCount += 1;
+                usedComponents.add('Icon');
                 const attributes = mdxNode.attributes ?? [];
                 const name = attributes.find(
                     (attribute) => attribute.name === 'name',
@@ -697,7 +682,7 @@ function validateMdxLayout(
                         'Icon requires a canonical PascalCase name; optional size and strokeWidth are positive numeric literals, color is inherit or a semantic theme color, background is a semantic theme color, label is non-empty, and children are not allowed',
                     );
             } else if (mdxNode.name === 'ContentTable') {
-                contentTableCount += 1;
+                usedComponents.add('ContentTable');
                 const attributes = mdxNode.attributes ?? [];
                 const caption = attributes.find(
                     (attribute) => attribute.name === 'caption',
@@ -763,7 +748,7 @@ function validateMdxLayout(
                         'ContentTable requires a caption and exactly one Markdown table; variant is plain or striped, density is comfortable or compact, wide is a boolean flag, and highlight must be an existing body row number',
                     );
             } else if (mdxNode.name === 'FoundationSample') {
-                foundationSampleCount += 1;
+                usedComponents.add('FoundationSample');
                 const attributes = mdxNode.attributes ?? [];
                 const kind = attributes[0];
                 if (
@@ -787,7 +772,7 @@ function validateMdxLayout(
                         'FoundationSample accepts exactly one kind: colors, type, spacing, radius, shadow, or focus, and no children',
                     );
             } else if (mdxNode.name === 'Tabs') {
-                tabsCount += 1;
+                usedComponents.add('Tabs');
                 const attributes = mdxNode.attributes ?? [];
                 const label = attributes.find(
                     (attribute) => attribute.name === 'label',
@@ -864,7 +849,7 @@ function validateMdxLayout(
                         'Tab must be a direct child of Tabs and accepts exactly one non-empty title',
                     );
             } else if (mdxNode.name === 'Columns') {
-                columnsCount += 1;
+                usedComponents.add('Columns');
                 const attributes = mdxNode.attributes ?? [];
                 const divider = attributes.find(
                     (attribute) => attribute.name === 'divider',
@@ -976,7 +961,7 @@ function validateMdxLayout(
                         'Column must be a direct child of Columns',
                     );
             } else if (mdxNode.name === 'Alert') {
-                alertCount += 1;
+                usedComponents.add('Alert');
                 const attributes = mdxNode.attributes ?? [];
                 const variant = attributes.find(
                     (attribute) =>
@@ -1026,7 +1011,7 @@ function validateMdxLayout(
                         'Alert accepts optional variant (info, success, warning, error), style (normal, soft, outline, dash), and spacing (small, default, big) props',
                     );
             } else if (mdxNode.name === 'Button') {
-                buttonCount += 1;
+                usedComponents.add('Button');
                 const attributes = mdxNode.attributes ?? [];
                 const variant = attributes.find(
                     (attribute) => attribute.name === 'variant',
@@ -1097,7 +1082,7 @@ function validateMdxLayout(
                         'Button accepts optional variant, style, size, href, type, and disabled props; links cannot also have type or disabled',
                     );
             } else if (mdxNode.name === 'Badge') {
-                badgeCount += 1;
+                usedComponents.add('Badge');
                 const attributes = mdxNode.attributes ?? [];
                 const variant = attributes.find(
                     (attribute) => attribute.name === 'variant',
@@ -1135,7 +1120,7 @@ function validateMdxLayout(
                         'Badge accepts optional variant, style (solid, outline, soft, dash), and size props',
                     );
             } else if (mdxNode.name === 'PrivacyInfrastructure') {
-                privacyInfrastructureCount += 1;
+                usedComponents.add('PrivacyInfrastructure');
                 const attributes = mdxNode.attributes ?? [];
                 if (
                     attributes.some(
@@ -1158,7 +1143,7 @@ function validateMdxLayout(
                         'PrivacyInfrastructure only accepts optional part="hosting|email-retention|log-size-limit|log-retention" and no children',
                     );
             } else if (mdxNode.name === 'LegalIdentity') {
-                legalIdentityCount += 1;
+                usedComponents.add('LegalIdentity');
                 const attributes = mdxNode.attributes ?? [];
                 if (
                     attributes.some(
@@ -1181,11 +1166,11 @@ function validateMdxLayout(
                         'LegalIdentity only accepts optional part="contact|name|email|controller" and no children',
                     );
             } else if (mdxNode.name === 'Eyebrow') {
-                eyebrowCount += 1;
+                usedComponents.add('Eyebrow');
                 if (mdxNode.attributes?.length !== 0)
                     fail(contentRoot, path, 'Eyebrow does not accept props');
             } else if (mdxNode.name === 'ContentImage') {
-                contentImageCount += 1;
+                usedComponents.add('ContentImage');
                 const attributes = mdxNode.attributes ?? [];
                 const attributeNames = attributes.map(
                     (attribute) => attribute.name,
@@ -1280,7 +1265,7 @@ function validateMdxLayout(
                         'ContentImage requires a local image src expression and non-empty alt; optional width and height are positive integers, fullWidth is a boolean prop, shape is rounded or square, and border is default or none',
                     );
             } else if (mdxNode.name === 'Card') {
-                cardCount += 1;
+                usedComponents.add('Card');
                 const attributes = mdxNode.attributes ?? [];
                 const badges = attributes.find(
                     (attribute) => attribute.name === 'badges',
@@ -1371,26 +1356,7 @@ function validateMdxLayout(
         }
     });
 
-    if (
-        !hasSiteComponent &&
-        (!hasComponentImport ||
-            (columnsCount === 0 &&
-                tabsCount === 0 &&
-                contentTableCount === 0 &&
-                foundationSampleCount === 0 &&
-                alertCount === 0 &&
-                contentImageCount === 0 &&
-                cardCount === 0 &&
-                eyebrowCount === 0 &&
-                buttonCount === 0 &&
-                badgeCount === 0 &&
-                iconCount === 0 &&
-                featureCount === 0 &&
-                legalIdentityCount === 0 &&
-                privacyInfrastructureCount === 0 &&
-                accordionCount === 0 &&
-                formCount === 0))
-    )
+    if (!hasSiteComponent && (!hasComponentImport || usedComponents.size === 0))
         fail(
             contentRoot,
             path,
