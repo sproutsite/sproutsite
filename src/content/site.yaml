@@ -100,10 +100,10 @@ header:
     links:
         - label: Home
           href: /
-        - label: Showcase
-          href: /showcase/
         - label: Documentation
           href: /documentation/
+        - label: Showcase
+          href: /showcase/
         - label: Blog
           href: /blog/
         - type: separator

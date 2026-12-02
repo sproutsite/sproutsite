@@ -5,10 +5,10 @@ header:
     links:
         - label: Startseite
           href: /
-        - label: Showcase
-          href: /showcase/
         - label: Dokumentation
           href: /dokumentation/
+        - label: Showcase
+          href: /showcase/
         - label: Blog
           href: /blog/
         - type: separator
