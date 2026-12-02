@@ -57,7 +57,12 @@ export interface SiteConfig {
     name: string;
     url: string;
     base: string;
-    i18n: { locale: string; defaultLocale: string; locales: string[] };
+    i18n: {
+        locale: string;
+        defaultLocale: string;
+        locales: string[];
+        directoryUrls?: Record<string, Record<string, string>>;
+    };
     hero: BackgroundPositionSettings & {
         classes: string[];
         'background-image'?: string;

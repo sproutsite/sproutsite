@@ -308,7 +308,7 @@ background-image: ./_assets/hero-visual.png
 claim: A memorable message.
 actions:
     - label: Get started
-      href: /dokumentation/einstieg/
+      href: /dokumentation/
       variant: primary
 tagline: A short supporting claim.
 ---

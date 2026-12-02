@@ -27,13 +27,14 @@ export function assemblePages<
     documentEntries: TDocument[],
     routeForPage?: (entry: TPage) => string,
     idForEntry: (entry: TPage | TDocument) => string = (entry) => entry.id,
+    directoryUrls?: Readonly<Record<string, string>>,
 ): AssembledPage<TPage, TDocument>[] {
-    const pageUrlByDirectory = new Map(
-        pageEntries.map((entry) => [
-            pageDirectoryFromId(idForEntry(entry)),
-            (entry.data as { url?: string }).url,
-        ]),
-    );
+    const urlByDirectory = new Map(Object.entries(directoryUrls ?? {}));
+    for (const entry of pageEntries) {
+        const { url } = entry.data as { url?: string };
+        if (url !== undefined)
+            urlByDirectory.set(pageDirectoryFromId(idForEntry(entry)), url);
+    }
     const pages = pageEntries.map((entry) => {
         const directory = pageDirectoryFromId(idForEntry(entry));
         const prefix = directory === '' ? '' : `${directory}/`;
@@ -57,7 +58,7 @@ export function assemblePages<
             route:
                 routeForPage?.(entry) ??
                 routeFromPageId(idForEntry(entry), (path) =>
-                    pageUrlByDirectory.get(path),
+                    urlByDirectory.get(path),
                 ),
             hero,
             sections,

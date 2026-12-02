@@ -1475,10 +1475,14 @@ export function validateSproutsiteContent(
         pageDataByDirectory.set(directory, parsed.data);
     }
 
+    const directoryUrls = new Map(
+        Object.entries(site.i18n.directoryUrls?.en ?? {}),
+    );
     const routeForDirectory = (directory: string): string =>
         routeFromPageId(
             `${directory === '' ? '' : `${directory}/`}page.yaml`,
-            (path) => pageDataByDirectory.get(path)?.url,
+            (path) =>
+                pageDataByDirectory.get(path)?.url ?? directoryUrls.get(path),
         );
 
     for (const pagePath of pageFiles) {

@@ -157,6 +157,7 @@ export function createSnapshot(
             documents.filter((entry) => localeOf(entry.id) === locale),
             undefined,
             (entry) => logicalId(entry.id),
+            defaults.i18n.directoryUrls?.[locale],
         );
         for (const page of assembled) {
             const pageId = pageDirectoryFromId(logicalId(page.entry.id));

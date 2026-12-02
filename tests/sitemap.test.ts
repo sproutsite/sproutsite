@@ -27,8 +27,16 @@ function fixture(locales = ['en', 'de'], base = '/') {
                 name: 'Sproutsite',
                 url: 'https://example.com',
                 base,
-                language: locale,
-                locales,
+                i18n: {
+                    locale,
+                    defaultLocale: 'en',
+                    locales,
+                    ...(locales.includes('de') && {
+                        directoryUrls: {
+                            de: { 'documentation/start': 'einstieg' },
+                        },
+                    }),
+                },
                 header: { links: [{ label: 'Home', href: '/' }] },
                 footer: { text: 'Footer', links: [] },
             }),
@@ -40,8 +48,8 @@ function fixture(locales = ['en', 'de'], base = '/') {
             locale === 'de' ? 'url: dokumentation' : '{}',
         );
         write(
-            `pages/documentation/start/page${suffix}.yaml`,
-            locale === 'de' ? 'url: einstieg' : '{}',
+            `pages/documentation/start/guide/page${suffix}.yaml`,
+            locale === 'de' ? 'url: anleitung' : '{}',
         );
         write(`blog/2020-01-01.article/page${suffix}.yaml`, '{}');
     }
@@ -53,15 +61,23 @@ test('pairs translated source identities, preserves bases, and never invents mis
     const { root } = fixture(undefined, '/demo/');
     try {
         const metadata = createSitemapMetadata(root);
-        const url = 'https://example.com/demo/documentation/start/';
+        const url = 'https://example.com/demo/documentation/start/guide/';
         assert.deepEqual(metadata.get(url)?.links, [
             { lang: 'en', url },
             {
                 lang: 'de',
-                url: 'https://example.com/demo/de/dokumentation/einstieg/',
+                url: 'https://example.com/demo/de/dokumentation/einstieg/anleitung/',
             },
             { lang: 'x-default', url },
         ]);
+        assert.ok(
+            !metadata.has('https://example.com/demo/documentation/start/'),
+        );
+        assert.ok(
+            !metadata.has(
+                'https://example.com/demo/de/dokumentation/einstieg/',
+            ),
+        );
         const single = metadata.get('https://example.com/demo/english-only/');
         assert.equal(
             single?.links?.some((link) => link.lang === 'de'),

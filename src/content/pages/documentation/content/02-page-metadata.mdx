@@ -12,6 +12,8 @@ import { Eyebrow } from 'sproutsite/components';
 
 A directory containing `page.yaml` defines a page. Without `url`, its directory path determines the URL. The optional `url` field replaces only that directory's URL segment. For example, a German parent configuration with `url: dokumentation` and a child with `url: inhalte` produces `/de/dokumentation/inhalte/`; the English files can keep `/documentation/content/` without overrides.
 
+For a grouping directory without a page, set its URL segment in `site.yaml` under `i18n.directoryUrls.<locale>`. Use the source path relative to `src/content/pages/` as the key. For example, `documentation/getting-started: einstieg` under `de` gives the German child pages the prefix `/de/dokumentation/einstieg/`. A page's own `url` takes precedence.
+
 ```yaml
 title: Content and frontmatter
 description: Sproutsite's content contract for global settings, pages, heroes, and sections.

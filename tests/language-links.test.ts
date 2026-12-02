@@ -7,8 +7,11 @@ const pages = [
     { id: 'page.de', data: {} },
     { id: 'documentation/page', data: {} },
     { id: 'documentation/page.de', data: { url: 'dokumentation' } },
-    { id: 'documentation/getting-started/page', data: {} },
-    { id: 'documentation/getting-started/page.de', data: { url: 'einstieg' } },
+    { id: 'documentation/getting-started/your-website/page', data: {} },
+    {
+        id: 'documentation/getting-started/your-website/page.de',
+        data: { url: 'deine-website' },
+    },
     { id: 'only-english/page', data: {} },
 ];
 const posts = [
@@ -24,15 +27,20 @@ test('language links match translated page IDs and localized parent URL segments
             posts,
             ['en', 'de'],
             'en',
-            '/documentation/getting-started/',
+            '/documentation/getting-started/your-website/',
+            { de: { 'documentation/getting-started': 'einstieg' } },
         ),
         [
             {
                 locale: 'en',
-                route: '/documentation/getting-started/',
+                route: '/documentation/getting-started/your-website/',
                 current: true,
             },
-            { locale: 'de', route: '/dokumentation/einstieg/', current: false },
+            {
+                locale: 'de',
+                route: '/dokumentation/einstieg/deine-website/',
+                current: false,
+            },
         ],
     );
     assert.equal(

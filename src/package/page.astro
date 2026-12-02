@@ -20,7 +20,8 @@ export { localeOf, logicalId };
 export async function getSproutsiteStaticPaths(
     locale: Locale = loadSiteConfig().i18n.defaultLocale as Locale,
 ) {
-    if (!loadSiteConfig().i18n.locales.includes(locale)) return [];
+    const { i18n } = loadSiteConfig();
+    if (!i18n.locales.includes(locale)) return [];
     const pages = assemblePages(
         (await getCollection('pages')).filter(
             (entry) => localeOf(entry.id) === locale,
@@ -30,6 +31,7 @@ export async function getSproutsiteStaticPaths(
         ),
         undefined,
         (entry) => logicalId(entry.id),
+        i18n.directoryUrls?.[locale],
     );
     const pagePaths = pages.map((page) => ({
         params: {
