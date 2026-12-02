@@ -56,7 +56,17 @@
 
         .ss-header__cta {
             .ss-button {
-                @apply m-0 !text-lg no-underline hover:underline;
+                @apply m-0 !text-lg no-underline;
+
+                @media (hover: hover) {
+                    &:hover {
+                        --btn-bg: color-mix(
+                            in oklab,
+                            var(--btn-color, var(--color-primary)) 76%,
+                            black
+                        ) !important;
+                    }
+                }
 
                 &:is([aria-current='page'], [aria-current='location']) {
                     @apply outline-2 outline-offset-2;
