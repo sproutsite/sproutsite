@@ -287,6 +287,13 @@
         }
     }
 
+    @media (scripting: none) {
+        body:has(main > .ss-hero--fullscreen:first-child) .ss-header {
+            position: relative;
+            background-color: var(--color-hero-navy);
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .ss-header,
         .ss-header .ss-header__inner {

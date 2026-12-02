@@ -5,16 +5,10 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>Your website</Eyebrow>
 
 ## Change the introduction and background
-
-<Alert variant="info" style="soft">
-    Partly available. The steps below distinguish existing features from
-    extensions that remain open.
-</Alert>
 
 Edit `src/content/pages/hero.md` for the homepage, or the `hero.md` in another page directory. The German counterpart is `hero.de.md`. The hero owns the visible H1; `page.yaml` still supplies the browser title and description.
 
@@ -62,8 +56,14 @@ actions:
 
 Create these target pages before adding their links. Use the [content reference](/documentation/content/) for the complete hero fields.
 
-### Still open
+### Fill the opening screen
 
-`fullscreen` is a prepared type and CSS class, not a completed full-viewport layout. That layout remains open. Global background images and replacing SVG waves are already supported through `hero.background-image`.
+Set `type: fullscreen` in the hero frontmatter. In the default theme, the hero fills at least the opening screen, including the navigation that overlays its background. Short content is centered vertically below the navigation. Longer headings, text, or actions extend the hero on smaller screens.
+
+```yaml
+type: fullscreen
+```
+
+The [fullscreen hero in the showcase](/showcase/hero/) demonstrates the layout and includes a complete example.
 
 [Back to the quick start and more topics](/documentation/getting-started/your-website/)

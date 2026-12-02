@@ -1,6 +1,5 @@
 @layer components {
     .ss-hero {
-        /* Small and fullscreen retain the base presentation for now. */
         @apply relative isolate overflow-hidden py-section-hero;
         padding-top: max(
             var(--spacing-section-hero),
@@ -16,6 +15,32 @@
 
             @media (width < 64rem) {
                 padding-top: calc(var(--spacing-header-overlay) + 1.5rem);
+            }
+        }
+
+        &.ss-hero--fullscreen {
+            display: grid;
+            align-items: center;
+            min-block-size: 100vh;
+            min-block-size: 100svh;
+            padding-block-start: max(
+                var(--spacing-section-hero),
+                calc(
+                    var(
+                            --ss-fullscreen-header-height,
+                            var(--spacing-header-overlay)
+                        ) +
+                        var(--spacing-section-hero-bottom)
+                )
+            );
+
+            .ss-hero__inner {
+                min-inline-size: 0;
+                overflow-wrap: anywhere;
+            }
+
+            @media (scripting: none) {
+                padding-block-start: var(--spacing-section-hero);
             }
         }
 

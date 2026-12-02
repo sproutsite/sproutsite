@@ -5,16 +5,10 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
-import { Alert } from 'sproutsite/components';
 
 <Eyebrow>Deine Website</Eyebrow>
 
 ## Einleitung und Hintergrund ändern
-
-<Alert variant="info" style="soft">
-    Teilweise möglich. Die folgenden Schritte unterscheiden vorhandene
-    Funktionen von noch offenen Erweiterungen.
-</Alert>
 
 Bearbeite für die Startseite `src/content/pages/hero.de.md`, für andere Seiten die jeweilige `hero.de.md` im Seitenordner. Die englische Variante heißt `hero.md`. Der Hero enthält die sichtbare H1; `page.yaml` beziehungsweise `page.de.yaml` liefern weiterhin Browsertitel und Beschreibung.
 
@@ -62,8 +56,14 @@ actions:
 
 Lege die verlinkten Seiten zuerst an. Alle Hero-Felder findest du in der [Inhaltsreferenz](/dokumentation/inhalte/).
 
-### Noch offen
+### Den ersten Bildschirm ausfüllen
 
-`fullscreen` ist als Typ und CSS-Klasse vorbereitet, aber noch kein fertiges Layout über die gesamte Bildschirmhöhe. Diese Layout-Variante bleibt offen. Globale Hintergrundbilder und der Austausch der SVG-Wellen funktionieren bereits über `hero.background-image`.
+Setze `type: fullscreen` im Frontmatter des Heros. Im Standard-Theme füllt der Hero mindestens den ersten Bildschirm aus. Die Navigation liegt dabei über seinem Hintergrund. Kurze Inhalte stehen mittig unter der Navigation. Bei längeren Überschriften, Texten oder mehreren Aktionen wächst der Hero auf kleinen Bildschirmen mit.
+
+```yaml
+type: fullscreen
+```
+
+Der [Vollbild-Hero im Showcase](/showcase/hero/) zeigt das Layout und enthält ein vollständiges Beispiel.
 
 [Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/deine-website/)

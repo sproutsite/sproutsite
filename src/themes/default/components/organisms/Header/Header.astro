@@ -153,6 +153,9 @@ const firstSeparator = site.header.links.findIndex(
     const header = document.querySelector<HTMLElement>('.ss-header');
 
     if (header) {
+        const fullscreenHero = document.querySelector<HTMLElement>(
+            'main > .ss-hero--fullscreen:first-child',
+        );
         const navigation = header.querySelector<HTMLElement>('.ss-header__nav');
         const dialog =
             header.querySelector<HTMLDialogElement>('.ss-header__dialog');
@@ -219,16 +222,23 @@ const firstSeparator = site.header.links.findIndex(
                 window.scrollY >= scrollThreshold,
             );
         };
-        const updateAnchorOffset = () => {
+        const updateHeaderOffsets = () => {
+            const height = header.offsetHeight;
             document.documentElement.style.setProperty(
                 '--ss-header-anchor-offset',
-                `calc(${header.offsetHeight}px + 1rem)`,
+                `calc(${height}px + 1rem)`,
             );
+            // Keep the hero's spacing stable while the sticky header shrinks.
+            if (!header.classList.contains('ss-header--scrolled'))
+                fullscreenHero?.style.setProperty(
+                    '--ss-fullscreen-header-height',
+                    `${height}px`,
+                );
         };
 
+        updateHeaderOffsets();
         updateHeaderState();
-        updateAnchorOffset();
-        new ResizeObserver(updateAnchorOffset).observe(header);
+        new ResizeObserver(updateHeaderOffsets).observe(header);
         window.addEventListener('scroll', updateHeaderState, {
             passive: true,
         });

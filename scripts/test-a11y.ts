@@ -132,6 +132,43 @@ async function waitForServer(): Promise<void> {
     throw new Error('Static preview server did not start');
 }
 
+async function checkFullscreenHero(page: Page) {
+    const hero = page.locator('.ss-hero--fullscreen');
+    const header = page.locator('.ss-header');
+    const heading = hero.getByRole('heading', { level: 1 });
+    const viewport = page.viewportSize()!;
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const bounds = (await hero.boundingBox())!;
+    assert.ok(Math.abs(bounds.y) < 1, `Hero begins at ${bounds.y}px.`);
+    assert.ok(
+        Math.abs(bounds.height - viewport.height) < 1,
+        `Expected a ${viewport.height}px hero, got ${bounds.height}px.`,
+    );
+    assert.ok(
+        (await heading.boundingBox())!.y >=
+            (await header.boundingBox())!.height,
+    );
+
+    await page.setViewportSize({ width: 320, height: 360 });
+    await hero.locator('.ss-hero__content').evaluate((element) => {
+        const paragraph = element.querySelector('p')!;
+        for (let index = 0; index < 5; index += 1)
+            element.append(paragraph.cloneNode(true));
+    });
+    const action = hero.getByRole('link');
+    const expanded = (await hero.boundingBox())!;
+    assert.ok(expanded.height > 360, 'Long content must expand the hero.');
+    const actionBounds = (await action.boundingBox())!;
+    assert.ok(
+        actionBounds.y + actionBounds.height < expanded.y + expanded.height,
+    );
+    assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        320,
+    );
+    await page.setViewportSize(viewport);
+}
+
 async function checkMobileNavigation(page: Page, german: boolean) {
     const originalUrl = page.url();
     const trigger = page.getByRole('button', {
@@ -418,6 +455,8 @@ try {
                 );
             if (route.endsWith('/showcase/accordions/'))
                 await checkAccordions(page);
+            if (route.endsWith('/showcase/hero/'))
+                await checkFullscreenHero(page);
             if (route.endsWith('/showcase/features/')) {
                 const cards = page.locator('.ss-feature--card');
                 assert.equal(await cards.count(), 5);
