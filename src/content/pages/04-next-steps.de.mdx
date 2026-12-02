@@ -1,0 +1,54 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+
+<Eyebrow>Sproutsite entdecken</Eyebrow>
+
+## Nächste Schritte
+
+<Columns>
+    <Column span={4}>
+        <Feature
+            icon="LayoutGrid"
+            title="Beispiele ansehen"
+            layout="card"
+            iconSize="lg"
+            color="#527442"
+        >
+            Sieh dir die Layouts und Bausteine an, die deine Website nutzen
+            kann. [Zum Showcase](/showcase/)
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="CircleQuestionMark"
+            title="Fragen klären"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Brauchst du Programmierkenntnisse? Wie veröffentlichst du? [Zu den
+            häufigen Fragen](/faq/)
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Wrench"
+            title="Website einrichten"
+            layout="card"
+            iconSize="lg"
+            color="#456B43"
+        >
+            Für die Person, die dein Projekt einrichtet: [die
+            Einrichtungsanleitung](/dokumentation/einstieg/deine-website/) und
+            der [Quellcode auf
+            GitHub](https://github.com/sproutsite/sproutsite).
+        </Feature>
+    </Column>
+</Columns>

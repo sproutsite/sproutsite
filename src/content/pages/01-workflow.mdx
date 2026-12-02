@@ -1,0 +1,41 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+
+<Eyebrow>In practice</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={5}>
+
+        ## How you work with Sproutsite
+
+        The content of your website lives in plain text files. You describe a change, a coding agent makes it, and you check the result before it goes online. You can also edit the text yourself.
+
+    </Column>
+    <Column span={7}>
+        <Columns separator="MoveRight" separatorAlign="top" dividerGap="xs" dividerGapMobile="md">
+            <Column span={4}>
+                <Feature icon="MessageSquareText" title="Describe the change" layout="vertical" iconSize="lg" color="#527442" backgroundColor="#E9EFDF">
+                    For example: “Add our new opening hours to the contact page.”
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="Eye" title="Check the preview" layout="vertical" iconSize="lg" color="#456E70" backgroundColor="#DFEAE5">
+                    See the change in your browser before it goes online.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="Globe" title="Publish" layout="vertical" iconSize="lg" color="#456B43" backgroundColor="#E2ECD9">
+                    Upload the finished website to your web host.
+                </Feature>
+            </Column>
+        </Columns>
+    </Column>
+
+</Columns>

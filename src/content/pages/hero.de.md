@@ -2,18 +2,15 @@
 title: Sproutsite
 type: big
 titleHighlight: site
-eyebrow: Agent-first Static CMS
+eyebrow: Websites, die du mit einem Coding-Agenten pflegst
 tone: brand
-claim: Your ideas. Your agent. Your website.
 actions:
-    - label: Loslegen
-      href: /dokumentation/
+    - label: Beispiele ansehen
+      href: /showcase/
       variant: primary
-    - label: Auf GitHub ansehen
-      href: https://github.com/sproutsite/sproutsite
+    - label: Häufige Fragen
+      href: /faq/
       variant: secondary
-tagline: Plant an idea. Grow your website.
 ---
 
-Erstelle und pflege Websites mit deinem bevorzugten Coding-Agenten. Sproutsite verwandelt Markdown und
-wiederverwendbare Komponenten in schnelle, statische Websites – auf Basis von Astro.
+Sag einem Coding-Agenten wie Claude Code oder Codex, was sich ändern soll, und er bearbeitet die Inhalte deiner Website. Heraus kommt eine schnelle statische Website, für die kein CMS-Server gewartet werden muss.

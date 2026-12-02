@@ -1,0 +1,46 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+
+<Eyebrow>Vor dem Start</Eyebrow>
+
+## Passt Sproutsite zu dir?
+
+<Columns>
+    <Column span={6}>
+        <Feature
+            icon="CircleCheck"
+            title="Gut geeignet"
+            layout="card"
+            iconSize="lg"
+            color="#527442"
+        >
+            Websites, bei denen der Inhalt im Mittelpunkt steht: für ein
+            Unternehmen, ein Projekt, einen Verein oder einen Blog. Jemand mit
+            Erfahrung in der Webentwicklung richtet das Projekt einmal ein.
+            Danach pflegst du die Inhalte selbst oder mit einem Coding-Agenten.
+        </Feature>
+    </Column>
+    <Column span={6}>
+        <Feature
+            icon="CircleMinus"
+            title="Weniger geeignet"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Sproutsite hat keinen Admin-Bereich im Browser und keine
+            Redaktions-Logins. Wenn mehrere Personen Seiten über eine
+            Weboberfläche bearbeiten sollen, ist ein klassisches CMS die bessere
+            Wahl.
+        </Feature>
+    </Column>
+</Columns>
+
+[Häufige Fragen lesen](/faq/)
