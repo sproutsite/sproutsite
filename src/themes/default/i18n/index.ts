@@ -1,3 +1,4 @@
+import type { Locale } from '../../../lib/sproutsite/locales.js';
 import { z } from 'zod';
 import { parse } from 'yaml';
 import english from './en.yaml?raw';
@@ -46,7 +47,7 @@ const messagesSchema = z
     })
     .strict();
 
-export type Locale = 'en' | 'de';
+export type { Locale };
 export type MessageKey = keyof z.infer<typeof messagesSchema>;
 
 function loadMessages(source: string) {

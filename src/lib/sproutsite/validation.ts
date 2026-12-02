@@ -1,3 +1,4 @@
+import { supportedLocales } from './locales.js';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import GithubSlugger from 'github-slugger';
@@ -385,7 +386,9 @@ function validateMdxLayout(
                                     typeof value === 'string' &&
                                     isFormAction(value)) ||
                                 (name === 'locale' &&
-                                    (value === 'en' || value === 'de')) ||
+                                    supportedLocales.some(
+                                        (supported) => supported === value,
+                                    )) ||
                                 (name === 'response' &&
                                     (value === 'page' || value === 'inline')) ||
                                 (name === 'test' && value === null)

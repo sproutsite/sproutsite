@@ -1,4 +1,5 @@
 ---
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import type { ComponentProps } from 'astro/types';
 import { siGithub, siInstagram, siFacebook } from 'simple-icons';
 import BrandLogo from '#sproutsite/brandlogo';
@@ -17,7 +18,7 @@ const { site, route } = Astro.props;
 const background = site.footer['background-image'];
 const position = site.footer['background-position'];
 const mobilePosition = site.footer['background-position-mobile'];
-const language = site.i18n.locale === 'de' ? 'de' : 'en';
+const language = supportedLocale(site.i18n.locale);
 const socialIcons = {
     github: siGithub,
     instagram: siInstagram,

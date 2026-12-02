@@ -1,6 +1,7 @@
 ---
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import { t } from '../../../i18n/index.js';
-const locale = Astro.currentLocale === 'de' ? 'de' : 'en';
+const locale = supportedLocale(Astro.currentLocale);
 const kinds = [
     'colors',
     'type',

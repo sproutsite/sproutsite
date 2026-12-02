@@ -1,4 +1,5 @@
 ---
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import BrandLogo from '#sproutsite/brandlogo';
 import Button from '#sproutsite/button';
 import Icon from '#sproutsite/icon';
@@ -14,7 +15,7 @@ import {
 
 type Props = HeaderProps;
 const { site, route } = Astro.props;
-const language = site.i18n.locale === 'de' ? 'de' : 'en';
+const language = supportedLocale(site.i18n.locale);
 const hasLanguageSwitcher = site.header.links.some(
     (link) => link.type === 'language-switcher',
 );
@@ -51,10 +52,7 @@ const firstSeparator = site.header.links.findIndex(
         </div>
         <nav
             class="ss-header__nav"
-            aria-label={t(
-                site.i18n.locale === 'de' ? 'de' : 'en',
-                'primaryNavigation',
-            )}
+            aria-label={t(language, 'primaryNavigation')}
         >
             <ul class="ss-header__links">
                 {site.header.links.map((link, index) => {

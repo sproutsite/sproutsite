@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { logicalId } from './locales.js';
 import { pageDirectoryFromId, routeFromPageId } from './urls.js';
 import type { SectionTone, Tone } from './types.js';
 
@@ -70,7 +71,7 @@ export function assemblePages<
 export function toneOf(document: DocumentEntryLike): Tone {
     const tone = document.data.tone;
     if (typeof tone === 'string') return tone;
-    const match = sectionName.exec(document.id.replace(/\.de$/, ''));
+    const match = sectionName.exec(logicalId(document.id));
     if (!match)
         throw new Error(
             `${document.id}: odd/even tones require a numbered section.`,

@@ -1,4 +1,5 @@
 ---
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import {
     contentHref,
     externalLinkAttributes,
@@ -53,7 +54,7 @@ const {
     type = 'button',
     disabled = false,
 } = Astro.props;
-const site = loadSiteConfig(Astro.currentLocale === 'de' ? 'de' : 'en');
+const site = loadSiteConfig(supportedLocale(Astro.currentLocale));
 const externalAttributes: ReturnType<typeof externalLinkAttributes> = href
     ? externalLinkAttributes(href, site)
     : {};

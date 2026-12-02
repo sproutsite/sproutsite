@@ -1,14 +1,9 @@
 import { assemblePages } from './pages.js';
+import { localeOf, logicalId } from './locales.js';
 import { blogRouteFromId } from './urls.js';
 import type { SiteConfig } from './types.js';
 
-export function localeOf(id: string): 'en' | 'de' {
-    return id.endsWith('.de') ? 'de' : 'en';
-}
-
-export function logicalId(id: string): string {
-    return id.replace(/\.de$/, '');
-}
+export { localeOf, logicalId };
 
 interface PageEntry {
     id: string;

@@ -1,4 +1,5 @@
 ---
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import type { CollectionEntry } from 'astro:content';
 import {
     blogRouteFromId,
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const { posts, site } = Astro.props;
-const locale = site.i18n.locale === 'de' ? 'de' : 'en';
+const locale = supportedLocale(site.i18n.locale);
 const blog = site.blog ?? {
     hero: {
         title: 'Blog',

@@ -1,4 +1,5 @@
 ---
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import { loadLegalIdentity } from '../../../../../lib/sproutsite/legal-identity.js';
 import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 import { externalLinkAttributes } from '../../../../../lib/sproutsite/urls.js';
@@ -16,10 +17,11 @@ if (!['contact', 'name', 'email', 'controller'].includes(part))
         'LegalIdentity part must be contact, name, email or controller.',
     );
 const { values, placeholder } = loadLegalIdentity(import.meta.env.PROD);
-const german = Astro.currentLocale === 'de';
-const site = loadSiteConfig(german ? 'de' : 'en');
+const locale = supportedLocale(Astro.currentLocale);
+const german = locale === 'de';
+const site = loadSiteConfig(locale);
 const country =
-    new Intl.DisplayNames([german ? 'de' : 'en'], { type: 'region' }).of(
+    new Intl.DisplayNames([locale], { type: 'region' }).of(
         values.LEGAL_COUNTRY,
     ) ?? values.LEGAL_COUNTRY;
 ---

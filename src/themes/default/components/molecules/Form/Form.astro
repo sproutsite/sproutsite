@@ -1,4 +1,5 @@
 ---
+import type { Locale } from '../../../../../lib/sproutsite/locales.js';
 import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 import {
     formVariants,
@@ -10,7 +11,7 @@ import { withBase } from '../../../../../lib/sproutsite/urls.js';
 interface Props {
     variant: FormVariant;
     action?: string;
-    locale?: 'en' | 'de';
+    locale?: Locale;
     test?: boolean;
     response?: 'page' | 'inline';
 }

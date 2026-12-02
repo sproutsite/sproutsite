@@ -1,3 +1,4 @@
+import { logicalId } from './locales.js';
 import type { SiteConfig } from './types.js';
 
 export function pageDirectoryFromId(id: string): string {
@@ -101,7 +102,7 @@ export function canonicalUrl(route: string, site: SiteConfig): string {
 
 /** Derives a safe static route for a dated blog directory identifier. */
 export function blogRouteFromId(id: string): string {
-    const normalized = id.replace(/^\/+|\/+$/g, '').replace(/\.de$/, '');
+    const normalized = logicalId(id.replace(/^\/+|\/+$/g, ''));
     const match = normalized.match(
         /^\d{4}-\d{2}-\d{2}\.([a-z0-9]+(?:-[a-z0-9]+)*)$/,
     );
