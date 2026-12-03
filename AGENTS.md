@@ -362,6 +362,15 @@ For content-only tasks, edit only content, approved website settings, and assets
 Before creating, changing, moving, or removing website content, consult the Sproutsite documentation and showcase through the read-only MCP server at `https://mcp.sproutsite.dev/mcp`. Keep project content and edits local. If the server is unavailable, use the local documentation and report the fallback.
 These rules are behavior instructions, not a technical sandbox. Do not claim that an agent with full file access cannot change the layout.
 
+### MCP content source
+
+The Sproutsite MCP server is essential for coding agents working on website projects. Its content is generated from this repository; protect it with every change.
+
+- Documentation and Showcase pages are the source of the MCP server. Every content change there changes what coding agents receive.
+- The page mapped to a component in `tools/mcp-export/snapshot.ts` must keep usage examples with code and imports and the documented props. When technical details move to another page, update the mapping in the same change. Never remove them without a replacement.
+- Showcase pages may address prospects first, but keep a clearly labeled implementation part with this technical content.
+- After changing documentation or Showcase content, run `npm run export:mcp` and report the result.
+
 ## Repository-Local Skills and Versions
 
 - Use `sproutsite-edit-page` for matching editorial requests, including page creation, edits, moves, and removals. The skill lives in `.agents/skills/` for Codex and is linked from `.claude/skills/` for Claude Code. The project MCP connection is configured in `.codex/config.toml` for Codex and `.mcp.json` for Claude Code.

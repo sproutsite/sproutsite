@@ -1,9 +1,9 @@
 ---
 title: Sproutsite Showcase
-eyebrow: Bausteine im Einsatz
+eyebrow: Bausteine für deine Website
 tone: brand
 ---
 
-Beginne mit dem Seitenaufbau und wähle anschließend passende Bausteine für deine Inhalte und Aktionen.
+Sieh dir an, aus welchen Bausteinen deine Seiten bestehen können, sortiert nach dem, was du zeigen willst.
 
-Direkt zu: [Seitenaufbau](#01-page-structure-de-seiten-aufbauen) · [Inhalte](#02-content-de-inhalte-präsentieren) · [Interaktion](#03-interaction-de-interaktion-und-rückmeldungen) · [Gestaltung](#04-design-de-gestaltung-verstehen)
+Direkt zu: [Dich vorstellen](#01-introduce-de-dich-vorstellen) · [Angebote zeigen](#02-offer-de-angebote-zeigen) · [Fragen beantworten](#03-questions-de-fragen-beantworten) · [Kontakt aufnehmen](#04-contact-de-kontakt-aufnehmen) · [Gestaltung](#05-look-de-gestaltung)

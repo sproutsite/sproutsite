@@ -1,0 +1,67 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import badgesImage from '../_assets/badges.png';
+import formsImage from '../_assets/forms.png';
+import { Card } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Highlight a status
+
+**When to use:** When an offer is new, limited or booked out.
+
+**Ask your agent:** “Mark the security check as new and the password workshop as booked out.”
+
+<Tabs label="Highlight a status: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={6}>
+                <Card image={badgesImage} imageAlt="Three-dimensional status badges in navy, teal and pale tones with dots and check marks." badges={{text: 'New', variant: 'success', style: 'soft'}}>
+                    ### IT security check
+
+                    Our new offer for small teams: half a day, one clear report.
+                </Card>
+            </Column>
+
+            <Column span={6}>
+                <Card image={formsImage} imageAlt="White form panel with a teal submit button and an upload icon." badges={{text: 'Booked out', variant: 'warning', style: 'soft'}}>
+                    ### Workshop: secure passwords
+
+                    All places for the next date are taken.
+                </Card>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import badgesImage from '../_assets/badges.png';
+        import formsImage from '../_assets/forms.png';
+        import { Card } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={6}>
+                <Card image={badgesImage} imageAlt="Three-dimensional status badges in navy, teal and pale tones with dots and check marks." badges={{text: 'New', variant: 'success', style: 'soft'}}>
+                    ### IT security check
+
+                    Our new offer for small teams: half a day, one clear report.
+                </Card>
+            </Column>
+
+            <Column span={6}>
+                <Card image={formsImage} imageAlt="White form panel with a teal submit button and an upload icon." badges={{text: 'Booked out', variant: 'warning', style: 'soft'}}>
+                    ### Workshop: secure passwords
+
+                    All places for the next date are taken.
+                </Card>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

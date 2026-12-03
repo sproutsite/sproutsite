@@ -1,0 +1,58 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import accordionsImage from './_assets/accordions.png';
+import tabsImage from './_assets/tabs.png';
+import alertsImage from './_assets/alerts.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Details bei Bedarf</Eyebrow>
+
+## Fragen beantworten
+
+Biete Details, ohne die Seite zu überladen.
+
+<Columns>
+    <Column span={4}>
+        <Card image={accordionsImage} imageAlt="Dreidimensionales Akkordeon mit einem geöffneten Antwortbereich und zwei geschlossenen Einträgen.">
+            ### Akkordeons
+
+            Fragen und Antworten, die sich per Klick öffnen.
+
+            <CardActions>
+                [Akkordeons ansehen](/showcase/accordions/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={tabsImage} imageAlt="Dreidimensionale Oberfläche mit drei Reitern und einem hervorgehobenen Inhaltsbereich.">
+            ### Tabs
+
+            Zusammengehörige Inhalte in umschaltbaren Reitern, etwa Tarife oder Varianten.
+
+            <CardActions>
+                [Tabs ansehen](/showcase/tabs/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={alertsImage} imageAlt="Dreidimensionale Benachrichtigungen mit unterschiedlichen Statussymbolen und kurzen Textzeilen.">
+            ### Hinweise
+
+            Hervorgehobene Hinweise, etwa Betriebsferien oder eine wichtige Änderung.
+
+            <CardActions>
+                [Hinweise ansehen](/showcase/alerts/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

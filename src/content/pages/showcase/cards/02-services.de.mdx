@@ -1,0 +1,103 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Leistungen nebeneinander
+
+**Wann nutzen:** Wenn du mehrere gleichwertige Angebote zeigen willst.
+
+**So sagst du es deinem Agenten:** „Zeig auf der Startseite unsere drei Leistungen als Cards nebeneinander, jeweils mit einem Link zum Anfrageformular.“
+
+<Tabs label="Leistungen nebeneinander: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={4}>
+                <Card>
+                    ### Managed IT
+
+                    Wir kümmern uns um Ihre Geräte, Updates und Backups, damit Ihr Team ungestört arbeiten kann.
+
+                    <CardActions>
+                        [Angebot anfragen](/showcase/formulare/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={4}>
+                <Card>
+                    ### Umzug in die Cloud
+
+                    Wir bringen Ihre Dateien und Anwendungen Schritt für Schritt in die Cloud und planen jeden Schritt mit Ihnen.
+
+                    <CardActions>
+                        [Angebot anfragen](/showcase/formulare/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={4}>
+                <Card>
+                    ### IT-Sicherheitscheck
+
+                    Wir prüfen Ihre Systeme und zeigen, welche Risiken Sie zuerst beheben sollten.
+
+                    <CardActions>
+                        [Angebot anfragen](/showcase/formulare/)
+                    </CardActions>
+                </Card>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Card, CardActions } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={4}>
+                <Card>
+                    ### Managed IT
+
+                    Wir kümmern uns um Ihre Geräte, Updates und Backups, damit Ihr Team ungestört arbeiten kann.
+
+                    <CardActions>
+                        [Angebot anfragen](/showcase/formulare/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={4}>
+                <Card>
+                    ### Umzug in die Cloud
+
+                    Wir bringen Ihre Dateien und Anwendungen Schritt für Schritt in die Cloud und planen jeden Schritt mit Ihnen.
+
+                    <CardActions>
+                        [Angebot anfragen](/showcase/formulare/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={4}>
+                <Card>
+                    ### IT-Sicherheitscheck
+
+                    Wir prüfen Ihre Systeme und zeigen, welche Risiken Sie zuerst beheben sollten.
+
+                    <CardActions>
+                        [Angebot anfragen](/showcase/formulare/)
+                    </CardActions>
+                </Card>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

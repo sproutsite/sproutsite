@@ -1,0 +1,58 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import sectionsImage from './_assets/sections.png';
+import foundationsImage from './_assets/foundations.png';
+import iconsImage from './_assets/icons.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Design</Eyebrow>
+
+## Look and feel
+
+See the colors, surfaces and details of the design.
+
+<Columns>
+    <Column span={4}>
+        <Card image={sectionsImage} imageAlt="Three-dimensional page sections with alternating pale and navy surfaces.">
+            ### Sections and surfaces
+
+            Light, subtle and brand-colored surfaces that separate parts of a page.
+
+            <CardActions>
+                [View sections](/showcase/sections/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={foundationsImage} imageAlt="Three-dimensional illustration of navy and teal color swatches, spacing and rounded design elements.">
+            ### Design foundations
+
+            Colors, type sizes, spacing and corners at a glance.
+
+            <CardActions>
+                [View design foundations](/showcase/foundations/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={iconsImage} imageAlt="Three-dimensional icon collection with a sprout, document, layers, arrow, gear and check mark.">
+            ### Icons
+
+            Simple symbols that support text and buttons.
+
+            <CardActions>
+                [View icons](/showcase/icons/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

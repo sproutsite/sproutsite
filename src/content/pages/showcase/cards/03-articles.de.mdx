@@ -1,0 +1,83 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import layoutImage from '../_assets/layout-landscape.png';
+import tablesImage from '../_assets/tables.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Artikel mit Bild
+
+**Wann nutzen:** Wenn du auf Blogartikel, Neuigkeiten oder Referenzen verweisen willst.
+
+**So sagst du es deinem Agenten:** „Zeig unsere zwei neuesten Artikel als Cards mit Bild und einem Link zum Artikel.“
+
+<Tabs label="Artikel mit Bild: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={6}>
+                <Card image={layoutImage} imageAlt="Dreidimensionales Website-Layout mit unterschiedlich breiten Spalten und gleichmäßig angeordneten Karten.">
+                    ### In fünf Schritten in die Cloud
+
+                    Was Sie vor dem Umzug klären sollten und wie lange er dauert.
+
+                    <CardActions>
+                        [Artikel lesen](/showcase/typografie/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={6}>
+                <Card image={tablesImage} imageAlt="Dreidimensionale Tabelle mit dunkelblauem Kopfbereich, ausgerichteten Spalten und einer petrolfarben markierten Zeile.">
+                    ### Was ein Sicherheitscheck prüft
+
+                    Von Passwörtern bis Backups: die wichtigsten Punkte im Überblick.
+
+                    <CardActions>
+                        [Artikel lesen](/showcase/typografie/)
+                    </CardActions>
+                </Card>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import layoutImage from '../_assets/layout-landscape.png';
+        import tablesImage from '../_assets/tables.png';
+        import { Card, CardActions } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={6}>
+                <Card image={layoutImage} imageAlt="Dreidimensionales Website-Layout mit unterschiedlich breiten Spalten und gleichmäßig angeordneten Karten.">
+                    ### In fünf Schritten in die Cloud
+
+                    Was Sie vor dem Umzug klären sollten und wie lange er dauert.
+
+                    <CardActions>
+                        [Artikel lesen](/showcase/typografie/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={6}>
+                <Card image={tablesImage} imageAlt="Dreidimensionale Tabelle mit dunkelblauem Kopfbereich, ausgerichteten Spalten und einer petrolfarben markierten Zeile.">
+                    ### Was ein Sicherheitscheck prüft
+
+                    Von Passwörtern bis Backups: die wichtigsten Punkte im Überblick.
+
+                    <CardActions>
+                        [Artikel lesen](/showcase/typografie/)
+                    </CardActions>
+                </Card>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

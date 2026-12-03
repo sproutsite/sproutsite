@@ -1,0 +1,71 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import cardsImage from './_assets/cards.png';
+import layoutImage from './_assets/layout-landscape.png';
+import tablesImage from './_assets/tables.png';
+import badgesImage from './_assets/badges.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Leistungen und Produkte</Eyebrow>
+
+## Angebote zeigen
+
+Zeig Leistungen, Produkte oder Preise übersichtlich.
+
+<Columns>
+    <Column span={3}>
+        <Card image={cardsImage} imageAlt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Aktionsbutton.">
+            ### Cards
+
+            Leistungen, Produkte oder Artikel nebeneinander, mit Bild und Link.
+
+            <CardActions>
+                [Cards ansehen](/showcase/cards/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={layoutImage} imageAlt="Dreidimensionales Website-Layout mit unterschiedlich breiten Spalten und gleichmäßig angeordneten Karten.">
+            ### Spalten
+
+            Zwei, drei oder vier Spalten, die auf dem Smartphone untereinander rutschen.
+
+            <CardActions>
+                [Spalten ansehen](/showcase/layout/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={tablesImage} imageAlt="Dreidimensionale Tabelle mit dunkelblauem Kopfbereich, ausgerichteten Spalten und einer petrolfarben markierten Zeile.">
+            ### Tabellen
+
+            Preise, Öffnungszeiten oder Vergleiche in klaren Zeilen und Spalten.
+
+            <CardActions>
+                [Tabellen ansehen](/showcase/tabellen/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={badgesImage} imageAlt="Dreidimensionale Status-Badges in Navy, Petrol und hellen Tönen mit Punkten und Häkchen.">
+            ### Badges
+
+            Kurze Kennzeichnungen wie „Neu“ oder „Ausgebucht“.
+
+            <CardActions>
+                [Badges ansehen](/showcase/badges/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

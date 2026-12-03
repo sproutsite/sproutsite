@@ -1,0 +1,83 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import layoutImage from '../_assets/layout-landscape.png';
+import tablesImage from '../_assets/tables.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Articles with an image
+
+**When to use:** When you want to point to blog posts, news or references.
+
+**Ask your agent:** “Show our two latest articles as cards with an image and a link to the article.”
+
+<Tabs label="Articles with an image: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={6}>
+                <Card image={layoutImage} imageAlt="Three-dimensional website layout with unequal columns and evenly arranged cards.">
+                    ### Moving to the cloud in five steps
+
+                    What to clarify before the move and how long it takes.
+
+                    <CardActions>
+                        [Read the article](/showcase/typography/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={6}>
+                <Card image={tablesImage} imageAlt="Three-dimensional table with a navy header, aligned columns and a highlighted teal row.">
+                    ### What a security check covers
+
+                    From passwords to backups: the key points at a glance.
+
+                    <CardActions>
+                        [Read the article](/showcase/typography/)
+                    </CardActions>
+                </Card>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import layoutImage from '../_assets/layout-landscape.png';
+        import tablesImage from '../_assets/tables.png';
+        import { Card, CardActions } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={6}>
+                <Card image={layoutImage} imageAlt="Three-dimensional website layout with unequal columns and evenly arranged cards.">
+                    ### Moving to the cloud in five steps
+
+                    What to clarify before the move and how long it takes.
+
+                    <CardActions>
+                        [Read the article](/showcase/typography/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={6}>
+                <Card image={tablesImage} imageAlt="Three-dimensional table with a navy header, aligned columns and a highlighted teal row.">
+                    ### What a security check covers
+
+                    From passwords to backups: the key points at a glance.
+
+                    <CardActions>
+                        [Read the article](/showcase/typography/)
+                    </CardActions>
+                </Card>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

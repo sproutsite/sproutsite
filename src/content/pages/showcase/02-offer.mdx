@@ -1,0 +1,71 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import cardsImage from './_assets/cards.png';
+import layoutImage from './_assets/layout-landscape.png';
+import tablesImage from './_assets/tables.png';
+import badgesImage from './_assets/badges.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Services and products</Eyebrow>
+
+## Present your offer
+
+Show services, products or prices clearly.
+
+<Columns>
+    <Column span={3}>
+        <Card image={cardsImage} imageAlt="Three-dimensional content cards with an image area, text lines and an action button.">
+            ### Cards
+
+            Services, products or articles side by side, with an image and a link.
+
+            <CardActions>
+                [View cards](/showcase/cards/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={layoutImage} imageAlt="Three-dimensional website layout with unequal columns and evenly arranged cards.">
+            ### Columns
+
+            Two, three or four columns that stack on phones.
+
+            <CardActions>
+                [View columns](/showcase/layout/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={tablesImage} imageAlt="Three-dimensional table with a navy header, aligned columns and a highlighted teal row.">
+            ### Tables
+
+            Prices, opening hours or comparisons in clear rows and columns.
+
+            <CardActions>
+                [View tables](/showcase/tables/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={badgesImage} imageAlt="Three-dimensional status badges in navy, teal and pale tones with dots and check marks.">
+            ### Badges
+
+            Short labels such as “New” or “Booked out”.
+
+            <CardActions>
+                [View badges](/showcase/badges/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

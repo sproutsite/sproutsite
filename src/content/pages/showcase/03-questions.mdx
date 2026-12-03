@@ -1,0 +1,58 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import accordionsImage from './_assets/accordions.png';
+import tabsImage from './_assets/tabs.png';
+import alertsImage from './_assets/alerts.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Details on demand</Eyebrow>
+
+## Answer questions
+
+Give details without overloading the page.
+
+<Columns>
+    <Column span={4}>
+        <Card image={accordionsImage} imageAlt="Three-dimensional accordion with one expanded answer panel and two collapsed items.">
+            ### Accordions
+
+            Questions and answers that open with a click.
+
+            <CardActions>
+                [View accordions](/showcase/accordions/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={tabsImage} imageAlt="Three-dimensional interface with three tabs and a highlighted content panel.">
+            ### Tabs
+
+            Related content in switchable tabs, for example plans or variants.
+
+            <CardActions>
+                [View tabs](/showcase/tabs/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={alertsImage} imageAlt="Three-dimensional notifications with distinct status symbols and short text lines.">
+            ### Notices
+
+            Highlighted notes, such as a holiday closure or an important change.
+
+            <CardActions>
+                [View notices](/showcase/alerts/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

@@ -1,0 +1,103 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Services side by side
+
+**When to use:** When you want to show several equally important offers.
+
+**Ask your agent:** “Show our three services as cards side by side on the homepage, each with a link to the request form.”
+
+<Tabs label="Services side by side: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={4}>
+                <Card>
+                    ### Managed IT
+
+                    We look after your devices, updates and backups, so your team can work without interruptions.
+
+                    <CardActions>
+                        [Request a quote](/showcase/forms/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={4}>
+                <Card>
+                    ### Cloud migration
+
+                    We move your files and applications to the cloud and plan every step with you.
+
+                    <CardActions>
+                        [Request a quote](/showcase/forms/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={4}>
+                <Card>
+                    ### IT security check
+
+                    We review your systems and show you which risks to fix first.
+
+                    <CardActions>
+                        [Request a quote](/showcase/forms/)
+                    </CardActions>
+                </Card>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Card, CardActions } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={4}>
+                <Card>
+                    ### Managed IT
+
+                    We look after your devices, updates and backups, so your team can work without interruptions.
+
+                    <CardActions>
+                        [Request a quote](/showcase/forms/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={4}>
+                <Card>
+                    ### Cloud migration
+
+                    We move your files and applications to the cloud and plan every step with you.
+
+                    <CardActions>
+                        [Request a quote](/showcase/forms/)
+                    </CardActions>
+                </Card>
+            </Column>
+
+            <Column span={4}>
+                <Card>
+                    ### IT security check
+
+                    We review your systems and show you which risks to fix first.
+
+                    <CardActions>
+                        [Request a quote](/showcase/forms/)
+                    </CardActions>
+                </Card>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

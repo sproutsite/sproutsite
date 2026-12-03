@@ -1,9 +1,9 @@
 ---
 title: Sproutsite Showcase
-eyebrow: Components in use
+eyebrow: Building blocks for your website
 tone: brand
 ---
 
-Start with your page layout, then choose components for your content and interactions.
+See which building blocks your pages can use, grouped by what you want to show.
 
-Jump to: [Page structure](#01-page-structure-build-pages) · [Content](#02-content-present-content) · [Interaction](#03-interaction-interaction-and-feedback) · [Design](#04-design-understand-the-design)
+Jump to: [Introduce yourself](#01-introduce-introduce-yourself) · [Present your offer](#02-offer-present-your-offer) · [Answer questions](#03-questions-answer-questions) · [Get in touch](#04-contact-get-in-touch) · [Look and feel](#05-look-look-and-feel)

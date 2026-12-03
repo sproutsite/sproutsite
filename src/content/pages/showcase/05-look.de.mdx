@@ -1,0 +1,58 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import sectionsImage from './_assets/sections.png';
+import foundationsImage from './_assets/foundations.png';
+import iconsImage from './_assets/icons.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Design</Eyebrow>
+
+## Gestaltung
+
+Sieh dir Farben, Flächen und Details des Designs an.
+
+<Columns>
+    <Column span={4}>
+        <Card image={sectionsImage} imageAlt="Dreidimensionale Inhaltsabschnitte mit abwechselnd hellen und dunkelblauen Flächen.">
+            ### Abschnitte und Flächen
+
+            Helle, dezente und markenfarbene Flächen, die Teile einer Seite trennen.
+
+            <CardActions>
+                [Abschnitte ansehen](/showcase/sections/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={foundationsImage} imageAlt="Dreidimensionale Darstellung von Farbmustern, Abständen und abgerundeten Design-Bausteinen in Navy und Petrol.">
+            ### Design-Grundlagen
+
+            Farben, Schriftgrößen, Abstände und Ecken auf einen Blick.
+
+            <CardActions>
+                [Design-Grundlagen ansehen](/showcase/foundations/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={iconsImage} imageAlt="Dreidimensionale Icon-Sammlung mit Sprössling, Dokument, Ebenen, Pfeil, Zahnrad und Häkchen.">
+            ### Icons
+
+            Einfache Symbole, die Texte und Buttons unterstützen.
+
+            <CardActions>
+                [Icons ansehen](/showcase/icons/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

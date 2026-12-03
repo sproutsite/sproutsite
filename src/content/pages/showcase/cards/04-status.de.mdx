@@ -1,0 +1,67 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import badgesImage from '../_assets/badges.png';
+import formsImage from '../_assets/forms.png';
+import { Card } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Einen Status hervorheben
+
+**Wann nutzen:** Wenn ein Angebot neu, begrenzt oder ausgebucht ist.
+
+**So sagst du es deinem Agenten:** „Markiere den Sicherheitscheck als neu und den Passwort-Workshop als ausgebucht.“
+
+<Tabs label="Einen Status hervorheben: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={6}>
+                <Card image={badgesImage} imageAlt="Dreidimensionale Status-Badges in Navy, Petrol und hellen Tönen mit Punkten und Häkchen." badges={{text: 'Neu', variant: 'success', style: 'soft'}}>
+                    ### IT-Sicherheitscheck
+
+                    Unser neues Angebot für kleine Teams: ein halber Tag, ein klarer Bericht.
+                </Card>
+            </Column>
+
+            <Column span={6}>
+                <Card image={formsImage} imageAlt="Weißes Formular mit türkisem Senden-Button und Upload-Symbol." badges={{text: 'Ausgebucht', variant: 'warning', style: 'soft'}}>
+                    ### Workshop: sichere Passwörter
+
+                    Alle Plätze für den nächsten Termin sind vergeben.
+                </Card>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import badgesImage from '../_assets/badges.png';
+        import formsImage from '../_assets/forms.png';
+        import { Card } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={6}>
+                <Card image={badgesImage} imageAlt="Dreidimensionale Status-Badges in Navy, Petrol und hellen Tönen mit Punkten und Häkchen." badges={{text: 'Neu', variant: 'success', style: 'soft'}}>
+                    ### IT-Sicherheitscheck
+
+                    Unser neues Angebot für kleine Teams: ein halber Tag, ein klarer Bericht.
+                </Card>
+            </Column>
+
+            <Column span={6}>
+                <Card image={formsImage} imageAlt="Weißes Formular mit türkisem Senden-Button und Upload-Symbol." badges={{text: 'Ausgebucht', variant: 'warning', style: 'soft'}}>
+                    ### Workshop: sichere Passwörter
+
+                    Alle Plätze für den nächsten Termin sind vergeben.
+                </Card>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>
