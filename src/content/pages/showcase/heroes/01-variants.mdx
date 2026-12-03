@@ -1,0 +1,61 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import smallImage from './_assets/hero-small.png';
+import bigImage from './_assets/hero-big.png';
+import fullscreenImage from './_assets/hero-fullscreen.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+## Three sizes for your page introduction
+
+The hero is the first thing visitors see: title, a short text and up to two buttons. Pick the size that suits the page. Each link opens a live preview.
+
+<Columns>
+    <Column span={4}>
+        <Card image={smallImage} imageAlt="Browser window with a short hero and plenty of room for content below.">
+            ### Compact hero
+
+            **When to use:** For content pages where the text should start right away, such as a service or contact page. It is the default size.
+
+            **Ask your agent:** “Give the services page a compact hero with the title ‘Our IT services’ and one sentence about what we do.”
+
+            <CardActions>
+                [See the compact hero](/showcase/heroes/small/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={bigImage} imageAlt="Browser window with a tall hero and a short content section below.">
+            ### Large hero
+
+            **When to use:** For the homepage or the start of a topic, where the introduction deserves more room.
+
+            **Ask your agent:** “Use a large hero on the homepage with our claim and two buttons: ‘Book a first call’ and ‘View services’.”
+
+            <CardActions>
+                [See the large hero](/showcase/heroes/big/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={fullscreenImage} imageAlt="Browser window with a hero that fills the entire area below the navigation.">
+            ### Fullscreen hero
+
+            **When to use:** For a landing page or campaign, where the opening screen should carry one message and one action.
+
+            **Ask your agent:** “Make the landing page for our security check a fullscreen hero with one button to the request form.”
+
+            <CardActions>
+                [See the fullscreen hero](/showcase/heroes/fullscreen/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

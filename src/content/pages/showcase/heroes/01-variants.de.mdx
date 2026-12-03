@@ -1,0 +1,61 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import smallImage from './_assets/hero-small.png';
+import bigImage from './_assets/hero-big.png';
+import fullscreenImage from './_assets/hero-fullscreen.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+## Drei Größen für den Einstieg deiner Seite
+
+Der Hero ist das Erste, was Besucher sehen: Titel, ein kurzer Text und bis zu zwei Buttons. Wähle die Größe, die zur Seite passt. Jeder Link öffnet eine echte Vorschau.
+
+<Columns>
+    <Column span={4}>
+        <Card image={smallImage} imageAlt="Browserfenster mit einem schmalen Hero und viel Platz für Inhalte darunter.">
+            ### Kompakter Hero
+
+            **Wann nutzen:** Für Inhaltsseiten, auf denen der Text gleich beginnen soll, etwa eine Leistungs- oder Kontaktseite. Das ist die Voreinstellung.
+
+            **So sagst du es deinem Agenten:** „Gib der Leistungsseite einen kompakten Hero mit dem Titel ‚Unsere IT-Leistungen‘ und einem Satz dazu, was wir machen.“
+
+            <CardActions>
+                [Kompakten Hero ansehen](/showcase/heroes/small/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={bigImage} imageAlt="Browserfenster mit einem hohen Hero und einem kurzen Inhaltsbereich darunter.">
+            ### Großer Hero
+
+            **Wann nutzen:** Für die Startseite oder den Einstieg in ein Thema, wenn die Einleitung mehr Raum verdient.
+
+            **So sagst du es deinem Agenten:** „Nutze auf der Startseite einen großen Hero mit unserem Claim und zwei Buttons: ‚Erstgespräch vereinbaren‘ und ‚Leistungen ansehen‘.“
+
+            <CardActions>
+                [Großen Hero ansehen](/showcase/heroes/big/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={4}>
+        <Card image={fullscreenImage} imageAlt="Browserfenster mit einem Hero, der den gesamten Bereich unter der Navigation ausfüllt.">
+            ### Vollbild-Hero
+
+            **Wann nutzen:** Für eine Landingpage oder Kampagne, wenn der erste Bildschirm eine Botschaft und eine Aktion tragen soll.
+
+            **So sagst du es deinem Agenten:** „Gestalte die Landingpage für unseren Sicherheitscheck mit einem Vollbild-Hero und einem Button zum Anfrageformular.“
+
+            <CardActions>
+                [Vollbild-Hero ansehen](/showcase/heroes/fullscreen/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>
