@@ -25,4 +25,36 @@
                 no-repeat;
         }
     }
+
+    /* Buttons signal hover with their background, never with an underline.
+     * Filled color variants darken clearly and switch their text to the hero
+     * cyan, like the footer social links (at least 4.5:1 for every variant).
+     * Outline, soft, dash and ghost styles keep DaisyUI's fill on hover,
+     * because cyan would not reach sufficient contrast there. CardActions
+     * applies the same rule to its Markdown links. */
+    .btn {
+        &:hover {
+            text-decoration: none;
+        }
+
+        @media (hover: hover) {
+            &:is(
+                    .btn-primary,
+                    .btn-secondary,
+                    .btn-accent,
+                    .btn-neutral,
+                    .btn-info,
+                    .btn-success,
+                    .btn-warning,
+                    .btn-error
+                ):not(.btn-outline, .btn-soft, .btn-dash, .btn-ghost):hover {
+                --btn-bg: color-mix(
+                    in oklab,
+                    var(--btn-color) 76%,
+                    black
+                ) !important;
+                --btn-fg: var(--color-hero-cyan) !important;
+            }
+        }
+    }
 }

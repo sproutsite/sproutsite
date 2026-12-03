@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+
+- Buttons no longer underline on hover. Filled button variants, including card actions, darken their background and switch their text to the hero cyan instead, like the footer social links.
+
 ## [0.5.44] - 2026-12-02
 
 ### Added
