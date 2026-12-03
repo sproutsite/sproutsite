@@ -1,3 +1,9 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
 ## Details for implementation
 
 All three sizes use the same fields in `hero.md`; `type` selects the size.

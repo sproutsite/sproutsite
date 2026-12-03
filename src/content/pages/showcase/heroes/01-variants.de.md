@@ -1,3 +1,9 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
 ## Drei Größen für den Einstieg deiner Seite
 
 Der Hero ist das Erste, was Besucher sehen: Titel, ein kurzer Text und bis zu zwei Buttons. Wähle die Größe, die zur Seite passt. Jeder Link öffnet eine echte Vorschau.

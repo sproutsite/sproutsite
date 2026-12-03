@@ -1,3 +1,9 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
 ## Three sizes for your page introduction
 
 The hero is the first thing visitors see: title, a short text and up to two buttons. Pick the size that suits the page. Each link opens a live preview.
