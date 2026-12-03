@@ -1,0 +1,63 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Warum Kunden dich wählen
+
+**Wann nutzen:** Um in wenigen Worten zu zeigen, was dich auszeichnet.
+
+**So sagst du es deinem Agenten:** „Füge einen Abschnitt ‚Warum wir‘ mit drei Features hinzu: schnelle Reaktion, ein fester Ansprechpartner und unser Team vor Ort.“
+
+<Tabs label="Warum Kunden dich wählen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={4}>
+                <Feature icon="Clock" title="Schnelle Reaktion" headingLevel={3}>
+                    Wir beantworten Support-Anfragen innerhalb von vier Arbeitsstunden.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="UserRound" title="Ein Ansprechpartner" headingLevel={3}>
+                    Sie sprechen immer mit derselben Person, die Ihre Systeme kennt.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="MapPin" title="In Ihrer Nähe" headingLevel={3}>
+                    Unser Team arbeitet in Ihrer Region und kommt bei Bedarf vorbei.
+                </Feature>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Column, Columns } from 'sproutsite/components';
+        import { Feature } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={4}>
+                <Feature icon="Clock" title="Schnelle Reaktion" headingLevel={3}>
+                    Wir beantworten Support-Anfragen innerhalb von vier Arbeitsstunden.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="UserRound" title="Ein Ansprechpartner" headingLevel={3}>
+                    Sie sprechen immer mit derselben Person, die Ihre Systeme kennt.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="MapPin" title="In Ihrer Nähe" headingLevel={3}>
+                    Unser Team arbeitet in Ihrer Region und kommt bei Bedarf vorbei.
+                </Feature>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

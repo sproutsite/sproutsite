@@ -1,0 +1,41 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import layoutLandscape from '../_assets/layout-landscape.png';
+import { ContentImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Ein breites Bild über einem Abschnitt
+
+**Wann nutzen:** Um eine Seite oder einen Abschnitt mit einem starken Bild zu eröffnen, etwa deinem Team oder deinem Büro.
+
+**So sagst du es deinem Agenten:** „Setz unser Teamfoto über die volle Breite über den Abschnitt ‚Über uns‘.“
+
+<Tabs label="Ein breites Bild über einem Abschnitt: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <ContentImage
+            src={layoutLandscape}
+            alt="Breite abstrakte Illustration eines responsiven Layouts"
+            fullWidth
+            shape="rounded"
+        />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import layoutLandscape from '../_assets/layout-landscape.png';
+        import { ContentImage } from 'sproutsite/components';
+
+        <ContentImage
+            src={layoutLandscape}
+            alt="Breite abstrakte Illustration eines responsiven Layouts"
+            fullWidth
+            shape="rounded"
+        />
+        ```
+    </Tab>
+
+</Tabs>

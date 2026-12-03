@@ -1,0 +1,63 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Why customers choose you
+
+**When to use:** To show in a few words what sets you apart.
+
+**Ask your agent:** “Add a section ‘Why us’ with three features: fast response, one contact person and our local team.”
+
+<Tabs label="Why customers choose you: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={4}>
+                <Feature icon="Clock" title="Fast response" headingLevel={3}>
+                    We answer support requests within four working hours.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="UserRound" title="One contact person" headingLevel={3}>
+                    You always talk to the same person, who knows your systems.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="MapPin" title="Close by" headingLevel={3}>
+                    Our team works in your region and comes on site when needed.
+                </Feature>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Column, Columns } from 'sproutsite/components';
+        import { Feature } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={4}>
+                <Feature icon="Clock" title="Fast response" headingLevel={3}>
+                    We answer support requests within four working hours.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="UserRound" title="One contact person" headingLevel={3}>
+                    You always talk to the same person, who knows your systems.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="MapPin" title="Close by" headingLevel={3}>
+                    Our team works in your region and comes on site when needed.
+                </Feature>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,18 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details zur Umsetzung
+
+`ContentImage` nutzt Astros lokale Asset-Pipeline. Die PNG-Quellen werden beim Build als WebP mit Qualität 80 ausgegeben. Jedes Beispiel zeigt zunächst die Vorschau. Im Reiter „Code“ findest du den vollständigen MDX-Code mit Bildimport, Alternativtext und den jeweiligen Einstellungen. Die relativen Bildpfade beziehen sich auf diese Showcase-Datei; für eigene Seiten passt du sie an den Speicherort deiner Bilder an.
+
+**Atomic Design:** Atom `ContentImage`.
+
+Komponentenpfad unter `src/themes/default/components/`: `atoms/ContentImage/`.

@@ -1,0 +1,63 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import layoutLandscape from '../_assets/layout-landscape.png';
+import { Column, Columns } from 'sproutsite/components';
+import { ContentImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## An image next to text
+
+**When to use:** To show a picture beside an explanation, for example your office or a project.
+
+**Ask your agent:** “Show a photo of our office next to the text about our location.”
+
+<Tabs label="An image next to text: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns gap="lg">
+            <Column span={7}>
+
+                ### Our office
+
+                Our team works from one office in the city center. Customers visit us for workshops, and we come to you when something needs to be fixed on site.
+
+            </Column>
+            <Column span={5}>
+                <ContentImage
+                    src={layoutLandscape}
+                    alt="Wide abstract illustration of a responsive layout"
+                    shape="rounded"
+                />
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import layoutLandscape from '../_assets/layout-landscape.png';
+        import { Column, Columns } from 'sproutsite/components';
+        import { ContentImage } from 'sproutsite/components';
+
+        <Columns gap="lg">
+            <Column span={7}>
+
+                ### Our office
+
+                Our team works from one office in the city center. Customers visit us for workshops, and we come to you when something needs to be fixed on site.
+
+            </Column>
+            <Column span={5}>
+                <ContentImage
+                    src={layoutLandscape}
+                    alt="Wide abstract illustration of a responsive layout"
+                    shape="rounded"
+                />
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

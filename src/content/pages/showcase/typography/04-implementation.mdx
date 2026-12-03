@@ -1,0 +1,18 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+Standard Markdown remains the default for content. The theme provides readable typography without classes or HTML fragments. Each example opens with a preview; the Code tab contains Markdown you can paste into an existing content file. The preview/code tabs themselves are only used to present these examples.
+
+**Atomic Design:** A shared theme foundation. Markdown typography is not a separate Astro component.
+
+CSS paths within `src/themes/default/styles/foundation/`: `fonts.css` and `prose.css`.

@@ -1,0 +1,63 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import layoutLandscape from '../_assets/layout-landscape.png';
+import { Column, Columns } from 'sproutsite/components';
+import { ContentImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Ein Bild neben Text
+
+**Wann nutzen:** Um ein Bild neben einer Erklärung zu zeigen, etwa dein Büro oder ein Projekt.
+
+**So sagst du es deinem Agenten:** „Zeig ein Foto unseres Büros neben dem Text über unseren Standort.“
+
+<Tabs label="Ein Bild neben Text: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns gap="lg">
+            <Column span={7}>
+
+                ### Unser Büro
+
+                Unser Team arbeitet in einem Büro in der Innenstadt. Kunden besuchen uns für Workshops, und wir kommen zu Ihnen, wenn vor Ort etwas zu tun ist.
+
+            </Column>
+            <Column span={5}>
+                <ContentImage
+                    src={layoutLandscape}
+                    alt="Breite abstrakte Illustration eines responsiven Layouts"
+                    shape="rounded"
+                />
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import layoutLandscape from '../_assets/layout-landscape.png';
+        import { Column, Columns } from 'sproutsite/components';
+        import { ContentImage } from 'sproutsite/components';
+
+        <Columns gap="lg">
+            <Column span={7}>
+
+                ### Unser Büro
+
+                Unser Team arbeitet in einem Büro in der Innenstadt. Kunden besuchen uns für Workshops, und wir kommen zu Ihnen, wenn vor Ort etwas zu tun ist.
+
+            </Column>
+            <Column span={5}>
+                <ContentImage
+                    src={layoutLandscape}
+                    alt="Breite abstrakte Illustration eines responsiven Layouts"
+                    shape="rounded"
+                />
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,41 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import layoutLandscape from '../_assets/layout-landscape.png';
+import { ContentImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## A wide image above a section
+
+**When to use:** To open a page or section with a strong picture, such as your team or your office.
+
+**Ask your agent:** “Add our team photo across the full width above the ‘About us’ section.”
+
+<Tabs label="A wide image above a section: Preview and code" variant="border">
+    <Tab title="Preview">
+        <ContentImage
+            src={layoutLandscape}
+            alt="Wide abstract illustration of a responsive layout"
+            fullWidth
+            shape="rounded"
+        />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import layoutLandscape from '../_assets/layout-landscape.png';
+        import { ContentImage } from 'sproutsite/components';
+
+        <ContentImage
+            src={layoutLandscape}
+            alt="Wide abstract illustration of a responsive layout"
+            fullWidth
+            shape="rounded"
+        />
+        ```
+    </Tab>
+
+</Tabs>

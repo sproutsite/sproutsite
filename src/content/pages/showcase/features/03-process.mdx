@@ -1,0 +1,63 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## How you work, step by step
+
+**When to use:** To explain a process, such as what happens after the first contact.
+
+**Ask your agent:** “Show our process in three steps with arrows: first call, analysis, implementation.”
+
+<Tabs label="How you work, step by step: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns separator="MoveRight" separatorAlign="top" dividerGap="xs" dividerGapMobile="md">
+            <Column span={4}>
+                <Feature icon="MessagesSquare" title="First call" layout="vertical" iconSize="lg" headingLevel={3}>
+                    We listen and clarify what you need.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="Search" title="Analysis" layout="vertical" iconSize="lg" headingLevel={3}>
+                    We review your systems and suggest a plan.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="Rocket" title="Implementation" layout="vertical" iconSize="lg" headingLevel={3}>
+                    We carry out the plan and keep you informed.
+                </Feature>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Column, Columns } from 'sproutsite/components';
+        import { Feature } from 'sproutsite/components';
+
+        <Columns separator="MoveRight" separatorAlign="top" dividerGap="xs" dividerGapMobile="md">
+            <Column span={4}>
+                <Feature icon="MessagesSquare" title="First call" layout="vertical" iconSize="lg" headingLevel={3}>
+                    We listen and clarify what you need.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="Search" title="Analysis" layout="vertical" iconSize="lg" headingLevel={3}>
+                    We review your systems and suggest a plan.
+                </Feature>
+            </Column>
+            <Column span={4}>
+                <Feature icon="Rocket" title="Implementation" layout="vertical" iconSize="lg" headingLevel={3}>
+                    We carry out the plan and keep you informed.
+                </Feature>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

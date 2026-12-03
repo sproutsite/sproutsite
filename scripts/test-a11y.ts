@@ -504,7 +504,7 @@ try {
                 assert.equal(surfaces[1]!.background, 'rgb(233, 239, 223)');
                 const samples = page
                     .locator('main .ss-section')
-                    .filter({ has: page.locator('h2[id^="08-icon-sizes"]') })
+                    .filter({ has: page.locator('h2[id*="-icon-sizes-"]') })
                     .locator('.ss-feature');
                 assert.equal(await samples.count(), 5);
                 const dimensions = await samples.evaluateAll((features) =>
@@ -532,7 +532,16 @@ try {
                     new Set(dimensions.map((sample) => sample.text)).size,
                     1,
                 );
-                const vertical = page.locator('.ss-feature--vertical');
+                // Count only the implementation examples; the prospect
+                // examples at the top of the page use their own layouts.
+                const vertical = page
+                    .locator('main .ss-section')
+                    .filter({
+                        hasNot: page.locator(
+                            'h2[id*="-strengths-"], h2[id*="-process-"]',
+                        ),
+                    })
+                    .locator('.ss-feature--vertical');
                 assert.equal(await vertical.count(), 7);
                 const sizes = await vertical.evaluateAll((features) =>
                     features.map((feature) => {
