@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Accordion, AccordionItem } from 'sproutsite/components';
+
+<Eyebrow>Praktische Fragen</Eyebrow>
+
+## Kosten, Hosting und deine Daten
+
+<Accordion>
+    <AccordionItem title="Was kostet Sproutsite?" icon="Wallet" color="#134b70" open>
+        Nichts. Sproutsite ist Open Source unter der Apache-2.0-Lizenz. Du bezahlst nur deinen Webspace und, falls du einen nutzt, deinen Coding-Agenten.
+    </AccordionItem>
+    <AccordionItem title="Wo kann ich meine Website hosten?" icon="Server" color="#456e70">
+        Auf jedem Webspace, der statische Dateien ausliefert. Du lädst die fertigen Seiten zusammen mit ihren Bildern und Styles hoch.
+
+        [Apache oder Nginx einrichten, inklusive Fehlerseiten und Weiterleitungen](/dokumentation/veroeffentlichen/)
+    </AccordionItem>
+    <AccordionItem title="Kann ich später von Sproutsite wechseln?" icon="ArrowLeftRight" color="#527442">
+        Ja. Deine Inhalte liegen als Textdateien in deinem eigenen Projekt, und die veröffentlichte Website besteht aus einfachen HTML-Dateien. Beides bleibt auch ohne Sproutsite lesbar.
+    </AccordionItem>
+    <AccordionItem title="Kann meine Website ein Kontaktformular haben?" icon="Mail" color="#456e70">
+        Ja. Sproutsite enthält einen Formular-Baustein. Eine statische Website kann selbst keine E-Mails verschicken, deshalb braucht das Formular einen Dienst, der die Einsendungen entgegennimmt: einen eigenen Endpunkt oder einen Formular-Dienst deiner Wahl.
+
+        [Kontaktformular einrichten](/dokumentation/einstieg/deine-website/formulare/)
+    </AccordionItem>
+
+</Accordion>

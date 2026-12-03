@@ -1,0 +1,34 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Accordion, AccordionItem } from 'sproutsite/components';
+
+<Eyebrow>Before you decide</Eyebrow>
+
+## Is Sproutsite right for me?
+
+<Accordion>
+    <AccordionItem title="What is Sproutsite?" icon="Layers" color="#134b70" open>
+        Sproutsite is an open-source system for building and maintaining websites. It comes with a design and ready-made building blocks. Your content lives in text files, and you or a coding agent edit them.
+
+        The result is a static website: finished pages that any web host can serve.
+    </AccordionItem>
+    <AccordionItem title="Do I need programming knowledge?" icon="Users" color="#456e70">
+        Someone with web development experience needs to set up the website once. After that, you can change text yourself or ask a coding agent to do it. Deeper design changes and new building blocks again need development experience.
+
+        [See what the setup involves](/documentation/getting-started/your-website/)
+    </AccordionItem>
+    <AccordionItem title="Do I need a traditional CMS?" icon="Database" color="#527442">
+        No. Sproutsite has no database, no admin area and no server software running behind your website, so there is nothing on the server to update or secure. In exchange, there is no editing interface in the browser.
+    </AccordionItem>
+    <AccordionItem title="Which websites is Sproutsite suited for?" icon="LayoutTemplate" color="#456e70">
+        Websites that are mainly content: for a business, a project, a club or a blog.
+
+        It is less suited if several people need to edit pages in the browser with their own logins, or if you need a shop or user accounts.
+    </AccordionItem>
+
+</Accordion>

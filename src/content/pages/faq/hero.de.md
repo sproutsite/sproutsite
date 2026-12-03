@@ -5,4 +5,4 @@ type: small
 tone: brand
 ---
 
-Wie Sproutsite funktioniert, wie du Inhalte pflegst und was du zum Veröffentlichen deiner Website brauchst.
+Was Sproutsite ist, was es kostet, wo deine Website läuft und wie du mit einem Coding-Agenten arbeitest.

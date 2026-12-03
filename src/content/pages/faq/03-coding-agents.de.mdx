@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Accordion, AccordionItem } from 'sproutsite/components';
+
+<Eyebrow>Im Alltag</Eyebrow>
+
+## Arbeiten mit Coding-Agenten
+
+<Accordion>
+    <AccordionItem title="Enthält Sproutsite eine KI?" icon="Bot" color="#134b70" open>
+        Nein. Sproutsite enthält keine KI und keinen Agenten. Du nutzt einen externen Coding-Agenten oder bearbeitest die Dateien selbst; ein Agent ist optional.
+    </AccordionItem>
+    <AccordionItem title="Welchen Coding-Agenten kann ich nutzen?" icon="BotMessageSquare" color="#456e70">
+        Jeden Coding-Agenten, der Dateien in einem Projekt lesen und bearbeiten kann, zum Beispiel Claude Code oder Codex. Neue Websites enthalten eine Datei `AGENTS.md` mit den Regeln für deine Website. Gib sie deinem Agenten vor der ersten Änderung als Kontext.
+
+        [Mit Coding-Agenten arbeiten](/dokumentation/einstieg/deine-website/coding-agenten/)
+    </AccordionItem>
+    <AccordionItem title="Wie pflege ich meine Inhalte?" icon="PencilLine" color="#527442">
+        Beschreibe die Änderung deinem Agenten oder bearbeite die Datei selbst, prüfe das Ergebnis in der lokalen Vorschau und veröffentliche dann. Die Dokumentation erklärt die einzelnen Teile:
+
+        - [Seiten und Abschnitte](/dokumentation/einstieg/deine-website/seiten-und-abschnitte/)
+        - [Bilder und Dateien](/dokumentation/einstieg/deine-website/bilder-und-dateien/)
+        - [Layouts und Bausteine](/dokumentation/einstieg/deine-website/layouts-und-bausteine/)
+        - [Website veröffentlichen](/dokumentation/einstieg/deine-website/veroeffentlichen/)
+    </AccordionItem>
+
+</Accordion>

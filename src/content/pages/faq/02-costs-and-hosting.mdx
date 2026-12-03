@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Accordion, AccordionItem } from 'sproutsite/components';
+
+<Eyebrow>Practical questions</Eyebrow>
+
+## Costs, hosting and your data
+
+<Accordion>
+    <AccordionItem title="What does Sproutsite cost?" icon="Wallet" color="#134b70" open>
+        Nothing. Sproutsite is open source under the Apache 2.0 license. You pay only for your web hosting and, if you use one, for your coding agent.
+    </AccordionItem>
+    <AccordionItem title="Where can I host my website?" icon="Server" color="#456e70">
+        On any web host that serves static files. You upload the finished pages together with their images and styles.
+
+        [Set up Apache or Nginx, including error pages and redirects](/documentation/deployment/)
+    </AccordionItem>
+    <AccordionItem title="Can I switch away from Sproutsite later?" icon="ArrowLeftRight" color="#527442">
+        Yes. Your content is stored as text files in your own project, and the published website consists of plain HTML files. Both stay readable without Sproutsite.
+    </AccordionItem>
+    <AccordionItem title="Can my website have a contact form?" icon="Mail" color="#456e70">
+        Yes. Sproutsite includes a form building block. A static website cannot send email by itself, so the form needs a service that receives the submissions: your own endpoint or a form service you choose.
+
+        [Set up a contact form](/documentation/getting-started/your-website/forms/)
+    </AccordionItem>
+
+</Accordion>
