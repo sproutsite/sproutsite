@@ -7,3 +7,27 @@ redirects:
       to: /de/dokumentation/
     - from: /de/dokumentation/einstieg/
       to: /de/dokumentation/
+    - from: /showcase/hero
+      to: /showcase/heroes/fullscreen/
+    - from: /showcase/hero/
+      to: /showcase/heroes/fullscreen/
+    - from: /showcase/hero/big
+      to: /showcase/heroes/big/
+    - from: /showcase/hero/big/
+      to: /showcase/heroes/big/
+    - from: /showcase/hero/small
+      to: /showcase/heroes/small/
+    - from: /showcase/hero/small/
+      to: /showcase/heroes/small/
+    - from: /de/showcase/hero
+      to: /de/showcase/heroes/fullscreen/
+    - from: /de/showcase/hero/
+      to: /de/showcase/heroes/fullscreen/
+    - from: /de/showcase/hero/big
+      to: /de/showcase/heroes/big/
+    - from: /de/showcase/hero/big/
+      to: /de/showcase/heroes/big/
+    - from: /de/showcase/hero/small
+      to: /de/showcase/heroes/small/
+    - from: /de/showcase/hero/small/
+      to: /de/showcase/heroes/small/

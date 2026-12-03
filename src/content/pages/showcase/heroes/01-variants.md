@@ -1,22 +1,27 @@
-## Three hero variants
+## Three sizes for your page introduction
 
-- [Compact hero (`small`)](/showcase/hero/small/) – For content pages where the next section should come into view quickly. `small` is the default.
-- [Large hero (`big`)](/showcase/hero/big/) – For homepages and topic introductions. On wide screens it adds space above the title.
-- [Fullscreen hero (`fullscreen`)](/showcase/hero/) – For landing pages. The navigation and hero fill the first screen. The hero grows with longer content.
+The hero is the first thing visitors see: title, a short text and up to two buttons. Pick the size that suits the page. Each link opens a live preview.
 
-### What you can configure
+### Compact hero
 
-| Setting                                             | Effect                                                                                      |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `type`                                              | Chooses the size in the default theme.                                                      |
-| `title`, `titleHighlight`                           | Set the visible H1 and optionally highlight part of the title.                              |
-| `eyebrow`, `claim`, `tagline`                       | Add a line above the title, a statement below it, and a short line after the actions.       |
-| Markdown below the frontmatter                      | Provides the introduction.                                                                  |
-| `actions`                                           | Adds up to two linked buttons with a `primary` or `secondary` variant.                      |
-| `tone`, `classes`                                   | Choose the `default`, `muted`, or `brand` tone and set page-specific theme classes.         |
-| `background-image`                                  | Inherits the image from `site.yaml`. A path replaces it for this page, and `null` hides it. |
-| `background-position`, `background-position-mobile` | Set the image crop on wide and narrow screens.                                              |
+**When to use:** For content pages where the text should start right away, such as a service or contact page. It is the default size.
 
-The [hero guide](/documentation/getting-started/your-website/hero/) explains global settings and page overrides. The [content reference](/documentation/content/) lists all fields.
+**Ask your agent:** “Give the services page a compact hero with the title ‘Our IT services’ and one sentence about what we do.”
 
-[Back to the showcase](/showcase/)
+[See the compact hero](/showcase/heroes/small/)
+
+### Large hero
+
+**When to use:** For the homepage or the start of a topic, where the introduction deserves more room.
+
+**Ask your agent:** “Use a large hero on the homepage with our claim and two buttons: ‘Book a first call’ and ‘View services’.”
+
+[See the large hero](/showcase/heroes/big/)
+
+### Fullscreen hero
+
+**When to use:** For a landing page or campaign, where the opening screen should carry one message and one action.
+
+**Ask your agent:** “Make the landing page for our security check a fullscreen hero with one button to the request form.”
+
+[See the fullscreen hero](/showcase/heroes/fullscreen/)

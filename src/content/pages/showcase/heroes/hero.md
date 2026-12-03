@@ -1,8 +1,8 @@
 ---
 title: Hero variants
-eyebrow: Showcase
+eyebrow: Introduce yourself
 type: small
 tone: brand
 ---
 
-Choose how much space your page introduction takes up. Each example shows the hero at the top and its configuration below.
+Choose how much space your page introduction takes up, from compact to fullscreen.

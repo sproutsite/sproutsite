@@ -1,22 +1,27 @@
-## Drei Hero-Varianten
+## Drei Größen für den Einstieg deiner Seite
 
-- [Kompakter Hero (`small`)](/showcase/hero/small/) – Für Inhaltsseiten, auf denen der nächste Abschnitt schnell sichtbar sein soll. `small` ist die Voreinstellung.
-- [Großer Hero (`big`)](/showcase/hero/big/) – Für Startseiten und Themeneinstiege. Auf breiten Bildschirmen erhält der Titel mehr Platz nach oben.
-- [Vollbild-Hero (`fullscreen`)](/showcase/hero/) – Für Landingpages. Navigation und Hero füllen den ersten Bildschirm. Bei längeren Inhalten wächst der Hero mit.
+Der Hero ist das Erste, was Besucher sehen: Titel, ein kurzer Text und bis zu zwei Buttons. Wähle die Größe, die zur Seite passt. Jeder Link öffnet eine echte Vorschau.
 
-### Was du einstellen kannst
+### Kompakter Hero
 
-| Einstellung                                         | Wirkung                                                                                                       |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `type`                                              | Wählt die Größe im Standard-Theme.                                                                            |
-| `title`, `titleHighlight`                           | Setzen die sichtbare H1 und heben bei Bedarf einen Teil des Titels hervor.                                    |
-| `eyebrow`, `claim`, `tagline`                       | Ergänzen eine Zeile über dem Titel, eine Aussage darunter und einen kurzen Abschluss nach den Aktionen.       |
-| Markdown unter dem Frontmatter                      | Liefert den Einleitungstext.                                                                                  |
-| `actions`                                           | Fügt bis zu zwei Buttons mit Link und Variante `primary` oder `secondary` hinzu.                              |
-| `tone`, `classes`                                   | Wählen die Farbvariante `default`, `muted` oder `brand` und erlauben seitenspezifische Theme-Klassen.         |
-| `background-image`                                  | Übernimmt standardmäßig das Bild aus `site.yaml`. Ein Pfad ersetzt es für diese Seite, `null` blendet es aus. |
-| `background-position`, `background-position-mobile` | Legen den Bildausschnitt für große und schmale Bildschirme fest.                                              |
+**Wann nutzen:** Für Inhaltsseiten, auf denen der Text gleich beginnen soll, etwa eine Leistungs- oder Kontaktseite. Das ist die Voreinstellung.
 
-Die [Hero-Anleitung](/dokumentation/einstieg/deine-website/hero/) erklärt globale Vorgaben und lokale Überschreibungen. In der [Inhaltsreferenz](/dokumentation/inhalte/) stehen alle Felder.
+**So sagst du es deinem Agenten:** „Gib der Leistungsseite einen kompakten Hero mit dem Titel ‚Unsere IT-Leistungen‘ und einem Satz dazu, was wir machen.“
 
-[Zurück zum Showcase](/showcase/)
+[Kompakten Hero ansehen](/showcase/heroes/small/)
+
+### Großer Hero
+
+**Wann nutzen:** Für die Startseite oder den Einstieg in ein Thema, wenn die Einleitung mehr Raum verdient.
+
+**So sagst du es deinem Agenten:** „Nutze auf der Startseite einen großen Hero mit unserem Claim und zwei Buttons: ‚Erstgespräch vereinbaren‘ und ‚Leistungen ansehen‘.“
+
+[Großen Hero ansehen](/showcase/heroes/big/)
+
+### Vollbild-Hero
+
+**Wann nutzen:** Für eine Landingpage oder Kampagne, wenn der erste Bildschirm eine Botschaft und eine Aktion tragen soll.
+
+**So sagst du es deinem Agenten:** „Gestalte die Landingpage für unseren Sicherheitscheck mit einem Vollbild-Hero und einem Button zum Anfrageformular.“
+
+[Vollbild-Hero ansehen](/showcase/heroes/fullscreen/)

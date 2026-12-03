@@ -455,7 +455,7 @@ try {
                 );
             if (route.endsWith('/showcase/accordions/'))
                 await checkAccordions(page);
-            if (route.endsWith('/showcase/hero/'))
+            if (route.endsWith('/showcase/heroes/fullscreen/'))
                 await checkFullscreenHero(page);
             if (route.endsWith('/showcase/features/')) {
                 const cards = page.locator('.ss-feature--card');
