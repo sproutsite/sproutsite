@@ -2,8 +2,9 @@
 title: Sproutsite
 type: big
 titleHighlight: site
-eyebrow: Websites you maintain with a coding agent
+eyebrow: Open-source static CMS
 tone: brand
+claim: Your agent. Your files. Your website.
 actions:
     - label: See examples
       href: /showcase/
@@ -13,4 +14,4 @@ actions:
       variant: secondary
 ---
 
-Tell a coding agent such as Claude Code or Codex what to change, and it edits the content of your website. The result is a fast static website with no CMS server to maintain.
+Tell Claude Code, Codex or another coding agent what to change on your website. Sproutsite provides the design and building blocks, and Astro turns your content into a fast static website.

@@ -44,13 +44,20 @@ After installing its development dependencies, this repository must run immediat
 
 ## Audience and Editorial Perspective
 
-- The primary audience is the editorial user maintaining their own website with Sproutsite. Write from that person's perspective across the website and documentation: what they receive, which content files they edit, how they preview changes, and how they publish.
+- In the documentation, the primary audience is the person setting up and maintaining their own website with Sproutsite. Write from that person's perspective: what they receive, which content files they edit, how they preview changes, and how they publish. The homepage and Showcase address prospects instead; see "Audience by area".
 - Present the supplied design and components as existing tools for the user. Do not imply that editorial users must design a theme, build components, or develop Sproutsite before using it.
 - Distinguish a user's own website project from the Sproutsite framework repository. Installing and using the library is a different workflow from cloning Sproutsite to contribute to it.
 - Contributors to Sproutsite are the secondary audience. Put framework development, internal directories, tests, and contribution instructions in a clearly labeled second part, after the user workflow.
 - Identify whose developers are meant whenever development is discussed: Sproutsite contributors or the team setting up an individual website. Avoid unexplained references to "developers" or "the project".
 - Keep technical references precise, but explain their relevance to the editorial workflow first. Do not invent a graphical editor, installer, starter template, or command that does not exist.
 - When explicitly requested, documentation may describe the intended npm consumer-installation workflow. Keep actual publication status identifiable and do not install an unverified registry package, publish a release, or claim unperformed installation tests.
+
+### Audience by area
+
+- **Homepage (`https://sproutsite.dev/`) and Showcase:** prospects evaluating Sproutsite – decision-makers who want a website, web designers looking for a framework, developers who want to build a site, and potential contributors. Copy must be easy to use and easy to understand for all of them: everyday language, no unexplained jargon, every statement carries information.
+- **Documentation:** the people who set up and maintain a website. Guides are task-oriented; reference pages are technically precise.
+- **`README.md`:** developers. Installation commands and project details belong here, not on the homepage.
+- **Contributing guides:** Sproutsite contributors, clearly separated from the website workflow.
 
 ## English Language Convention
 

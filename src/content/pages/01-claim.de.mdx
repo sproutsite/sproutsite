@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+
+<Columns divider>
+    <Column span={4}>
+        <Feature icon="Bot" title="Your agent" headingLevel={2}>
+            Nutze Claude Code, Codex oder einen anderen Coding-Agenten.
+            Sproutsite bringt keine eigene KI mit.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature icon="FileText" title="Your files" headingLevel={2}>
+            Deine Inhalte liegen als Textdateien in deinem Projekt. Git hält
+            jede Änderung fest.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature icon="Globe" title="Your website" headingLevel={2}>
+            Fertige statische Seiten, die auf jedem Webspace laufen. Kein
+            CMS-Server zu warten.
+        </Feature>
+    </Column>
+</Columns>
