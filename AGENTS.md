@@ -368,6 +368,10 @@ These rules are behavior instructions, not a technical sandbox. Do not claim tha
 - Use `sproutsite-update-starter-docs` to align the English and German starter guides with changes to the templates or the generator. Codex and Claude Code use the shared skill in `.agents/skills/`.
 - Commit-message and the fixed-step release workflows (`rpu`, `rmu`, `rmaj`) are located in `.codex/skills/`. Use them when the user explicitly invokes their name or shortcut.
 - Use `sproutsite-release` (shortcut `rau`) to decide whether a release is needed and which version step applies, then prepare it after the user confirms. The skill lives in `.agents/skills/` and is linked from `.claude/skills/`.
+- Open tasks live in `docs/todo.md`. Maintain it as follows:
+    - Add deferred parts of a task with what blocks them, and improvement suggestions you make that the user has not yet accepted or declined.
+    - Remove an item as soon as it is done, and when the user decides not to pursue it. Do not keep a record of declined items unless the user asks for one.
+    - When the user asks for the list, show its current items. When the user asks what to do next, recommend from it.
 - Release workflows prepare a release; run `npm publish`, create a GitHub release, tag, or push only with an explicit request.
 - The publishable version must match in `package.json`, `VERSION`, and `CHANGELOG.md`. The changelog follows Keep a Changelog and SemVer.
 
