@@ -54,10 +54,12 @@ After installing its development dependencies, this repository must run immediat
 
 ### Audience by area
 
-- **Homepage (`https://sproutsite.dev/`) and Showcase:** prospects evaluating Sproutsite – decision-makers who want a website, web designers looking for a framework, developers who want to build a site, and potential contributors. Copy must be easy to use and easy to understand for all of them: everyday language, no unexplained jargon, every statement carries information.
+- **Homepage (`https://sproutsite.dev/`), Showcase, FAQ and Info (About):** prospects evaluating Sproutsite – decision-makers who want a website, web designers looking for a framework, developers who want to build a site, and potential contributors. Copy must be easy to use and easy to understand for all of them: everyday language, no unexplained jargon, every statement carries information.
 - **Documentation:** the people who set up and maintain a website. Guides are task-oriented; reference pages are technically precise.
 - **`README.md`:** developers. Installation commands and project details belong here, not on the homepage.
 - **Contributing guides:** Sproutsite contributors, clearly separated from the website workflow.
+- **Blog:** people following the project – developers, contributors and interested prospects. Technical depth is allowed; explain why a change matters before how it works.
+- **Contact:** everyone. Keep it short and say which details help with a request.
 
 ## English Language Convention
 
@@ -103,9 +105,11 @@ src/content/
 └── pages/
     ├── page.yaml
     ├── hero.md
-    ├── 01-introduction.mdx # MDX layout section
-    ├── 02-benefits.md
-    ├── 03-further-reading.md
+    ├── 01-claim.mdx        # MDX layout section
+    ├── 02-workflow.mdx
+    ├── 03-included.mdx
+    ├── 04-fit.mdx
+    ├── 05-next-steps.mdx
     ├── faq/
     │   ├── page.yaml
     │   ├── hero.md
@@ -161,6 +165,8 @@ src/content/
         ├── page.yaml
         └── 01-contact.md
 ```
+
+The tree illustrates the demo website. Binding are the file and directory rules below; demo section names, file extensions and translated `.de` counterparts may differ from the tree. Do not rename or restore demo content to match it.
 
 ### Global Configuration: `site.yaml`
 
@@ -308,6 +314,19 @@ Hier steht normaler Markdown-Inhalt.
 - Ensure safe path normalization: no path traversal and no silent URL collisions.
 - Changes, additions, and removals of content files must be reflected by the dev server. Check YAML changes too. If global build configuration requires a restart, document this honestly; do not build a complex custom watch system.
 
+### Redirects for moved and removed pages
+
+Published URLs of `https://sproutsite.dev` are indexed by search engines. Any URL change that improves the website for its audiences is allowed, but a search result must never lead to a missing page.
+
+- Register every published URL that is moved, renamed or removed as a `301` redirect in `src/content/redirects.yaml`. Target the final URL; chains are rejected by the build.
+- Source paths match exactly. Register each source with and without its trailing slash.
+- Handle each locale separately, for example `/documentation/…` and `/de/dokumentation/…`.
+- When a directory moves, add a redirect for every descendant page, not only the parent.
+- When a page is removed without a successor, redirect to the closest related page. Do not redirect unrelated pages to the homepage.
+- Keep existing redirect entries; do not remove them while old URLs may still be linked or indexed.
+- Run `npm run build`; it fails for missing targets and for sources that collide with published pages.
+- The build writes Apache and Nginx rules to `artifacts/redirects/`. The sproutsite.dev server includes them after every build. Self-hosted consumer websites must include these files in their own server configuration; static output cannot redirect by itself. Keep this documented in the deployment guide.
+
 ## Replaceable Presentation with DaisyUI
 
 - Integrate Tailwind CSS and DaisyUI according to their current official Astro instructions.
@@ -347,9 +366,29 @@ These rules are behavior instructions, not a technical sandbox. Do not claim tha
 
 - Use `sproutsite-edit-page` for matching editorial requests, including page creation, edits, moves, and removals. The skill lives in `.agents/skills/` for Codex and is linked from `.claude/skills/` for Claude Code. The project MCP connection is configured in `.codex/config.toml` for Codex and `.mcp.json` for Claude Code.
 - Use `sproutsite-update-starter-docs` to align the English and German starter guides with changes to the templates or the generator. Codex and Claude Code use the shared skill in `.agents/skills/`.
-- Commit-message and release workflows are located in `.codex/skills/`. Use them when the user explicitly invokes their name or shortcut.
+- Commit-message and the fixed-step release workflows (`rpu`, `rmu`, `rmaj`) are located in `.codex/skills/`. Use them when the user explicitly invokes their name or shortcut.
+- Use `sproutsite-release` (shortcut `rau`) to decide whether a release is needed and which version step applies, then prepare it after the user confirms. The skill lives in `.agents/skills/` and is linked from `.claude/skills/`.
 - Release workflows prepare a release; run `npm publish`, create a GitHub release, tag, or push only with an explicit request.
 - The publishable version must match in `package.json`, `VERSION`, and `CHANGELOG.md`. The changelog follows Keep a Changelog and SemVer.
+
+### Versioning
+
+Only files listed in `files` of `package.json` reach website projects. Users create websites with `npm create sproutsite@latest`; the starters pin the library with a tilde range such as `~0.5.37`, so `npm update` installs new patch versions automatically but never the next minor version.
+
+A change is **breaking** when website projects may need to act: content, `site.yaml`, `page.yaml` or frontmatter fields are renamed or removed, validation becomes stricter so existing content fails, component props, package exports, theme slots or public CSS classes change, or the required Astro peer, MDX peer or Node.js version rises.
+
+| Change                                                                                                | Before 1.0.0 (current) | From 1.0.0 |
+| ----------------------------------------------------------------------------------------------------- | ---------------------- | ---------- |
+| Only files outside the npm package (website content, documentation pages, tests, scripts, CI, skills) | no release             | no release |
+| Bug fix, security fix, compatible dependency update                                                   | patch                  | patch      |
+| New feature or option that existing websites need not adopt                                           | patch                  | minor      |
+| Breaking change                                                                                       | minor                  | major      |
+| Declaring the public API stable                                                                       | 1.0.0                  | –          |
+
+- A README-only change is shipped with the next release; it does not justify its own.
+- The highest-ranked change determines the step. When unsure whether a change is breaking, treat it as breaking and say why.
+- Document every breaking change in `CHANGELOG.md` with the action website projects must take.
+- After a release that changes the minor version before 1.0.0 (or the major version from 1.0.0), the `create-sproutsite` starters must raise their dependency range; remind the user, but do not edit the separate repository unasked.
 
 ### Legal identity data
 

@@ -7,7 +7,3 @@ redirects:
       to: /de/dokumentation/
     - from: /de/dokumentation/einstieg/
       to: /de/dokumentation/
-    - from: /redirect-test
-      to: /
-    - from: /de/redirect-test
-      to: /de/

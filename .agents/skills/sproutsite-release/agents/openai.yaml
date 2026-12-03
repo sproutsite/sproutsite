@@ -1,0 +1,4 @@
+interface:
+    display_name: 'Sproutsite Release'
+    short_description: 'Choose the version step and prepare a release'
+    default_prompt: 'Use $sproutsite-release to check whether the current changes need a release and which version step applies.'
