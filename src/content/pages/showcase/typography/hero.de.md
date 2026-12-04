@@ -1,0 +1,8 @@
+---
+title: Text und Überschriften
+eyebrow: Dich vorstellen
+type: small
+tone: brand
+---
+
+Der größte Teil deiner Website ist normaler Text: Überschriften, Absätze, Listen, Links und Zitate. Du schreibst ihn in einfachen Textdateien, und das Design sorgt für eine gut lesbare Darstellung.
