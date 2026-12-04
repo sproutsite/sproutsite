@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Button } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Zwei Aktionen nebeneinander
+
+**Wann nutzen:** Wenn Besucher eine Hauptaktion und eine Alternative haben, etwa am Ende einer Seite.
+
+**So sagst du es deinem Agenten:** „Schließe die Leistungsseite mit zwei Buttons ab: ‚Erstgespräch vereinbaren‘ als Hauptaktion und ‚Leistungen ansehen‘ als zweite.“
+
+<Tabs label="Zwei Aktionen nebeneinander: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Button href="/kontakt/">Erstgespräch vereinbaren</Button>
+        <Button href="/showcase/" variant="secondary" style="outline">Leistungen ansehen</Button>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Button } from 'sproutsite/components';
+
+        <Button href="/kontakt/">Erstgespräch vereinbaren</Button>
+        <Button href="/showcase/" variant="secondary" style="outline">Leistungen ansehen</Button>
+        ```
+    </Tab>
+
+</Tabs>

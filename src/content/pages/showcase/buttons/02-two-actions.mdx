@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Button } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Two actions side by side
+
+**When to use:** When visitors have a main action and an alternative, for example at the end of a page.
+
+**Ask your agent:** “End the services page with two buttons: ‘Book a first call’ as the main action and ‘View services’ as the secondary one.”
+
+<Tabs label="Two actions side by side: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Button href="/contact/">Book a first call</Button>
+        <Button href="/showcase/" variant="secondary" style="outline">View services</Button>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Button } from 'sproutsite/components';
+
+        <Button href="/contact/">Book a first call</Button>
+        <Button href="/showcase/" variant="secondary" style="outline">View services</Button>
+        ```
+    </Tab>
+
+</Tabs>

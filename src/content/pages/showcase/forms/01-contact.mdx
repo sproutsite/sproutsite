@@ -3,11 +3,11 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Contact form
 
-Enter sample data. The API checks the submission and discards it after the test.
+**When to use:** On your contact page, so visitors can reach you without opening their email program.
 
-To submit examples locally, open the Showcase with `npm run dev` and set `FORM_TEST_KEY` in the private `.env`. Hosted submissions require the [Showcase form service](/documentation/getting-started/your-website/forms/).
+**Ask your agent:** “Add a contact form below our address on the contact page.”
 
-The code examples use the Showcase form service. For your own website, you can [connect a form to your own endpoint](/documentation/getting-started/your-website/forms/).
+A static website cannot send email by itself, so the form needs a service that receives the submissions. [Connect a form to your own endpoint](/documentation/getting-started/your-website/forms/). This example sends to a Sproutsite test service that checks the data and then discards it.
 
 <Tabs label="Contact form">
     <Tab title="Preview">

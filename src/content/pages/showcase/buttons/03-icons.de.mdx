@@ -1,0 +1,41 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Button } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Buttons mit Icon
+
+**Wann nutzen:** Wenn ein Icon die Aktion verdeutlicht, etwa Anrufen oder eine E-Mail schreiben.
+
+**So sagst du es deinem Agenten:** „Füge auf der Kontaktseite zwei Buttons mit Icons ein: ‚Jetzt anrufen‘ mit Telefon-Icon und ‚E-Mail schreiben‘ mit Briefumschlag.“
+
+<Tabs label="Buttons mit Icon: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Button href="/kontakt/">
+            <Icon name="Phone" size={20} /> Jetzt anrufen
+        </Button>
+        <Button href="mailto:hallo@example.com" variant="secondary" style="outline">
+            <Icon name="Mail" size={20} /> E-Mail schreiben
+        </Button>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Button } from 'sproutsite/components';
+        import { Icon } from 'sproutsite/components';
+
+        <Button href="/kontakt/">
+            <Icon name="Phone" size={20} /> Jetzt anrufen
+        </Button>
+        <Button href="mailto:hallo@example.com" variant="secondary" style="outline">
+            <Icon name="Mail" size={20} /> E-Mail schreiben
+        </Button>
+        ```
+    </Tab>
+
+</Tabs>

@@ -3,11 +3,11 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Kontaktformular
 
-Gib Beispieldaten ein. Die API prüft die Eingaben und verwirft sie anschließend.
+**Wann nutzen:** Auf deiner Kontaktseite, damit Besucher dich erreichen, ohne ihr E-Mail-Programm zu öffnen.
 
-Zum lokalen Absenden öffnest du den Showcase mit `npm run dev` und hinterlegst `FORM_TEST_KEY` in der privaten `.env`. Auf einem Webserver brauchst du den [Showcase-Formulardienst](/dokumentation/einstieg/deine-website/formulare/).
+**So sagst du es deinem Agenten:** „Füge auf der Kontaktseite unter unserer Adresse ein Kontaktformular ein.“
 
-Die Codebeispiele verwenden den Formulardienst des Showcases. Für deine eigene Website kannst du ein Formular an [deinen eigenen Endpunkt anbinden](/dokumentation/einstieg/deine-website/formulare/).
+Eine statische Website kann selbst keine E-Mails verschicken, deshalb braucht das Formular einen Dienst, der die Einsendungen entgegennimmt. [Formular an deinen eigenen Endpunkt anbinden](/dokumentation/einstieg/deine-website/formulare/). Dieses Beispiel sendet an einen Sproutsite-Testdienst, der die Daten prüft und anschließend verwirft.
 
 <Tabs label="Kontaktformular">
     <Tab title="Vorschau">

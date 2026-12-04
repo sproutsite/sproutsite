@@ -1,7 +1,7 @@
 ---
 title: Formulare
-eyebrow: Daten übermitteln
+eyebrow: Kontakt aufnehmen
 tone: brand
 ---
 
-Sende eine Kontaktnachricht, prüfe ein Bild oder speichere und lies einen Testwert. Die Beispiele senden an die Sproutsite-Test-API und zeigen das Ergebnis unter dem jeweiligen Formular.
+Besucher erreichen dich direkt über deine Website. Das Kontaktformular prüft die Eingaben im Browser und zeigt das Ergebnis unter dem Formular.

@@ -1,0 +1,41 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Button } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Buttons with an icon
+
+**When to use:** When an icon makes the action clearer, for example calling or writing an email.
+
+**Ask your agent:** “Add two buttons with icons on the contact page: ‘Call us’ with a phone icon and ‘Write an email’ with an envelope.”
+
+<Tabs label="Buttons with an icon: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Button href="/contact/">
+            <Icon name="Phone" size={20} /> Call us
+        </Button>
+        <Button href="mailto:hello@example.com" variant="secondary" style="outline">
+            <Icon name="Mail" size={20} /> Write an email
+        </Button>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Button } from 'sproutsite/components';
+        import { Icon } from 'sproutsite/components';
+
+        <Button href="/contact/">
+            <Icon name="Phone" size={20} /> Call us
+        </Button>
+        <Button href="mailto:hello@example.com" variant="secondary" style="outline">
+            <Icon name="Mail" size={20} /> Write an email
+        </Button>
+        ```
+    </Tab>
+
+</Tabs>

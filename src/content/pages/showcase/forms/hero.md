@@ -1,7 +1,7 @@
 ---
 title: Forms
-eyebrow: Submit data
+eyebrow: Get in touch
 tone: brand
 ---
 
-Send a contact message, validate an image, or save and retrieve a test value. These examples submit to the Sproutsite test API and show the result below each form.
+Let visitors reach you directly from your website. The contact form checks the entries in the browser and shows the result below the form.
