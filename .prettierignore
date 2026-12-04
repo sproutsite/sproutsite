@@ -1,4 +1,5 @@
 .astro/
+/.claude/settings.local.json
 dist/
 artifacts/
 node_modules/
