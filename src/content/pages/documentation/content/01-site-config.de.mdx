@@ -83,6 +83,10 @@ Kleine Designänderungen liegen im Website-Projekt, etwa in `src/styles/custom.c
 
 Über `components: { Header: './src/components/Header.astro', Footer: './src/components/Footer.astro' }` in `createSproutsiteConfig()` wählst du in `astro.config.ts` lokale Ersatzkomponenten. Nicht angegebene Bereiche behalten ihren Standard. Beide erhalten `site` und `route`; die Typen `HeaderProps` und `FooterProps` sind aus `sproutsite` exportiert. Die [Anleitung für Header und Footer](/dokumentation/einstieg/deine-website/header-und-footer/) zeigt Beispiele und die Weiterverwendung von `DefaultHeader` und `DefaultFooter`. Diese Einbindung gehört nicht in `site.yaml`.
 
+### Globale Browser-Skripte
+
+`npm run build` bindet TypeScript-Skripte aus `src/site-scripts/` automatisch ein. Unter [Website-Einstellungen](/dokumentation/einstieg/deine-website/einstellungen/) findest du ein Beispiel und die Schritte für die Vorschau.
+
 ### Globale Hero-Klassen
 
 Mit `hero.classes` können Theme-Klassen für alle Heroes und die kompakte H1-Fallback-Ansicht ohne `hero.md` gesetzt werden. Die Klassen beginnen mit `ss-` und bleiben damit Theme-Details statt Inhaltslayout.
