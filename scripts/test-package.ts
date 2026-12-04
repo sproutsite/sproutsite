@@ -711,6 +711,28 @@ try {
     npm(['run', 'check'], consumer);
     for (const base of ['/', '/demo/']) {
         if (base === '/demo/') {
+            const scripts = join(consumer, 'src/site-scripts');
+            mkdirSync(join(scripts, 'helpers'), { recursive: true });
+            writeFileSync(
+                join(scripts, '02 second.ts'),
+                'document.documentElement.dataset.packageScriptSecond = "second";\n',
+            );
+            writeFileSync(
+                join(scripts, '01-first.ts'),
+                'import { first } from "./helpers/first.js";\ndocument.documentElement.dataset.packageScriptFirst = first;\n',
+            );
+            writeFileSync(
+                join(scripts, 'helpers/first.ts'),
+                'export const first = "first";\n',
+            );
+            writeFileSync(
+                join(scripts, 'helpers/unused.ts'),
+                'document.documentElement.dataset.packageScriptUnused = "unused";\n',
+            );
+            writeFileSync(
+                join(scripts, 'types.d.ts'),
+                'declare const packageScriptTypes: string;\n',
+            );
             // Exercise public configuration from the installed tarball, with
             // nested CSS imports, a path containing spaces and a bundled asset.
             const styles = join(consumer, 'src/styles');
@@ -812,6 +834,27 @@ const { site, route } = Astro.props;
         assert.match(home, /<dt>Starter plan<\/dt>\s*<dd>\$19<\/dd>/);
         assert.match(german, /<dt>Starter-Tarif<\/dt>\s*<dd>19 €<\/dd>/);
         if (base === '/demo/') {
+            const script = home.match(
+                /<script type="module" src="(\/demo\/_astro\/page\.[^"]+\.js)"/,
+            )?.[1];
+            assert.ok(script, 'The home page must load the site scripts.');
+            for (const file of [
+                'index.html',
+                'de/index.html',
+                'blog/index.html',
+                '404.html',
+                '500-de.html',
+            ]) {
+                const html = readFileSync(join(consumer, 'dist', file), 'utf8');
+                const head = html.split('</head>', 1)[0];
+                assert.ok(head.includes(`src="${script}"`), file);
+            }
+            const bundle = readFileSync(
+                join(consumer, 'dist', script.slice(base.length)),
+                'utf8',
+            );
+            assert.match(bundle, /packageScriptFirst.*packageScriptSecond/s);
+            assert.doesNotMatch(bundle, /packageScriptUnused/);
             assert.ok(home.includes('data-custom-header-route="/"'));
             assert.ok(german.includes('data-custom-header-locale="de"'));
             assert.equal(
@@ -851,6 +894,7 @@ const { site, route } = Astro.props;
                 icons.every((icon) => icon.src.startsWith('/demo/branding/')),
             );
         } else {
+            assert.doesNotMatch(home, /src="\/_astro\/page\.[^"]+\.js"/);
             assert.equal(home.includes('og:image'), false);
             const favicon = home.match(
                 /<link rel="icon"[^>]*href="([^"]+)"/,

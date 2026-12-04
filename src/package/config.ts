@@ -29,6 +29,7 @@ import { validatePublicBackgroundImage } from '../lib/sproutsite/hero-background
 import { colorStyles } from '../themes/default/colors.js';
 import { createStylesPlugin } from './styles.js';
 import { redirectIntegration } from './redirects.js';
+import { siteScriptsIntegration } from './site-scripts.js';
 import {
     resolveTheme,
     themeAliases,
@@ -87,6 +88,7 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
         },
         integrations: [
             mdx(),
+            siteScriptsIntegration,
             sitemap({
                 namespaces: {
                     news: false,

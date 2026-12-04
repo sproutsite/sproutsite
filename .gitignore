@@ -12,3 +12,4 @@ storybook-static/
 !.env.dist
 npm-debug.log*
 *.tgz
+/src/site-scripts/

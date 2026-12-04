@@ -238,6 +238,14 @@ Deploy the complete `dist/` directory to your static host. The build includes th
 
 The sections below describe the content format and component options. Repository development and release checks follow under [Developing Sproutsite](#developing-sproutsite).
 
+## Site-wide Browser Scripts
+
+Add a TypeScript file such as `src/site-scripts/analytics.ts` to your website project. `npm run build` automatically bundles the `.ts` files directly in this directory into a browser module shared by all Astro-rendered HTML pages, including localized pages and error pages. Sproutsite imports files in filename order. Keep shared helpers in a subdirectory and import them from an entry file. Type declarations (`.d.ts`) are excluded from the entry list.
+
+A missing or empty directory adds no module. The scripts are inactive in `npm run dev`. To try them locally, run `npm run build` followed by `npm run preview`. Existing starter websites can use the directory after updating their `sproutsite` dependency.
+
+You can commit the directory in your own website repository. The Sproutsite demo repository ignores it, so provide any local demo scripts in the environment where you run the build.
+
 ## Maintaining Content
 
 For a compact QR or advertising entry page, set `layout: landing` in `page.yaml`, omit `hero.md`, and supply exactly one visible H1 in the section content. The content can start with an image. This layout omits the header and automatic title area; the normal footer and shared components remain available. All other pages use `layout: default` automatically.
