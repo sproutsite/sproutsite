@@ -1,0 +1,49 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Accordion, AccordionItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Häufige Fragen
+
+**Wann nutzen:** Für die Fragen, die Kunden am häufigsten stellen, auf einer FAQ- oder Leistungsseite.
+
+**So sagst du es deinem Agenten:** „Füge drei häufige Fragen als Akkordeon hinzu: Reaktionszeit, Fernwartung und die Kosten eines Erstgesprächs.“
+
+<Tabs label="Häufige Fragen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Accordion>
+            <AccordionItem title="Wie schnell reagiert ihr bei einer Störung?" open>
+                Innerhalb von vier Arbeitsstunden, im Premium-Paket innerhalb einer Stunde.
+            </AccordionItem>
+            <AccordionItem title="Arbeitet ihr auch aus der Ferne?">
+                Ja. Die meisten Probleme lösen wir per Fernwartung; bei Hardware kommen wir vorbei.
+            </AccordionItem>
+            <AccordionItem title="Was kostet ein Erstgespräch?">
+                Nichts. In 30 Minuten klären wir, was Sie brauchen und ob wir zueinander passen.
+            </AccordionItem>
+        </Accordion>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Accordion, AccordionItem } from 'sproutsite/components';
+
+        <Accordion>
+            <AccordionItem title="Wie schnell reagiert ihr bei einer Störung?" open>
+                Innerhalb von vier Arbeitsstunden, im Premium-Paket innerhalb einer Stunde.
+            </AccordionItem>
+            <AccordionItem title="Arbeitet ihr auch aus der Ferne?">
+                Ja. Die meisten Probleme lösen wir per Fernwartung; bei Hardware kommen wir vorbei.
+            </AccordionItem>
+            <AccordionItem title="Was kostet ein Erstgespräch?">
+                Nichts. In 30 Minuten klären wir, was Sie brauchen und ob wir zueinander passen.
+            </AccordionItem>
+        </Accordion>
+        ```
+    </Tab>
+
+</Tabs>

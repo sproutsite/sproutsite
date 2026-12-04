@@ -1,0 +1,48 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Offers by audience
+
+**When to use:** When different groups of customers need different information.
+
+**Ask your agent:** “Add tabs for offices, medical practices and clubs, each with one sentence about what we do for them.”
+
+<Tabs label="Offers by audience: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Tabs label="Offers by audience" variant="border">
+            <Tab title="Offices">
+                Stable networks, secure email and backups for teams of up to 30 people.
+            </Tab>
+            <Tab title="Practices">
+                IT that meets data protection requirements, from reception to treatment room.
+            </Tab>
+            <Tab title="Clubs">
+                Simple tools for members, shared calendars and a website you can update yourself.
+            </Tab>
+        </Tabs>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Tabs, Tab } from 'sproutsite/components';
+
+        <Tabs label="Offers by audience" variant="border">
+            <Tab title="Offices">
+                Stable networks, secure email and backups for teams of up to 30 people.
+            </Tab>
+            <Tab title="Practices">
+                IT that meets data protection requirements, from reception to treatment room.
+            </Tab>
+            <Tab title="Clubs">
+                Simple tools for members, shared calendars and a website you can update yourself.
+            </Tab>
+        </Tabs>
+        ```
+    </Tab>
+
+</Tabs>

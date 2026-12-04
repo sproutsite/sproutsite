@@ -1,0 +1,49 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Accordion, AccordionItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Details bei Bedarf
+
+**Wann nutzen:** Wenn eine Leistung Details hat, die nur manche Besucher brauchen, etwa was ein Paket enthält.
+
+**So sagst du es deinem Agenten:** „Erkläre in einem Akkordeon, was das Business-Paket enthält, mit je einem Eintrag für Geräte, Support und Berichte.“
+
+<Tabs label="Details bei Bedarf: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Accordion>
+            <AccordionItem title="Geräte">
+                Bis zu 30 Computer, Drucker und Telefone, inklusive Updates und Backups.
+            </AccordionItem>
+            <AccordionItem title="Support">
+                Telefon- und Fernwartung an Werktagen, Einsätze vor Ort inklusive.
+            </AccordionItem>
+            <AccordionItem title="Berichte">
+                Ein monatlicher Bericht zum Zustand Ihrer Systeme und offenen Empfehlungen.
+            </AccordionItem>
+        </Accordion>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Accordion, AccordionItem } from 'sproutsite/components';
+
+        <Accordion>
+            <AccordionItem title="Geräte">
+                Bis zu 30 Computer, Drucker und Telefone, inklusive Updates und Backups.
+            </AccordionItem>
+            <AccordionItem title="Support">
+                Telefon- und Fernwartung an Werktagen, Einsätze vor Ort inklusive.
+            </AccordionItem>
+            <AccordionItem title="Berichte">
+                Ein monatlicher Bericht zum Zustand Ihrer Systeme und offenen Empfehlungen.
+            </AccordionItem>
+        </Accordion>
+        ```
+    </Tab>
+
+</Tabs>

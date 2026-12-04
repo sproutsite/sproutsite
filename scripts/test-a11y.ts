@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { extname, join, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { chromium, type Page } from 'playwright';
+import { chromium, type Locator, type Page } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { parse } from 'yaml';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
@@ -310,8 +310,8 @@ async function checkMobileNavigation(page: Page, german: boolean) {
     await page.evaluate(() => window.scrollTo(0, 0));
 }
 
-async function checkAccordions(page: Page) {
-    const groups = page.locator('.ss-accordion');
+async function checkAccordions(page: Page, examples: Locator) {
+    const groups = examples.locator('.ss-accordion');
     assert.equal(await groups.count(), 4);
     const first = groups.nth(0).locator(':scope > details');
     const iconItems = groups.nth(1).locator(':scope > details');
@@ -460,7 +460,7 @@ try {
                     `${viewport.name} ${route}: viewport overflows horizontally`,
                 );
             if (route.endsWith('/showcase/accordions/'))
-                await checkAccordions(page);
+                await checkAccordions(page, implementation);
             if (route.endsWith('/showcase/heroes/fullscreen/'))
                 await checkFullscreenHero(page);
             if (route.endsWith('/showcase/features/')) {
@@ -1155,9 +1155,14 @@ try {
                 });
             }
             if (['/showcase/tabs/', '/de/showcase/tabs/'].includes(route)) {
-                const examples = page.locator('.content-prose > .ss-tabs');
+                const examples = implementation.locator(
+                    '.content-prose > .ss-tabs',
+                );
                 assert.equal(await examples.count(), 3);
-                assert.equal(await page.locator('.ss-tabs').count(), 6);
+                assert.equal(
+                    await implementation.locator('.ss-tabs').count(),
+                    6,
+                );
                 const groups = examples.locator(
                     ':scope > .ss-tab > .ss-tab__content > .ss-tabs',
                 );
@@ -1801,9 +1806,15 @@ try {
     });
     const staticPage = await staticContext.newPage();
     await staticPage.goto(`${baseUrl}/showcase/tabs/`);
-    assert.equal(await staticPage.locator('.ss-tab:visible').count(), 15);
+    const staticTabExamples = staticPage.locator(
+        'main .ss-section:has(h2[id*="-implementation-"]) ~ .ss-section',
+    );
     assert.equal(
-        await staticPage.locator('.ss-tab__label:visible').count(),
+        await staticTabExamples.locator('.ss-tab:visible').count(),
+        15,
+    );
+    assert.equal(
+        await staticTabExamples.locator('.ss-tab__label:visible').count(),
         15,
     );
     assert.equal(await staticPage.locator('.ss-tabs__list:visible').count(), 0);

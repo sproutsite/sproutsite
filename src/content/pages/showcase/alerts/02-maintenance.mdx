@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Alert } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Announce a maintenance window
+
+**When to use:** For planned changes that affect visitors, such as maintenance or holiday closures.
+
+**Ask your agent:** “Add an information notice that our customer portal is unavailable on Saturday from 8:00 to 12:00.”
+
+<Tabs label="Announce a maintenance window: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Alert variant="info">
+            **Maintenance on Saturday:** The customer portal is unavailable from 8:00 to 12:00. Support remains reachable by phone.
+        </Alert>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Alert } from 'sproutsite/components';
+
+        <Alert variant="info">
+            **Maintenance on Saturday:** The customer portal is unavailable from 8:00 to 12:00. Support remains reachable by phone.
+        </Alert>
+        ```
+    </Tab>
+
+</Tabs>

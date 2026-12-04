@@ -1,0 +1,48 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Angebote nach Zielgruppe
+
+**Wann nutzen:** Wenn verschiedene Kundengruppen unterschiedliche Informationen brauchen.
+
+**So sagst du es deinem Agenten:** „Füge Tabs für Büros, Arztpraxen und Vereine hinzu, jeweils mit einem Satz, was wir für sie tun.“
+
+<Tabs label="Angebote nach Zielgruppe: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Tabs label="Angebote nach Zielgruppe" variant="border">
+            <Tab title="Büros">
+                Stabile Netzwerke, sichere E-Mails und Backups für Teams bis 30 Personen.
+            </Tab>
+            <Tab title="Praxen">
+                IT, die den Datenschutz erfüllt, vom Empfang bis zum Behandlungsraum.
+            </Tab>
+            <Tab title="Vereine">
+                Einfache Werkzeuge für Mitglieder, gemeinsame Kalender und eine Website zum Selbstpflegen.
+            </Tab>
+        </Tabs>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Tabs, Tab } from 'sproutsite/components';
+
+        <Tabs label="Angebote nach Zielgruppe" variant="border">
+            <Tab title="Büros">
+                Stabile Netzwerke, sichere E-Mails und Backups für Teams bis 30 Personen.
+            </Tab>
+            <Tab title="Praxen">
+                IT, die den Datenschutz erfüllt, vom Empfang bis zum Behandlungsraum.
+            </Tab>
+            <Tab title="Vereine">
+                Einfache Werkzeuge für Mitglieder, gemeinsame Kalender und eine Website zum Selbstpflegen.
+            </Tab>
+        </Tabs>
+        ```
+    </Tab>
+
+</Tabs>

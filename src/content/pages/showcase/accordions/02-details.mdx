@@ -1,0 +1,49 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Accordion, AccordionItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Details on demand
+
+**When to use:** When a service has details that only some visitors need, such as what a package includes.
+
+**Ask your agent:** “Explain what the Business package includes in an accordion with one item each for devices, support and reports.”
+
+<Tabs label="Details on demand: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Accordion>
+            <AccordionItem title="Devices">
+                Up to 30 computers, printers and phones, including updates and backups.
+            </AccordionItem>
+            <AccordionItem title="Support">
+                Phone and remote support on working days, on-site visits included.
+            </AccordionItem>
+            <AccordionItem title="Reports">
+                A monthly report on the state of your systems and open recommendations.
+            </AccordionItem>
+        </Accordion>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Accordion, AccordionItem } from 'sproutsite/components';
+
+        <Accordion>
+            <AccordionItem title="Devices">
+                Up to 30 computers, printers and phones, including updates and backups.
+            </AccordionItem>
+            <AccordionItem title="Support">
+                Phone and remote support on working days, on-site visits included.
+            </AccordionItem>
+            <AccordionItem title="Reports">
+                A monthly report on the state of your systems and open recommendations.
+            </AccordionItem>
+        </Accordion>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,48 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Switch between packages
+
+**When to use:** When several options share the same structure and visitors compare them one by one.
+
+**Ask your agent:** “Show our three maintenance packages as tabs: Basic, Business and Premium, each with its scope and price.”
+
+<Tabs label="Switch between packages: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Tabs label="Maintenance packages" variant="box">
+            <Tab title="Basic">
+                For up to 10 devices. Support on the next working day. **€290 per month**
+            </Tab>
+            <Tab title="Business">
+                For up to 30 devices. Response within four hours. **€690 per month**
+            </Tab>
+            <Tab title="Premium">
+                Unlimited devices. Response within one hour. **On request**
+            </Tab>
+        </Tabs>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Tabs, Tab } from 'sproutsite/components';
+
+        <Tabs label="Maintenance packages" variant="box">
+            <Tab title="Basic">
+                For up to 10 devices. Support on the next working day. **€290 per month**
+            </Tab>
+            <Tab title="Business">
+                For up to 30 devices. Response within four hours. **€690 per month**
+            </Tab>
+            <Tab title="Premium">
+                Unlimited devices. Response within one hour. **On request**
+            </Tab>
+        </Tabs>
+        ```
+    </Tab>
+
+</Tabs>

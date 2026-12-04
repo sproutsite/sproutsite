@@ -1,0 +1,48 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Zwischen Paketen umschalten
+
+**Wann nutzen:** Wenn mehrere Angebote gleich aufgebaut sind und Besucher sie nacheinander vergleichen.
+
+**So sagst du es deinem Agenten:** „Zeig unsere drei Wartungspakete als Tabs: Basis, Business und Premium, jeweils mit Umfang und Preis.“
+
+<Tabs label="Zwischen Paketen umschalten: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Tabs label="Wartungspakete" variant="box">
+            <Tab title="Basis">
+                Für bis zu 10 Geräte. Support am nächsten Werktag. **290 € pro Monat**
+            </Tab>
+            <Tab title="Business">
+                Für bis zu 30 Geräte. Reaktion innerhalb von vier Stunden. **690 € pro Monat**
+            </Tab>
+            <Tab title="Premium">
+                Beliebig viele Geräte. Reaktion innerhalb einer Stunde. **Auf Anfrage**
+            </Tab>
+        </Tabs>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Tabs, Tab } from 'sproutsite/components';
+
+        <Tabs label="Wartungspakete" variant="box">
+            <Tab title="Basis">
+                Für bis zu 10 Geräte. Support am nächsten Werktag. **290 € pro Monat**
+            </Tab>
+            <Tab title="Business">
+                Für bis zu 30 Geräte. Reaktion innerhalb von vier Stunden. **690 € pro Monat**
+            </Tab>
+            <Tab title="Premium">
+                Beliebig viele Geräte. Reaktion innerhalb einer Stunde. **Auf Anfrage**
+            </Tab>
+        </Tabs>
+        ```
+    </Tab>
+
+</Tabs>

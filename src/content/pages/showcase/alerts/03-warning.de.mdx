@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Alert } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Vor einem Risiko warnen
+
+**Wann nutzen:** Wenn Besucher handeln oder einen Fehler vermeiden sollen.
+
+**So sagst du es deinem Agenten:** „Füge eine Warnung vor gefälschten E-Mails ein, die in unserem Namen nach Passwörtern fragen.“
+
+<Tabs label="Vor einem Risiko warnen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Alert variant="warning">
+            **Vorsicht vor gefälschten E-Mails:** Wir fragen nie per E-Mail nach Ihrem Passwort. Löschen Sie solche Nachrichten und rufen Sie uns im Zweifel an.
+        </Alert>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Alert } from 'sproutsite/components';
+
+        <Alert variant="warning">
+            **Vorsicht vor gefälschten E-Mails:** Wir fragen nie per E-Mail nach Ihrem Passwort. Löschen Sie solche Nachrichten und rufen Sie uns im Zweifel an.
+        </Alert>
+        ```
+    </Tab>
+
+</Tabs>

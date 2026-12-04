@@ -1,0 +1,49 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Accordion, AccordionItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Frequently asked questions
+
+**When to use:** For the questions customers ask most, on a FAQ or service page.
+
+**Ask your agent:** “Add three frequently asked questions as an accordion: response time, remote support and the cost of a first call.”
+
+<Tabs label="Frequently asked questions: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Accordion>
+            <AccordionItem title="How quickly do you respond to a fault?" open>
+                Within four working hours, and within one hour in the Premium package.
+            </AccordionItem>
+            <AccordionItem title="Do you also work remotely?">
+                Yes. We solve most problems remotely and come on site when hardware is involved.
+            </AccordionItem>
+            <AccordionItem title="What does a first call cost?">
+                Nothing. In 30 minutes we clarify what you need and whether we are the right fit.
+            </AccordionItem>
+        </Accordion>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Accordion, AccordionItem } from 'sproutsite/components';
+
+        <Accordion>
+            <AccordionItem title="How quickly do you respond to a fault?" open>
+                Within four working hours, and within one hour in the Premium package.
+            </AccordionItem>
+            <AccordionItem title="Do you also work remotely?">
+                Yes. We solve most problems remotely and come on site when hardware is involved.
+            </AccordionItem>
+            <AccordionItem title="What does a first call cost?">
+                Nothing. In 30 minutes we clarify what you need and whether we are the right fit.
+            </AccordionItem>
+        </Accordion>
+        ```
+    </Tab>
+
+</Tabs>

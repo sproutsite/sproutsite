@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Alert } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Ein Wartungsfenster ankündigen
+
+**Wann nutzen:** Für geplante Änderungen, die Besucher betreffen, etwa Wartungen oder Betriebsferien.
+
+**So sagst du es deinem Agenten:** „Füge einen Info-Hinweis ein, dass unser Kundenportal am Samstag von 8 bis 12 Uhr nicht erreichbar ist.“
+
+<Tabs label="Ein Wartungsfenster ankündigen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Alert variant="info">
+            **Wartung am Samstag:** Das Kundenportal ist von 8 bis 12 Uhr nicht erreichbar. Der Support bleibt telefonisch erreichbar.
+        </Alert>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Alert } from 'sproutsite/components';
+
+        <Alert variant="info">
+            **Wartung am Samstag:** Das Kundenportal ist von 8 bis 12 Uhr nicht erreichbar. Der Support bleibt telefonisch erreichbar.
+        </Alert>
+        ```
+    </Tab>
+
+</Tabs>

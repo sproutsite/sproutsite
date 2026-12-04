@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Alert } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Warn about a risk
+
+**When to use:** When visitors need to act or avoid a mistake.
+
+**Ask your agent:** “Add a warning about fake emails that ask for passwords in our name.”
+
+<Tabs label="Warn about a risk: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Alert variant="warning">
+            **Beware of fake emails:** We never ask for your password by email. Delete such messages and call us if unsure.
+        </Alert>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Alert } from 'sproutsite/components';
+
+        <Alert variant="warning">
+            **Beware of fake emails:** We never ask for your password by email. Delete such messages and call us if unsure.
+        </Alert>
+        ```
+    </Tab>
+
+</Tabs>
