@@ -19,7 +19,6 @@ Deferred follow-ups and open improvement suggestions. Add an item when work is p
 
 ## Code quality
 
-- **Blog title check out of date.** Since commit `fa73a54` (2026-11-21) `Document.astro` writes titles as “Title – Sproutsite” and adds no suffix when the title already contains “Sproutsite”. The blog-article check in `scripts/test-a11y.ts` still expects “Title | Sproutsite”, so the full `npm run test:a11y` run stops at the first blog article and skips every later route. Align the check with the title logic.
 - **Guard component docs in the MCP export.** Extend `scripts/verify-mcp-export.ts` so every page mapped in `tools/mcp-export/snapshot.ts` must contain at least one code example with the component import; today the check only ensures that pages are exported.
 - **Reproducible builds.** `Card.astro` creates tooltip IDs with `crypto.randomUUID()`, so two builds never match byte for byte. Derive stable IDs from page and position.
 - **Split `validateMdxLayout`.** Step 1 (counters → set) is done. Next: generate the 16 import patterns from a table, then one validator per component.

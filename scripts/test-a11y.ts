@@ -882,9 +882,15 @@ try {
                     (entry) => entry.route === route,
                 );
                 assert.ok(post);
+                // Same rule as Document.astro: no suffix when the title
+                // already names the site, otherwise "Title – Site name".
+                const siteName = loadSiteConfig(german ? 'de' : 'en').name;
+                const articleTitle = post.metadata.title;
                 assert.equal(
                     await page.title(),
-                    `${post.metadata.title} | Sproutsite`,
+                    articleTitle.toLowerCase().includes(siteName.toLowerCase())
+                        ? articleTitle
+                        : `${articleTitle} – ${siteName}`,
                 );
                 assert.equal(
                     await page
@@ -901,16 +907,17 @@ try {
                         timeZone: 'UTC',
                     },
                 );
+                // The date lives in a <time> element; an optional author
+                // byline may follow it inside the hero meta line.
+                const publishedAt = page.locator('.ss-hero__meta time');
                 assert.equal(
-                    await page.locator('.ss-hero__meta').innerText(),
+                    await publishedAt.innerText(),
                     formatter
                         .format(new Date(post.metadata.pubDate))
                         .toUpperCase(),
                 );
                 assert.equal(
-                    await page
-                        .locator('.ss-hero__meta')
-                        .getAttribute('datetime'),
+                    await publishedAt.getAttribute('datetime'),
                     new Date(post.metadata.pubDate).toISOString(),
                 );
             }
