@@ -1,0 +1,45 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { ContentTable } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Opening hours
+
+**When to use:** For opening hours, support times or other information that depends on the day.
+
+**Ask your agent:** “Show our support hours as a compact table with phone and email times for each day.”
+
+<Tabs label="Opening hours: Preview and code" variant="border">
+    <Tab title="Preview">
+        <ContentTable caption="Support hours" density="compact">
+
+        | Day | Phone | Email |
+        | --- | --- | --- |
+        | Monday to Friday | 8:00–18:00 | 7:00–20:00 |
+        | Saturday | 9:00–13:00 | 9:00–16:00 |
+        | Sunday | closed | emergencies only |
+
+        </ContentTable>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ContentTable } from 'sproutsite/components';
+
+        <ContentTable caption="Support hours" density="compact">
+
+        | Day | Phone | Email |
+        | --- | --- | --- |
+        | Monday to Friday | 8:00–18:00 | 7:00–20:00 |
+        | Saturday | 9:00–13:00 | 9:00–16:00 |
+        | Sunday | closed | emergencies only |
+
+        </ContentTable>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Badge } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Topics at a glance
+
+**When to use:** To list areas or topics compactly, for example the expertise of your team.
+
+**Ask your agent:** “Show our four areas of expertise as badges below the team introduction.”
+
+<Tabs label="Topics at a glance: Preview and code" variant="border">
+    <Tab title="Preview">
+        Our team covers four areas, from the office network to backups.
+
+        <Badge variant="info" style="soft">Network</Badge> <Badge variant="info" style="soft">Cloud</Badge> <Badge variant="info" style="soft">Security</Badge> <Badge variant="info" style="soft">Backup</Badge>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Badge } from 'sproutsite/components';
+
+        Our team covers four areas, from the office network to backups.
+
+        <Badge variant="info" style="soft">Network</Badge> <Badge variant="info" style="soft">Cloud</Badge> <Badge variant="info" style="soft">Security</Badge> <Badge variant="info" style="soft">Backup</Badge>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Badge } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Labels on offers
+
+**When to use:** When single offers are new, especially popular or currently unavailable.
+
+**Ask your agent:** “Mark managed IT as new, cloud migration as popular and the password workshop as booked out.”
+
+<Tabs label="Labels on offers: Preview and code" variant="border">
+    <Tab title="Preview">
+        - Managed IT <Badge variant="success">New</Badge>
+        - Cloud migration <Badge variant="primary" style="soft">Popular</Badge>
+        - Password workshop <Badge variant="warning">Booked out</Badge>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Badge } from 'sproutsite/components';
+
+        - Managed IT <Badge variant="success">New</Badge>
+        - Cloud migration <Badge variant="primary" style="soft">Popular</Badge>
+        - Password workshop <Badge variant="warning">Booked out</Badge>
+        ```
+    </Tab>
+
+</Tabs>

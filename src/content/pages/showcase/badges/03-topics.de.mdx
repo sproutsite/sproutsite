@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Badge } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Themen auf einen Blick
+
+**Wann nutzen:** Um Bereiche oder Themen kompakt aufzuzählen, etwa die Schwerpunkte deines Teams.
+
+**So sagst du es deinem Agenten:** „Zeig unsere vier Schwerpunkte als Badges unter der Teamvorstellung.“
+
+<Tabs label="Themen auf einen Blick: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        Unser Team deckt vier Bereiche ab, vom Büronetzwerk bis zur Datensicherung.
+
+        <Badge variant="info" style="soft">Netzwerk</Badge> <Badge variant="info" style="soft">Cloud</Badge> <Badge variant="info" style="soft">Sicherheit</Badge> <Badge variant="info" style="soft">Backup</Badge>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Badge } from 'sproutsite/components';
+
+        Unser Team deckt vier Bereiche ab, vom Büronetzwerk bis zur Datensicherung.
+
+        <Badge variant="info" style="soft">Netzwerk</Badge> <Badge variant="info" style="soft">Cloud</Badge> <Badge variant="info" style="soft">Sicherheit</Badge> <Badge variant="info" style="soft">Backup</Badge>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,45 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { ContentTable } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Compare prices
+
+**When to use:** When visitors should compare packages by price and scope.
+
+**Ask your agent:** “Add a table with our three maintenance packages: devices, response time and monthly price.”
+
+<Tabs label="Compare prices: Preview and code" variant="border">
+    <Tab title="Preview">
+        <ContentTable caption="Maintenance packages – sample prices" variant="striped">
+
+        | Package | Devices | Response time | Price per month |
+        | --- | --- | --- | --- |
+        | Basic | up to 10 | next working day | €290 |
+        | Business | up to 30 | 4 hours | €690 |
+        | Premium | unlimited | 1 hour | on request |
+
+        </ContentTable>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ContentTable } from 'sproutsite/components';
+
+        <ContentTable caption="Maintenance packages – sample prices" variant="striped">
+
+        | Package | Devices | Response time | Price per month |
+        | --- | --- | --- | --- |
+        | Basic | up to 10 | next working day | €290 |
+        | Business | up to 30 | 4 hours | €690 |
+        | Premium | unlimited | 1 hour | on request |
+
+        </ContentTable>
+        ```
+    </Tab>
+
+</Tabs>

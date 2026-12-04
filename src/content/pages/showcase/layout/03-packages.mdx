@@ -1,0 +1,85 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Three packages side by side
+
+**When to use:** When you offer comparable options and visitors should see them at once.
+
+**Ask your agent:** “Show our three maintenance packages side by side, each with a heading, one sentence and the monthly price.”
+
+<Tabs label="Three packages side by side: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={4}>
+
+                ### Basic
+
+                For small teams with up to 10 devices.
+
+                **€290 per month**
+
+            </Column>
+            <Column span={4}>
+
+                ### Business
+
+                For growing offices with up to 30 devices.
+
+                **€690 per month**
+
+            </Column>
+            <Column span={4}>
+
+                ### Premium
+
+                For companies that need help within one hour.
+
+                **On request**
+
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={4}>
+
+                ### Basic
+
+                For small teams with up to 10 devices.
+
+                **€290 per month**
+
+            </Column>
+            <Column span={4}>
+
+                ### Business
+
+                For growing offices with up to 30 devices.
+
+                **€690 per month**
+
+            </Column>
+            <Column span={4}>
+
+                ### Premium
+
+                For companies that need help within one hour.
+
+                **On request**
+
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

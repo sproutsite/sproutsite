@@ -1,0 +1,63 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Text mit Zusammenfassung daneben
+
+**Wann nutzen:** Wenn ein Haupttext eine kurze Zusammenfassung daneben braucht.
+
+**So sagst du es deinem Agenten:** „Setz die Beschreibung unseres IT-Supports nach links und eine kurze Liste mit den wichtigsten Fakten nach rechts.“
+
+<Tabs label="Text mit Zusammenfassung daneben: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={8}>
+
+                ### IT-Support für kleine Büros
+
+                Wir betreuen Computer, Drucker und Netzwerk von Büros mit bis zu 30 Personen. Sie rufen eine Nummer an, und wir lösen das Problem aus der Ferne oder vor Ort.
+
+            </Column>
+            <Column span={4}>
+
+                ### Auf einen Blick
+
+                - Reaktion innerhalb von vier Arbeitsstunden
+                - Ein fester Ansprechpartner
+                - Monatlicher Bericht zu Ihren Systemen
+
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={8}>
+
+                ### IT-Support für kleine Büros
+
+                Wir betreuen Computer, Drucker und Netzwerk von Büros mit bis zu 30 Personen. Sie rufen eine Nummer an, und wir lösen das Problem aus der Ferne oder vor Ort.
+
+            </Column>
+            <Column span={4}>
+
+                ### Auf einen Blick
+
+                - Reaktion innerhalb von vier Arbeitsstunden
+                - Ein fester Ansprechpartner
+                - Monatlicher Bericht zu Ihren Systemen
+
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

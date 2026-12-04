@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Badge } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Kennzeichnungen bei Angeboten
+
+**Wann nutzen:** Wenn einzelne Angebote neu, besonders gefragt oder gerade nicht verfügbar sind.
+
+**So sagst du es deinem Agenten:** „Markiere Managed IT als neu, den Umzug in die Cloud als beliebt und den Passwort-Workshop als ausgebucht.“
+
+<Tabs label="Kennzeichnungen bei Angeboten: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        - Managed IT <Badge variant="success">Neu</Badge>
+        - Umzug in die Cloud <Badge variant="primary" style="soft">Beliebt</Badge>
+        - Passwort-Workshop <Badge variant="warning">Ausgebucht</Badge>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Badge } from 'sproutsite/components';
+
+        - Managed IT <Badge variant="success">Neu</Badge>
+        - Umzug in die Cloud <Badge variant="primary" style="soft">Beliebt</Badge>
+        - Passwort-Workshop <Badge variant="warning">Ausgebucht</Badge>
+        ```
+    </Tab>
+
+</Tabs>

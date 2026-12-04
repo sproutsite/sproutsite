@@ -1,0 +1,85 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Drei Pakete nebeneinander
+
+**Wann nutzen:** Wenn du vergleichbare Angebote hast und Besucher sie auf einen Blick sehen sollen.
+
+**So sagst du es deinem Agenten:** „Zeig unsere drei Wartungspakete nebeneinander, jeweils mit Überschrift, einem Satz und dem Monatspreis.“
+
+<Tabs label="Drei Pakete nebeneinander: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={4}>
+
+                ### Basis
+
+                Für kleine Teams mit bis zu 10 Geräten.
+
+                **290 € pro Monat**
+
+            </Column>
+            <Column span={4}>
+
+                ### Business
+
+                Für wachsende Büros mit bis zu 30 Geräten.
+
+                **690 € pro Monat**
+
+            </Column>
+            <Column span={4}>
+
+                ### Premium
+
+                Für Unternehmen, die innerhalb einer Stunde Hilfe brauchen.
+
+                **Auf Anfrage**
+
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={4}>
+
+                ### Basis
+
+                Für kleine Teams mit bis zu 10 Geräten.
+
+                **290 € pro Monat**
+
+            </Column>
+            <Column span={4}>
+
+                ### Business
+
+                Für wachsende Büros mit bis zu 30 Geräten.
+
+                **690 € pro Monat**
+
+            </Column>
+            <Column span={4}>
+
+                ### Premium
+
+                Für Unternehmen, die innerhalb einer Stunde Hilfe brauchen.
+
+                **Auf Anfrage**
+
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

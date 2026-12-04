@@ -1,0 +1,45 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { ContentTable } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Preise vergleichen
+
+**Wann nutzen:** Wenn Besucher Pakete nach Preis und Umfang vergleichen sollen.
+
+**So sagst du es deinem Agenten:** „Füge eine Tabelle mit unseren drei Wartungspaketen ein: Geräte, Reaktionszeit und Monatspreis.“
+
+<Tabs label="Preise vergleichen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <ContentTable caption="Wartungspakete – Beispielpreise" variant="striped">
+
+        | Paket | Geräte | Reaktionszeit | Preis pro Monat |
+        | --- | --- | --- | --- |
+        | Basis | bis 10 | nächster Werktag | 290 € |
+        | Business | bis 30 | 4 Stunden | 690 € |
+        | Premium | unbegrenzt | 1 Stunde | auf Anfrage |
+
+        </ContentTable>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ContentTable } from 'sproutsite/components';
+
+        <ContentTable caption="Wartungspakete – Beispielpreise" variant="striped">
+
+        | Paket | Geräte | Reaktionszeit | Preis pro Monat |
+        | --- | --- | --- | --- |
+        | Basis | bis 10 | nächster Werktag | 290 € |
+        | Business | bis 30 | 4 Stunden | 690 € |
+        | Premium | unbegrenzt | 1 Stunde | auf Anfrage |
+
+        </ContentTable>
+        ```
+    </Tab>
+
+</Tabs>

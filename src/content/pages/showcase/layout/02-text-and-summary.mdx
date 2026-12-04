@@ -1,0 +1,63 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Text with a summary beside it
+
+**When to use:** When a main text needs a short summary next to it.
+
+**Ask your agent:** “Put the description of our IT support on the left and a short list of key facts on the right.”
+
+<Tabs label="Text with a summary beside it: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={8}>
+
+                ### IT support for small offices
+
+                We look after the computers, printers and network of offices with up to 30 people. You call one number, and we solve the problem remotely or on site.
+
+            </Column>
+            <Column span={4}>
+
+                ### At a glance
+
+                - Response within four working hours
+                - One fixed contact person
+                - Monthly report on your systems
+
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={8}>
+
+                ### IT support for small offices
+
+                We look after the computers, printers and network of offices with up to 30 people. You call one number, and we solve the problem remotely or on site.
+
+            </Column>
+            <Column span={4}>
+
+                ### At a glance
+
+                - Response within four working hours
+                - One fixed contact person
+                - Monthly report on your systems
+
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

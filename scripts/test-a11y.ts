@@ -428,6 +428,12 @@ try {
                 await page.locator('html').getAttribute('lang'),
                 german ? 'de' : 'en',
             );
+            // Reworked Showcase pages open with examples for prospects. Component
+            // checks count only the implementation examples that follow the
+            // "Details for implementation" section.
+            const implementation = page.locator(
+                'main .ss-section:has(h2[id*="-implementation-"]) ~ .ss-section',
+            );
             const header = page.locator('.ss-header');
             const initialHeaderPosition = await header.evaluate(
                 (element) => getComputedStyle(element).position,
@@ -458,7 +464,7 @@ try {
             if (route.endsWith('/showcase/heroes/fullscreen/'))
                 await checkFullscreenHero(page);
             if (route.endsWith('/showcase/features/')) {
-                const cards = page.locator('.ss-feature--card');
+                const cards = implementation.locator('.ss-feature--card');
                 assert.equal(await cards.count(), 5);
                 const surfaces = await cards.evaluateAll((features) =>
                     features.map((feature) => {
@@ -532,16 +538,9 @@ try {
                     new Set(dimensions.map((sample) => sample.text)).size,
                     1,
                 );
-                // Count only the implementation examples; the prospect
-                // examples at the top of the page use their own layouts.
-                const vertical = page
-                    .locator('main .ss-section')
-                    .filter({
-                        hasNot: page.locator(
-                            'h2[id*="-strengths-"], h2[id*="-process-"]',
-                        ),
-                    })
-                    .locator('.ss-feature--vertical');
+                const vertical = implementation.locator(
+                    '.ss-feature--vertical',
+                );
                 assert.equal(await vertical.count(), 7);
                 const sizes = await vertical.evaluateAll((features) =>
                     features.map((feature) => {
@@ -609,7 +608,9 @@ try {
                 );
             }
             if (route.endsWith('/showcase/layout/')) {
-                const plainGroups = page.locator('.ss-columns--spaced');
+                const plainGroups = implementation.locator(
+                    '.ss-columns--spaced',
+                );
                 assert.equal(await plainGroups.count(), 2);
                 for (const [index, group] of (
                     await plainGroups.all()
@@ -640,7 +641,9 @@ try {
                     );
                     assert.equal(measured.pseudo, 'none');
                 }
-                const iconGroups = page.locator('.ss-columns--separator');
+                const iconGroups = implementation.locator(
+                    '.ss-columns--separator',
+                );
                 assert.equal(await iconGroups.count(), 4);
                 for (const [index, group] of (
                     await iconGroups.all()
@@ -717,7 +720,7 @@ try {
                     }
                 }
                 const measuredGaps = async (stacked: boolean) =>
-                    page.locator('.ss-columns--divider').evaluateAll(
+                    implementation.locator('.ss-columns--divider').evaluateAll(
                         (groups, vertical) =>
                             groups.map((group) => {
                                 const first =
@@ -914,7 +917,9 @@ try {
             if (
                 ['/showcase/tables/', '/de/showcase/tabellen/'].includes(route)
             ) {
-                const examples = page.locator('.content-prose > .ss-tabs');
+                const examples = implementation.locator(
+                    '.content-prose > .ss-tabs',
+                );
                 assert.equal(await examples.count(), 7);
                 const basic = examples.first();
                 const basicPreview = basic.getByRole('tab', {
@@ -1808,11 +1813,17 @@ try {
         6,
     );
     await staticPage.goto(`${baseUrl}/showcase/tables/`);
+    const staticImplementation = staticPage.locator(
+        'main .ss-section:has(h2[id*="-implementation-"]) ~ .ss-section',
+    );
     assert.equal(
-        await staticPage.locator('.ss-content-table:visible').count(),
+        await staticImplementation.locator('.ss-content-table:visible').count(),
         6,
     );
-    assert.equal(await staticPage.locator('caption:visible').count(), 6);
+    assert.equal(
+        await staticImplementation.locator('caption:visible').count(),
+        6,
+    );
     await staticContext.close();
     await browser.close();
     console.log(
