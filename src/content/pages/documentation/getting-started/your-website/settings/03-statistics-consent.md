@@ -37,7 +37,23 @@ export default {
 } satisfies StatisticsConsentAdapter;
 ```
 
-For Matomo, initialize the tracker only after opt-in and use its tracking-consent API to handle withdrawal. For Google Analytics, a Basic Consent Mode implementation can keep Google tags blocked until opt-in. The provider-specific setup stays in your website project. [Matomo consent API](https://developer.matomo.org/guides/tracking-consent) · [Google Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=en)
+For Matomo, initialize the tracker after opt-in and use its tracking-consent API to handle withdrawal. For another analytics provider, use the same adapter contract and follow that provider’s instructions for starting, stopping, and clearing its cookies. Your website project owns each adapter. [Matomo consent API](https://developer.matomo.org/guides/tracking-consent)
+
+### Connect Google Analytics 4
+
+Create `src/site-scripts/consent/google-analytics.ts` in your website project and register it in `statisticsConsent.services` in `astro.config.ts`.
+
+```ts
+{
+    id: 'google-analytics',
+    name: 'Google Analytics 4',
+    entry: './src/site-scripts/consent/google-analytics.ts',
+}
+```
+
+1. In `start(signal)`, initialize the Google tag with your GA4 measurement ID (`G-…`). Use Basic Consent Mode. Load `gtag.js` only after opt-in, set the default consent states to `denied`, then update `analytics_storage` to `granted` before configuring the measurement ID. Keep the advertising consent settings denied for this statistics-only setup. If you wait for the script to load, check `signal.aborted` before starting measurement. [Google Consent Mode setup](https://developers.google.com/tag-platform/security/guides/consent) · [Basic Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=en)
+2. In `stop()`, set the `ga-disable-` property for your measurement ID on `window` to `true`, update `analytics_storage` to `denied`, and expire the GA4 cookies for your setup. For the standard names, these are `_ga` and `_ga_<container-id>`. Use the same cookie domain and path as the original cookies. Clear the disable flag if the visitor opts in again. [Turn off Google Analytics](https://developers.google.com/tag-platform/security/guides/privacy#turn_off_google_analytics) · [GA4 cookies](https://support.google.com/analytics/answer/11397207?hl=en)
+3. If your server uses a Content Security Policy, allow the Google endpoints required by your actual setup. In the network panel, check for `gtag.js` and measurement requests after opt-in and confirm that they stay absent before consent and after declining in a fresh browser profile. After withdrawal, verify that measurement stops and the GA4 cookies are removed. [Google’s CSP guide](https://developers.google.com/tag-platform/security/guides/csp#google_analytics)
 
 ### Enable or disable statistics in the Sproutsite demo
 

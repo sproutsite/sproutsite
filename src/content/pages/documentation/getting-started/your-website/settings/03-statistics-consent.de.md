@@ -37,7 +37,23 @@ export default {
 } satisfies StatisticsConsentAdapter;
 ```
 
-Bei Matomo initialisierst du den Tracker nach Zustimmung und nutzt seine Tracking-Einwilligung für den Widerruf. Bei Google Analytics können die Google-Tags im Basic Consent Mode bis zur Zustimmung blockiert bleiben. Die anbieterspezifische Einrichtung liegt im Website-Projekt. [Matomo-Schnittstelle zur Einwilligung](https://developer.matomo.org/guides/tracking-consent) · [Google Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=en)
+Bei Matomo initialisierst du den Tracker nach Zustimmung und nutzt seine Tracking-Einwilligung für den Widerruf. Für andere Statistikdienste gilt dieselbe Adapter-Schnittstelle. Wie du den Dienst startest, stoppst und seine Cookies löschst, richtet sich nach dem jeweiligen Anbieter. Die Adapter liegen in deinem Website-Projekt. [Matomo-Schnittstelle zur Einwilligung](https://developer.matomo.org/guides/tracking-consent)
+
+### Google Analytics 4 anbinden
+
+Lege `src/site-scripts/consent/google-analytics.ts` in deinem Website-Projekt an und registriere die Datei in der `astro.config.ts` unter `statisticsConsent.services`.
+
+```ts
+{
+    id: 'google-analytics',
+    name: 'Google Analytics 4',
+    entry: './src/site-scripts/consent/google-analytics.ts',
+}
+```
+
+1. Initialisiere in `start(signal)` das Google-Tag mit deiner GA4-Mess-ID (`G-…`). Verwende den Basic Consent Mode. Lade `gtag.js` erst nach Zustimmung, setze die Standardwerte für die Einwilligung auf `denied` und aktualisiere `analytics_storage` auf `granted`, bevor du die Mess-ID konfigurierst. Die Einwilligung für Werbung bleibt bei dieser reinen Statistik-Einbindung auf `denied`. Wenn du auf das Laden des Skripts wartest, prüfe vor dem Start der Messung `signal.aborted`. [Google Consent Mode einrichten](https://developers.google.com/tag-platform/security/guides/consent) · [Basic Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=en)
+2. Setze in `stop()` die `ga-disable-`-Eigenschaft für deine Mess-ID auf `window` auf `true`. Aktualisiere `analytics_storage` auf `denied` und lass die GA4-Cookies deiner Einbindung ablaufen. Bei den Standardnamen sind das `_ga` und `_ga_<container-id>`. Verwende dieselbe Cookie-Domain und denselben Pfad wie beim Setzen. Setze die Deaktivierung zurück, wenn der Besucher erneut zustimmt. [Google Analytics deaktivieren](https://developers.google.com/tag-platform/security/guides/privacy#turn_off_google_analytics) · [GA4-Cookies](https://support.google.com/analytics/answer/11397207?hl=de)
+3. Wenn dein Server eine Content Security Policy setzt, erlaube die Google-Endpunkte, die deine Einbindung benötigt. Prüfe in einem frischen Browserprofil im Netzwerk-Tab, dass `gtag.js` und Messanfragen erst nach Zustimmung erscheinen und nach Ablehnung ausbleiben. Prüfe nach einem Widerruf, dass die Messung endet und die GA4-Cookies entfernt werden. [CSP-Anleitung von Google](https://developers.google.com/tag-platform/security/guides/csp#google_analytics)
 
 ### Besucherstatistik in der Sproutsite-Demo ein- oder ausschalten
 
