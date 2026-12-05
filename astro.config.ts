@@ -4,6 +4,7 @@ import { parseEnv } from 'node:util';
 import { defineConfig } from 'astro/config';
 import { createSproutsiteConfig } from 'sproutsite/config';
 import type { StatisticsConsentOptions } from 'sproutsite';
+import { z } from 'zod';
 import theme from './src/themes/website/theme';
 import { siteSearch } from './starters/minimal/common/src/search/integration';
 import { loadSiteConfig } from './src/lib/sproutsite/site-config';
@@ -33,10 +34,10 @@ if (
 
 const servicesPath = './src/site-scripts/consent/services.json';
 const servicesFile = new URL(servicesPath, import.meta.url);
-let serviceList: unknown = [];
+let localStatisticsConfig: unknown = [];
 if (statisticsSwitch !== 'false' && existsSync(servicesFile)) {
     try {
-        serviceList = JSON.parse(readFileSync(servicesFile, 'utf8'));
+        localStatisticsConfig = JSON.parse(readFileSync(servicesFile, 'utf8'));
     } catch (cause) {
         throw new Error(
             `Could not read the statistics service list at ${servicesPath}.`,
@@ -44,13 +45,27 @@ if (statisticsSwitch !== 'false' && existsSync(servicesFile)) {
         );
     }
 }
-if (!Array.isArray(serviceList))
+const parsedStatisticsConfig = z
+    .strictObject({
+        services: z.array(z.unknown()),
+        description: z.unknown().optional(),
+    })
+    .safeParse(
+        Array.isArray(localStatisticsConfig)
+            ? { services: localStatisticsConfig }
+            : localStatisticsConfig,
+    );
+if (!parsedStatisticsConfig.success)
     throw new Error(
-        `${servicesPath} must contain an array of statisticsConsent.services entries.`,
+        `${servicesPath} must contain a service array or an object with services and an optional description.`,
+        { cause: parsedStatisticsConfig.error },
     );
 
-// Sproutsite validates the entries using the statisticsConsent schema.
-const services = serviceList as StatisticsConsentOptions['services'];
+// Sproutsite validates the individual entries and description.
+const { services, description } = parsedStatisticsConfig.data as Pick<
+    StatisticsConsentOptions,
+    'services' | 'description'
+>;
 if (statisticsSwitch === 'true' && services.length === 0)
     throw new Error(
         `SPROUTSITE_STATISTICS_ENABLED=true requires at least one entry in ${servicesPath}.`,
@@ -62,10 +77,7 @@ const config = createSproutsiteConfig({
     statisticsConsent: services.length
         ? {
               revision: 1,
-              description: {
-                  en: 'Help us improve Sproutsite. With your permission, the listed services collect usage statistics and may set cookies.',
-                  de: 'Hilf uns, Sproutsite zu verbessern. Mit deiner Zustimmung erfassen die genannten Dienste Nutzungsstatistiken und können Cookies setzen.',
-              },
+              description,
               privacyPolicy: {
                   en: '/privacy-policy/',
                   de: '/datenschutz/',

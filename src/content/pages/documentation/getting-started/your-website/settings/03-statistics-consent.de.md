@@ -138,17 +138,25 @@ Beschreibe Google Analytics in der Datenschutzerklärung deiner Website. Wenn de
 
 In der Sproutsite-Demo legst du die Dienstliste als `src/site-scripts/consent/services.json` an. Die Datei bleibt lokal und wird in Git ignoriert. In eigenständigen Websites verwendest du dieselben Einträge direkt unter `statisticsConsent.services` in `astro.config.ts`.
 
-Für **nur Matomo** registrierst du den vorhandenen Adapter so.
+Dieses Beispiel registriert **Matomo** und setzt den Bannertext für beide Sprachen.
 
 ```json
-[
-    {
-        "id": "matomo",
-        "name": "Matomo",
-        "entry": "./src/site-scripts/consent/matomo.ts"
-    }
-]
+{
+    "description": {
+        "de": "Mit deiner Zustimmung erfasst Matomo, welche Seiten besucht und welche Begriffe gesucht werden. Dafür setzt Matomo Statistik-Cookies.",
+        "en": "With your permission, Matomo records which pages you visit and what you search for. Matomo sets analytics cookies for this purpose."
+    },
+    "services": [
+        {
+            "id": "matomo",
+            "name": "Matomo",
+            "entry": "./src/site-scripts/consent/matomo.ts"
+        }
+    ]
+}
 ```
+
+Mit `description` beschreibst du die in `services` aufgeführten Dienste. Gib einen Text für alle Sprachen oder je einen Text unter `de` und `en` an. Fehlt `description` oder enthält die Datei wie bisher nur die Liste, zeigt der Banner den Standardtext der aktiven Sprache. Die Namen der Dienste erscheinen separat im Banner.
 
 Für **nur Google Analytics 4** ersetze den Matomo-Eintrag durch den GA4-Eintrag aus dem Abschnitt oben. Übernimm dessen Felder als JSON und trage deine Mess-ID unter `measurementId` ein. Für **beide Dienste** kommen beide Einträge in die Liste. Andere Statistikdienste registrierst du mit ihrem Namen und Adapterpfad.
 

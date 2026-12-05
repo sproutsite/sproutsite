@@ -746,7 +746,7 @@ For local testing, run `npm run build`, then `npm run dev` or `npm run preview`.
 
 ### Enable or disable demo statistics
 
-Register the demo's statistics services in the local `src/site-scripts/consent/services.json` file. It contains the same entries as `statisticsConsent.services` in a standalone website. The demo enables analytics when the list contains entries. Set `SPROUTSITE_STATISTICS_ENABLED=false` in `.env` to turn off the banner and all statistics services in dev and build. An environment variable takes precedence over `.env`. Restart the dev server or rerun the build to apply changes.
+Register the demo's statistics services in the local `src/site-scripts/consent/services.json` file. Its `services` list contains the same entries as `statisticsConsent.services` in a standalone website. Add an optional `description` to customize the banner text. The demo enables analytics when the list contains entries. Set `SPROUTSITE_STATISTICS_ENABLED=false` in `.env` to turn off the banner and all statistics services in dev and build. An environment variable takes precedence over `.env`. Restart the dev server or rerun the build to apply changes.
 
 The dev server uses the same consent flow as the build. After you allow analytics, it loads the configured services. Use **Privacy settings** in the footer to change your decision.
 
