@@ -871,11 +871,14 @@ const { site, route } = Astro.props;
             );
             assert.doesNotMatch(home, /example-statistics\./);
             assert.match(home, /data-statistics-consent[^>]*hidden/);
-            assert.match(home, /href="\/demo\/about\/"[^>]*>\s*Privacy policy/);
+            assert.match(
+                home,
+                /href="\/demo\/about\/"[^>]*>\s*<svg\b[^>]*>[^]*?<\/svg>\s*<span[^>]*>Privacy policy<\/span>/,
+            );
             assert.match(german, /Besuchsstatistik im Testprojekt/);
             assert.match(
                 german,
-                /href="\/demo\/de\/ueber\/"[^>]*>\s*Datenschutzerklärung/,
+                /href="\/demo\/de\/ueber\/"[^>]*>\s*<svg\b[^>]*>[^]*?<\/svg>\s*<span[^>]*>Datenschutzerklärung<\/span>/,
             );
             assert.ok(home.includes('data-custom-header-route="/"'));
             assert.ok(german.includes('data-custom-header-locale="de"'));

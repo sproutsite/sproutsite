@@ -82,4 +82,8 @@ SPROUTSITE_STATISTICS_ENABLED=false
 
 ### Den Build prüfen
 
+Für Layout-Tests kannst du `previewInDev: true` unter `statisticsConsent` setzen. Mit `enabledInBuild: false` kannst du gleichzeitig die Statistik im fertigen Build ausschalten. Bei `npm run dev` erscheint die Abfrage bei jedem Neuladen. Du kannst beide Schaltflächen ausprobieren. Der Browser speichert dabei keine Entscheidung und lädt keine Statistik-Adapter.
+
+In der Sproutsite-Demo steuerst du diese Vorschau in `.env` mit `SPROUTSITE_STATISTICS_PREVIEW_IN_DEV=true` oder `false`. Starte den Dev-Server nach der Änderung neu. Ohne diesen Eintrag folgt die Vorschau dem Schalter `SPROUTSITE_STATISTICS_ENABLED` beziehungsweise der automatischen Erkennung des lokalen Adapters.
+
 Führe `npm run build` und `npm run preview` aus. Prüfe in einem frischen Browserprofil, dass der Dienst vor einer Auswahl und nach Ablehnung keine Anfragen sendet und keine Tracking-Cookies setzt. Erlaube Statistik und prüfe, ob der Dienst startet. Widerrufe über die Datenschutzeinstellungen und prüfe, ob Anfragen ausbleiben und die Tracking-Cookies entfernt werden. Lade nach beiden Entscheidungen neu, um die gespeicherte Auswahl zu prüfen. Die [Anleitung zur Website-Suche](/dokumentation/einstieg/deine-website/suche/) erklärt, wie du Suchanfragen erfassen kannst.

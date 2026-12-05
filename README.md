@@ -748,6 +748,8 @@ For local testing, run `npm run build`, then `npm run dev` or `npm run preview`.
 
 In this repository’s `.env`, set `SPROUTSITE_STATISTICS_ENABLED=false` to omit the consent banner and Matomo from the next build. Set it to `true` to enable statistics and require `src/site-scripts/consent/matomo.ts`, or leave it unset to enable statistics only when that local adapter exists. A build environment variable takes precedence over `.env`. Run `npm run build` again to apply a change.
 
+Set `SPROUTSITE_STATISTICS_PREVIEW_IN_DEV=true` or `false` in `.env` to show or hide the simulated banner in `npm run dev`. Restart the dev server to apply the change. When unset, the preview follows the build setting. The preview loads no analytics adapters and does not change the stored consent choice.
+
 ### Preview the default starter
 
 After installing the repository dependencies, preview a starter in its own Astro project:

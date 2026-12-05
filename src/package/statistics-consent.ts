@@ -9,6 +9,8 @@ const policyPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)+$/);
 const description = z.string().trim().min(1);
 const consentSchema = z.strictObject({
     revision: z.number().int().positive(),
+    enabledInBuild: z.boolean().optional(),
+    previewInDev: z.boolean().optional(),
     description: z
         .union([
             description,
@@ -41,16 +43,24 @@ export interface StatisticsConsentAdapter {
     stop(): void;
 }
 
-export interface StatisticsConsentSettings {
+interface StatisticsServiceInfo {
+    id: string;
+    name: string;
+}
+
+export type StatisticsConsentSettings = {
     revision: number;
     description?: string | Record<Locale, string>;
     privacyPolicy: string | Record<Locale, string>;
-    services: {
-        id: string;
-        name: string;
-        load(): Promise<{ default: StatisticsConsentAdapter }>;
-    }[];
-}
+} & (
+    | { preview: true; services: StatisticsServiceInfo[] }
+    | {
+          preview: false;
+          services: (StatisticsServiceInfo & {
+              load(): Promise<{ default: StatisticsConsentAdapter }>;
+          })[];
+      }
+);
 
 const virtualId = 'virtual:sproutsite/statistics-consent';
 const client = fileURLToPath(
@@ -58,6 +68,36 @@ const client = fileURLToPath(
 )
     .split(sep)
     .join('/');
+
+function buildServices(settings: z.output<typeof consentSchema>, root: string) {
+    const adapterDirectory = resolve(root, 'src/site-scripts/consent');
+    const ids = new Set<string>();
+    const entries = new Set<string>();
+    return settings.services.map(({ id, name, entry }) => {
+        if (ids.has(id))
+            throw new Error(`Duplicate statisticsConsent service ID: ${id}`);
+        ids.add(id);
+        let physicalPath: string;
+        try {
+            physicalPath = realpathSync(resolve(root, entry));
+            if (!statSync(physicalPath).isFile()) throw new Error();
+        } catch {
+            throw new Error(
+                `statisticsConsent service ${id} requires a local TypeScript adapter: ${entry}`,
+            );
+        }
+        // Keep adapters out of the automatically executed entry directory.
+        const within = relative(adapterDirectory, physicalPath);
+        if (within.startsWith('..') || isAbsolute(within))
+            throw new Error(
+                `statisticsConsent service ${id} adapter must stay in src/site-scripts/consent/: ${entry}`,
+            );
+        if (entries.has(physicalPath))
+            throw new Error(`Duplicate statisticsConsent adapter: ${entry}`);
+        entries.add(physicalPath);
+        return `{ id: ${JSON.stringify(id)}, name: ${JSON.stringify(name)}, load: () => import(${JSON.stringify(physicalPath.split(sep).join('/'))}) }`;
+    });
+}
 
 export function statisticsConsentIntegration(
     options: StatisticsConsentOptions | undefined,
@@ -74,54 +114,26 @@ export function statisticsConsentIntegration(
                 updateConfig,
             }) => {
                 let source = 'export const statisticsConsent = undefined;';
-                if (command === 'build' && settings) {
-                    const root = realpathSync(fileURLToPath(config.root));
-                    const adapterDirectory = resolve(
-                        root,
-                        'src/site-scripts/consent',
-                    );
-                    const ids = new Set<string>();
-                    const entries = new Set<string>();
-                    const services = settings.services.map(
-                        ({ id, name, entry }) => {
-                            if (ids.has(id))
-                                throw new Error(
-                                    `Duplicate statisticsConsent service ID: ${id}`,
-                                );
-                            ids.add(id);
-                            const path = resolve(root, entry);
-                            let physicalPath: string;
-                            try {
-                                physicalPath = realpathSync(path);
-                                if (!statSync(physicalPath).isFile())
-                                    throw new Error();
-                            } catch {
-                                throw new Error(
-                                    `statisticsConsent service ${id} requires a local TypeScript adapter: ${entry}`,
-                                );
-                            }
-                            // Keep adapters out of the automatically executed entry directory.
-                            const within = relative(
-                                adapterDirectory,
-                                physicalPath,
-                            );
-                            if (within.startsWith('..') || isAbsolute(within))
-                                throw new Error(
-                                    `statisticsConsent service ${id} adapter must stay in src/site-scripts/consent/: ${entry}`,
-                                );
-                            if (entries.has(physicalPath))
-                                throw new Error(
-                                    `Duplicate statisticsConsent adapter: ${entry}`,
-                                );
-                            entries.add(physicalPath);
-                            return `{ id: ${JSON.stringify(id)}, name: ${JSON.stringify(name)}, load: () => import(${JSON.stringify(physicalPath.split(sep).join('/'))}) }`;
-                        },
-                    );
+                const preview =
+                    command === 'dev' && settings?.previewInDev === true;
+                const enabledInBuild =
+                    command === 'build' && settings?.enabledInBuild !== false;
+                if (settings && (enabledInBuild || preview)) {
+                    // The dev module contains service names only. It cannot load adapters.
+                    const services = preview
+                        ? JSON.stringify(
+                              settings.services.map(({ id, name }) => ({
+                                  id,
+                                  name,
+                              })),
+                          )
+                        : `[${buildServices(settings, realpathSync(fileURLToPath(config.root))).join(',')}]`;
                     source = `export const statisticsConsent = {
                         revision: ${settings.revision},
                         description: ${JSON.stringify(settings.description)},
                         privacyPolicy: ${JSON.stringify(settings.privacyPolicy)},
-                        services: [${services.join(',')}]
+                        preview: ${preview},
+                        services: ${services}
                     };`;
                     injectScript('page', `import ${JSON.stringify(client)};`);
                 }

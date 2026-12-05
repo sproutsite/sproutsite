@@ -29,6 +29,7 @@ function initialize(
     let expiryTimer: number | undefined;
 
     function read(): { decision: Decision; expires: number } | undefined {
+        if (settings.preview) return;
         try {
             const value = localStorage.getItem(key);
             if (!value) return;
@@ -53,6 +54,7 @@ function initialize(
     let choice = read();
 
     function updateServices(allowed: boolean) {
+        if (settings.preview) return;
         if (!allowed) {
             active?.abort();
             active = undefined;
@@ -111,17 +113,19 @@ function initialize(
             const decision =
                 button.dataset.statisticsChoice === 'allow' ? 'allow' : 'deny';
             choice = { decision, expires: Date.now() + lifetime };
-            try {
-                localStorage.setItem(
-                    key,
-                    JSON.stringify({ ...choice, signature }),
-                );
-            } catch {
-                // Retain the current choice for this page, and discard any stale stored choice.
+            if (!settings.preview) {
                 try {
-                    localStorage.removeItem(key);
+                    localStorage.setItem(
+                        key,
+                        JSON.stringify({ ...choice, signature }),
+                    );
                 } catch {
-                    /* Storage is unavailable. */
+                    // Retain the current choice for this page, and discard any stale stored choice.
+                    try {
+                        localStorage.removeItem(key);
+                    } catch {
+                        /* Storage is unavailable. */
+                    }
                 }
             }
             const restoreFocus = manual;
@@ -137,7 +141,8 @@ function initialize(
         panel.focus();
     });
     window.addEventListener('storage', (event) => {
-        if (event.key !== key && event.key !== null) return;
+        if (settings.preview || (event.key !== key && event.key !== null))
+            return;
         choice = read();
         render();
     });
