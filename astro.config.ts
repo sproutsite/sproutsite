@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { parseEnv } from 'node:util';
 import { defineConfig } from 'astro/config';
 import { createSproutsiteConfig } from 'sproutsite/config';
+import type { StatisticsConsentOptions } from 'sproutsite';
 import theme from './src/themes/website/theme';
 import { siteSearch } from './starters/minimal/common/src/search/integration';
 import { loadSiteConfig } from './src/lib/sproutsite/site-config';
@@ -17,7 +18,8 @@ const localEnv = existsSync(envFile)
 function readStatisticsSwitch(
     name:
         | 'SPROUTSITE_STATISTICS_ENABLED'
-        | 'SPROUTSITE_STATISTICS_PREVIEW_IN_DEV',
+        | 'SPROUTSITE_STATISTICS_PREVIEW_IN_DEV'
+        | 'SPROUTSITE_MATOMO_ENABLED',
 ) {
     const value = process.env[name] ?? localEnv[name];
     if (!value) return undefined;
@@ -27,9 +29,16 @@ function readStatisticsSwitch(
 }
 
 const matomoEntry = './src/site-scripts/consent/matomo.ts';
+const matomoAvailable = existsSync(new URL(matomoEntry, import.meta.url));
+const ga4MeasurementId = (
+    process.env.SPROUTSITE_GA4_MEASUREMENT_ID ??
+    localEnv.SPROUTSITE_GA4_MEASUREMENT_ID
+)?.trim();
+const matomoOverride = readStatisticsSwitch('SPROUTSITE_MATOMO_ENABLED');
+const matomoEnabled = matomoOverride ?? (matomoAvailable || !ga4MeasurementId);
 const statisticsEnabled =
     readStatisticsSwitch('SPROUTSITE_STATISTICS_ENABLED') ??
-    existsSync(new URL(matomoEntry, import.meta.url));
+    ((matomoOverride ?? matomoAvailable) || Boolean(ga4MeasurementId));
 const statisticsPreview =
     readStatisticsSwitch('SPROUTSITE_STATISTICS_PREVIEW_IN_DEV') ??
     statisticsEnabled;
@@ -37,6 +46,21 @@ if (existsSync(new URL('./src/site-scripts/matomo.ts', import.meta.url)))
     throw new Error(
         'Move the local Matomo script to src/site-scripts/consent/matomo.ts and make it a statistics consent adapter before building the demo.',
     );
+const services: StatisticsConsentOptions['services'] = [];
+if (matomoEnabled)
+    services.push({ id: 'matomo', name: 'Matomo', entry: matomoEntry });
+if (ga4MeasurementId)
+    services.push({
+        id: 'google-analytics',
+        name: 'Google Analytics 4',
+        provider: 'google-analytics',
+        measurementId: ga4MeasurementId,
+    });
+if ((statisticsEnabled || statisticsPreview) && !services.length)
+    throw new Error(
+        'Enable Matomo or set SPROUTSITE_GA4_MEASUREMENT_ID to use the statistics banner.',
+    );
+
 const config = createSproutsiteConfig({
     theme,
     styles: ['./src/styles/custom.css'],
@@ -46,17 +70,20 @@ const config = createSproutsiteConfig({
                   revision: 1,
                   enabledInBuild: statisticsEnabled,
                   previewInDev: statisticsPreview,
-                  description: {
-                      en: 'Help us improve Sproutsite. With your permission, Matomo uses cookies to collect usage statistics.',
-                      de: 'Hilf uns, Sproutsite zu verbessern. Mit deiner Zustimmung erfasst Matomo Nutzungsstatistiken mithilfe von Cookies.',
-                  },
+                  description: ga4MeasurementId
+                      ? {
+                            en: 'Help us improve Sproutsite. With your permission, the services listed below use cookies to collect usage statistics.',
+                            de: 'Hilf uns, Sproutsite zu verbessern. Mit deiner Zustimmung erfassen die unten genannten Dienste Nutzungsstatistiken mithilfe von Cookies.',
+                        }
+                      : {
+                            en: 'Help us improve Sproutsite. With your permission, Matomo uses cookies to collect usage statistics.',
+                            de: 'Hilf uns, Sproutsite zu verbessern. Mit deiner Zustimmung erfasst Matomo Nutzungsstatistiken mithilfe von Cookies.',
+                        },
                   privacyPolicy: {
                       en: '/privacy-policy/',
                       de: '/datenschutz/',
                   },
-                  services: [
-                      { id: 'matomo', name: 'Matomo', entry: matomoEntry },
-                  ],
+                  services,
               }
             : undefined,
 });

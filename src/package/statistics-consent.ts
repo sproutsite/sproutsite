@@ -7,34 +7,59 @@ import type { Locale } from '../lib/sproutsite/locales.js';
 
 const policyPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)+$/);
 const description = z.string().trim().min(1);
-const consentSchema = z.strictObject({
-    revision: z.number().int().positive(),
-    enabledInBuild: z.boolean().optional(),
-    previewInDev: z.boolean().optional(),
-    description: z
-        .union([
-            description,
-            z.strictObject({ en: description, de: description }),
-        ])
-        .optional(),
-    privacyPolicy: z.union([
-        policyPath,
-        z.strictObject({ en: policyPath, de: policyPath }),
-    ]),
-    services: z
-        .array(
-            z.strictObject({
-                id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-                name: z.string().trim().min(1),
-                entry: z
-                    .string()
-                    .regex(
-                        /^\.\/src\/site-scripts\/consent\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.ts$/,
-                    ),
-            }),
-        )
-        .min(1),
-});
+const serviceInfo = {
+    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    name: z.string().trim().min(1),
+};
+const consentSchema = z
+    .strictObject({
+        revision: z.number().int().positive(),
+        enabledInBuild: z.boolean().optional(),
+        previewInDev: z.boolean().optional(),
+        description: z
+            .union([
+                description,
+                z.strictObject({ en: description, de: description }),
+            ])
+            .optional(),
+        privacyPolicy: z.union([
+            policyPath,
+            z.strictObject({ en: policyPath, de: policyPath }),
+        ]),
+        services: z
+            .array(
+                z.union([
+                    z.strictObject({
+                        ...serviceInfo,
+                        entry: z
+                            .string()
+                            .regex(
+                                /^\.\/src\/site-scripts\/consent\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.ts$/,
+                            ),
+                    }),
+                    z.strictObject({
+                        ...serviceInfo,
+                        provider: z.literal('google-analytics'),
+                        measurementId: z
+                            .string()
+                            .regex(
+                                /^G-[A-Z0-9]+$/,
+                                'Enter a GA4 web stream measurement ID starting with G-.',
+                            ),
+                    }),
+                ]),
+            )
+            .min(1),
+    })
+    .refine(
+        ({ services }) =>
+            services.filter((service) => 'provider' in service).length <= 1,
+        {
+            path: ['services'],
+            message:
+                'Configure at most one built-in Google Analytics 4 service.',
+        },
+    );
 
 export type StatisticsConsentOptions = z.input<typeof consentSchema>;
 
@@ -46,6 +71,7 @@ export interface StatisticsConsentAdapter {
 interface StatisticsServiceInfo {
     id: string;
     name: string;
+    consentKey?: string;
 }
 
 export type StatisticsConsentSettings = {
@@ -63,20 +89,33 @@ export type StatisticsConsentSettings = {
 );
 
 const virtualId = 'virtual:sproutsite/statistics-consent';
-const client = fileURLToPath(
-    new URL('./statistics-consent-browser.ts', import.meta.url),
-)
-    .split(sep)
-    .join('/');
+function modulePath(file: string) {
+    return fileURLToPath(new URL(file, import.meta.url))
+        .split(sep)
+        .join('/');
+}
+const client = modulePath('./statistics-consent-browser.ts');
+const googleAnalytics = modulePath('./google-analytics.ts');
 
 function buildServices(settings: z.output<typeof consentSchema>, root: string) {
     const adapterDirectory = resolve(root, 'src/site-scripts/consent');
     const ids = new Set<string>();
     const entries = new Set<string>();
-    return settings.services.map(({ id, name, entry }) => {
+    return settings.services.map((service) => {
+        const { id, name } = service;
         if (ids.has(id))
             throw new Error(`Duplicate statisticsConsent service ID: ${id}`);
         ids.add(id);
+        const info = JSON.stringify({
+            id,
+            name,
+            consentKey:
+                'measurementId' in service ? service.measurementId : undefined,
+        });
+        if ('provider' in service)
+            return `{ ...${info}, load: () => (googleAnalyticsAdapter ??= import(${JSON.stringify(googleAnalytics)}).then(({ createGoogleAnalytics }) => ({ default: createGoogleAnalytics(${JSON.stringify(service.measurementId)}) }))) }`;
+
+        const { entry } = service;
         let physicalPath: string;
         try {
             physicalPath = realpathSync(resolve(root, entry));
@@ -95,7 +134,7 @@ function buildServices(settings: z.output<typeof consentSchema>, root: string) {
         if (entries.has(physicalPath))
             throw new Error(`Duplicate statisticsConsent adapter: ${entry}`);
         entries.add(physicalPath);
-        return `{ id: ${JSON.stringify(id)}, name: ${JSON.stringify(name)}, load: () => import(${JSON.stringify(physicalPath.split(sep).join('/'))}) }`;
+        return `{ ...${info}, load: () => import(${JSON.stringify(physicalPath.split(sep).join('/'))}) }`;
     });
 }
 
@@ -128,7 +167,8 @@ export function statisticsConsentIntegration(
                               })),
                           )
                         : `[${buildServices(settings, realpathSync(fileURLToPath(config.root))).join(',')}]`;
-                    source = `export const statisticsConsent = {
+                    source = `let googleAnalyticsAdapter;
+                    export const statisticsConsent = {
                         revision: ${settings.revision},
                         description: ${JSON.stringify(settings.description)},
                         privacyPolicy: ${JSON.stringify(settings.privacyPolicy)},

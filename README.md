@@ -246,7 +246,7 @@ A missing or empty directory adds no module. The scripts are inactive in `npm ru
 
 You can commit the directory in your own website repository. The Sproutsite demo repository ignores it, so provide any local demo scripts in the environment where you run the build.
 
-For optional visitor statistics, register a local adapter under `src/site-scripts/consent/` through `createSproutsiteConfig({ statisticsConsent: … })`. The built website loads it after opt-in. The [website settings guide](https://sproutsite.dev/documentation/getting-started/your-website/settings/) shows the configuration, adapter lifecycle, and browser checks.
+For optional visitor statistics, use the built-in Google Analytics 4 adapter or register a local adapter under `src/site-scripts/consent/` through `createSproutsiteConfig({ statisticsConsent: … })`. The built website loads the configured services after opt-in. The [website settings guide](https://sproutsite.dev/documentation/getting-started/your-website/settings/) shows the configuration, adapter lifecycle, and browser checks.
 
 ## Maintaining Content
 
@@ -746,7 +746,7 @@ For local testing, run `npm run build`, then `npm run dev` or `npm run preview`.
 
 ### Enable or disable demo statistics
 
-In this repository’s `.env`, set `SPROUTSITE_STATISTICS_ENABLED=false` to omit the consent banner and Matomo from the next build. Set it to `true` to enable statistics and require `src/site-scripts/consent/matomo.ts`, or leave it unset to enable statistics only when that local adapter exists. A build environment variable takes precedence over `.env`. Run `npm run build` again to apply a change.
+In this repository’s `.env`, set `SPROUTSITE_STATISTICS_ENABLED=false` to omit the consent banner and all statistics services from the next build. By default, the demo detects the local Matomo adapter or a GA4 measurement ID set through `SPROUTSITE_GA4_MEASUREMENT_ID`. Set `SPROUTSITE_MATOMO_ENABLED=false` to exclude Matomo when its adapter is present. A build environment variable takes precedence over `.env`. Run `npm run build` again to apply a change.
 
 Set `SPROUTSITE_STATISTICS_PREVIEW_IN_DEV=true` or `false` in `.env` to show or hide the simulated banner in `npm run dev`. Restart the dev server to apply the change. When unset, the preview follows the build setting. The preview loads no analytics adapters and does not change the stored consent choice.
 

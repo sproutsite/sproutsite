@@ -795,7 +795,7 @@ const { site, route } = Astro.props;
                 astroConfig,
                 readFileSync(astroConfig, 'utf8').replace(
                     'createSproutsiteConfig()',
-                    'createSproutsiteConfig({ styles: ["./src/styles/custom.css", "./src/styles/last overrides.css"], components: { Header: "./src/components/Header.astro" }, statisticsConsent: { revision: 1, description: { en: "Consumer statistics", de: "Besuchsstatistik im Testprojekt" }, privacyPolicy: { en: "/about/", de: "/ueber/" }, services: [{ id: "example", name: "Example statistics", entry: "./src/site-scripts/consent/example-statistics.ts" }] } })',
+                    'createSproutsiteConfig({ styles: ["./src/styles/custom.css", "./src/styles/last overrides.css"], components: { Header: "./src/components/Header.astro" }, statisticsConsent: { revision: 1, description: { en: "Consumer statistics", de: "Besuchsstatistik im Testprojekt" }, privacyPolicy: { en: "/about/", de: "/ueber/" }, services: [{ id: "example", name: "Example statistics", entry: "./src/site-scripts/consent/example-statistics.ts" }, { id: "ga4", name: "Google Analytics 4", provider: "google-analytics", measurementId: "G-TEST123456" }] } })',
                 ),
             );
             // The same archive must support a website's own public branding.
@@ -870,6 +870,25 @@ const { site, route } = Astro.props;
                 /packageStatisticsStarted/,
             );
             assert.doesNotMatch(home, /example-statistics\./);
+            const googleAnalytics = bundle.match(
+                /import\(["'`]\.\/(google-analytics\.[^"'`]+\.js)["'`]\)/,
+            )?.[1];
+            assert.ok(
+                googleAnalytics,
+                'The built-in GA4 adapter must be a lazy import.',
+            );
+            assert.match(
+                readFileSync(
+                    join(consumer, 'dist/_astro', googleAnalytics),
+                    'utf8',
+                ),
+                /googletagmanager\.com\/gtag\/js/,
+            );
+            assert.doesNotMatch(
+                home,
+                /googletagmanager\.com|google-analytics\.[\w-]+\.js/,
+            );
+            assert.match(home, /Example statistics and Google Analytics 4/);
             assert.match(home, /data-statistics-consent[^>]*hidden/);
             assert.match(
                 home,

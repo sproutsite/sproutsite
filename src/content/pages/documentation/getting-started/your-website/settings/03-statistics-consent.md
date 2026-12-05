@@ -39,51 +39,120 @@ export default {
 
 For other analytics providers, use the same adapter contract and follow the provider’s instructions for starting and stopping tracking and clearing cookies. Your website project owns each adapter.
 
-### Adapt the Matomo HTML snippet
+### Convert the Matomo HTML snippet
 
-Matomo’s HTML snippet loads `matomo.js` and records a page view when the browser executes the `<script>` block. Use the snippet as a reference for the settings in `src/site-scripts/consent/matomo.ts`.
+Save the following example as `src/site-scripts/consent/matomo.ts` and register it using the Matomo entry above. From your own Matomo snippet, copy the base URL in `var u` to `matomoUrl` (with `https://` and a trailing slash), the value in `setSiteId` to `siteId`, and the list in `setExcludedQueryParams` to `excludedQueryParams`. The example uses `https://matomo.ixno.de/`, site ID `2`, and seven URL parameters.
 
-| In the Matomo snippet                    | In the Sproutsite adapter                                                                                                            |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `u`, `setTrackerUrl`, and `setSiteId`    | Copy the Matomo base URL using `https://` and the site ID. The base URL serves `matomo.js` and determines the `matomo.php` endpoint. |
-| `setExcludedQueryParams`                 | Copy the list of excluded URL parameters into the tracker configuration.                                                             |
-| `trackPageView` and `enableLinkTracking` | Call these in `start(signal)` after loading the tracker and calling `setConsentGiven`. Check `signal.aborted` first.                 |
-| Inserting `matomo.js`                    | Create the external `<script>` element in `start(signal)` or in a function called from it. Queue `requireConsent` in Matomo first.   |
+```ts
+import type { StatisticsConsentAdapter } from 'sproutsite';
 
-On withdrawal, `stop()` uses Matomo’s consent API to stop tracking and remove its tracking cookies. The `sproutsite:search` listener is a separate addition for [measuring searches on your website](/documentation/getting-started/your-website/search/). [Matomo consent API](https://developer.matomo.org/guides/tracking-consent)
+const matomoUrl = 'https://matomo.ixno.de/';
+const siteId = '2';
+const excludedQueryParams = [
+    'fbclid',
+    'gclid',
+    'dclid',
+    'msclkid',
+    'ttclid',
+    'mc_cid',
+    'mc_eid',
+];
+const tracker: Window & { _paq?: Array<[string, ...unknown[]]> } = window;
+let loading: Promise<void> | undefined;
+let pageTracked = false;
 
-If you already use `src/site-scripts/matomo.ts`, replace the automatically started file with the adapter in the `consent/` subdirectory and register the new path as shown above. Remove any copies of the original snippet from your layout or tag manager so that Matomo starts through the adapter alone.
+function loadMatomo() {
+    loading ??= new Promise<void>((resolve, reject) => {
+        const queue = (tracker._paq ??= []);
+        queue.push(
+            ['requireConsent'],
+            ['setTrackerUrl', `${matomoUrl}matomo.php`],
+            ['setSiteId', siteId],
+            ['setExcludedQueryParams', excludedQueryParams],
+        );
 
-### Connect Google Analytics 4
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `${matomoUrl}matomo.js`;
+        script.addEventListener('load', () => resolve(), { once: true });
+        script.addEventListener(
+            'error',
+            () => {
+                script.remove();
+                loading = undefined;
+                reject(new Error('Could not load matomo.js.'));
+            },
+            { once: true },
+        );
+        document.head.append(script);
+    });
+    return loading;
+}
 
-Create `src/site-scripts/consent/google-analytics.ts` in your website project and register it in `statisticsConsent.services` in `astro.config.ts`.
+export default {
+    async start(signal) {
+        await loadMatomo();
+        if (signal.aborted) return;
+
+        tracker._paq?.push(['setConsentGiven']);
+        if (!pageTracked) {
+            tracker._paq?.push(['trackPageView'], ['enableLinkTracking']);
+            pageTracked = true;
+        }
+    },
+    stop() {
+        if (!pageTracked) return;
+        tracker._paq?.push(
+            ['forgetConsentGiven'],
+            ['requireConsent'],
+            ['deleteCookies'],
+        );
+        document.cookie =
+            'mtm_consent_removed=; Path=/; Max-Age=0; SameSite=Lax';
+    },
+} satisfies StatisticsConsentAdapter;
+```
+
+The HTML snippet queues tracking commands as the page loads. In the adapter, `start(signal)` loads the tracker after opt-in. The `requireConsent` command blocks tracking while the tracker loads. After `setConsentGiven`, `trackPageView` records the page view and `enableLinkTracking` enables tracking for downloads and outbound links. The `stop()` method withdraws consent and deletes the tracking cookies. Sproutsite stores the visitor's choice. [Matomo tracking consent API](https://developer.matomo.org/guides/tracking-consent)
+
+Remove any existing Matomo snippet from the layout or tag manager. If you already use `src/site-scripts/matomo.ts`, replace that file with the adapter. The `sproutsite:search` listener is a separate addition for [website search](/documentation/getting-started/your-website/search/).
+
+### Enable Google Analytics 4
+
+Add this entry to `statisticsConsent.services` and replace the placeholder with your GA4 web stream measurement ID. Use the entry on its own for Google Analytics 4, or add it alongside the Matomo entry. The banner lists all configured services and applies the visitor's decision to them together.
 
 ```ts
 {
     id: 'google-analytics',
     name: 'Google Analytics 4',
-    entry: './src/site-scripts/consent/google-analytics.ts',
+    provider: 'google-analytics',
+    measurementId: 'G-XXXXXXXXXX',
 }
 ```
 
-1. In `start(signal)`, initialize the Google tag with your GA4 measurement ID (`G-…`). Use Basic Consent Mode. Load `gtag.js` only after opt-in, set the default consent states to `denied`, then update `analytics_storage` to `granted` before configuring the measurement ID. Keep the advertising consent settings denied for this statistics-only setup. If you wait for the script to load, check `signal.aborted` before starting measurement. [Google Consent Mode setup](https://developers.google.com/tag-platform/security/guides/consent) · [Basic Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=en)
-2. In `stop()`, set the `ga-disable-` property for your measurement ID on `window` to `true`, update `analytics_storage` to `denied`, and expire the GA4 cookies for your setup. For the standard names, these are `_ga` and `_ga_<container-id>`. Use the same cookie domain and path as the original cookies. Clear the disable flag if the visitor opts in again. [Turn off Google Analytics](https://developers.google.com/tag-platform/security/guides/privacy#turn_off_google_analytics) · [GA4 cookies](https://support.google.com/analytics/answer/11397207?hl=en)
-3. If your server uses a Content Security Policy, allow the Google endpoints required by your actual setup. In the network panel, check for `gtag.js` and measurement requests after opt-in and confirm that they stay absent before consent and after declining in a fresh browser profile. After withdrawal, verify that measurement stops and the GA4 cookies are removed. [Google’s CSP guide](https://developers.google.com/tag-platform/security/guides/csp#google_analytics)
+Sproutsite supports one built-in GA4 entry per website. The adapter loads the Google tag in Basic Consent Mode after opt-in. It grants analytics storage and keeps advertising consent denied. When visitors withdraw consent, it disables tracking and removes the GA4 cookies it set. Changing the measurement ID prompts visitors again. Remove separate GA4 tags for this measurement ID from your layout or tag manager. [Google Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=en) · [Disable Google Analytics](https://developers.google.com/tag-platform/security/guides/privacy#turn_off_google_analytics)
 
-### Enable or disable statistics in the Sproutsite demo
+Describe Google Analytics in your website's privacy policy. If your server sets a Content Security Policy (CSP), allow the Google domains your setup needs. [Google's CSP guide](https://developers.google.com/tag-platform/security/guides/csp#google_analytics)
 
-In the Sproutsite repository, use the local `.env` file to disable the banner and Matomo in the next build.
+### Choose services for the Sproutsite demo
 
-```dotenv
-SPROUTSITE_STATISTICS_ENABLED=false
-```
+Set the following options in this repository's local `.env`. For a standalone website, select the services through `statisticsConsent.services` in `astro.config.ts`.
 
-`true` enables visitor statistics and requires the local adapter `src/site-scripts/consent/matomo.ts`. Leave the setting unset to let the demo detect the adapter automatically. A build environment variable with the same name takes precedence over `.env`, including in CI. Run `npm run build` again to apply a change. For standalone websites, use `statisticsConsent` in `astro.config.ts` as shown above.
+| Setup                         | Build settings                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Matomo only                   | Save the Matomo adapter as `src/site-scripts/consent/matomo.ts`, set `SPROUTSITE_MATOMO_ENABLED=true`, and leave `SPROUTSITE_GA4_MEASUREMENT_ID` empty. |
+| Google Analytics 4 only       | Set `SPROUTSITE_GA4_MEASUREMENT_ID` to your measurement ID and set `SPROUTSITE_MATOMO_ENABLED=false`.                                                   |
+| Matomo and Google Analytics 4 | Save the Matomo adapter, set `SPROUTSITE_MATOMO_ENABLED=true`, and enter the GA4 measurement ID.                                                        |
+| Analytics off                 | Set `SPROUTSITE_STATISTICS_ENABLED=false`.                                                                                                              |
+
+Set `SPROUTSITE_STATISTICS_ENABLED=true` to explicitly enable analytics for the build. If unset, the demo enables analytics when it finds an enabled local Matomo adapter or a GA4 measurement ID. By default, the demo detects Matomo when the local file exists. A build environment variable, such as one set in CI, takes precedence over `.env`. Run `npm run build` after changing the settings.
+
+The demo's privacy policy describes Matomo. If you enable GA4 on a published copy, add details about your GA4 setup to that policy.
 
 ### Verify the built website
 
 For layout reviews, set `previewInDev: true` in `statisticsConsent`. You can also set `enabledInBuild: false` to disable statistics in the finished build. With `npm run dev`, the banner appears on every reload. You can try both buttons. The browser skips saving the choice and loading analytics adapters in this preview.
 
-In the Sproutsite demo, set `SPROUTSITE_STATISTICS_PREVIEW_IN_DEV=true` or `false` in `.env` and restart the dev server. When unset, the preview follows `SPROUTSITE_STATISTICS_ENABLED` or the automatic detection of the local adapter.
+In the Sproutsite demo, set `SPROUTSITE_STATISTICS_PREVIEW_IN_DEV=true` or `false` in `.env` and restart the dev server. When unset, the preview follows the build setting.
 
 Run `npm run build` and `npm run preview`. In a clean browser profile, check that the service makes no requests and creates no tracking cookies before a choice or after declining. Allow analytics and check that the service starts. Use Privacy settings to withdraw, then verify that requests stop and tracking cookies are removed. Reload after both choices to check that the browser remembers them. For internal search measurements, see the [website search guide](/documentation/getting-started/your-website/search/).

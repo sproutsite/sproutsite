@@ -21,7 +21,11 @@ function initialize(
     const key = `sproutsite:statistics-consent:${panel.dataset.base}`;
     const signature = JSON.stringify([
         settings.revision,
-        settings.services.map(({ id, name }) => `${id}:${name}`).sort(),
+        settings.services
+            .map(({ id, name, consentKey }) =>
+                consentKey ? `${id}:${name}:${consentKey}` : `${id}:${name}`,
+            )
+            .sort(),
     ]);
     let active: AbortController | undefined;
     const started = new Set<StatisticsConsentAdapter>();
