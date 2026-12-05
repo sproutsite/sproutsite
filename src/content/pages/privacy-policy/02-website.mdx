@@ -8,11 +8,15 @@ import { Eyebrow } from 'sproutsite/components';
 
 <Eyebrow>Using the website</Eyebrow>
 
-## Static pages without tracking
+## Using the website and optional statistics
 
-This website consists of static pages with no user accounts, visitor database, or comment feature. The [Showcase forms](/showcase/forms/) send the data you enter to our test API at `api.sproutsite.dev` only when you submit a form. Use sample data and images for these tests. The API discards contact submissions and uploaded files after validation. Saved test values are retrievable for up to 24 hours and are deleted from the test database on the next authenticated storage request after they expire.
+This website consists of static pages without user accounts or a comment feature. The [Showcase forms](/showcase/forms/) send the data you enter to our test API at `api.sproutsite.dev` only when you submit a form. Use sample data and images for these tests. The API discards contact submissions and uploaded files after validation. Saved test values are retrievable for up to 24 hours and are deleted from the test database on the next authenticated storage request after they expire.
 
-The website sets no cookies and uses neither local storage nor session storage. No analytics, advertising or fingerprinting services are used. There is no profiling or automated decision-making under Article 22 GDPR.
+### Visitor statistics with Matomo
+
+If the website offers visitor statistics, it loads the self-hosted Matomo tracker from `matomo.ixno.de` after you select **Allow analytics**. We use it to understand how visitors use the website. Matomo records page views, search terms and result counts, and clicks on downloads and external links. Its requests also carry connection and browser information. Matomo can use a first-party `_pk_id` cookie to recognize a returning browser (default lifetime of 13 months) and a `_pk_ses` cookie to link actions to a visit (default lifetime of 30 minutes).
+
+Your consent is the basis for access to your device under Section 25(1) TDDDG and for the processing of personal data for visitor statistics under Article 6(1)(a) GDPR. The website stores your analytics choice in your browser’s local storage for up to 180 days. You can withdraw it under **Privacy settings** below the footer. This stops further tracking and removes Matomo tracking cookies from the browser. The website and its search remain available if you decline or withdraw consent.
 
 Fonts, images and icons are served by our own web server. No external font or icon service is loaded when you visit a page. Language selection uses the page URL rather than a cookie.
 

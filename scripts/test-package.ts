@@ -713,6 +713,11 @@ try {
         if (base === '/demo/') {
             const scripts = join(consumer, 'src/site-scripts');
             mkdirSync(join(scripts, 'helpers'), { recursive: true });
+            mkdirSync(join(scripts, 'consent'));
+            writeFileSync(
+                join(scripts, 'consent/example-statistics.ts'),
+                'import type { StatisticsConsentAdapter } from "sproutsite";\nexport default { start() { document.documentElement.dataset.packageStatisticsStarted = "yes"; }, stop() { delete document.documentElement.dataset.packageStatisticsStarted; } } satisfies StatisticsConsentAdapter;\n',
+            );
             writeFileSync(
                 join(scripts, '02 second.ts'),
                 'document.documentElement.dataset.packageScriptSecond = "second";\n',
@@ -790,7 +795,7 @@ const { site, route } = Astro.props;
                 astroConfig,
                 readFileSync(astroConfig, 'utf8').replace(
                     'createSproutsiteConfig()',
-                    'createSproutsiteConfig({ styles: ["./src/styles/custom.css", "./src/styles/last overrides.css"], components: { Header: "./src/components/Header.astro" } })',
+                    'createSproutsiteConfig({ styles: ["./src/styles/custom.css", "./src/styles/last overrides.css"], components: { Header: "./src/components/Header.astro" }, statisticsConsent: { revision: 1, description: { en: "Consumer statistics", de: "Besuchsstatistik im Testprojekt" }, privacyPolicy: { en: "/about/", de: "/ueber/" }, services: [{ id: "example", name: "Example statistics", entry: "./src/site-scripts/consent/example-statistics.ts" }] } })',
                 ),
             );
             // The same archive must support a website's own public branding.
@@ -855,6 +860,23 @@ const { site, route } = Astro.props;
             );
             assert.match(bundle, /packageScriptFirst.*packageScriptSecond/s);
             assert.doesNotMatch(bundle, /packageScriptUnused/);
+            const adapter = bundle.match(
+                /import\(["'`]\.\/(example-statistics\.[^"'`]+\.js)["'`]\)/,
+            )?.[1];
+            assert.ok(adapter, 'The statistics adapter must be a lazy import.');
+            assert.doesNotMatch(bundle, /packageStatisticsStarted/);
+            assert.match(
+                readFileSync(join(consumer, 'dist/_astro', adapter), 'utf8'),
+                /packageStatisticsStarted/,
+            );
+            assert.doesNotMatch(home, /example-statistics\./);
+            assert.match(home, /data-statistics-consent[^>]*hidden/);
+            assert.match(home, /href="\/demo\/about\/"[^>]*>\s*Privacy policy/);
+            assert.match(german, /Besuchsstatistik im Testprojekt/);
+            assert.match(
+                german,
+                /href="\/demo\/de\/ueber\/"[^>]*>\s*Datenschutzerklärung/,
+            );
             assert.ok(home.includes('data-custom-header-route="/"'));
             assert.ok(german.includes('data-custom-header-locale="de"'));
             assert.equal(
@@ -895,6 +917,7 @@ const { site, route } = Astro.props;
             );
         } else {
             assert.doesNotMatch(home, /src="\/_astro\/page\.[^"]+\.js"/);
+            assert.doesNotMatch(home, /data-statistics-consent/);
             assert.equal(home.includes('og:image'), false);
             const favicon = home.match(
                 /<link rel="icon"[^>]*href="([^"]+)"/,

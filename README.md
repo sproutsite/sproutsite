@@ -240,11 +240,13 @@ The sections below describe the content format and component options. Repository
 
 ## Site-wide Browser Scripts
 
-Add a TypeScript file such as `src/site-scripts/analytics.ts` to your website project. `npm run build` automatically bundles the `.ts` files directly in this directory into a browser module shared by all Astro-rendered HTML pages, including localized pages and error pages. Sproutsite imports files in filename order. Keep shared helpers in a subdirectory and import them from an entry file. Type declarations (`.d.ts`) are excluded from the entry list.
+Add a TypeScript file such as `src/site-scripts/custom.ts` to your website project. `npm run build` automatically bundles the `.ts` files directly in this directory into a browser module shared by all Astro-rendered HTML pages, including localized pages and error pages. Sproutsite imports files in filename order. Keep shared helpers in a subdirectory and import them from an entry file. Type declarations (`.d.ts`) are excluded from the entry list.
 
 A missing or empty directory adds no module. The scripts are inactive in `npm run dev`. To try them locally, run `npm run build` followed by `npm run preview`. Existing starter websites can use the directory after updating their `sproutsite` dependency.
 
 You can commit the directory in your own website repository. The Sproutsite demo repository ignores it, so provide any local demo scripts in the environment where you run the build.
+
+For optional visitor statistics, register a local adapter under `src/site-scripts/consent/` through `createSproutsiteConfig({ statisticsConsent: … })`. The built website loads it after opt-in. The [website settings guide](https://sproutsite.dev/documentation/getting-started/your-website/settings/) shows the configuration, adapter lifecycle, and browser checks.
 
 ## Maintaining Content
 
@@ -741,6 +743,10 @@ The Sproutsite website enables search with `search.enabled: true` in `src/conten
 If the production server sets a Content Security Policy, include `'wasm-unsafe-eval'` in `script-src` so Pagefind can run WebAssembly. [Pagefind hosting requirements](https://pagefind.app/docs/hosting/)
 
 For local testing, run `npm run build`, then `npm run dev` or `npm run preview`. The dev server reads the most recent index from the build directory. After editing indexed content, rebuild and reload the page. Use the same base path for the build and preview. The index is generated and can be rebuilt from the source and lockfile.
+
+### Enable or disable demo statistics
+
+In this repository’s `.env`, set `SPROUTSITE_STATISTICS_ENABLED=false` to omit the consent banner and Matomo from the next build. Set it to `true` to enable statistics and require `src/site-scripts/consent/matomo.ts`, or leave it unset to enable statistics only when that local adapter exists. A build environment variable takes precedence over `.env`. Run `npm run build` again to apply a change.
 
 ### Preview the default starter
 

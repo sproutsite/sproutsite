@@ -8,11 +8,15 @@ import { Eyebrow } from 'sproutsite/components';
 
 <Eyebrow>Nutzung der Website</Eyebrow>
 
-## Statische Seiten ohne Tracking
+## Nutzung der Website und optionale Statistik
 
-Diese Website besteht aus statischen Seiten ohne Benutzerkonten, Besucherdatenbank oder Kommentarfunktion. Die [Formulare im Showcase](/showcase/formulare/) übermitteln deine Eingaben erst beim Absenden an unsere Test-API unter `api.sproutsite.dev`. Verwende dafür Beispieldaten und Beispielbilder. Die API verwirft Kontaktnachrichten und hochgeladene Dateien nach der Prüfung. Gespeicherte Testwerte sind bis zu 24 Stunden abrufbar. Nach Ablauf werden sie beim nächsten authentifizierten Speicherzugriff aus der Testdatenbank gelöscht.
+Diese Website besteht aus statischen Seiten ohne Benutzerkonten oder Kommentarfunktion. Die [Formulare im Showcase](/showcase/formulare/) übermitteln deine Eingaben erst beim Absenden an unsere Test-API unter `api.sproutsite.dev`. Verwende dafür Beispieldaten und Beispielbilder. Die API verwirft Kontaktnachrichten und hochgeladene Dateien nach der Prüfung. Gespeicherte Testwerte sind bis zu 24 Stunden abrufbar. Nach Ablauf werden sie beim nächsten authentifizierten Speicherzugriff aus der Testdatenbank gelöscht.
 
-Die Website setzt keine Cookies und verwendet weder Local Storage noch Session Storage. Es werden keine Analyse-, Werbe- oder Fingerprinting-Dienste eingesetzt. Eine Profilbildung oder automatisierte Entscheidung nach Artikel 22 DSGVO findet nicht statt.
+### Besucherstatistik mit Matomo
+
+Wenn Besucherstatistik angeboten wird, lädt die Website den selbst gehosteten Matomo-Tracker von `matomo.ixno.de`, nachdem du **Statistik erlauben** gewählt hast. Wir nutzen die Statistik, um zu verstehen, wie die Website genutzt wird. Matomo erfasst Seitenaufrufe, Suchbegriffe und Trefferzahlen sowie Klicks auf Downloads und externe Links. Bei diesen Anfragen werden auch Verbindungs- und Browserdaten übermittelt. Matomo kann mit einem eigenen `_pk_id`-Cookie einen wiederkehrenden Browser erkennen (Standardlaufzeit 13 Monate) und mit `_pk_ses` Aktionen einem Besuch zuordnen (Standardlaufzeit 30 Minuten).
+
+Rechtsgrundlage für den Zugriff auf dein Endgerät ist deine Einwilligung nach § 25 Abs. 1 TDDDG. Die Verarbeitung personenbezogener Daten für die Besucherstatistik beruht auf deiner Einwilligung nach Art. 6 Abs. 1 Buchstabe a DSGVO. Die Website speichert deine Auswahl bis zu 180 Tage im lokalen Speicher deines Browsers. Über **Datenschutzeinstellungen** unterhalb der Fußzeile kannst du sie widerrufen. Dadurch endet das weitere Tracking und Matomo-Tracking-Cookies werden aus dem Browser entfernt. Die Website und ihre Suche bleiben auch bei Ablehnung und Widerruf nutzbar.
 
 Schriftarten, Bilder und Icons werden vom eigenen Webserver ausgeliefert. Externe Schriftarten- oder Icon-Dienste werden beim Seitenaufruf nicht nachgeladen. Die Sprache wird über die Seitenadresse gewählt und nicht in einem Cookie gespeichert.
 

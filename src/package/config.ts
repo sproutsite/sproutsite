@@ -31,6 +31,10 @@ import { createStylesPlugin } from './styles.js';
 import { redirectIntegration } from './redirects.js';
 import { siteScriptsIntegration } from './site-scripts.js';
 import {
+    statisticsConsentIntegration,
+    type StatisticsConsentOptions,
+} from './statistics-consent.js';
+import {
     resolveTheme,
     themeAliases,
     themeDataPlugin,
@@ -48,6 +52,8 @@ export interface SproutsiteConfigOptions {
     styles?: readonly string[];
     /** Optional website-owned Header/Footer Astro components. */
     components?: ComponentOverrides;
+    /** Optional visitor statistics loaded after consent in the built website. */
+    statisticsConsent?: StatisticsConsentOptions;
 }
 
 /** Returns the Astro shared Astro configuration and selected presentation theme. */
@@ -89,6 +95,7 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
         integrations: [
             mdx(),
             siteScriptsIntegration,
+            statisticsConsentIntegration(options.statisticsConsent),
             sitemap({
                 namespaces: {
                     news: false,

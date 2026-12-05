@@ -4,7 +4,7 @@ tone: muted
 
 ## Add site-wide browser scripts
 
-Use a site-wide script to initialize a service such as Matomo or to add browser behavior shared by all your pages. Create `src/site-scripts/` in your website project and add a TypeScript file to it. To try it out, save the following as `src/site-scripts/example.ts`.
+Use a site-wide script for browser behavior shared by all your pages. For optional analytics such as Matomo, follow the statistics consent section below. To try a site-wide script, create `src/site-scripts/` in your website project and save this example as `src/site-scripts/example.ts`.
 
 ```ts
 document.documentElement.dataset.siteScript = 'loaded';

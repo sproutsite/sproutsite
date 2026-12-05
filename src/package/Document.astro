@@ -11,6 +11,8 @@ import { canonicalUrl, withBase } from '../lib/sproutsite/urls.js';
 import { resolveBranding } from './branding.js';
 import Layout from '#sproutsite/layout';
 import { paletteStyles as themePaletteStyles } from 'virtual:sproutsite/theme';
+import StatisticsConsent from './StatisticsConsent.astro';
+import { statisticsConsent } from 'virtual:sproutsite/statistics-consent';
 type Props = DocumentProps;
 const {
     site,
@@ -136,5 +138,8 @@ const paletteStyles = themePaletteStyles(
             </main>
             <Footer site={site} route={route} />
         </Layout>
+        {statisticsConsent && (
+            <StatisticsConsent {site} settings={statisticsConsent} />
+        )}
     </body>
 </html>
