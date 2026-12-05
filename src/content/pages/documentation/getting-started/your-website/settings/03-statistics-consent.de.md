@@ -160,13 +160,13 @@ Mit `description` beschreibst du die in `services` aufgeführten Dienste. Gib ei
 
 Für **nur Google Analytics 4** ersetze den Matomo-Eintrag durch den GA4-Eintrag aus dem Abschnitt oben. Übernimm dessen Felder als JSON und trage deine Mess-ID unter `measurementId` ein. Für **beide Dienste** kommen beide Einträge in die Liste. Andere Statistikdienste registrierst du mit ihrem Namen und Adapterpfad.
 
-| Wert in `.env`                        | Verhalten in Dev und Build                                                       |
-| ------------------------------------- | -------------------------------------------------------------------------------- |
-| `SPROUTSITE_STATISTICS_ENABLED=false` | Schaltet Banner und Statistikdienste aus.                                        |
-| `SPROUTSITE_STATISTICS_ENABLED=true`  | Schaltet Statistik ein und setzt mindestens einen registrierten Dienst voraus.   |
-| Kein Eintrag                          | Schaltet Statistik ein, sobald die Dienstliste mindestens einen Eintrag enthält. |
+| Wert in `.env`             | Verhalten in Dev und Build                                                       |
+| -------------------------- | -------------------------------------------------------------------------------- |
+| `STATISTICS_ENABLED=false` | Schaltet Banner und Statistikdienste aus.                                        |
+| `STATISTICS_ENABLED=true`  | Schaltet Statistik ein und setzt mindestens einen registrierten Dienst voraus.   |
+| Kein Eintrag               | Schaltet Statistik ein, sobald die Dienstliste mindestens einen Eintrag enthält. |
 
-Eine gleichnamige Umgebungsvariable hat Vorrang vor `.env`. Starte nach Änderungen den Dev-Server neu oder führe einen neuen Build aus.
+Umgebungsvariablen haben Vorrang vor `.env`. Innerhalb derselben Quelle hat `STATISTICS_ENABLED` Vorrang vor dem bisherigen Namen `SPROUTSITE_STATISTICS_ENABLED`, der für bestehende Setups weiterhin als Fallback funktioniert. Starte nach Änderungen den Dev-Server neu oder führe einen neuen Build aus.
 
 **Umstellung einer bestehenden Demo:** Lege die Dienstliste vor dem nächsten Build auch auf dem Deployment-System an. Übernimm vorhandene Adapter aus `src/site-scripts/consent/` und eine bisherige GA4-Mess-ID in die passenden Einträge. Die früheren Variablen `SPROUTSITE_MATOMO_ENABLED` und `SPROUTSITE_GA4_MEASUREMENT_ID` kannst du danach aus `.env` entfernen. Die Datenschutzerklärung der Demo beschreibt Matomo. Wenn du auf einer veröffentlichten Kopie GA4 einschaltest, ergänze dort die Angaben zu deiner GA4-Einbindung.
 
@@ -174,6 +174,6 @@ Eine gleichnamige Umgebungsvariable hat Vorrang vor `.env`. Starte nach Änderun
 
 Bei `npm run dev` gilt derselbe Einwilligungsablauf wie im fertigen Build. Nach einer Zustimmung lädt der Browser die eingerichteten Statistikdienste auch lokal. Die Auswahl bleibt beim Neuladen gespeichert. Über **Datenschutzeinstellungen** in der Fußzeile öffnest du die Abfrage erneut.
 
-Mit `enabledInBuild: false` unter `statisticsConsent` schaltest du die Statistik in beiden Modi aus. In der Sproutsite-Demo übernimmt das `SPROUTSITE_STATISTICS_ENABLED=false` in `.env`. Starte den Dev-Server nach einer Änderung neu.
+Mit `enabledInBuild: false` unter `statisticsConsent` schaltest du die Statistik in beiden Modi aus. In der Sproutsite-Demo übernimmt das `STATISTICS_ENABLED=false` in `.env`. Starte den Dev-Server nach einer Änderung neu.
 
 Führe `npm run build` und `npm run preview` aus. Prüfe in einem frischen Browserprofil, dass der Dienst vor einer Auswahl und nach Ablehnung keine Anfragen sendet und keine Tracking-Cookies setzt. Erlaube Statistik und prüfe, ob der Dienst startet. Widerrufe über die Datenschutzeinstellungen und prüfe, ob Anfragen ausbleiben und die Tracking-Cookies entfernt werden. Lade nach beiden Entscheidungen neu, um die gespeicherte Auswahl zu prüfen. Die [Anleitung zur Website-Suche](/dokumentation/einstieg/deine-website/suche/) erklärt, wie du Suchanfragen erfassen kannst.

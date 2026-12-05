@@ -160,13 +160,13 @@ Use `description` to describe the services in `services`. Supply one string for 
 
 For **Google Analytics 4 only**, replace the Matomo entry with the GA4 entry above. Use JSON for its fields and enter your measurement ID in `measurementId`. For **both services**, include both entries. Register other statistics services with their name and adapter path.
 
-| Setting in `.env`                     | Behavior in dev and build                                             |
-| ------------------------------------- | --------------------------------------------------------------------- |
-| `SPROUTSITE_STATISTICS_ENABLED=false` | Turns off the banner and statistics services.                         |
-| `SPROUTSITE_STATISTICS_ENABLED=true`  | Enables statistics and requires at least one registered service.      |
-| Unset                                 | Enables statistics when the service list contains at least one entry. |
+| Setting in `.env`          | Behavior in dev and build                                             |
+| -------------------------- | --------------------------------------------------------------------- |
+| `STATISTICS_ENABLED=false` | Turns off the banner and statistics services.                         |
+| `STATISTICS_ENABLED=true`  | Enables statistics and requires at least one registered service.      |
+| Unset                      | Enables statistics when the service list contains at least one entry. |
 
-An environment variable takes precedence over `.env`. Restart the dev server or rerun the build after changing the settings.
+Environment variables take precedence over `.env`. Within each source, `STATISTICS_ENABLED` takes precedence over the former name `SPROUTSITE_STATISTICS_ENABLED`, which still works as a fallback for existing setups. Restart the dev server or rerun the build after changing the settings.
 
 **Migrating an existing demo deployment:** Create the service list on the deployment system before the next build. Register existing adapters from `src/site-scripts/consent/` and move any existing GA4 measurement ID to its service entry. You can then remove the former `SPROUTSITE_MATOMO_ENABLED` and `SPROUTSITE_GA4_MEASUREMENT_ID` variables from `.env`. The demo's privacy policy describes Matomo. If you enable GA4 on a published copy, add details about your GA4 setup to that policy.
 
@@ -174,6 +174,6 @@ An environment variable takes precedence over `.env`. Restart the dev server or 
 
 The `npm run dev` command uses the same consent flow as the production build. After you allow analytics, the browser loads the configured services locally as well. The browser remembers your choice between reloads. Select **Privacy settings** in the footer to reopen the banner.
 
-Set `enabledInBuild: false` in `statisticsConsent` to turn off analytics in both modes. In the Sproutsite demo, set `SPROUTSITE_STATISTICS_ENABLED=false` in `.env`. Restart the dev server to apply a change.
+Set `enabledInBuild: false` in `statisticsConsent` to turn off analytics in both modes. In the Sproutsite demo, set `STATISTICS_ENABLED=false` in `.env`. Restart the dev server to apply a change.
 
 Run `npm run build` and `npm run preview`. In a clean browser profile, check that the service makes no requests and creates no tracking cookies before a choice or after declining. Allow analytics and check that the service starts. Use Privacy settings to withdraw, then verify that requests stop and tracking cookies are removed. Reload after both choices to check that the browser remembers them. For internal search measurements, see the [website search guide](/documentation/getting-started/your-website/search/).

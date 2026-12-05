@@ -23,14 +23,16 @@ if (existsSync(new URL('./src/site-scripts/matomo.ts', import.meta.url)))
     );
 
 const statisticsSwitch =
+    process.env.STATISTICS_ENABLED ??
     process.env.SPROUTSITE_STATISTICS_ENABLED ??
+    localEnv.STATISTICS_ENABLED ??
     localEnv.SPROUTSITE_STATISTICS_ENABLED;
 if (
     statisticsSwitch &&
     statisticsSwitch !== 'true' &&
     statisticsSwitch !== 'false'
 )
-    throw new Error('SPROUTSITE_STATISTICS_ENABLED must be true or false.');
+    throw new Error('STATISTICS_ENABLED must be true or false.');
 
 const servicesPath = './src/site-scripts/consent/services.json';
 const servicesFile = new URL(servicesPath, import.meta.url);
@@ -68,7 +70,7 @@ const { services, description } = parsedStatisticsConfig.data as Pick<
 >;
 if (statisticsSwitch === 'true' && services.length === 0)
     throw new Error(
-        `SPROUTSITE_STATISTICS_ENABLED=true requires at least one entry in ${servicesPath}.`,
+        `STATISTICS_ENABLED=true requires at least one entry in ${servicesPath}.`,
     );
 
 const config = createSproutsiteConfig({
