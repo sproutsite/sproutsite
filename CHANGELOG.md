@@ -7,9 +7,22 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-05
+
+### Added
+
+- Add an optional analytics consent banner for development and production builds. Register local TypeScript adapters, such as Matomo, or configure the built-in Google Analytics 4 adapter. Visitors can change their choice through Privacy settings in the footer.
+- Add `i18n.directoryUrls` to configure localized URL segments for groups of pages without a parent page. The language switcher and sitemap use the resulting routes.
+
 ### Changed
 
+- **Breaking:** During a build, Sproutsite bundles TypeScript files directly inside `src/site-scripts/` as browser scripts on every page. Review existing files in that directory before upgrading. Move server scripts and other files that should not run on every page into a subdirectory or out of `src/site-scripts/`. Register analytics adapters under `src/site-scripts/consent/` to load them after consent.
+- **Breaking:** Heroes with `type: fullscreen` now fill the viewport and account for the header height. Set `type: small` on existing heroes that should keep the previous compact presentation.
 - Buttons no longer underline on hover. Filled button variants, including card actions, darken their background and switch their text to the hero cyan instead, like the footer social links.
+
+### Fixed
+
+- Keep the keyboard skip link visible at the viewport edge when it receives focus, and improve hover and focus styles for the language switcher.
 
 ## [0.5.44] - 2026-12-02
 
