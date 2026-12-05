@@ -139,7 +139,11 @@ const paletteStyles = themePaletteStyles(
             <Footer site={site} route={route} />
         </Layout>
         {statisticsConsent && (
-            <StatisticsConsent {site} settings={statisticsConsent} />
+            <StatisticsConsent
+                {site}
+                settings={statisticsConsent}
+                fallbackLogo={branding.favicon.src}
+            />
         )}
     </body>
 </html>

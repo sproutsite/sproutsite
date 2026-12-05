@@ -88,36 +88,15 @@
             }
 
             .ss-hero__actions {
+                --ss-button-outline-content: var(
+                    --ss-hero-content,
+                    var(--color-primary-content)
+                );
                 @apply flex flex-wrap gap-3;
                 margin-top: clamp(1.75rem, 2.5vw, 2.25rem);
 
                 .ss-button {
                     @apply m-0;
-                }
-
-                .btn-outline {
-                    --btn-color: color-mix(
-                        in srgb,
-                        var(--ss-hero-content, var(--color-primary-content)) 56%,
-                        transparent
-                    );
-                    --btn-rest-fg: var(
-                        --ss-hero-content,
-                        var(--color-primary-content)
-                    );
-
-                    &:hover {
-                        --btn-color: var(
-                            --ss-hero-content,
-                            var(--color-primary-content)
-                        );
-                        --btn-bg: color-mix(
-                            in srgb,
-                            var(--ss-hero-content, var(--color-primary-content))
-                                12%,
-                            transparent
-                        );
-                    }
                 }
             }
 

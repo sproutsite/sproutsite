@@ -94,7 +94,7 @@ const titleLines = heroTitle.split('\n').map((line) => {
             {Content ? <Content /> : <slot />}
         </div>
         {hero.data.actions && (
-            <div class="ss-hero__actions">
+            <div class="ss-hero__actions ss-button-group--outline-on-dark">
                 {hero.data.actions.map((action) => (
                     <Button
                         href={action.href}

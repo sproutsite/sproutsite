@@ -2,15 +2,20 @@
 import { ChartNoAxesColumnIncreasing, Check, ShieldCheck } from '@lucide/astro';
 import { supportedLocale } from '../lib/sproutsite/locales.js';
 import type { SiteConfig } from '../lib/sproutsite/types.js';
-import { contentHref } from '../lib/sproutsite/urls.js';
+import { contentHref, withBase } from '../lib/sproutsite/urls.js';
 import type { StatisticsConsentSettings } from './statistics-consent.js';
 
 interface Props {
     site: SiteConfig;
     settings: StatisticsConsentSettings;
+    fallbackLogo: string;
 }
 
-const { settings, site } = Astro.props;
+const { settings, site, fallbackLogo } = Astro.props;
+const logo = site.branding?.logo;
+const logoSrc = logo
+    ? withBase(logo.srcOnDark ?? logo.src, site.base)
+    : fallbackLogo;
 const locale = supportedLocale(site.i18n.locale);
 const description =
     typeof settings.description === 'string'
@@ -67,12 +72,12 @@ const copy =
     hidden
 >
     <div class="ss-statistics-consent__heading">
-        <span class="ss-statistics-consent__heading-icon">
-            <ChartNoAxesColumnIncreasing
-                size={24}
-                stroke-width={2.75}
-                aria-hidden="true"
-                focusable="false"
+        <span class="ss-statistics-consent__logo">
+            <img
+                src={logoSrc}
+                alt=""
+                width={logo?.width ?? 32}
+                height={logo?.height ?? 32}
             />
         </span>
         <h2 id="ss-statistics-consent-title">{copy.title}</h2>
@@ -98,11 +103,19 @@ const copy =
             <span>{copy.privacy}</span>
         </a>
     </div>
-    <div class="ss-statistics-consent__actions">
-        <button type="button" data-statistics-choice="deny">
+    <div class="ss-statistics-consent__actions ss-button-group--outline-on-dark">
+        <button
+            type="button"
+            class="ss-button btn not-prose btn-secondary btn-outline btn-lg"
+            data-statistics-choice="deny"
+        >
             {copy.deny}
         </button>
-        <button type="button" data-statistics-choice="allow">
+        <button
+            type="button"
+            class="ss-button btn not-prose btn-primary btn-lg"
+            data-statistics-choice="allow"
+        >
             <Check
                 size={20}
                 stroke-width={2.5}
@@ -132,8 +145,9 @@ const copy =
     }
 
     .ss-statistics-consent {
-        --ss-statistics-surface: var(--color-base-100, #fff);
-        --ss-statistics-ink: var(--color-base-content, #0b1f3a);
+        --ss-statistics-surface: var(--color-hero-navy, #071a36);
+        --ss-statistics-surface-end: var(--color-hero-midnight, #0d2b50);
+        --ss-statistics-ink: var(--color-brand-content, #fff);
 
         position: fixed;
         inset-inline-end: 1rem;
@@ -144,9 +158,14 @@ const copy =
         max-block-size: calc(100dvh - 2rem);
         overflow: auto;
         padding: clamp(1rem, 3vw, 1.5rem);
-        border: 1px solid var(--color-base-300, #cbd5e1);
+        border: 1px solid
+            color-mix(in srgb, var(--ss-statistics-ink) 25%, transparent);
         border-radius: 1rem;
-        background: var(--ss-statistics-surface);
+        background: linear-gradient(
+            115deg,
+            var(--ss-statistics-surface),
+            var(--ss-statistics-surface-end)
+        );
         color: var(--ss-statistics-ink);
         font-family: var(--font-sans, system-ui, sans-serif);
         box-shadow: 0 0.55rem 1.5rem #0b1f3a24;
@@ -161,26 +180,36 @@ const copy =
             align-items: center;
             gap: 0.75rem;
 
-            .ss-statistics-consent__heading-icon {
+            .ss-statistics-consent__logo {
                 display: grid;
                 flex: none;
                 inline-size: 2.75rem;
                 block-size: 2.75rem;
+                padding: 0.4rem;
                 place-items: center;
+                border: 1px solid
+                    color-mix(
+                        in srgb,
+                        var(--color-hero-cyan, #70c6df) 28%,
+                        transparent
+                    );
                 border-radius: 0.75rem;
                 background: color-mix(
                     in srgb,
-                    var(--color-brand-blue, #0875c9) 15%,
+                    var(--color-hero-cyan, #70c6df) 10%,
                     var(--ss-statistics-surface)
                 );
+
+                img {
+                    inline-size: 100%;
+                    block-size: 100%;
+                    object-fit: contain;
+                }
             }
 
             h2 {
                 margin: 0;
-                font-family: inherit;
-                font-size: clamp(1.25rem, 3.8vw, 1.625rem);
-                font-weight: 800;
-                line-height: 1.2;
+                font-size: var(--text-heading-2, 1.75rem);
             }
         }
 
@@ -203,6 +232,7 @@ const copy =
             }
 
             a {
+                color: inherit;
                 text-decoration: none;
 
                 &:hover span {
@@ -219,45 +249,13 @@ const copy =
             margin-block-start: 1.25rem;
 
             button {
-                display: inline-flex;
                 flex: 1 1 8rem;
-                align-items: center;
-                justify-content: center;
-                gap: 0.5rem;
-                min-block-size: 3rem;
-                padding: 0.625rem;
-                border: 2px solid var(--ss-statistics-ink);
-                border-radius: 0.625rem;
-                background: var(--ss-statistics-surface);
-                color: var(--ss-statistics-ink);
-                font-weight: 700;
-                line-height: 1.25;
-                cursor: pointer;
+                block-size: auto;
+                min-block-size: var(--size, 3rem);
+                margin: 0;
 
-                &:hover {
-                    background: color-mix(
-                        in srgb,
-                        var(--ss-statistics-ink) 8%,
-                        var(--ss-statistics-surface)
-                    );
-                }
-
-                &[data-statistics-choice='allow'] {
-                    background: var(--ss-statistics-ink);
-                    color: var(--ss-statistics-surface);
-
-                    &:hover {
-                        background: color-mix(
-                            in srgb,
-                            var(--ss-statistics-ink) 88%,
-                            var(--ss-statistics-surface)
-                        );
-                    }
-                }
-
-                &:focus-visible {
-                    outline: 2px solid var(--ss-statistics-ink);
-                    outline-offset: 2px;
+                svg {
+                    flex: none;
                 }
             }
         }

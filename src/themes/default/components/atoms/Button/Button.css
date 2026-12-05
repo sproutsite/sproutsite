@@ -1,4 +1,31 @@
 @layer components {
+    .ss-button-group--outline-on-dark {
+        .btn-outline {
+            --btn-color: color-mix(
+                in srgb,
+                var(--ss-button-outline-content, var(--color-brand-content)) 56%,
+                transparent
+            );
+            --btn-rest-fg: var(
+                --ss-button-outline-content,
+                var(--color-brand-content)
+            );
+
+            &:hover {
+                --btn-color: var(
+                    --ss-button-outline-content,
+                    var(--color-brand-content)
+                );
+                --btn-bg: color-mix(
+                    in srgb,
+                    var(--ss-button-outline-content, var(--color-brand-content))
+                        12%,
+                    transparent
+                );
+            }
+        }
+    }
+
     .ss-button {
         @apply m-1 !gap-2.5 font-semibold;
 
