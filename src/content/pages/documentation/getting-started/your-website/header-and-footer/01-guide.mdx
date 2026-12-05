@@ -103,6 +103,8 @@ This technical integration belongs in `astro.config.ts`, not `site.yaml`. The sa
 
 `HeaderProps` and `FooterProps` are exported types. Use one as your component's `Props`; no additional required props or named slots are supplied. These types help you check your own component, but Sproutsite does not inspect its source to prove that it implements the contract.
 
+When analytics is enabled in the build, the footer receives `showStatisticsSettings: true`. Pass this prop through when delegating to `DefaultFooter` so the privacy settings appear in the footer. For fully custom footers, Sproutsite shows the button below the footer.
+
 The shared layout still provides HTML metadata, fonts, color variables, skip link, `main` and page content. Do not add a second `html`, `body`, `main` or page H1 to a header/footer replacement. All shared pages use these slots, including the blog and error pages. Error routes may be flat document paths such as `/404.html`. A page with `layout: landing` continues to omit the header, including a custom header; its footer still uses the selected component.
 
 #### Write your own markup when needed

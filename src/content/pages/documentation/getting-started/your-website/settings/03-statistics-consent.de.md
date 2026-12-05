@@ -136,23 +136,36 @@ Beschreibe Google Analytics in der Datenschutzerklärung deiner Website. Wenn de
 
 ### Dienst in der Sproutsite-Demo auswählen
 
-Die folgenden Einstellungen gehören in die lokale `.env` dieses Repositorys. In eigenständigen Websites wählst du die Dienste über `statisticsConsent.services` in `astro.config.ts` aus.
+In der Sproutsite-Demo legst du die Dienstliste als `src/site-scripts/consent/services.json` an. Die Datei bleibt lokal und wird in Git ignoriert. In eigenständigen Websites verwendest du dieselben Einträge direkt unter `statisticsConsent.services` in `astro.config.ts`.
 
-| Gewünschtes Setup             | Einstellungen für den Build                                                                                                                                     |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nur Matomo                    | Den Matomo-Adapter unter `src/site-scripts/consent/matomo.ts` ablegen, `SPROUTSITE_MATOMO_ENABLED=true` setzen und `SPROUTSITE_GA4_MEASUREMENT_ID` leer lassen. |
-| Nur Google Analytics 4        | `SPROUTSITE_GA4_MEASUREMENT_ID` auf deine Mess-ID und `SPROUTSITE_MATOMO_ENABLED=false` setzen.                                                                 |
-| Matomo und Google Analytics 4 | Den Matomo-Adapter ablegen, `SPROUTSITE_MATOMO_ENABLED=true` setzen und die GA4-Mess-ID eintragen.                                                              |
-| Statistik ausschalten         | `SPROUTSITE_STATISTICS_ENABLED=false` setzen.                                                                                                                   |
+Für **nur Matomo** registrierst du den vorhandenen Adapter so.
 
-Setze `SPROUTSITE_STATISTICS_ENABLED=true`, um die Statistik für den Build ausdrücklich einzuschalten. Ohne diesen Eintrag aktiviert die Demo die Statistik, wenn sie einen aktiven lokalen Matomo-Adapter oder eine GA4-Mess-ID findet. Matomo wird standardmäßig erkannt, wenn die lokale Datei vorhanden ist. Eine gleichnamige Umgebungsvariable beim Build, etwa in CI, hat Vorrang vor `.env`. Führe nach Änderungen erneut `npm run build` aus.
+```json
+[
+    {
+        "id": "matomo",
+        "name": "Matomo",
+        "entry": "./src/site-scripts/consent/matomo.ts"
+    }
+]
+```
 
-Die Datenschutzerklärung der Demo beschreibt Matomo. Wenn du auf einer veröffentlichten Kopie GA4 einschaltest, ergänze dort die Angaben zu deiner GA4-Einbindung.
+Für **nur Google Analytics 4** ersetze den Matomo-Eintrag durch den GA4-Eintrag aus dem Abschnitt oben. Übernimm dessen Felder als JSON und trage deine Mess-ID unter `measurementId` ein. Für **beide Dienste** kommen beide Einträge in die Liste. Andere Statistikdienste registrierst du mit ihrem Namen und Adapterpfad.
+
+| Wert in `.env`                        | Verhalten in Dev und Build                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------------- |
+| `SPROUTSITE_STATISTICS_ENABLED=false` | Schaltet Banner und Statistikdienste aus.                                        |
+| `SPROUTSITE_STATISTICS_ENABLED=true`  | Schaltet Statistik ein und setzt mindestens einen registrierten Dienst voraus.   |
+| Kein Eintrag                          | Schaltet Statistik ein, sobald die Dienstliste mindestens einen Eintrag enthält. |
+
+Eine gleichnamige Umgebungsvariable hat Vorrang vor `.env`. Starte nach Änderungen den Dev-Server neu oder führe einen neuen Build aus.
+
+**Umstellung einer bestehenden Demo:** Lege die Dienstliste vor dem nächsten Build auch auf dem Deployment-System an. Übernimm vorhandene Adapter aus `src/site-scripts/consent/` und eine bisherige GA4-Mess-ID in die passenden Einträge. Die früheren Variablen `SPROUTSITE_MATOMO_ENABLED` und `SPROUTSITE_GA4_MEASUREMENT_ID` kannst du danach aus `.env` entfernen. Die Datenschutzerklärung der Demo beschreibt Matomo. Wenn du auf einer veröffentlichten Kopie GA4 einschaltest, ergänze dort die Angaben zu deiner GA4-Einbindung.
 
 ### Den Build prüfen
 
-Für Layout-Tests kannst du `previewInDev: true` unter `statisticsConsent` setzen. Mit `enabledInBuild: false` kannst du gleichzeitig die Statistik im fertigen Build ausschalten. Bei `npm run dev` erscheint die Abfrage bei jedem Neuladen. Du kannst beide Schaltflächen ausprobieren. Der Browser speichert dabei keine Entscheidung und lädt keine Statistik-Adapter.
+Bei `npm run dev` gilt derselbe Einwilligungsablauf wie im fertigen Build. Nach einer Zustimmung lädt der Browser die eingerichteten Statistikdienste auch lokal. Die Auswahl bleibt beim Neuladen gespeichert. Über **Datenschutzeinstellungen** in der Fußzeile öffnest du die Abfrage erneut.
 
-In der Sproutsite-Demo steuerst du diese Vorschau in `.env` mit `SPROUTSITE_STATISTICS_PREVIEW_IN_DEV=true` oder `false`. Starte den Dev-Server nach der Änderung neu. Ohne diesen Eintrag folgt die Vorschau der Einstellung für den Build.
+Mit `enabledInBuild: false` unter `statisticsConsent` schaltest du die Statistik in beiden Modi aus. In der Sproutsite-Demo übernimmt das `SPROUTSITE_STATISTICS_ENABLED=false` in `.env`. Starte den Dev-Server nach einer Änderung neu.
 
 Führe `npm run build` und `npm run preview` aus. Prüfe in einem frischen Browserprofil, dass der Dienst vor einer Auswahl und nach Ablehnung keine Anfragen sendet und keine Tracking-Cookies setzt. Erlaube Statistik und prüfe, ob der Dienst startet. Widerrufe über die Datenschutzeinstellungen und prüfe, ob Anfragen ausbleiben und die Tracking-Cookies entfernt werden. Lade nach beiden Entscheidungen neu, um die gespeicherte Auswahl zu prüfen. Die [Anleitung zur Website-Suche](/dokumentation/einstieg/deine-website/suche/) erklärt, wie du Suchanfragen erfassen kannst.

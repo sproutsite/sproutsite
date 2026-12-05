@@ -15,77 +15,64 @@ const localEnv = existsSync(envFile)
     ? parseEnv(readFileSync(envFile, 'utf8'))
     : {};
 
-function readStatisticsSwitch(
-    name:
-        | 'SPROUTSITE_STATISTICS_ENABLED'
-        | 'SPROUTSITE_STATISTICS_PREVIEW_IN_DEV'
-        | 'SPROUTSITE_MATOMO_ENABLED',
-) {
-    const value = process.env[name] ?? localEnv[name];
-    if (!value) return undefined;
-    if (value !== 'true' && value !== 'false')
-        throw new Error(`${name} must be true or false.`);
-    return value === 'true';
-}
-
-const matomoEntry = './src/site-scripts/consent/matomo.ts';
-const matomoAvailable = existsSync(new URL(matomoEntry, import.meta.url));
-const ga4MeasurementId = (
-    process.env.SPROUTSITE_GA4_MEASUREMENT_ID ??
-    localEnv.SPROUTSITE_GA4_MEASUREMENT_ID
-)?.trim();
-const matomoOverride = readStatisticsSwitch('SPROUTSITE_MATOMO_ENABLED');
-const matomoEnabled = matomoOverride ?? (matomoAvailable || !ga4MeasurementId);
-const statisticsEnabled =
-    readStatisticsSwitch('SPROUTSITE_STATISTICS_ENABLED') ??
-    ((matomoOverride ?? matomoAvailable) || Boolean(ga4MeasurementId));
-const statisticsPreview =
-    readStatisticsSwitch('SPROUTSITE_STATISTICS_PREVIEW_IN_DEV') ??
-    statisticsEnabled;
+// Site scripts in the top-level directory run without the consent adapter.
 if (existsSync(new URL('./src/site-scripts/matomo.ts', import.meta.url)))
     throw new Error(
-        'Move the local Matomo script to src/site-scripts/consent/matomo.ts and make it a statistics consent adapter before building the demo.',
+        'Move the legacy Matomo script to src/site-scripts/consent/ and register it in the local service list as a statistics consent adapter.',
     );
-const services: StatisticsConsentOptions['services'] = [];
-if (matomoEnabled)
-    services.push({ id: 'matomo', name: 'Matomo', entry: matomoEntry });
-if (ga4MeasurementId)
-    services.push({
-        id: 'google-analytics',
-        name: 'Google Analytics 4',
-        provider: 'google-analytics',
-        measurementId: ga4MeasurementId,
-    });
-if ((statisticsEnabled || statisticsPreview) && !services.length)
+
+const statisticsSwitch =
+    process.env.SPROUTSITE_STATISTICS_ENABLED ??
+    localEnv.SPROUTSITE_STATISTICS_ENABLED;
+if (
+    statisticsSwitch &&
+    statisticsSwitch !== 'true' &&
+    statisticsSwitch !== 'false'
+)
+    throw new Error('SPROUTSITE_STATISTICS_ENABLED must be true or false.');
+
+const servicesPath = './src/site-scripts/consent/services.json';
+const servicesFile = new URL(servicesPath, import.meta.url);
+let serviceList: unknown = [];
+if (statisticsSwitch !== 'false' && existsSync(servicesFile)) {
+    try {
+        serviceList = JSON.parse(readFileSync(servicesFile, 'utf8'));
+    } catch (cause) {
+        throw new Error(
+            `Could not read the statistics service list at ${servicesPath}.`,
+            { cause },
+        );
+    }
+}
+if (!Array.isArray(serviceList))
     throw new Error(
-        'Enable Matomo or set SPROUTSITE_GA4_MEASUREMENT_ID to use the statistics banner.',
+        `${servicesPath} must contain an array of statisticsConsent.services entries.`,
+    );
+
+// Sproutsite validates the entries using the statisticsConsent schema.
+const services = serviceList as StatisticsConsentOptions['services'];
+if (statisticsSwitch === 'true' && services.length === 0)
+    throw new Error(
+        `SPROUTSITE_STATISTICS_ENABLED=true requires at least one entry in ${servicesPath}.`,
     );
 
 const config = createSproutsiteConfig({
     theme,
     styles: ['./src/styles/custom.css'],
-    statisticsConsent:
-        statisticsEnabled || statisticsPreview
-            ? {
-                  revision: 1,
-                  enabledInBuild: statisticsEnabled,
-                  previewInDev: statisticsPreview,
-                  description: ga4MeasurementId
-                      ? {
-                            en: 'Help us improve Sproutsite. With your permission, the services listed below use cookies to collect usage statistics.',
-                            de: 'Hilf uns, Sproutsite zu verbessern. Mit deiner Zustimmung erfassen die unten genannten Dienste Nutzungsstatistiken mithilfe von Cookies.',
-                        }
-                      : {
-                            en: 'Help us improve Sproutsite. With your permission, Matomo uses cookies to collect usage statistics.',
-                            de: 'Hilf uns, Sproutsite zu verbessern. Mit deiner Zustimmung erfasst Matomo Nutzungsstatistiken mithilfe von Cookies.',
-                        },
-                  privacyPolicy: {
-                      en: '/privacy-policy/',
-                      de: '/datenschutz/',
-                  },
-                  services,
-              }
-            : undefined,
+    statisticsConsent: services.length
+        ? {
+              revision: 1,
+              description: {
+                  en: 'Help us improve Sproutsite. With your permission, the listed services collect usage statistics and may set cookies.',
+                  de: 'Hilf uns, Sproutsite zu verbessern. Mit deiner Zustimmung erfassen die genannten Dienste Nutzungsstatistiken und können Cookies setzen.',
+              },
+              privacyPolicy: {
+                  en: '/privacy-policy/',
+                  de: '/datenschutz/',
+              },
+              services,
+          }
+        : undefined,
 });
 
 export default defineConfig({

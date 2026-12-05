@@ -15,6 +15,7 @@ const consentSchema = z
     .strictObject({
         revision: z.number().int().positive(),
         enabledInBuild: z.boolean().optional(),
+        // Accept older configurations. Dev now uses the same setting as build.
         previewInDev: z.boolean().optional(),
         description: z
             .union([
@@ -78,15 +79,10 @@ export type StatisticsConsentSettings = {
     revision: number;
     description?: string | Record<Locale, string>;
     privacyPolicy: string | Record<Locale, string>;
-} & (
-    | { preview: true; services: StatisticsServiceInfo[] }
-    | {
-          preview: false;
-          services: (StatisticsServiceInfo & {
-              load(): Promise<{ default: StatisticsConsentAdapter }>;
-          })[];
-      }
-);
+    services: (StatisticsServiceInfo & {
+        load(): Promise<{ default: StatisticsConsentAdapter }>;
+    })[];
+};
 
 const virtualId = 'virtual:sproutsite/statistics-consent';
 function modulePath(file: string) {
@@ -153,27 +149,21 @@ export function statisticsConsentIntegration(
                 updateConfig,
             }) => {
                 let source = 'export const statisticsConsent = undefined;';
-                const preview =
-                    command === 'dev' && settings?.previewInDev === true;
-                const enabledInBuild =
-                    command === 'build' && settings?.enabledInBuild !== false;
-                if (settings && (enabledInBuild || preview)) {
-                    // The dev module contains service names only. It cannot load adapters.
-                    const services = preview
-                        ? JSON.stringify(
-                              settings.services.map(({ id, name }) => ({
-                                  id,
-                                  name,
-                              })),
-                          )
-                        : `[${buildServices(settings, realpathSync(fileURLToPath(config.root))).join(',')}]`;
+                if (
+                    settings &&
+                    settings.enabledInBuild !== false &&
+                    (command === 'dev' || command === 'build')
+                ) {
+                    const services = buildServices(
+                        settings,
+                        realpathSync(fileURLToPath(config.root)),
+                    );
                     source = `let googleAnalyticsAdapter;
                     export const statisticsConsent = {
                         revision: ${settings.revision},
                         description: ${JSON.stringify(settings.description)},
                         privacyPolicy: ${JSON.stringify(settings.privacyPolicy)},
-                        preview: ${preview},
-                        services: ${services}
+                        services: [${services.join(',')}]
                     };`;
                     injectScript('page', `import ${JSON.stringify(client)};`);
                 }

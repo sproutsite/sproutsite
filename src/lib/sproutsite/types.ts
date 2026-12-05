@@ -49,7 +49,9 @@ export interface LayoutComponentProps {
     route: string;
 }
 export type HeaderProps = LayoutComponentProps;
-export type FooterProps = LayoutComponentProps;
+export type FooterProps = LayoutComponentProps & {
+    showStatisticsSettings?: boolean;
+};
 
 export interface SiteConfig {
     branding?: Branding;

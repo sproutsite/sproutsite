@@ -4,6 +4,7 @@ import { supportedLocale } from '../lib/sproutsite/locales.js';
 import type { SiteConfig } from '../lib/sproutsite/types.js';
 import { contentHref, withBase } from '../lib/sproutsite/urls.js';
 import type { StatisticsConsentSettings } from './statistics-consent.js';
+import StatisticsSettingsButton from './StatisticsSettingsButton.astro';
 
 interface Props {
     site: SiteConfig;
@@ -28,7 +29,6 @@ const privacyPath =
 const copy =
     locale === 'de'
         ? {
-              settings: 'Datenschutzeinstellungen',
               title: 'Privatsphäre & Statistik',
               description:
                   'Mit deiner Zustimmung messen die genannten Dienste, wie diese Website genutzt wird. Dafür können sie Cookies setzen.',
@@ -37,7 +37,6 @@ const copy =
               allow: 'Statistik erlauben',
           }
         : {
-              settings: 'Privacy settings',
               title: 'Privacy & analytics',
               description:
                   'With your permission, the listed services measure how people use this website. They may set cookies for this purpose.',
@@ -47,26 +46,16 @@ const copy =
           };
 ---
 
-{!settings.preview && (
-    <div class="ss-statistics-settings">
-        <button
-            type="button"
-            aria-controls="ss-statistics-consent"
-            aria-expanded="false"
-            data-statistics-open
-            hidden
-        >
-            {copy.settings}
-        </button>
-    </div>
-)}
+<div class="ss-statistics-settings" data-statistics-settings-fallback>
+    <StatisticsSettingsButton {locale} />
+</div>
 <section
     class="ss-statistics-consent"
     id="ss-statistics-consent"
     aria-labelledby="ss-statistics-consent-title"
     tabindex="-1"
     data-statistics-consent
-    data-statistics-preview={settings.preview || undefined}
+    data-statistics-dev={import.meta.env.DEV || undefined}
     data-base={site.base}
     hidden
 >
@@ -133,7 +122,7 @@ const copy =
         padding-inline: 1rem;
         text-align: end;
 
-        button {
+        :global(button) {
             margin-block: 0.75rem;
             text-decoration: underline;
         }
@@ -167,7 +156,7 @@ const copy =
             0 0 0.75rem rgb(11 31 58 / 16%),
             0 0.75rem 2rem rgb(11 31 58 / 28%);
 
-        &[data-statistics-preview] {
+        &[data-statistics-dev] {
             /* Keep the banner above Astro's dev toolbar at the production position. */
             z-index: 2147483647;
         }

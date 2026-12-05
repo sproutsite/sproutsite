@@ -136,23 +136,36 @@ Describe Google Analytics in your website's privacy policy. If your server sets 
 
 ### Choose services for the Sproutsite demo
 
-Set the following options in this repository's local `.env`. For a standalone website, select the services through `statisticsConsent.services` in `astro.config.ts`.
+In the Sproutsite demo, create the service list as `src/site-scripts/consent/services.json`. This file stays local and is ignored by Git. In standalone websites, use the same entries directly in `statisticsConsent.services` in `astro.config.ts`.
 
-| Setup                         | Build settings                                                                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Matomo only                   | Save the Matomo adapter as `src/site-scripts/consent/matomo.ts`, set `SPROUTSITE_MATOMO_ENABLED=true`, and leave `SPROUTSITE_GA4_MEASUREMENT_ID` empty. |
-| Google Analytics 4 only       | Set `SPROUTSITE_GA4_MEASUREMENT_ID` to your measurement ID and set `SPROUTSITE_MATOMO_ENABLED=false`.                                                   |
-| Matomo and Google Analytics 4 | Save the Matomo adapter, set `SPROUTSITE_MATOMO_ENABLED=true`, and enter the GA4 measurement ID.                                                        |
-| Analytics off                 | Set `SPROUTSITE_STATISTICS_ENABLED=false`.                                                                                                              |
+For **Matomo only**, register the existing adapter as shown here.
 
-Set `SPROUTSITE_STATISTICS_ENABLED=true` to explicitly enable analytics for the build. If unset, the demo enables analytics when it finds an enabled local Matomo adapter or a GA4 measurement ID. By default, the demo detects Matomo when the local file exists. A build environment variable, such as one set in CI, takes precedence over `.env`. Run `npm run build` after changing the settings.
+```json
+[
+    {
+        "id": "matomo",
+        "name": "Matomo",
+        "entry": "./src/site-scripts/consent/matomo.ts"
+    }
+]
+```
 
-The demo's privacy policy describes Matomo. If you enable GA4 on a published copy, add details about your GA4 setup to that policy.
+For **Google Analytics 4 only**, replace the Matomo entry with the GA4 entry above. Use JSON for its fields and enter your measurement ID in `measurementId`. For **both services**, include both entries. Register other statistics services with their name and adapter path.
+
+| Setting in `.env`                     | Behavior in dev and build                                             |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| `SPROUTSITE_STATISTICS_ENABLED=false` | Turns off the banner and statistics services.                         |
+| `SPROUTSITE_STATISTICS_ENABLED=true`  | Enables statistics and requires at least one registered service.      |
+| Unset                                 | Enables statistics when the service list contains at least one entry. |
+
+An environment variable takes precedence over `.env`. Restart the dev server or rerun the build after changing the settings.
+
+**Migrating an existing demo deployment:** Create the service list on the deployment system before the next build. Register existing adapters from `src/site-scripts/consent/` and move any existing GA4 measurement ID to its service entry. You can then remove the former `SPROUTSITE_MATOMO_ENABLED` and `SPROUTSITE_GA4_MEASUREMENT_ID` variables from `.env`. The demo's privacy policy describes Matomo. If you enable GA4 on a published copy, add details about your GA4 setup to that policy.
 
 ### Verify the built website
 
-For layout reviews, set `previewInDev: true` in `statisticsConsent`. You can also set `enabledInBuild: false` to disable statistics in the finished build. With `npm run dev`, the banner appears on every reload. You can try both buttons. The browser skips saving the choice and loading analytics adapters in this preview.
+The `npm run dev` command uses the same consent flow as the production build. After you allow analytics, the browser loads the configured services locally as well. The browser remembers your choice between reloads. Select **Privacy settings** in the footer to reopen the banner.
 
-In the Sproutsite demo, set `SPROUTSITE_STATISTICS_PREVIEW_IN_DEV=true` or `false` in `.env` and restart the dev server. When unset, the preview follows the build setting.
+Set `enabledInBuild: false` in `statisticsConsent` to turn off analytics in both modes. In the Sproutsite demo, set `SPROUTSITE_STATISTICS_ENABLED=false` in `.env`. Restart the dev server to apply a change.
 
 Run `npm run build` and `npm run preview`. In a clean browser profile, check that the service makes no requests and creates no tracking cookies before a choice or after declining. Allow analytics and check that the service starts. Use Privacy settings to withdraw, then verify that requests stop and tracking cookies are removed. Reload after both choices to check that the browser remembers them. For internal search measurements, see the [website search guide](/documentation/getting-started/your-website/search/).

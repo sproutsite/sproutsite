@@ -136,7 +136,11 @@ const paletteStyles = themePaletteStyles(
             <main id="main-content">
                 <slot />
             </main>
-            <Footer site={site} route={route} />
+            <Footer
+                site={site}
+                route={route}
+                showStatisticsSettings={Boolean(statisticsConsent)}
+            />
         </Layout>
         {statisticsConsent && (
             <StatisticsConsent

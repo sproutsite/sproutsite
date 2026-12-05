@@ -1,0 +1,19 @@
+---
+import type { Locale } from '../lib/sproutsite/locales.js';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<button
+    type="button"
+    aria-controls="ss-statistics-consent"
+    aria-expanded="false"
+    data-statistics-open
+    hidden
+>
+    {locale === 'de' ? 'Datenschutzeinstellungen' : 'Privacy settings'}
+</button>

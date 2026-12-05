@@ -746,9 +746,9 @@ For local testing, run `npm run build`, then `npm run dev` or `npm run preview`.
 
 ### Enable or disable demo statistics
 
-In this repository’s `.env`, set `SPROUTSITE_STATISTICS_ENABLED=false` to omit the consent banner and all statistics services from the next build. By default, the demo detects the local Matomo adapter or a GA4 measurement ID set through `SPROUTSITE_GA4_MEASUREMENT_ID`. Set `SPROUTSITE_MATOMO_ENABLED=false` to exclude Matomo when its adapter is present. A build environment variable takes precedence over `.env`. Run `npm run build` again to apply a change.
+Register the demo's statistics services in the local `src/site-scripts/consent/services.json` file. It contains the same entries as `statisticsConsent.services` in a standalone website. The demo enables analytics when the list contains entries. Set `SPROUTSITE_STATISTICS_ENABLED=false` in `.env` to turn off the banner and all statistics services in dev and build. An environment variable takes precedence over `.env`. Restart the dev server or rerun the build to apply changes.
 
-Set `SPROUTSITE_STATISTICS_PREVIEW_IN_DEV=true` or `false` in `.env` to show or hide the simulated banner in `npm run dev`. Restart the dev server to apply the change. When unset, the preview follows the build setting. The preview loads no analytics adapters and does not change the stored consent choice.
+The dev server uses the same consent flow as the build. After you allow analytics, it loads the configured services. Use **Privacy settings** in the footer to change your decision.
 
 ### Preview the default starter
 

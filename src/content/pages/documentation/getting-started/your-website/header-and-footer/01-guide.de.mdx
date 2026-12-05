@@ -103,6 +103,8 @@ Diese technische Einbindung gehört in `astro.config.ts`, nicht in `site.yaml`. 
 
 `HeaderProps` und `FooterProps` sind exportierte Typen. Verwende einen davon als `Props` deiner Komponente. Weitere verpflichtende Props oder benannte Slots werden nicht übergeben. Die Typen helfen beim Prüfen deiner eigenen Komponente; Sproutsite untersucht ihren Quelltext aber nicht darauf, ob sie diesen Vertrag einhält.
 
+Der Footer erhält bei aktiver Besucherstatistik im Build `showStatisticsSettings: true`. Wenn du an `DefaultFooter` delegierst, reiche dieses Prop weiter, damit die Datenschutzeinstellungen in der Fußzeile erscheinen. Bei vollständig eigenem Footer zeigt Sproutsite die Schaltfläche unterhalb der Fußzeile an.
+
 Das gemeinsame Layout stellt weiterhin HTML-Metadaten, Schriften, Farbvariablen, Sprunglink, `main` und Seiteninhalt bereit. Ergänze im Header oder Footer kein zweites `html`, `body`, `main` oder eine weitere Seiten-H1. Alle gemeinsamen Seiten nutzen diese Bereiche, einschließlich Blog und Fehlerseiten. Bei Fehlerseiten kann `route` einen flachen Dokumentpfad wie `/404.html` enthalten. Eine Seite mit `layout: landing` lässt weiterhin den Header weg, auch einen eigenen. Ihr Footer verwendet die ausgewählte Komponente.
 
 #### Bei Bedarf eigenes HTML schreiben

@@ -5,17 +5,21 @@ type Decision = 'allow' | 'deny';
 const lifetime = 180 * 24 * 60 * 60 * 1000;
 
 const panel = document.querySelector<HTMLElement>('[data-statistics-consent]');
-const open = document.querySelector<HTMLButtonElement>(
-    '[data-statistics-open]',
-);
+const open =
+    document.querySelector<HTMLButtonElement>(
+        'footer [data-statistics-open]',
+    ) ??
+    document.querySelector<HTMLButtonElement>(
+        '[data-statistics-settings-fallback] [data-statistics-open]',
+    );
 
-if (statisticsConsent && panel && (statisticsConsent.preview || open)) {
+if (statisticsConsent && panel && open) {
     initialize(panel, open, statisticsConsent);
 }
 
 function initialize(
     panel: HTMLElement,
-    open: HTMLButtonElement | null,
+    open: HTMLButtonElement,
     settings: NonNullable<typeof statisticsConsent>,
 ) {
     const key = `sproutsite:statistics-consent:${panel.dataset.base}`;
@@ -33,7 +37,6 @@ function initialize(
     let expiryTimer: number | undefined;
 
     function read(): { decision: Decision; expires: number } | undefined {
-        if (settings.preview) return;
         try {
             const value = localStorage.getItem(key);
             if (!value) return;
@@ -58,7 +61,6 @@ function initialize(
     let choice = read();
 
     function updateServices(allowed: boolean) {
-        if (settings.preview) return;
         if (!allowed) {
             active?.abort();
             active = undefined;
@@ -106,7 +108,7 @@ function initialize(
             );
         }
         panel.hidden = !manual && choice !== undefined;
-        open?.setAttribute('aria-expanded', String(!panel.hidden));
+        open.setAttribute('aria-expanded', String(!panel.hidden));
         updateServices(choice?.decision === 'allow');
     }
 
@@ -117,45 +119,42 @@ function initialize(
             const decision =
                 button.dataset.statisticsChoice === 'allow' ? 'allow' : 'deny';
             choice = { decision, expires: Date.now() + lifetime };
-            if (!settings.preview) {
+            try {
+                localStorage.setItem(
+                    key,
+                    JSON.stringify({ ...choice, signature }),
+                );
+            } catch {
+                // Retain the current choice for this page, and discard any stale stored choice.
                 try {
-                    localStorage.setItem(
-                        key,
-                        JSON.stringify({ ...choice, signature }),
-                    );
+                    localStorage.removeItem(key);
                 } catch {
-                    // Retain the current choice for this page, and discard any stale stored choice.
-                    try {
-                        localStorage.removeItem(key);
-                    } catch {
-                        /* Storage is unavailable. */
-                    }
+                    /* Storage is unavailable. */
                 }
             }
             const restoreFocus = manual;
             manual = false;
             render();
-            if (restoreFocus) open?.focus({ preventScroll: true });
+            if (restoreFocus) open.focus({ preventScroll: true });
         });
     }
 
-    open?.addEventListener('click', () => {
+    open.addEventListener('click', () => {
         manual = true;
         render();
         panel.focus();
     });
     window.addEventListener('storage', (event) => {
-        if (settings.preview || (event.key !== key && event.key !== null))
-            return;
+        if (event.key !== key && event.key !== null) return;
         choice = read();
         render();
     });
     window.addEventListener('pageshow', (event) => {
-        if (settings.preview || !event.persisted) return;
+        if (!event.persisted) return;
         choice = read();
         render();
     });
 
-    if (open) open.hidden = false;
+    open.hidden = false;
     render();
 }

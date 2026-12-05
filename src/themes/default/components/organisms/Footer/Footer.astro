@@ -8,13 +8,14 @@ import LanguageSwitcher from '#sproutsite/languageswitcher';
 import version from '../../../../../../VERSION?raw';
 import { t } from '../../../i18n/index.js';
 import type { FooterProps } from '../../../../../lib/sproutsite/types.js';
+import StatisticsSettingsButton from '../../../../../package/StatisticsSettingsButton.astro';
 import {
     contentHref,
     externalLinkAttributes,
     withBase,
 } from '../../../../../lib/sproutsite/urls.js';
 type Props = FooterProps;
-const { site, route } = Astro.props;
+const { site, route, showStatisticsSettings } = Astro.props;
 const background = site.footer['background-image'];
 const position = site.footer['background-position'];
 const mobilePosition = site.footer['background-position-mobile'];
@@ -143,7 +144,7 @@ const linkAttributes = (href: string) => ({
                 )}
             </div>
             <div class="ss-footer__utilities">
-                {site.footer.links.length > 0 && (
+                {(site.footer.links.length > 0 || showStatisticsSettings) && (
                     <nav aria-label={t(language, 'footerNavigation')}>
                         <ul class="ss-footer__links">
                             {site.footer.links.map((link) => (
@@ -153,6 +154,13 @@ const linkAttributes = (href: string) => ({
                                     </a>
                                 </li>
                             ))}
+                            {showStatisticsSettings && (
+                                <li>
+                                    <StatisticsSettingsButton
+                                        locale={language}
+                                    />
+                                </li>
+                            )}
                         </ul>
                     </nav>
                 )}
