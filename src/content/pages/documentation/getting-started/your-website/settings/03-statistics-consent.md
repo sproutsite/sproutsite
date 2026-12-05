@@ -20,7 +20,7 @@ Omit `statisticsConsent` to disable the feature. During `npm run build`, Sprouts
 
 ### Connect a service
 
-Place its TypeScript adapter under `src/site-scripts/consent/`. If you already start Matomo from a top-level `src/site-scripts/matomo.ts`, move that startup code into the adapter. Top-level site scripts run automatically. Keep other tags, embeds, and server-set cookies in your own consent configuration if they require permission.
+Place its TypeScript adapter under `src/site-scripts/consent/` and register it in `statisticsConsent.services`. The build automatically includes only `.ts` files directly inside `src/site-scripts/` as site-wide scripts. The consent manager loads the registered files in the `consent/` subdirectory. Handle other tags, embeds, and server-set cookies separately if they require permission.
 
 An adapter exports a default object with `start(signal)` and `stop()`. Put initialization and event listeners in `start`. Check the abort signal after asynchronous loading and pass it to browser event listeners. In `stop`, use the provider’s API to stop further tracking and remove its tracking cookies. Sproutsite loads the adapter only after consent and aborts its signal on withdrawal. Keep your privacy policy in sync with the services and the data each collects.
 
@@ -37,7 +37,22 @@ export default {
 } satisfies StatisticsConsentAdapter;
 ```
 
-For Matomo, initialize the tracker after opt-in and use its tracking-consent API to handle withdrawal. For another analytics provider, use the same adapter contract and follow that provider’s instructions for starting, stopping, and clearing its cookies. Your website project owns each adapter. [Matomo consent API](https://developer.matomo.org/guides/tracking-consent)
+For other analytics providers, use the same adapter contract and follow the provider’s instructions for starting and stopping tracking and clearing cookies. Your website project owns each adapter.
+
+### Adapt the Matomo HTML snippet
+
+Matomo’s HTML snippet loads `matomo.js` and records a page view when the browser executes the `<script>` block. Use the snippet as a reference for the settings in `src/site-scripts/consent/matomo.ts`.
+
+| In the Matomo snippet                    | In the Sproutsite adapter                                                                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `u`, `setTrackerUrl`, and `setSiteId`    | Copy the Matomo base URL using `https://` and the site ID. The base URL serves `matomo.js` and determines the `matomo.php` endpoint. |
+| `setExcludedQueryParams`                 | Copy the list of excluded URL parameters into the tracker configuration.                                                             |
+| `trackPageView` and `enableLinkTracking` | Call these in `start(signal)` after loading the tracker and calling `setConsentGiven`. Check `signal.aborted` first.                 |
+| Inserting `matomo.js`                    | Create the external `<script>` element in `start(signal)` or in a function called from it. Queue `requireConsent` in Matomo first.   |
+
+On withdrawal, `stop()` uses Matomo’s consent API to stop tracking and remove its tracking cookies. The `sproutsite:search` listener is a separate addition for [measuring searches on your website](/documentation/getting-started/your-website/search/). [Matomo consent API](https://developer.matomo.org/guides/tracking-consent)
+
+If you already use `src/site-scripts/matomo.ts`, replace the automatically started file with the adapter in the `consent/` subdirectory and register the new path as shown above. Remove any copies of the original snippet from your layout or tag manager so that Matomo starts through the adapter alone.
 
 ### Connect Google Analytics 4
 

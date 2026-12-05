@@ -20,7 +20,7 @@ Ohne `statisticsConsent` bleibt die Funktion ausgeschaltet. Bei `npm run build` 
 
 ### Einen Dienst anbinden
 
-Lege den TypeScript-Adapter unter `src/site-scripts/consent/` ab. Wenn du Matomo bisher direkt aus `src/site-scripts/matomo.ts` startest, verschiebe den Startcode in den Adapter. Skripte direkt in `src/site-scripts/` werden automatisch ausgeführt. Andere Tags, Einbettungen oder vom Server gesetzte Cookies musst du separat anbinden, wenn sie eine Einwilligung brauchen.
+Lege den TypeScript-Adapter unter `src/site-scripts/consent/` ab und registriere ihn in `statisticsConsent.services`. Beim Build werden nur die `.ts`-Dateien direkt in `src/site-scripts/` automatisch als Seitenskripte eingebunden. Für die Dateien im Unterordner `consent/` übernimmt die Einwilligungsverwaltung das Laden. Andere Tags, Einbettungen oder vom Server gesetzte Cookies musst du separat anbinden, wenn sie eine Einwilligung brauchen.
 
 Der Adapter exportiert ein Standardobjekt mit `start(signal)` und `stop()`. Initialisiere den Dienst und registriere seine Listener in `start`. Prüfe das Abbruchsignal nach jedem asynchronen Ladevorgang und gib es an Browser-Listener weiter. Verwende in `stop` die Schnittstelle des Anbieters, um weitere Messungen zu beenden und seine Tracking-Cookies zu entfernen. Sproutsite lädt den Adapter erst nach Zustimmung und bricht sein Signal bei einem Widerruf ab. Halte in der Datenschutzerklärung fest, welche Dienste welche Daten erfassen.
 
@@ -37,7 +37,22 @@ export default {
 } satisfies StatisticsConsentAdapter;
 ```
 
-Bei Matomo initialisierst du den Tracker nach Zustimmung und nutzt seine Tracking-Einwilligung für den Widerruf. Für andere Statistikdienste gilt dieselbe Adapter-Schnittstelle. Wie du den Dienst startest, stoppst und seine Cookies löschst, richtet sich nach dem jeweiligen Anbieter. Die Adapter liegen in deinem Website-Projekt. [Matomo-Schnittstelle zur Einwilligung](https://developer.matomo.org/guides/tracking-consent)
+Für andere Statistikdienste gilt dieselbe Adapter-Schnittstelle. Wie du den Dienst startest, stoppst und seine Cookies löschst, richtet sich nach dem jeweiligen Anbieter. Die Adapter liegen in deinem Website-Projekt.
+
+### Vom Matomo-Snippet zum Einwilligungsadapter
+
+Das HTML-Snippet aus Matomo lädt `matomo.js` und erfasst einen Seitenaufruf, sobald der Browser den `<script>`-Block ausführt. Verwende das Snippet als Vorlage für die Einstellungen und übernimm sie in `src/site-scripts/consent/matomo.ts`.
+
+| Im Matomo-Snippet                        | Im Sproutsite-Adapter                                                                                                                                           |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `u`, `setTrackerUrl` und `setSiteId`     | Übernimm die Matomo-Basis-URL mit `https://` und die Site-ID. Die Basis-URL liefert `matomo.js` und bestimmt die Adresse von `matomo.php`.                      |
+| `setExcludedQueryParams`                 | Übernimm die Liste der auszuschließenden URL-Parameter in die Tracker-Konfiguration.                                                                            |
+| `trackPageView` und `enableLinkTracking` | Führe die Aufrufe in `start(signal)` nach dem Laden des Trackers und nach `setConsentGiven` aus. Prüfe vorher `signal.aborted`.                                 |
+| Einfügen von `matomo.js`                 | Lege das externe `<script>`-Element in `start(signal)` oder einer von dort aufgerufenen Funktion an. Setze vorher `requireConsent` in die Matomo-Warteschlange. |
+
+Bei einem Widerruf beendet `stop()` die Messung über Matomos Einwilligungs-Schnittstelle und entfernt dessen Tracking-Cookies. Der Listener für `sproutsite:search` ist eine separate Ergänzung für die [interne Website-Suche](/dokumentation/einstieg/deine-website/suche/). [Matomo-Schnittstelle zur Einwilligung](https://developer.matomo.org/guides/tracking-consent)
+
+Wenn du bereits `src/site-scripts/matomo.ts` verwendest, ersetze die automatisch gestartete Datei durch den Adapter im Unterordner `consent/` und registriere den neuen Pfad wie im Beispiel oben. Entferne außerdem eventuell vorhandene Kopien des HTML-Snippets aus deinem Layout oder Tag Manager, damit Matomo nur über den Adapter startet.
 
 ### Google Analytics 4 anbinden
 
