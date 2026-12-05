@@ -47,20 +47,19 @@ const copy =
           };
 ---
 
-<div
-    class="ss-statistics-settings"
-    data-statistics-preview={settings.preview || undefined}
->
-    <button
-        type="button"
-        aria-controls="ss-statistics-consent"
-        aria-expanded="false"
-        data-statistics-open
-        hidden
-    >
-        {copy.settings}
-    </button>
-</div>
+{!settings.preview && (
+    <div class="ss-statistics-settings">
+        <button
+            type="button"
+            aria-controls="ss-statistics-consent"
+            aria-expanded="false"
+            data-statistics-open
+            hidden
+        >
+            {copy.settings}
+        </button>
+    </div>
+)}
 <section
     class="ss-statistics-consent"
     id="ss-statistics-consent"
@@ -134,10 +133,6 @@ const copy =
         padding-inline: 1rem;
         text-align: end;
 
-        &[data-statistics-preview] {
-            padding-block-end: 6rem;
-        }
-
         button {
             margin-block: 0.75rem;
             text-decoration: underline;
@@ -173,8 +168,8 @@ const copy =
             0 0.75rem 2rem rgb(11 31 58 / 28%);
 
         &[data-statistics-preview] {
-            inset-block-end: 6.25rem;
-            max-block-size: calc(100dvh - 7.25rem);
+            /* Keep the banner above Astro's dev toolbar at the production position. */
+            z-index: 2147483647;
         }
 
         .ss-statistics-consent__heading {

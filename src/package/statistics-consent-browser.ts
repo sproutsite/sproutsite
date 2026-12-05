@@ -9,13 +9,13 @@ const open = document.querySelector<HTMLButtonElement>(
     '[data-statistics-open]',
 );
 
-if (statisticsConsent && panel && open) {
+if (statisticsConsent && panel && (statisticsConsent.preview || open)) {
     initialize(panel, open, statisticsConsent);
 }
 
 function initialize(
     panel: HTMLElement,
-    open: HTMLButtonElement,
+    open: HTMLButtonElement | null,
     settings: NonNullable<typeof statisticsConsent>,
 ) {
     const key = `sproutsite:statistics-consent:${panel.dataset.base}`;
@@ -102,7 +102,7 @@ function initialize(
             );
         }
         panel.hidden = !manual && choice !== undefined;
-        open.setAttribute('aria-expanded', String(!panel.hidden));
+        open?.setAttribute('aria-expanded', String(!panel.hidden));
         updateServices(choice?.decision === 'allow');
     }
 
@@ -131,11 +131,11 @@ function initialize(
             const restoreFocus = manual;
             manual = false;
             render();
-            if (restoreFocus) open.focus({ preventScroll: true });
+            if (restoreFocus) open?.focus({ preventScroll: true });
         });
     }
 
-    open.addEventListener('click', () => {
+    open?.addEventListener('click', () => {
         manual = true;
         render();
         panel.focus();
@@ -147,11 +147,11 @@ function initialize(
         render();
     });
     window.addEventListener('pageshow', (event) => {
-        if (!event.persisted) return;
+        if (settings.preview || !event.persisted) return;
         choice = read();
         render();
     });
 
-    open.hidden = false;
+    if (open) open.hidden = false;
     render();
 }
