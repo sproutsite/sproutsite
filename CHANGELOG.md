@@ -7,13 +7,23 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
-### Fixed
+## [0.6.1] - 2026-12-06
 
-- Keep the hover text of filled buttons and card actions readable with custom `colors` in `site.yaml`. Where the cyan hover text would fall below 4.5:1 on the darkened button, Sproutsite uses the button's `content` color, or keeps the regular button colors when that is not readable either. The default palette is unchanged.
+### Added
+
+- Added a complete example website for the fictional company Acme IT to the bilingual Showcase, with a homepage and a services page built from the existing building blocks. The homepage and the Showcase overview link to it.
+- Documented how to connect the read-only Sproutsite MCP server at `https://mcp.sproutsite.dev/mcp` in Claude Code, Codex and other agents, including for websites set up manually.
+- Documented the `ss-link--icon-only` class for icon-only links in custom header and footer markup.
 
 ### Changed
 
-- Shorten the README to an entry point with a quick start, the website structure, website commands and links to the documentation for common tasks. Development commands, demo settings, release checks and implementation notes for Sproutsite contributors moved to `CONTRIBUTING.md` in the repository.
+- Shortened the README to an entry point with a quick start, the website structure, website commands and links to the documentation for common tasks. Development commands, demo settings, release checks and implementation notes for Sproutsite contributors moved to `CONTRIBUTING.md` in the repository.
+- Revised the English and German analytics consent guide: an options table, the exact rule for when visitors are asked again, a Matomo adapter that matches the working demo adapter, and tips for converting an existing Matomo tracking snippet.
+- Contributor guides now point to `CONTRIBUTING.md`, which lists every repository command.
+
+### Fixed
+
+- Keep the hover text of filled buttons and card actions readable with custom `colors` in `site.yaml`. Where the cyan hover text would fall below 4.5:1 on the darkened button, Sproutsite uses the button's `content` color, or keeps the regular button colors when that is not readable either. The default palette is unchanged.
 
 ## [0.6.0] - 2026-12-05
 
