@@ -56,7 +56,8 @@ After installing its development dependencies, this repository must run immediat
 
 - **Homepage (`https://sproutsite.dev/`), Showcase, FAQ and Info (About):** prospects evaluating Sproutsite – decision-makers who want a website, web designers looking for a framework, developers who want to build a site, and potential contributors. Copy must be easy to use and easy to understand for all of them: everyday language, no unexplained jargon, every statement carries information.
 - **Documentation:** the people who set up and maintain a website. Guides are task-oriented; reference pages are technically precise.
-- **`README.md`:** developers. Installation commands and project details belong here, not on the homepage.
+- **`README.md`:** developers who build a website with Sproutsite or want to contribute. A short, friendly entry point: what Sproutsite is, quick start, manual installation, how a website is organized, a table of common tasks linking to the documentation, website commands, versioning, contributing and related projects. Installation commands belong here, not on the homepage.
+- **`CONTRIBUTING.md`:** Sproutsite contributors and maintainers working in this repository: setup, development commands, demo settings, starter templates, branding sources, release checks, dependency security and implementation notes.
 - **Contributing guides:** Sproutsite contributors, clearly separated from the website workflow.
 - **Blog:** people following the project – developers, contributors and interested prospects. Technical depth is allowed; explain why a change matters before how it works.
 - **Contact:** everyone. Keep it short and say which details help with a request.
@@ -445,7 +446,7 @@ Use existing tools; do not build a custom test platform. Check especially sortin
 
 Check built output for internal links and metadata. Test once with `/` and once with a subpath such as `/demo/`. Check desktop and mobile presentation as well as keyboard operation. Automated checks do not replace editorial judgment of headings or alternative text.
 
-README in English: setup, Node version, commands, project structure, adding pages/sections, removing the hero, changing navigation/footer, color variants, links/base, replacing the theme, and planned npm extraction. Keep code identifiers in English. Document checks that were actually run and open limitations; never report unrun tests as passed.
+README in English, kept short (about 150–200 lines): setup with the Node version, website commands, project structure, and links for adding pages and sections, removing the hero, changing navigation and footer, colors, production URL and base path, and replacing the theme. Link to the documentation on `https://sproutsite.dev/documentation/` instead of repeating it; use absolute links, because the README is also shown on npmjs.com. Put user-facing reference details in the documentation (English and German) so the MCP server receives them, and contributor or maintainer details in `CONTRIBUTING.md`. Do not add details only to the README. Keep code identifiers in English. Document checks that were actually run and open limitations; never report unrun tests as passed.
 
 ## Future npm Distribution and Deliberately Excluded Scope
 
