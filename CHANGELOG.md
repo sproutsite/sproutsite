@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+
+- Shorten the README to an entry point with a quick start, the website structure, website commands and links to the documentation for common tasks. Development commands, demo settings, release checks and implementation notes for Sproutsite contributors moved to `CONTRIBUTING.md` in the repository.
+
 ## [0.6.0] - 2026-12-05
 
 ### Added
