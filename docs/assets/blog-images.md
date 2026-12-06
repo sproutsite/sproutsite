@@ -92,3 +92,18 @@ Reference inputs:
 
 - `src/content/pages/showcase/_assets/buttons.png`
 - `src/content/blog/_assets/mcp-page-editing.png`
+
+## December 6, 2026 — global scripts and analytics consent
+
+Output: `src/content/blog/_assets/scripts-and-analytics.png`
+
+The English and German blog cards share this PNG. OpenAI's built-in image-generation tool used the native forms blog card for the wave and foreground framing and the Showcase buttons illustration for the ceramic finish and lighting.
+
+```text
+Create a new 16:9 Sproutsite blog card illustration. Use reference 1 (native forms card) as the locked background plate: preserve its pale cool gray-blue upper wall, the original single broad continuous navy-to-petrol-teal wave with its exact crest profile, position and soft lower fade into the light studio floor, including at the frame edges and between foreground objects. Preserve the low white rounded plinth and small green sprig. Reference 2 (Showcase buttons) supports matching the matte white ceramic finish, close framing and diffuse upper-left lighting. Replace the foreground browser and upload tile with one prominent rounded white browser with a small navy code-bracket emblem in the upper left and a simple muted teal three-bar analytics chart at the upper right. In front of the browser's lower edge, show a distinct white ceramic consent banner with two equal-sized pill actions, one teal with a checkmark and one pale outlined with a simple X. Keep all essential symbols centrally grouped and legible at thumbnail size. Preserve camera angle, controlled scale, palette and contact shadows of the reference. No new waves, hard floor horizon, dark upper corners, text, letters, numbers, logos or gloss.
+```
+
+Reference inputs:
+
+- `src/content/blog/_assets/native-forms.png`
+- `src/content/pages/showcase/_assets/buttons.png`

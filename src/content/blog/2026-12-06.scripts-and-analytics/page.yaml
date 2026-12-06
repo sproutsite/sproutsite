@@ -1,0 +1,5 @@
+title: Browser scripts and analytics
+description: Sproutsite 0.6.0 adds site-wide TypeScript and loads Matomo or GA4 only after consent.
+pubDate: 2026-12-06
+image: ../_assets/scripts-and-analytics.png
+imageAlt: Browser window with a code symbol, bar chart, and two consent buttons against a blue and teal wave
