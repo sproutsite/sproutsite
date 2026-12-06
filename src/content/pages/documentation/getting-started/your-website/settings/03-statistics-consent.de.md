@@ -84,7 +84,7 @@ Das Snippet beginnt mit der Messung, sobald die Seite lädt. Damit Matomo auf di
 - **Adresse:** Übernimm den Wert von `var u` in `matomoUrl`, mit `https://` und abschließendem Schrägstrich.
 - **Site-ID:** Übernimm den Wert aus `setSiteId` in `siteId`.
 - **Weitere Einstellungen:** Übernimm jede weitere `_paq.push([…])`-Zeile, zum Beispiel `setDomains`, `setCookieDomain` oder `setExcludedQueryParams`, als Array in `queue.push(…)` in `loadMatomo()`. `requireConsent` bleibt an erster Stelle. Das Beispiel schließt sieben übliche Kampagnenparameter aus; lösche die Zeile, wenn du sie nicht brauchst.
-- **Weglassen:** `trackPageView` und `enableLinkTracking` sendet der Adapter erst nach der Zustimmung in `start`. Auch den Teil, der `matomo.js` lädt (from `var d = document`), ersetzt der Adapter.
+- **Weglassen:** `trackPageView` und `enableLinkTracking` sendet der Adapter erst nach der Zustimmung in `start`. Auch den Teil, der `matomo.js` lädt (ab `var d = document`), ersetzt der Adapter.
 - **Abweichende Skriptadresse:** Beginnt `g.src` in deinem Snippet nicht mit dem Wert von `var u`, wie bei manchen Matomo-Cloud-Einbindungen über `cdn.matomo.cloud`, verwende diese Adresse für `script.src`.
 
 ```ts
@@ -186,7 +186,7 @@ export default {
         window._paq?.push(['forgetConsentGiven']);
         window._paq?.push(['requireConsent']);
         window._paq?.push(['deleteCookies']);
-        // Sproutsite already stores the visitor's choice.
+        // Sproutsite speichert die Auswahl bereits selbst.
         document.cookie =
             'mtm_consent_removed=; Path=/; Max-Age=0; SameSite=Lax';
     },
