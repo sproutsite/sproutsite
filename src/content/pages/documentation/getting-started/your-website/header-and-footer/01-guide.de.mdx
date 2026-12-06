@@ -142,6 +142,22 @@ Astros Sprach-URL-Helfer berücksichtigt die aktuelle Sprache und den Basispfad.
 
 Dieses minimale Beispiel bildet die Links, Social Icons, Versionsanzeige und Sprachwahl des Default-Footers nicht nach. Ergänze die benötigten Funktionen oder behalte `DefaultFooter`. Bei vollständig eigenem HTML ist dein Website-Team für mobile Darstellung, Linkverhalten, aktive Navigation, Beschriftungen, Kontrast und Tastaturbedienung verantwortlich. Normale Astro-Komponenten, lokale Styles und Importe sowie verarbeitete Skripte bleiben in diesen Entwicklerdateien nutzbar. Die Regeln für redaktionelle MDX-Importe ändern sich dadurch nicht.
 
+Ist `links.external.icon` in `site.yaml` eingeschaltet, setzt das Theme einen kleinen Pfeil hinter externe Links, E-Mail- und Telefonlinks, auch in deinem eigenen HTML. Bei einem Link, der nur ein Icon zeigt, etwa ein Social-Media-Logo, stört dieser Pfeil. Gib dem Link dann die Klasse `ss-link--icon-only` und einen zugänglichen Namen:
+
+```astro
+<a
+    class="ss-link--icon-only"
+    href="https://github.com/example"
+    aria-label="Example auf GitHub"
+>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+        …
+    </svg>
+</a>
+```
+
+Die Klasse entfernt nur den Pfeil. Ziel, `target`- und `rel`-Attribute und die Unterstreichung beim Hover bleiben erhalten. Die Social Links im Default-Footer nutzen dieselbe Klasse.
+
 #### Vorschau, Prüfungen und Updates
 
 Starte `npm run dev` nach einer Änderung der konfigurierten Pfade neu. Änderungen innerhalb der ausgewählten Astro-Dateien nutzen die normale Entwicklungsvorschau. Prüfe schmale und breite Ansichten, Sprachen, eine Unterseite, die angedockte Navigation und Fehlerseiten. Führe `npm run check` und `npm run build` aus und betrachte `npm run preview`. Prüfe bei Bedarf auch das Deployment unter einem Basispfad.

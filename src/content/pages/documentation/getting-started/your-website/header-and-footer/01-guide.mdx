@@ -142,6 +142,22 @@ Use Astro's locale URL helper so the home link keeps the active language and dep
 
 This minimal example does not reproduce the default footer's links, social icons, version or language selector. Add the features your website needs or retain `DefaultFooter`. Your website team owns responsive behavior, link handling, active navigation, labels, contrast and keyboard operation when writing completely new markup. Native Astro components, scoped styles, local imports and processed scripts remain available in these developer-owned files. This does not change the restrictions on editorial MDX imports.
 
+When `links.external.icon` is enabled in `site.yaml`, the theme adds a small arrow after external, email and phone links, also in your own markup. For a link that shows only an icon, such as a social media logo, the arrow is distracting. Add the class `ss-link--icon-only` and give the link an accessible name:
+
+```astro
+<a
+    class="ss-link--icon-only"
+    href="https://github.com/example"
+    aria-label="Example on GitHub"
+>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+        …
+    </svg>
+</a>
+```
+
+The class only removes the arrow. The link keeps its target, its `target` and `rel` attributes and the underline on hover. The social links in the default footer use the same class.
+
 #### Preview, test and update
 
 Restart `npm run dev` after changing the configured paths. Edits inside the selected Astro files use the normal development updates. Test both narrow and wide viewports, language variants, a nested page, the scrolled navigation and error pages. Run `npm run check` and `npm run build`, then inspect `npm run preview`; test your deployment subpath if one is configured.
