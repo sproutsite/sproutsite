@@ -4,7 +4,7 @@ tone: default
 
 ## Ask for consent before loading analytics
 
-To offer optional visitor statistics, register each service in `createSproutsiteConfig()` in your website’s `astro.config.ts`. This example is for a bilingual website. Use one path for a monolingual website or provide the English and German paths separately. Write each path without the deployment base or language prefix.
+To offer optional visitor statistics behind a consent banner (often called a cookie banner), register each service in `createSproutsiteConfig()` in your website’s `astro.config.ts`. This example is for a bilingual website. Use one path for a monolingual website or provide the English and German paths separately. Write each path without the deployment base or language prefix.
 
 ```ts
 statisticsConsent: {
@@ -16,7 +16,22 @@ statisticsConsent: {
 },
 ```
 
-Omit `statisticsConsent` to disable the feature. During `npm run build`, Sproutsite adds a banner and a persistent Privacy settings button to the rendered pages. Use `description` to describe what the configured services measure, as a string or as `{ en, de }` for a bilingual site. Visitors can allow analytics, decline, or change their choice later. The browser remembers either choice in local storage for 180 days. Changing the service list invalidates the saved choice. Increase `revision` when a change to the collection or its purpose requires fresh consent.
+Omit `statisticsConsent` to disable the feature. With it, `npm run dev` and `npm run build` add the banner and a **Privacy settings** button in the footer to every page. Visitors can allow analytics, decline, or change their choice later. The browser remembers either choice in local storage for 180 days. The build stops with an error when a value does not match this table.
+
+| Option           | Accepted values                                                                                                                         |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `revision`       | Required. A positive whole number, for example `1`.                                                                                     |
+| `privacyPolicy`  | Required. A path that starts and ends with `/` and contains lowercase letters, digits and hyphens, or `{ en, de }`.                     |
+| `services`       | Required. At least one service entry.                                                                                                   |
+| `id`             | Required for each service. Lowercase letters and digits, separated by single hyphens, for example `matomo`. Unique within the list.     |
+| `name`           | Required for each service. The name shown in the banner.                                                                                |
+| `entry`          | For a local adapter. Path of a `.ts` file inside `src/site-scripts/consent/`, starting with `./`. Register each file once.              |
+| `provider`       | For Google Analytics 4: `google-analytics`. At most one such service per website.                                                       |
+| `measurementId`  | For Google Analytics 4: the measurement ID, starting with `G-`.                                                                         |
+| `description`    | Optional. Banner text describing what the services measure, as a string or `{ en, de }`. Without it, the banner shows its default text. |
+| `enabledInBuild` | Optional. `false` turns off the banner and all services in dev and build while keeping the configuration.                               |
+
+Visitors are asked again when you increase `revision`, add or remove a service, change a service's `id` or `name`, or change the GA4 measurement ID. Editing an adapter's code keeps the saved choice. Increase `revision` when a change to the collection or its purpose requires fresh consent.
 
 ### Connect a service
 
@@ -41,13 +56,13 @@ For other analytics providers, use the same adapter contract and follow the prov
 
 ### Convert the Matomo HTML snippet
 
-Save the following example as `src/site-scripts/consent/matomo.ts` and register it using the Matomo entry above. From your own Matomo snippet, copy the base URL in `var u` to `matomoUrl` (with `https://` and a trailing slash), the value in `setSiteId` to `siteId`, and the list in `setExcludedQueryParams` to `excludedQueryParams`. The example uses `https://matomo.ixno.de/`, site ID `2`, and seven URL parameters.
+Save the following example as `src/site-scripts/consent/matomo.ts` and register it using the Matomo entry above. From your own Matomo snippet, copy the base URL in `var u` to `matomoUrl` (with `https://` and a trailing slash), the value in `setSiteId` to `siteId`, and the list in `setExcludedQueryParams` to `excludedQueryParams`. The example uses the placeholder address `https://matomo.example.com/`, site ID `1`, and seven common campaign parameters.
 
 ```ts
 import type { StatisticsConsentAdapter } from 'sproutsite';
 
-const matomoUrl = 'https://matomo.ixno.de/';
-const siteId = '2';
+const matomoUrl = 'https://matomo.example.com/';
+const siteId = '1';
 const excludedQueryParams = [
     'fbclid',
     'gclid',
@@ -134,46 +149,8 @@ Sproutsite supports one built-in GA4 entry per website. The adapter loads the Go
 
 Describe Google Analytics in your website's privacy policy. If your server sets a Content Security Policy (CSP), allow the Google domains your setup needs. [Google's CSP guide](https://developers.google.com/tag-platform/security/guides/csp#google_analytics)
 
-### Choose services for the Sproutsite demo
-
-In the Sproutsite demo, create the service list as `src/site-scripts/consent/services.json`. This file stays local and is ignored by Git. In standalone websites, use the same entries directly in `statisticsConsent.services` in `astro.config.ts`.
-
-This example registers **Matomo** and sets the banner text for both languages.
-
-```json
-{
-    "description": {
-        "de": "Mit deiner Zustimmung erfasst Matomo, welche Seiten besucht und welche Begriffe gesucht werden. Dafür setzt Matomo Statistik-Cookies.",
-        "en": "With your permission, Matomo records which pages you visit and what you search for. Matomo sets analytics cookies for this purpose."
-    },
-    "services": [
-        {
-            "id": "matomo",
-            "name": "Matomo",
-            "entry": "./src/site-scripts/consent/matomo.ts"
-        }
-    ]
-}
-```
-
-Use `description` to describe the services in `services`. Supply one string for all languages, or one string each under `de` and `en`. If you omit `description` or keep the original array format, the banner uses the default text for the active language. The banner lists service names separately.
-
-For **Google Analytics 4 only**, replace the Matomo entry with the GA4 entry above. Use JSON for its fields and enter your measurement ID in `measurementId`. For **both services**, include both entries. Register other statistics services with their name and adapter path.
-
-| Setting in `.env`          | Behavior in dev and build                                             |
-| -------------------------- | --------------------------------------------------------------------- |
-| `STATISTICS_ENABLED=false` | Turns off the banner and statistics services.                         |
-| `STATISTICS_ENABLED=true`  | Enables statistics and requires at least one registered service.      |
-| Unset                      | Enables statistics when the service list contains at least one entry. |
-
-Environment variables take precedence over `.env`. Within each source, `STATISTICS_ENABLED` takes precedence over the former name `SPROUTSITE_STATISTICS_ENABLED`, which still works as a fallback for existing setups. Restart the dev server or rerun the build after changing the settings.
-
-**Migrating an existing demo deployment:** Create the service list on the deployment system before the next build. Register existing adapters from `src/site-scripts/consent/` and move any existing GA4 measurement ID to its service entry. You can then remove the former `SPROUTSITE_MATOMO_ENABLED` and `SPROUTSITE_GA4_MEASUREMENT_ID` variables from `.env`. The demo's privacy policy describes Matomo. If you enable GA4 on a published copy, add details about your GA4 setup to that policy.
-
 ### Verify the built website
 
 The `npm run dev` command uses the same consent flow as the production build. After you allow analytics, the browser loads the configured services locally as well. The browser remembers your choice between reloads. Select **Privacy settings** in the footer to reopen the banner.
-
-Set `enabledInBuild: false` in `statisticsConsent` to turn off analytics in both modes. In the Sproutsite demo, set `STATISTICS_ENABLED=false` in `.env`. Restart the dev server to apply a change.
 
 Run `npm run build` and `npm run preview`. In a clean browser profile, check that the service makes no requests and creates no tracking cookies before a choice or after declining. Allow analytics and check that the service starts. Use Privacy settings to withdraw, then verify that requests stop and tracking cookies are removed. Reload after both choices to check that the browser remembers them. For internal search measurements, see the [website search guide](/documentation/getting-started/your-website/search/).

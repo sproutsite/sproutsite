@@ -52,7 +52,7 @@ export interface SproutsiteConfigOptions {
     styles?: readonly string[];
     /** Optional website-owned Header/Footer Astro components. */
     components?: ComponentOverrides;
-    /** Optional visitor statistics loaded after consent in the built website. */
+    /** Optional visitor statistics, loaded after consent in dev and build. */
     statisticsConsent?: StatisticsConsentOptions;
 }
 

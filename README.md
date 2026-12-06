@@ -246,7 +246,7 @@ A missing or empty directory adds no module. The scripts are inactive in `npm ru
 
 You can commit the directory in your own website repository. The Sproutsite demo repository ignores it, so provide any local demo scripts in the environment where you run the build.
 
-For optional visitor statistics, use the built-in Google Analytics 4 adapter or register a local adapter under `src/site-scripts/consent/` through `createSproutsiteConfig({ statisticsConsent: … })`. The built website loads the configured services after opt-in. The [website settings guide](https://sproutsite.dev/documentation/getting-started/your-website/settings/) shows the configuration, adapter lifecycle, and browser checks.
+For optional visitor statistics, use the built-in Google Analytics 4 adapter or register a local adapter under `src/site-scripts/consent/` through `createSproutsiteConfig({ statisticsConsent: … })`. The dev server and the built website show a consent banner and load the configured services only after opt-in. The [website settings guide](https://sproutsite.dev/documentation/getting-started/your-website/settings/) shows the configuration, adapter lifecycle, and browser checks.
 
 ## Maintaining Content
 
@@ -746,7 +746,27 @@ For local testing, run `npm run build`, then `npm run dev` or `npm run preview`.
 
 ### Enable or disable demo statistics
 
-Register the demo's statistics services in the local `src/site-scripts/consent/services.json` file. Its `services` list contains the same entries as `statisticsConsent.services` in a standalone website. Add an optional `description` to customize the banner text. The demo enables analytics when the list contains entries. Set `STATISTICS_ENABLED=false` in `.env` to turn off the banner and all statistics services in dev and build. An environment variable takes precedence over `.env`. Restart the dev server or rerun the build to apply changes.
+Register the demo's statistics services in the local `src/site-scripts/consent/services.json` file. Its `services` list contains the same entries as `statisticsConsent.services` in a standalone website. Add an optional `description` to customize the banner text. The demo enables analytics when the list contains entries. Set `STATISTICS_ENABLED=false` in `.env` to turn off the banner and all statistics services in dev and build. An environment variable takes precedence over `.env`. Within each source, `STATISTICS_ENABLED` takes precedence over the former `SPROUTSITE_STATISTICS_ENABLED`. Restart the dev server or rerun the build to apply changes.
+
+```json
+{
+    "description": {
+        "en": "With your permission, Matomo records which pages you visit and what you search for. Matomo sets analytics cookies for this purpose.",
+        "de": "Mit deiner Zustimmung erfasst Matomo, welche Seiten besucht und welche Begriffe gesucht werden. Dafür setzt Matomo Statistik-Cookies."
+    },
+    "services": [
+        {
+            "id": "matomo",
+            "name": "Matomo",
+            "entry": "./src/site-scripts/consent/matomo.ts"
+        }
+    ]
+}
+```
+
+A plain array of services without `description` is still accepted and uses the default banner text. `STATISTICS_ENABLED=true` requires at least one entry.
+
+To migrate an existing demo deployment, create `services.json` on the deployment system before the next build, register the existing adapters from `src/site-scripts/consent/`, and move any GA4 measurement ID into a service entry. Then remove `SPROUTSITE_MATOMO_ENABLED` and `SPROUTSITE_GA4_MEASUREMENT_ID` from `.env`. The demo's privacy policy describes Matomo; add your GA4 details there before enabling GA4 on a published copy.
 
 The dev server uses the same consent flow as the build. After you allow analytics, it loads the configured services. Use **Privacy settings** in the footer to change your decision.
 

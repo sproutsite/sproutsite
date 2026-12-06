@@ -4,7 +4,7 @@ tone: default
 
 ## Einwilligung vor dem Laden von Statistikdiensten einholen
 
-Für eine optionale Besucherstatistik registrierst du jeden Dienst in `createSproutsiteConfig()` in der `astro.config.ts` deiner Website. Das Beispiel ist für eine zweisprachige Website. Bei einer einsprachigen Website genügt ein einzelner Pfad. Gib die Pfade ohne Basispfad und Sprachpräfix an.
+Für eine optionale Besucherstatistik mit Einwilligungsabfrage (oft Cookie-Banner genannt) registrierst du jeden Dienst in `createSproutsiteConfig()` in der `astro.config.ts` deiner Website. Das Beispiel ist für eine zweisprachige Website. Bei einer einsprachigen Website genügt ein einzelner Pfad. Gib die Pfade ohne Basispfad und Sprachpräfix an.
 
 ```ts
 statisticsConsent: {
@@ -16,7 +16,22 @@ statisticsConsent: {
 },
 ```
 
-Ohne `statisticsConsent` bleibt die Funktion ausgeschaltet. Bei `npm run build` ergänzt Sproutsite auf den gerenderten Seiten die Abfrage und eine Schaltfläche für die Datenschutzeinstellungen. Beschreibe mit `description`, was die eingerichteten Dienste messen. Verwende dafür einen Text oder bei einer zweisprachigen Website `{ en, de }`. Besucher können Statistik erlauben, ablehnen oder ihre Auswahl später ändern. Der Browser speichert beide Entscheidungen für 180 Tage im lokalen Speicher. Eine Änderung der Dienstliste macht die gespeicherte Auswahl ungültig. Erhöhe `revision`, wenn eine Änderung am Umfang oder Zweck der Datenerfassung eine neue Einwilligung erfordert.
+Ohne `statisticsConsent` bleibt die Funktion ausgeschaltet. Mit der Option ergänzen `npm run dev` und `npm run build` auf jeder Seite die Abfrage und in der Fußzeile die Schaltfläche **Datenschutzeinstellungen**. Besucher können Statistik erlauben, ablehnen oder ihre Auswahl später ändern. Der Browser speichert beide Entscheidungen für 180 Tage im lokalen Speicher. Passt ein Wert nicht zu dieser Tabelle, bricht der Build mit einer Fehlermeldung ab.
+
+| Option           | Erlaubte Werte                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `revision`       | Pflicht. Eine positive ganze Zahl, zum Beispiel `1`.                                                                                        |
+| `privacyPolicy`  | Pflicht. Ein Pfad, der mit `/` beginnt und endet und Kleinbuchstaben, Ziffern und Bindestriche enthält, oder `{ en, de }`.                  |
+| `services`       | Pflicht. Mindestens ein Dienst-Eintrag.                                                                                                     |
+| `id`             | Pflicht für jeden Dienst. Kleinbuchstaben und Ziffern, getrennt durch einzelne Bindestriche, zum Beispiel `matomo`. In der Liste eindeutig. |
+| `name`           | Pflicht für jeden Dienst. Der Name, den der Banner anzeigt.                                                                                 |
+| `entry`          | Bei eigenen Adaptern. Pfad einer `.ts`-Datei in `src/site-scripts/consent/`, beginnend mit `./`. Jede Datei nur einmal.                     |
+| `provider`       | Bei Google Analytics 4: `google-analytics`. Höchstens ein solcher Dienst pro Website.                                                       |
+| `measurementId`  | Bei Google Analytics 4: die Mess-ID, beginnend mit `G-`.                                                                                    |
+| `description`    | Optional. Bannertext, der beschreibt, was die Dienste messen, als Text oder `{ en, de }`. Ohne ihn zeigt der Banner seinen Standardtext.    |
+| `enabledInBuild` | Optional. `false` schaltet Banner und alle Dienste in Dev und Build aus; die Konfiguration bleibt erhalten.                                 |
+
+Besucher werden erneut gefragt, wenn du `revision` erhöhst, einen Dienst hinzufügst oder entfernst, `id` oder `name` eines Dienstes änderst oder die GA4-Mess-ID wechselst. Änderungen am Code eines Adapters behalten die gespeicherte Auswahl bei. Erhöhe `revision`, wenn eine Änderung am Umfang oder Zweck der Datenerfassung eine neue Einwilligung erfordert.
 
 ### Einen Dienst anbinden
 
@@ -41,13 +56,13 @@ Für andere Statistikdienste gilt dieselbe Adapter-Schnittstelle. Wie du den Die
 
 ### Das Matomo-HTML-Snippet umwandeln
 
-Speichere das folgende Beispiel als `src/site-scripts/consent/matomo.ts` und registriere es über den Matomo-Eintrag oben. Übernimm aus deinem eigenen Matomo-Snippet die Basis-URL aus `var u` in `matomoUrl` (mit `https://` und abschließendem Schrägstrich), den Wert aus `setSiteId` in `siteId` und die Liste aus `setExcludedQueryParams` in `excludedQueryParams`. Im Beispiel sind das `https://matomo.ixno.de/`, die Site-ID `2` und sieben URL-Parameter.
+Speichere das folgende Beispiel als `src/site-scripts/consent/matomo.ts` und registriere es über den Matomo-Eintrag oben. Übernimm aus deinem eigenen Matomo-Snippet die Basis-URL aus `var u` in `matomoUrl` (mit `https://` und abschließendem Schrägstrich), den Wert aus `setSiteId` in `siteId` und die Liste aus `setExcludedQueryParams` in `excludedQueryParams`. Im Beispiel sind das die Platzhalter-Adresse `https://matomo.example.com/`, die Site-ID `1` und sieben übliche Kampagnenparameter.
 
 ```ts
 import type { StatisticsConsentAdapter } from 'sproutsite';
 
-const matomoUrl = 'https://matomo.ixno.de/';
-const siteId = '2';
+const matomoUrl = 'https://matomo.example.com/';
+const siteId = '1';
 const excludedQueryParams = [
     'fbclid',
     'gclid',
@@ -134,46 +149,8 @@ Sproutsite unterstützt einen eingebauten GA4-Eintrag pro Website. Der Adapter l
 
 Beschreibe Google Analytics in der Datenschutzerklärung deiner Website. Wenn dein Server eine Content Security Policy (CSP) setzt, erlaube die Google-Domains, die deine Einbindung benötigt. [CSP-Anleitung von Google](https://developers.google.com/tag-platform/security/guides/csp#google_analytics)
 
-### Dienst in der Sproutsite-Demo auswählen
-
-In der Sproutsite-Demo legst du die Dienstliste als `src/site-scripts/consent/services.json` an. Die Datei bleibt lokal und wird in Git ignoriert. In eigenständigen Websites verwendest du dieselben Einträge direkt unter `statisticsConsent.services` in `astro.config.ts`.
-
-Dieses Beispiel registriert **Matomo** und setzt den Bannertext für beide Sprachen.
-
-```json
-{
-    "description": {
-        "de": "Mit deiner Zustimmung erfasst Matomo, welche Seiten besucht und welche Begriffe gesucht werden. Dafür setzt Matomo Statistik-Cookies.",
-        "en": "With your permission, Matomo records which pages you visit and what you search for. Matomo sets analytics cookies for this purpose."
-    },
-    "services": [
-        {
-            "id": "matomo",
-            "name": "Matomo",
-            "entry": "./src/site-scripts/consent/matomo.ts"
-        }
-    ]
-}
-```
-
-Mit `description` beschreibst du die in `services` aufgeführten Dienste. Gib einen Text für alle Sprachen oder je einen Text unter `de` und `en` an. Fehlt `description` oder enthält die Datei wie bisher nur die Liste, zeigt der Banner den Standardtext der aktiven Sprache. Die Namen der Dienste erscheinen separat im Banner.
-
-Für **nur Google Analytics 4** ersetze den Matomo-Eintrag durch den GA4-Eintrag aus dem Abschnitt oben. Übernimm dessen Felder als JSON und trage deine Mess-ID unter `measurementId` ein. Für **beide Dienste** kommen beide Einträge in die Liste. Andere Statistikdienste registrierst du mit ihrem Namen und Adapterpfad.
-
-| Wert in `.env`             | Verhalten in Dev und Build                                                       |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| `STATISTICS_ENABLED=false` | Schaltet Banner und Statistikdienste aus.                                        |
-| `STATISTICS_ENABLED=true`  | Schaltet Statistik ein und setzt mindestens einen registrierten Dienst voraus.   |
-| Kein Eintrag               | Schaltet Statistik ein, sobald die Dienstliste mindestens einen Eintrag enthält. |
-
-Umgebungsvariablen haben Vorrang vor `.env`. Innerhalb derselben Quelle hat `STATISTICS_ENABLED` Vorrang vor dem bisherigen Namen `SPROUTSITE_STATISTICS_ENABLED`, der für bestehende Setups weiterhin als Fallback funktioniert. Starte nach Änderungen den Dev-Server neu oder führe einen neuen Build aus.
-
-**Umstellung einer bestehenden Demo:** Lege die Dienstliste vor dem nächsten Build auch auf dem Deployment-System an. Übernimm vorhandene Adapter aus `src/site-scripts/consent/` und eine bisherige GA4-Mess-ID in die passenden Einträge. Die früheren Variablen `SPROUTSITE_MATOMO_ENABLED` und `SPROUTSITE_GA4_MEASUREMENT_ID` kannst du danach aus `.env` entfernen. Die Datenschutzerklärung der Demo beschreibt Matomo. Wenn du auf einer veröffentlichten Kopie GA4 einschaltest, ergänze dort die Angaben zu deiner GA4-Einbindung.
-
 ### Den Build prüfen
 
 Bei `npm run dev` gilt derselbe Einwilligungsablauf wie im fertigen Build. Nach einer Zustimmung lädt der Browser die eingerichteten Statistikdienste auch lokal. Die Auswahl bleibt beim Neuladen gespeichert. Über **Datenschutzeinstellungen** in der Fußzeile öffnest du die Abfrage erneut.
-
-Mit `enabledInBuild: false` unter `statisticsConsent` schaltest du die Statistik in beiden Modi aus. In der Sproutsite-Demo übernimmt das `STATISTICS_ENABLED=false` in `.env`. Starte den Dev-Server nach einer Änderung neu.
 
 Führe `npm run build` und `npm run preview` aus. Prüfe in einem frischen Browserprofil, dass der Dienst vor einer Auswahl und nach Ablehnung keine Anfragen sendet und keine Tracking-Cookies setzt. Erlaube Statistik und prüfe, ob der Dienst startet. Widerrufe über die Datenschutzeinstellungen und prüfe, ob Anfragen ausbleiben und die Tracking-Cookies entfernt werden. Lade nach beiden Entscheidungen neu, um die gespeicherte Auswahl zu prüfen. Die [Anleitung zur Website-Suche](/dokumentation/einstieg/deine-website/suche/) erklärt, wie du Suchanfragen erfassen kannst.
