@@ -56,11 +56,47 @@ Für andere Statistikdienste gilt dieselbe Adapter-Schnittstelle. Wie du den Die
 
 ### Das Matomo-HTML-Snippet umwandeln
 
-Speichere das folgende Beispiel als `src/site-scripts/consent/matomo.ts` und registriere es über den Matomo-Eintrag oben. Übernimm aus deinem eigenen Matomo-Snippet die Basis-URL aus `var u` in `matomoUrl` (mit `https://` und abschließendem Schrägstrich), den Wert aus `setSiteId` in `siteId` und die Liste aus `setExcludedQueryParams` in `excludedQueryParams`. Im Beispiel sind das die Platzhalter-Adresse `https://matomo.example.com/`, die Site-ID `1` und sieben übliche Kampagnenparameter.
+Matomo zeigt deinen Tracking-Code unter **Administration → Websites → Tracking-Code**. Ein Standard-Snippet sieht so aus:
+
+```html
+<!-- Matomo -->
+<script>
+    var _paq = (window._paq = window._paq || []);
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function () {
+        var u = 'https://matomo.example.com/';
+        _paq.push(['setTrackerUrl', u + 'matomo.php']);
+        _paq.push(['setSiteId', '1']);
+        var d = document,
+            g = d.createElement('script'),
+            s = d.getElementsByTagName('script')[0];
+        g.async = true;
+        g.src = u + 'matomo.js';
+        s.parentNode.insertBefore(g, s);
+    })();
+</script>
+<!-- End Matomo Code -->
+```
+
+Das Snippet beginnt mit der Messung, sobald die Seite lädt. Damit Matomo auf die Einwilligung wartet, speichere den folgenden Adapter als `src/site-scripts/consent/matomo.ts` und registriere ihn über den Matomo-Eintrag oben. Übertrage dann die Werte aus deinem Snippet:
+
+- **Adresse:** Übernimm den Wert von `var u` in `matomoUrl`, mit `https://` und abschließendem Schrägstrich.
+- **Site-ID:** Übernimm den Wert aus `setSiteId` in `siteId`.
+- **Weitere Einstellungen:** Übernimm jede weitere `_paq.push([…])`-Zeile, zum Beispiel `setDomains`, `setCookieDomain` oder `setExcludedQueryParams`, als Array in `queue.push(…)` in `loadMatomo()`. `requireConsent` bleibt an erster Stelle. Das Beispiel schließt sieben übliche Kampagnenparameter aus; lösche die Zeile, wenn du sie nicht brauchst.
+- **Weglassen:** `trackPageView` und `enableLinkTracking` sendet der Adapter erst nach der Zustimmung in `start`. Auch den Teil, der `matomo.js` lädt (from `var d = document`), ersetzt der Adapter.
+- **Abweichende Skriptadresse:** Beginnt `g.src` in deinem Snippet nicht mit dem Wert von `var u`, wie bei manchen Matomo-Cloud-Einbindungen über `cdn.matomo.cloud`, verwende diese Adresse für `script.src`.
 
 ```ts
 import type { StatisticsConsentAdapter } from 'sproutsite';
 
+declare global {
+    interface Window {
+        _paq?: Array<[method: string, ...args: unknown[]]>;
+    }
+}
+
+// Werte aus deinem Matomo-Snippet.
 const matomoUrl = 'https://matomo.example.com/';
 const siteId = '1';
 const excludedQueryParams = [
@@ -72,24 +108,32 @@ const excludedQueryParams = [
     'mc_cid',
     'mc_eid',
 ];
-const tracker: Window & { _paq?: Array<[string, ...unknown[]]> } = window;
+
 let loading: Promise<void> | undefined;
+let loaded = false;
 let pageTracked = false;
 
 function loadMatomo() {
     loading ??= new Promise<void>((resolve, reject) => {
-        const queue = (tracker._paq ??= []);
+        const queue = (window._paq ??= []);
         queue.push(
             ['requireConsent'],
             ['setTrackerUrl', `${matomoUrl}matomo.php`],
             ['setSiteId', siteId],
             ['setExcludedQueryParams', excludedQueryParams],
+            // Weitere Befehle aus deinem Snippet hier ergänzen.
         );
-
         const script = document.createElement('script');
         script.async = true;
         script.src = `${matomoUrl}matomo.js`;
-        script.addEventListener('load', () => resolve(), { once: true });
+        script.addEventListener(
+            'load',
+            () => {
+                loaded = true;
+                resolve();
+            },
+            { once: true },
+        );
         script.addEventListener(
             'error',
             () => {
@@ -104,33 +148,54 @@ function loadMatomo() {
     return loading;
 }
 
+function trackSearch(event: Event) {
+    if (!(event instanceof CustomEvent)) return;
+    const detail: unknown = event.detail;
+    if (
+        typeof detail !== 'object' ||
+        detail === null ||
+        !('query' in detail) ||
+        typeof detail.query !== 'string' ||
+        !('resultCount' in detail) ||
+        typeof detail.resultCount !== 'number'
+    )
+        return;
+
+    window._paq?.push([
+        'trackSiteSearch',
+        detail.query,
+        false,
+        detail.resultCount,
+    ]);
+}
+
 export default {
     async start(signal) {
         await loadMatomo();
         if (signal.aborted) return;
-
-        tracker._paq?.push(['setConsentGiven']);
+        window._paq?.push(['setConsentGiven']);
         if (!pageTracked) {
-            tracker._paq?.push(['trackPageView'], ['enableLinkTracking']);
             pageTracked = true;
+            window._paq?.push(['trackPageView']);
+            window._paq?.push(['enableLinkTracking']);
         }
+        window.addEventListener('sproutsite:search', trackSearch, { signal });
     },
     stop() {
-        if (!pageTracked) return;
-        tracker._paq?.push(
-            ['forgetConsentGiven'],
-            ['requireConsent'],
-            ['deleteCookies'],
-        );
+        if (!loaded) return;
+        window._paq?.push(['forgetConsentGiven']);
+        window._paq?.push(['requireConsent']);
+        window._paq?.push(['deleteCookies']);
+        // Sproutsite already stores the visitor's choice.
         document.cookie =
             'mtm_consent_removed=; Path=/; Max-Age=0; SameSite=Lax';
     },
 } satisfies StatisticsConsentAdapter;
 ```
 
-Das HTML-Snippet reiht die Messbefehle beim Aufruf der Seite ein. Im Adapter lädt `start(signal)` den Tracker nach Zustimmung. `requireConsent` sperrt die Messung während des Ladens. Nach `setConsentGiven` erfasst `trackPageView` den Seitenaufruf und `enableLinkTracking` aktiviert die Erfassung von Download- und ausgehenden Links. `stop()` widerruft die Einwilligung und löscht die Tracking-Cookies. Sproutsite speichert die Auswahl selbst. [Matomo-Schnittstelle zur Einwilligung](https://developer.matomo.org/guides/tracking-consent)
+Im Adapter lädt `start(signal)` den Tracker nach Zustimmung. `requireConsent` sperrt die Messung während des Ladens. Nach `setConsentGiven` erfasst `trackPageView` den Seitenaufruf und `enableLinkTracking` aktiviert die Erfassung von Download- und ausgehenden Links. `trackSearch` meldet Suchen aus der [Website-Suche](/dokumentation/einstieg/deine-website/suche/) als interne Suche an Matomo; ohne Suchkomponente bleibt der Listener ungenutzt. `stop()` widerruft die Einwilligung und löscht die Tracking-Cookies. Sproutsite speichert die Auswahl selbst. [Matomo-Schnittstelle zur Einwilligung](https://developer.matomo.org/guides/tracking-consent)
 
-Entferne ein vorhandenes Matomo-Snippet aus dem Layout oder Tag Manager und ersetze bei einer Migration die bisherige Datei `src/site-scripts/matomo.ts` durch den Adapter. Der Listener für `sproutsite:search` ist eine separate Ergänzung für die [interne Website-Suche](/dokumentation/einstieg/deine-website/suche/).
+Entferne das Matomo-Snippet aus dem Layout oder Tag Manager, damit Matomo nicht doppelt lädt. Ersetze bei einer Migration die bisherige Datei `src/site-scripts/matomo.ts` durch den Adapter. Der Adapter deckt den Matomo-Tracking-Code ab; ein Container des Matomo Tag Managers (`_mtm`) braucht einen eigenen Adapter.
 
 ### Google Analytics 4 einschalten
 
