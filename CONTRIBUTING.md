@@ -1,8 +1,24 @@
 # Contributing to Sproutsite
 
-Thank you for helping improve Sproutsite. This file collects what you need when you work on the Sproutsite repository itself: setup, commands, demo settings, maintenance tasks and implementation notes.
+Thank you for helping improve Sproutsite. This file is the reference for working on the Sproutsite repository itself: all commands, demo settings, maintenance tasks and implementation notes.
 
 If you want to build your own website with Sproutsite, start with the [README](README.md) and the [documentation](https://sproutsite.dev/documentation/) instead. The online [contributor guide](https://sproutsite.dev/documentation/getting-started/contributing/) walks you through a first change step by step, and [`AGENTS.md`](AGENTS.md) contains the binding rules for coding agents and contributors.
+
+## Guides and reference
+
+The guides on sproutsite.dev explain how to do a task, in English and German. This file lists the details you look up while doing it.
+
+| Task                                        | Step-by-step guide                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Set up the checkout and make a first change | [Set up your checkout](https://sproutsite.dev/documentation/getting-started/contributing/local-setup/) · [Your first contribution](https://sproutsite.dev/documentation/getting-started/contributing/first-contribution/)                                                                                                    |
+| Understand the repository                   | [Repository architecture](https://sproutsite.dev/documentation/getting-started/contributing/architecture/) · [Content and routing](https://sproutsite.dev/documentation/getting-started/contributing/content-and-routing/)                                                                                                   |
+| Work on components and the theme            | [Components and public props](https://sproutsite.dev/documentation/getting-started/contributing/components/) · [Theme and component styles](https://sproutsite.dev/documentation/getting-started/contributing/theme-and-styles/) · [Storybook](https://sproutsite.dev/documentation/getting-started/contributing/storybook/) |
+| Check a change and open a pull request      | [Checks and pull requests](https://sproutsite.dev/documentation/getting-started/contributing/quality-checks/) · [Accessibility and keyboard checks](https://sproutsite.dev/documentation/getting-started/contributing/accessibility/)                                                                                        |
+| Test the installed package                  | [Test the installed package](https://sproutsite.dev/documentation/getting-started/contributing/package-compatibility/) · [Automate repository checks](https://sproutsite.dev/documentation/getting-started/contributing/continuous-integration/)                                                                             |
+| Edit documentation, images or translations  | [Documentation and illustrations](https://sproutsite.dev/documentation/getting-started/contributing/docs-and-images/) · [Languages and translations](https://sproutsite.dev/documentation/getting-started/contributing/translations/)                                                                                        |
+| Work with a coding agent                    | [Coding agents in the repository](https://sproutsite.dev/documentation/getting-started/contributing/coding-agents/)                                                                                                                                                                                                          |
+
+When you change a command or a check, update the command list below and keep the guides limited to the commands their task needs.
 
 ## Set up the repository
 
@@ -11,7 +27,7 @@ Node.js 24 LTS or later is required. `.nvmrc` pins Node.js 24.22.2 for local dev
 ```sh
 git clone https://github.com/sproutsite/sproutsite.git
 cd sproutsite
-npm install
+npm ci
 npm run dev
 ```
 
@@ -21,21 +37,51 @@ The running demo documents itself at `/documentation/` (German: `/de/dokumentati
 
 ## Commands
 
-```sh
-npm run check       # content contract plus Astro and TypeScript checks
-npm test            # small unit tests for URL conventions
-npm run build       # validated static build to dist/
-npm run preview     # preview the build
-npm run test:a11y   # Playwright, axe, keyboard focus, and mobile width
-npm run build:demo  # builds once with base /demo/
-npm run storybook   # isolated Astro component workshop on port 6006
-npm run build:storybook # static Storybook output to storybook-static/
-npm run test:package # install and build the local archive in a fresh consumer
-npm run export:mcp  # validated documentation/showcase JSON artifact to artifacts/mcp/
-npm run prepublishOnly # run all publication checks without publishing
-```
+All commands run from the repository root.
 
-Storybook is a local developer tool and not part of the published website. It renders the existing `.astro` components with the default Sproutsite theme. Stories live in `stories/`, use TypeScript, and directly import their corresponding component. The initial set covers `Button`, `Badge`, `Alert`, `Card`, and `ContentImage`; add a story whenever a reusable component or meaningful variant is introduced. The running demo documents the workflow at `/documentation/storybook/`.
+### Preview and build
+
+| Command                   | What it does                                                                           |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`             | Starts the demo website with documentation and Showcase.                               |
+| `npm run build`           | Validates content, builds the demo to `dist/` and checks links and metadata.           |
+| `npm run build:demo`      | Builds once with the base path `/demo/`.                                               |
+| `npm run preview`         | Serves the finished build.                                                             |
+| `npm run storybook`       | Starts the isolated component workshop on port 6006.                                   |
+| `npm run build:storybook` | Builds Storybook to `storybook-static/`.                                               |
+| `npm run dev:starter`     | Generates and previews a starter website; see [Starter templates](#starter-templates). |
+| `npm run build:starter`   | Generates and builds a starter website.                                                |
+
+### Checks and tests
+
+| Command                  | What it does                                                                                 |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| `npm run format`         | Formats the project sources with Prettier.                                                   |
+| `npm run format:check`   | Checks the formatting without changing files.                                                |
+| `npm run test:source`    | Rejects project-owned JavaScript source files.                                               |
+| `npm run validate`       | Checks the content contract only.                                                            |
+| `npm run check`          | Checks the content contract, Astro and TypeScript.                                           |
+| `npm test`               | Runs the unit tests in `tests/`.                                                             |
+| `npm run test:a11y`      | Builds the demo, then checks axe rules, keyboard focus and page width on mobile and desktop. |
+| `npm run test:starter`   | Builds and checks all four starter variants.                                                 |
+| `npm run test:package`   | Installs the local npm archive in a fresh website project and builds it.                     |
+| `npm run pack:check`     | Lists the files `npm pack` would include.                                                    |
+| `npm run prepublishOnly` | Runs all publication checks without publishing.                                              |
+
+`test:a11y` checks every generated page. To check only some pages, set `SPROUTSITE_A11Y_ROUTES` to a comma-separated list of routes, for example `SPROUTSITE_A11Y_ROUTES=/faq/,/de/faq/ npm run test:a11y`.
+
+### Forms, MCP and assets
+
+| Command                           | What it does                                                                                                   |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `npm run serve:forms`             | Runs the Showcase form service on loopback port 4372.                                                          |
+| `npm run test:forms`              | Sends test submissions to `https://api.sproutsite.dev`; needs `FORM_TEST_KEY` in `.env`.                       |
+| `npm run test:contact`            | Tests the contact form against a local SMTP fixture, as in CI.                                                 |
+| `npm run export:mcp`              | Exports documentation and Showcase as a validated JSON artifact to `artifacts/mcp/`.                           |
+| `npm run branding:generate`       | Regenerates the Sproutsite logo and icons, then the starter assets; see [Branding sources](#branding-sources). |
+| `npm run starter-assets:generate` | Regenerates the neutral starter assets and their manifest.                                                     |
+
+Storybook is a local developer tool and not part of the published website. It renders the existing `.astro` components with the default Sproutsite theme. Stories live in `stories/`, use TypeScript, and directly import their corresponding component. The initial set covers `Button`, `Badge`, `Alert`, `Card`, and `ContentImage`; add a story whenever a reusable component or meaningful variant is introduced. The [Storybook guide](https://sproutsite.dev/documentation/getting-started/contributing/storybook/) describes the workflow.
 
 `npm run build:demo` sets `SPROUTSITE_BASE=/demo/` only for that command; `src/content/site.yaml` remains unchanged. The product website uses `https://sproutsite.dev`; consumer projects must configure their own production URL. Before deployment, check indexability and any staging protection. `robots.txt` is not access control.
 

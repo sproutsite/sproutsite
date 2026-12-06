@@ -58,7 +58,7 @@ After installing its development dependencies, this repository must run immediat
 - **Documentation:** the people who set up and maintain a website. Guides are task-oriented; reference pages are technically precise.
 - **`README.md`:** developers who build a website with Sproutsite or want to contribute. A short, friendly entry point: what Sproutsite is, quick start, manual installation, how a website is organized, a table of common tasks linking to the documentation, website commands, versioning, contributing and related projects. Installation commands belong here, not on the homepage.
 - **`CONTRIBUTING.md`:** Sproutsite contributors and maintainers working in this repository: setup, development commands, demo settings, starter templates, branding sources, release checks, dependency security and implementation notes.
-- **Contributing guides:** Sproutsite contributors, clearly separated from the website workflow.
+- **Contributing guides:** Sproutsite contributors, clearly separated from the website workflow. They explain tasks step by step and name only the commands their task needs. The complete command list and contributor reference details live in `CONTRIBUTING.md`; do not maintain the same command explanations in both places, and link between them. When a command or check changes, update `CONTRIBUTING.md` and the guides that use it.
 - **Blog:** people following the project – developers, contributors and interested prospects. Technical depth is allowed; explain why a change matters before how it works.
 - **Contact:** everyone. Keep it short and say which details help with a request.
 

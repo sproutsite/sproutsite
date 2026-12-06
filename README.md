@@ -106,7 +106,7 @@ Sproutsite is developed in this repository. After cloning, the repository runs a
 ```sh
 git clone https://github.com/sproutsite/sproutsite.git
 cd sproutsite
-npm install
+npm ci
 npm run dev
 ```
 
