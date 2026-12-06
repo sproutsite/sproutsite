@@ -20,3 +20,5 @@ Acme IT ist eine fiktive Firma. Diese Seite nutzt nur Bausteine aus dem Sproutsi
 | `06-contact.de.mdx`   | [Abschnitt in Markenfarbe](/showcase/sections/) mit einem [Button](/showcase/buttons/) |
 
 Weiter: die [Leistungsseite dieses Beispiels](/showcase/beispiel/leistungen/) oder [alle Bausteine](/showcase/).
+
+Du möchtest so eine Website? [Deine eigene Website starten](/dokumentation/einstieg/deine-website/) erklärt jeden Schritt. Offene Fragen beantworten die [häufigen Fragen](/faq/).

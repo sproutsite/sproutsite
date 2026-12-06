@@ -19,3 +19,5 @@ Wie die [Beispiel-Startseite](/showcase/beispiel/) nutzt auch diese Seite nur Ba
 | `05-contact.de.mdx`     | [Kontaktformular](/showcase/formulare/)                             |
 
 Zurück zur [Beispiel-Startseite](/showcase/beispiel/) oder zu [allen Bausteinen](/showcase/).
+
+Du möchtest so eine Website? [Deine eigene Website starten](/dokumentation/einstieg/deine-website/) erklärt jeden Schritt. Offene Fragen beantworten die [häufigen Fragen](/faq/).

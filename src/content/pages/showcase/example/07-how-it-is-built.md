@@ -20,3 +20,5 @@ Acme IT is a fictional company. This page uses only building blocks from the Spr
 | `06-contact.mdx`   | [Brand-colored section](/showcase/sections/) with a [button](/showcase/buttons/)     |
 
 Next: the [services page of this example](/showcase/example/services/) or [all building blocks](/showcase/).
+
+Want a website like this? [Create your own website](/documentation/getting-started/your-website/) explains each step. Open questions are answered in the [FAQ](/faq/).
