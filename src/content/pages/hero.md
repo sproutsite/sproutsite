@@ -6,8 +6,8 @@ eyebrow: Open-source static CMS
 tone: brand
 claim: Your agent. Your files. Your website.
 actions:
-    - label: See examples
-      href: /showcase/
+    - label: See an example website
+      href: /showcase/example/
       variant: primary
     - label: Common questions
       href: /faq/

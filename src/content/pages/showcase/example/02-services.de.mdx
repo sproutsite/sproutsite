@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Leistungen</Eyebrow>
+
+## Was wir für Sie tun
+
+<Columns>
+    <Column span={4}>
+        <Card>
+            ### Managed IT
+
+            Wir kümmern uns um Ihre Geräte, Updates und Datensicherungen, damit Ihr Team ohne Unterbrechungen arbeiten kann.
+
+            <CardActions>
+                [Mehr zu Managed IT](/showcase/beispiel/leistungen/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card>
+            ### Umzug in die Cloud
+
+            Wir bringen Ihre Dateien und Anwendungen in die Cloud und planen jeden Schritt mit Ihnen.
+
+            <CardActions>
+                [Mehr zum Umzug in die Cloud](/showcase/beispiel/leistungen/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card>
+            ### IT-Sicherheitscheck
+
+            Wir prüfen Ihre Systeme und zeigen Ihnen, welche Risiken Sie zuerst beheben sollten.
+
+            <CardActions>
+                [Mehr zum Sicherheitscheck](/showcase/beispiel/leistungen/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

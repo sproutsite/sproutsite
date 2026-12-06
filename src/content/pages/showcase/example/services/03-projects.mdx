@@ -1,0 +1,44 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Badge } from 'sproutsite/components';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+## Projects
+
+Alongside ongoing support, we take on projects with a fixed price and a clear end.
+
+<Columns>
+    <Column span={6}>
+        <Card>
+            ### Cloud migration
+
+            <Badge variant="primary" style="soft">Popular</Badge>
+
+            We move your files, email and applications to the cloud. Your team keeps working during the move.
+
+            <CardActions>
+                [Ask about cloud migration](#05-contact-book-a-first-call)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={6}>
+        <Card>
+            ### IT security check
+
+            <Badge variant="success" style="soft">New</Badge>
+
+            In one day we review your devices, accounts and backups. You receive a report with the risks to fix first.
+
+            <CardActions>
+                [Ask about the security check](#05-contact-book-a-first-call)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

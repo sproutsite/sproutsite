@@ -6,8 +6,8 @@ eyebrow: Open-Source-CMS für statische Websites
 tone: brand
 claim: Your agent. Your files. Your website.
 actions:
-    - label: Beispiele ansehen
-      href: /showcase/
+    - label: Beispiel-Website ansehen
+      href: /showcase/beispiel/
       variant: primary
     - label: Häufige Fragen
       href: /faq/

@@ -2,6 +2,10 @@
 title: Sproutsite Showcase
 eyebrow: Bausteine für deine Website
 tone: brand
+actions:
+    - label: Beispiel-Website ansehen
+      href: /showcase/beispiel/
+      variant: primary
 ---
 
 Sieh dir an, aus welchen Bausteinen deine Seiten bestehen können, sortiert nach dem, was du zeigen willst.

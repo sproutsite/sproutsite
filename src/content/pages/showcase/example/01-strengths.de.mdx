@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+
+<Eyebrow>Warum Acme IT</Eyebrow>
+
+## Darauf können Sie sich verlassen
+
+<Columns>
+    <Column span={4}>
+        <Feature icon="Clock" title="Schnelle Reaktion" headingLevel={3}>
+            Wir beantworten Supportanfragen innerhalb von vier Arbeitsstunden,
+            im Premium-Paket innerhalb einer Stunde.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="UserRound"
+            title="Eine feste Ansprechperson"
+            headingLevel={3}
+        >
+            Sie sprechen immer mit demselben Techniker, der Ihre Systeme kennt.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature icon="MapPin" title="In Ihrer Nähe" headingLevel={3}>
+            Unser Team arbeitet in Ihrer Region und kommt bei Bedarf vor Ort.
+        </Feature>
+    </Column>
+</Columns>

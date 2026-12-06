@@ -1,0 +1,56 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+
+<Eyebrow>So starten wir</Eyebrow>
+
+## Vom Erstgespräch bis zur laufenden Betreuung
+
+<Columns
+    separator="MoveRight"
+    separatorAlign="top"
+    dividerGap="xs"
+    dividerGapMobile="md"
+>
+    <Column span={4}>
+        <Feature
+            icon="MessagesSquare"
+            title="Erstgespräch"
+            layout="vertical"
+            iconSize="lg"
+            headingLevel={3}
+        >
+            In 30 Minuten klären wir, was Sie brauchen. Das Gespräch ist
+            kostenlos.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Search"
+            title="Analyse"
+            layout="vertical"
+            iconSize="lg"
+            headingLevel={3}
+        >
+            Wir prüfen Ihre Systeme und schlagen einen Plan mit festen Preisen
+            vor.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Rocket"
+            title="Betreuung"
+            layout="vertical"
+            iconSize="lg"
+            headingLevel={3}
+        >
+            Wir setzen den Plan um und betreuen Ihre IT danach jeden Monat.
+        </Feature>
+    </Column>
+</Columns>

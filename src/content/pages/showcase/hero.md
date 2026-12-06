@@ -2,6 +2,10 @@
 title: Sproutsite Showcase
 eyebrow: Building blocks for your website
 tone: brand
+actions:
+    - label: See an example website
+      href: /showcase/example/
+      variant: primary
 ---
 
 See which building blocks your pages can use, grouped by what you want to show.
