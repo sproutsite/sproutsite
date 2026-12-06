@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep the hover text of filled buttons and card actions readable with custom `colors` in `site.yaml`. Where the cyan hover text would fall below 4.5:1 on the darkened button, Sproutsite uses the button's `content` color, or keeps the regular button colors when that is not readable either. The default palette is unchanged.
+
 ### Changed
 
 - Shorten the README to an entry point with a quick start, the website structure, website commands and links to the documentation for common tasks. Development commands, demo settings, release checks and implementation notes for Sproutsite contributors moved to `CONTRIBUTING.md` in the repository.

@@ -9,19 +9,25 @@
         a {
             @apply btn btn-primary;
 
-            /* Same hover as filled buttons: darker background, cyan text, no underline. */
+            /* Same hover as filled primary buttons, including palette overrides. */
             &:hover {
                 text-decoration: none;
             }
 
             @media (hover: hover) {
                 &:hover {
-                    --btn-bg: color-mix(
-                        in oklab,
-                        var(--btn-color, var(--color-primary)) 76%,
-                        black
+                    --btn-bg: var(
+                        --ss-btn-primary-hover-bg,
+                        color-mix(
+                            in oklab,
+                            var(--btn-color, var(--color-primary)) 76%,
+                            black
+                        )
                     ) !important;
-                    --btn-fg: var(--color-hero-cyan) !important;
+                    --btn-fg: var(
+                        --ss-btn-primary-hover-content,
+                        var(--color-hero-cyan)
+                    ) !important;
                 }
             }
         }

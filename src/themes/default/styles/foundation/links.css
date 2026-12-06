@@ -29,12 +29,47 @@
     /* Buttons signal hover with their background, never with an underline.
      * Filled color variants darken clearly and switch their text to the hero
      * cyan, like the footer social links (at least 4.5:1 for every variant).
-     * Outline, soft, dash and ghost styles keep DaisyUI's fill on hover,
-     * because cyan would not reach sufficient contrast there. CardActions
-     * applies the same rule to its Markdown links. */
+     * For a configured palette, colors.ts sets --ss-btn-<role>-hover-content
+     * and, if needed, --ss-btn-<role>-hover-bg where cyan would not reach
+     * 4.5:1. Outline, soft, dash and ghost styles keep DaisyUI's fill on
+     * hover, because cyan would not reach sufficient contrast there.
+     * CardActions applies the same rule to its Markdown links. */
     .btn {
         &:hover {
             text-decoration: none;
+        }
+
+        &.btn-primary {
+            --ss-btn-hover-bg: var(--ss-btn-primary-hover-bg);
+            --ss-btn-hover-content: var(--ss-btn-primary-hover-content);
+        }
+        &.btn-secondary {
+            --ss-btn-hover-bg: var(--ss-btn-secondary-hover-bg);
+            --ss-btn-hover-content: var(--ss-btn-secondary-hover-content);
+        }
+        &.btn-accent {
+            --ss-btn-hover-bg: var(--ss-btn-accent-hover-bg);
+            --ss-btn-hover-content: var(--ss-btn-accent-hover-content);
+        }
+        &.btn-neutral {
+            --ss-btn-hover-bg: var(--ss-btn-neutral-hover-bg);
+            --ss-btn-hover-content: var(--ss-btn-neutral-hover-content);
+        }
+        &.btn-info {
+            --ss-btn-hover-bg: var(--ss-btn-info-hover-bg);
+            --ss-btn-hover-content: var(--ss-btn-info-hover-content);
+        }
+        &.btn-success {
+            --ss-btn-hover-bg: var(--ss-btn-success-hover-bg);
+            --ss-btn-hover-content: var(--ss-btn-success-hover-content);
+        }
+        &.btn-warning {
+            --ss-btn-hover-bg: var(--ss-btn-warning-hover-bg);
+            --ss-btn-hover-content: var(--ss-btn-warning-hover-content);
+        }
+        &.btn-error {
+            --ss-btn-hover-bg: var(--ss-btn-error-hover-bg);
+            --ss-btn-hover-content: var(--ss-btn-error-hover-content);
         }
 
         @media (hover: hover) {
@@ -48,12 +83,14 @@
                     .btn-warning,
                     .btn-error
                 ):not(.btn-outline, .btn-soft, .btn-dash, .btn-ghost):hover {
-                --btn-bg: color-mix(
-                    in oklab,
-                    var(--btn-color) 76%,
-                    black
+                --btn-bg: var(
+                    --ss-btn-hover-bg,
+                    color-mix(in oklab, var(--btn-color) 76%, black)
                 ) !important;
-                --btn-fg: var(--color-hero-cyan) !important;
+                --btn-fg: var(
+                    --ss-btn-hover-content,
+                    var(--color-hero-cyan)
+                ) !important;
             }
         }
     }

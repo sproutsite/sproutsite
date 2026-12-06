@@ -1,5 +1,5 @@
 import type { SiteColors } from '../../lib/sproutsite/site-colors.js';
-import { contrastRatio } from '../../lib/sproutsite/colors.js';
+import { contrastRatio, mixWithBlack } from '../../lib/sproutsite/colors.js';
 
 // CSS supplies the no-config defaults. The palette contract test keeps this
 // contrast reference aligned with theme.css and foundation/tokens.css.
@@ -60,6 +60,17 @@ export const colorVariables = {
     };
 };
 
+const buttonRoles = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+] as const;
+
 type Palette = {
     [G in keyof typeof defaultColors]: Record<
         keyof (typeof defaultColors)[G],
@@ -100,16 +111,7 @@ export function colorContrastIssues(input?: SiteColors): string[] {
                 `${field} against ${against}: ${ratio.toFixed(2)}:1; expected at least ${minimum}:1. Choose a darker/lighter color or adjust the matching content color.`,
             );
     };
-    for (const role of [
-        'primary',
-        'secondary',
-        'accent',
-        'neutral',
-        'info',
-        'success',
-        'warning',
-        'error',
-    ] as const) {
+    for (const role of buttonRoles) {
         if (input[role])
             check(
                 palette[role].content,
@@ -186,5 +188,29 @@ export function colorStyles(
     }
     if (input?.brand?.background)
         styles['--ss-hero-image-overlay'] = input.brand.background;
+    Object.assign(styles, buttonHoverStyles(input));
+    return styles;
+}
+
+/**
+ * Filled buttons darken to 76% in Oklab on hover and switch their text to
+ * `brand.highlight` (see foundation/links.css). The default palette reaches
+ * 4.5:1 for every role. For a configured palette, keep the highlight only
+ * where it still reaches 4.5:1, otherwise use the role's content color on the
+ * darkened background, and as a last resort keep the regular button colors.
+ */
+function buttonHoverStyles(input?: SiteColors): Record<string, string> {
+    if (!input || !(buttonRoles.some((role) => input[role]) || input.brand))
+        return {};
+    const palette = resolveColors(input);
+    const styles: Record<string, string> = {};
+    for (const role of buttonRoles) {
+        const { color, content } = palette[role];
+        const hover = mixWithBlack(color, 0.76);
+        if (contrastRatio(palette.brand.highlight, hover) >= 4.5) continue;
+        if (contrastRatio(content, hover) < 4.5)
+            styles[`--ss-btn-${role}-hover-bg`] = color;
+        styles[`--ss-btn-${role}-hover-content`] = content;
+    }
     return styles;
 }

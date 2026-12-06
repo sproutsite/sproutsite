@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { stringify } from 'yaml';
 import { siteColorsSchema } from '../src/lib/sproutsite/site-colors.js';
-import { contrastRatio } from '../src/lib/sproutsite/colors.js';
+import { contrastRatio, mixWithBlack } from '../src/lib/sproutsite/colors.js';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
 import {
     colorStyles,
@@ -56,8 +56,8 @@ test('palette defaults match the standalone CSS and omission emits no overrides'
     }
     assert.deepEqual(colorStyles(), {});
     assert.deepEqual(colorContrastIssues(defaultColors), []);
-    assert.deepEqual(colorStyles({ primary: { color: '#527b37' } }), {
-        '--color-primary': '#527b37',
+    assert.deepEqual(colorStyles({ primary: { color: '#134b70' } }), {
+        '--color-primary': '#134b70',
     });
     assert.deepEqual(colorStyles({ surfaces: { border: '#ccc' } }), {
         '--color-base-300': '#ccc',
@@ -145,5 +145,69 @@ test('locale palettes inherit individual fields, including an overridden colour 
         );
     } finally {
         rmSync(root, { recursive: true, force: true });
+    }
+});
+
+test('filled button hover keeps at least 4.5:1 for configured palettes', () => {
+    // Matches Chromium's color-mix(in oklab, #ffffff 76%, black).
+    assert.equal(mixWithBlack('#ffffff', 0.76), '#b1b1b1');
+    for (const role of [
+        'primary',
+        'secondary',
+        'accent',
+        'neutral',
+        'info',
+        'success',
+        'warning',
+        'error',
+    ] as const)
+        assert.ok(
+            contrastRatio(
+                defaultColors.brand.highlight,
+                mixWithBlack(defaultColors[role].color, 0.76),
+            ) >= 4.5,
+            `Default hover contrast: ${role}`,
+        );
+    // Unchanged button colors keep the cyan hover text.
+    assert.deepEqual(colorStyles({ surfaces: { border: '#ccc' } }), {
+        '--color-base-300': '#ccc',
+    });
+    // Cyan on darkened green fails; the white content color passes.
+    assert.deepEqual(colorStyles({ primary: { color: '#527b37' } }), {
+        '--color-primary': '#527b37',
+        '--ss-btn-primary-hover-content': '#ffffff',
+    });
+    // A white button with navy text: navy on the darkened gray passes.
+    assert.deepEqual(
+        colorStyles({ secondary: { color: '#ffffff', content: '#0b1f3a' } }),
+        {
+            '--color-secondary': '#ffffff',
+            '--color-secondary-content': '#0b1f3a',
+            '--ss-btn-secondary-hover-content': '#0b1f3a',
+        },
+    );
+    // Neither fits the darkened background: keep the regular colors.
+    const styles = colorStyles({
+        warning: { color: '#8a8a8a', content: '#000000' },
+    });
+    assert.equal(styles['--ss-btn-warning-hover-bg'], '#8a8a8a');
+    assert.equal(styles['--ss-btn-warning-hover-content'], '#000000');
+    // Each emitted pair reaches 4.5:1.
+    for (const input of [
+        { primary: { color: '#527b37' } },
+        { secondary: { color: '#ffffff', content: '#0b1f3a' } },
+        { warning: { color: '#8a8a8a', content: '#000000' } },
+        { brand: { highlight: '#ffffff' } },
+    ]) {
+        const result = colorStyles(input);
+        for (const role of Object.keys(input))
+            if (role !== 'brand') {
+                const content = result[`--ss-btn-${role}-hover-content`];
+                const background =
+                    result[`--ss-btn-${role}-hover-bg`] ??
+                    mixWithBlack(result[`--color-${role}`]!, 0.76);
+                if (content)
+                    assert.ok(contrastRatio(content, background) >= 4.5);
+            }
     }
 });
