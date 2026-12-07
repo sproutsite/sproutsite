@@ -9,6 +9,24 @@
         "type": "git",
         "url": "https://github.com/sproutsite/sproutsite.git"
     },
+    "bugs": {
+        "url": "https://github.com/sproutsite/sproutsite/issues"
+    },
+    "keywords": [
+        "withastro",
+        "astro",
+        "tooling",
+        "sproutsite",
+        "cms",
+        "static-cms",
+        "flat-file-cms",
+        "git-based-cms",
+        "agent-first",
+        "coding-agents",
+        "markdown",
+        "mdx",
+        "typescript"
+    ],
     "type": "module",
     "publishConfig": {
         "access": "public",
