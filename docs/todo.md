@@ -22,6 +22,10 @@ Deferred follow-ups and open improvement suggestions. Add an item when work is p
 - **Homepage “Next steps” card lengths.** The “Set up a website” card is much longer than the other three because it also holds the contributor link. Consider moving “contribute” to a plain link below the card row.
 - **Homepage claim on mobile.** “website.” wraps alone on narrow screens; `text-wrap: balance` in the hero claim style would fix it (theme change).
 
+## Project and legal
+
+- **Trademark policy.** Apache-2.0 Section 6 only excludes trademark rights; it does not say what is allowed. Add a short `TRADEMARKS.md` (and a link from README, NOTICE context and the About page) that covers permitted uses such as “Built with Sproutsite” and articles or talks, requires forks to use a different name, and allows the logo only unchanged. Examples: the Rust and Node.js trademark policies. _Needs the maintainer's decision_ on the permitted uses and possibly legal review, especially if the name is registered as a trademark.
+
 ## Code quality
 
 - **Content validation misses forward cross-page fragments.** `validateContent` in `src/lib/sproutsite/validation.ts` collects heading IDs and checks links in the same pass over the files, so a link to a fragment on a page that is processed later (for example from `showcase/example/02-services.mdx` to `showcase/example/services/#01-support-managed-it`) fails with “internal link fragment does not exist” although the heading exists. Collect all headings first, then check links. Until then, the Acme IT example links to the services page without fragments.
