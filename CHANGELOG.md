@@ -7,9 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-07
+
 ### Changed
 
-- Added npm keywords, including `withastro`, so the package appears in the Astro integrations library under Utilities, and a link to the issue tracker.
+- Added npm keywords, including `withastro`, so the package appears in the Astro integrations library under Utilities, and a link to the issue tracker. The code is unchanged from 0.6.1.
 
 ## [0.6.1] - 2026-12-06
 

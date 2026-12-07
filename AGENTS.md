@@ -400,6 +400,7 @@ A change is **breaking** when website projects may need to act: content, `site.y
 | Declaring the public API stable                                                                       | 1.0.0                  | –          |
 
 - A README-only change is shipped with the next release; it does not justify its own.
+- Metadata-only changes in `package.json` (such as keywords or links) do not justify a release unless a directory or registry listing depends on them.
 - The highest-ranked change determines the step. When unsure whether a change is breaking, treat it as breaking and say why.
 - Document every breaking change in `CHANGELOG.md` with the action website projects must take.
 - After a release that changes the minor version before 1.0.0 (or the major version from 1.0.0), the `create-sproutsite` starters must raise their dependency range; remind the user, but do not edit the separate repository unasked.
