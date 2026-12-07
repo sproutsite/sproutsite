@@ -2,12 +2,74 @@
 
 Deferred follow-ups and open improvement suggestions. Add an item when work is postponed or proposed, note what blocks it, and remove it once it is done or declined. The maintenance rules are in `AGENTS.md`.
 
+## Public beta roadmap
+
+Goal for the next weeks: make Sproutsite known as a public beta, win the first independent users and collect feedback for 1.0. Work from top to bottom; each block takes about one to two weeks at roughly ten hours per week. Organic reach comes first, paid advertising last. Keep claims factual: Sproutsite is an agent-first static CMS that contains no AI agent.
+
+Orientation for the first 90 days after the public launch, not success criteria: 100 GitHub stars, 5,000 website visitors, 10 independent users, 5 external Sproutsite websites. Real users and published websites count more than reach.
+
+Reserve about a third of the weekly time for answering feedback once outreach starts (Block 4), so new users are not left waiting.
+
+### Block 1 – Launch readiness (about 2 weeks)
+
+- **Publish 0.6.2.** It is prepared; publishing activates the Astro integrations keywords (Block 2). (~0.5 h)
+- **Fresh-user test of the quick start.** On a clean machine or user account, follow only the README and sproutsite.dev: `npm create sproutsite@latest` in English, German and bilingual, first preview, first edit, build, deploy. Note every point where you had to guess and fix the docs. (~3 h)
+- **Agent workflow test with Codex and Claude Code.** In a fresh project, let each agent change the homepage, add a page with cards, and move a page, using only `AGENTS.md`, the `sproutsite-edit-page` skill and the MCP server. Record prompts that worked; they feed the example prompts in Block 3. (~3 h)
+- **Link the MCP section from the manual setup guide.** One sentence (en/de) at the end of `getting-started/your-website/manual-setup` linking to “Connect the Sproutsite MCP server”, so people who add Sproutsite to an existing project find it. (~0.5 h)
+- **Communicate the public beta status.** Rewrite the About page (`/info/`) for prospects: idea and principles, license, maturity, who maintains Sproutsite; move “How a page is assembled” into the documentation. Add the FAQ question “How mature is Sproutsite and who is behind it?” with known limitations (for example two languages, one maintainer, pre-1.0 minor releases may need changes). Mention “public beta” once in the homepage hero area or eyebrow, not on every page. Then decide whether the header links to FAQ or About. _Needs the maintainer's decision_ on how openly to describe maturity and whether reference websites may be named. (~4 h)
+- **Feedback channels before outreach.** Add GitHub issue templates (bug, question, documentation) and a pinned Discussion “Built with Sproutsite” where people can share websites; link both from the README, the Contact page and the FAQ. Label a few small issues `good first issue`. Discussions are already enabled. (~2 h)
+- **GitHub and npm presentation.** The repository description says “agent-ready” while the product is positioned as “Agent-first Static CMS”: align it. Replace the topic `static-site-generator` (Astro generates the site, not Sproutsite) with `static-cms` or `flat-file-cms`. Upload a custom social preview (GitHub uses a generic image today; reuse the sharing image at 1280×640). Add topics and the homepage to `sproutsite-mcp` and `create-sproutsite`. If the positioning text changes, update `public/branding/sharing-image.png` and its alt text together. (~1.5 h)
+- **Homepage claim on mobile.** “website.” wraps alone on narrow screens; add `text-wrap: balance` to the hero claim style (theme change, ships with the next patch). (~0.5 h)
+- **Real websites in the Showcase.** Next to the fictional Acme IT example, show real websites built with Sproutsite: sproutsite.dev itself and, with the owner's permission, benkert.life. One card each with a screenshot, a sentence on what the site uses, and a link. _Needs:_ permission from each site owner. (~2 h)
+- **Search engines.** Verify sproutsite.dev in Google Search Console and Bing Webmaster Tools, submit `sitemap.xml`, check the coverage report and fix indexing errors. (~1 h)
+- **Record baselines.** Before outreach, note in a dated private file or spreadsheet: GitHub stars, forks and traffic for the three repositories (all currently at 0 stars), weekly npm downloads of `sproutsite` and `create-sproutsite`, Matomo visitors and referrers per week, Search Console impressions. Consent-based Matomo counts only visitors who allow statistics, so treat its numbers as a lower bound. (~1 h)
+
+### Block 2 – Directories and registries (about 1 week)
+
+- **Astro integrations library.** After 0.6.2 is published, wait for the weekly sync, check https://astro.build/integrations/ (Utilities), then file an issue at https://github.com/withastro/astro.build/issues/new/choose with a square SVG logo and, if needed, a corrected description or category. (~1 h)
+- **Astro Showcase.** Submit sproutsite.dev (and other real Sproutsite websites with permission) to https://astro.build/showcase/; check its current submission rules first. (~0.5 h)
+- **Astro themes directory for the starter.** `create-sproutsite` deliberately has no `withastro` keyword: the integrations library lists packages installed into an Astro project, and a second, uncategorized entry would confuse. Starters belong in https://astro.build/themes/, which has its own submission process. Research its requirements (for example public demo, repository, screenshots, license), then decide whether to submit. (~1.5 h)
+- **Official MCP Registry.** Register the hosted server `https://mcp.sproutsite.dev/mcp` as a remote server: add a `server.json` to `sproutsite-mcp`, verify the namespace (GitHub organization or the `sproutsite.dev` domain) and publish with the registry's publisher tool. Check the current requirements first. Several MCP directories import from this registry, so do it before submitting elsewhere. (~2 h)
+- **Other MCP directories.** Review and claim the existing Glama entry (description, logo, link to the docs). Then check which of GitHub's MCP registry, PulseMCP, Smithery and MCP.so already list the server through the official registry and submit only where needed. Use one consistent description: read-only documentation and Showcase for coding agents that build Sproutsite websites. (~2 h)
+- **Awesome lists.** Check the contribution rules of awesome-astro and an established awesome MCP servers list; submit one entry each where Sproutsite fits. Skip lists that only accept projects with a minimum of stars or age until that is met. (~1 h)
+
+### Block 3 – Demonstration and content (about 2 weeks)
+
+- **Short screen recording first, video second.** Record a 60–90 second video: `npm create sproutsite`, one prompt to Claude Code or Codex, the changed page in the browser, the build. A muted GIF of the core moment goes into the README and the homepage; the full video goes to the blog and social posts. Use the prompts from the Block 1 agent test. (~4 h)
+- **Example prompts.** The coding agents guide already contains first tasks and ideas; extend it into a short, tested prompt collection (create a page, change the hero, add cards, move a page with redirects, translate a page) for Codex and Claude Code. (~2 h)
+- **Launch article “Introducing Sproutsite”.** On the Sproutsite blog (en/de): the problem, how it works, public beta status, what is missing, how to try it and give feedback. This is the link for every launch post in Block 4. (~3 h)
+- **Technical articles, one every one or two weeks.** Publish on the Sproutsite blog first, then cross-post to DEV Community with `canonical_url` pointing to sproutsite.dev. Suggested order: “Building and maintaining a website with Claude Code or Codex and Astro” (one tutorial for both agents instead of two), “Why your Git repository can be your CMS”, “Do we still need a CMS in the age of AI agents?”. Write “How MCP helps coding agents edit websites” only with concrete before/after examples; do not claim reliability gains without evidence. (~3 h each)
+- **Blog RSS feed.** The blog has no feed, so followers cannot subscribe. Add one with the official `@astrojs/rss` package (theme/package change, ships with a patch release) before the article series starts. (~2 h)
+
+### Block 4 – Community outreach (about 2–3 weeks, then ongoing)
+
+Start small, learn from the first reactions, then go broader. Follow each community's self-promotion rules and answer every comment.
+
+- **Soft launch.** Personal LinkedIn post and the showcase channel of the Astro Discord, linking the launch article. Ask three to five developers you know to try the quick start and report where they got stuck; fix the findings before the next step. (~2 h + fixes)
+- **Agent communities.** Share a concrete workflow (video or tutorial, not just the project link) in Claude Code and Codex communities, for example the relevant subreddits and official forums or Discord servers. (~2 h)
+- **Reddit.** Check the rules of r/astrojs, r/webdev (Showoff Saturday) and r/ClaudeAI; post at most one tailored post per community. (~1.5 h)
+- **Show HN.** Only after the fresh-user test, the feedback channels, the video and the soft-launch fixes are done. Prepare a plain title (“Show HN: Sproutsite – a Markdown CMS for Astro that coding agents can maintain”), a short first comment on motivation and limits, and block the following day for answers. (~2 h + one day of availability)
+- **Accompany first users.** Reply to issues and discussions within two working days during the launch weeks; ask users for a short note on what they built and what blocked them. (ongoing)
+- **Build in public.** A short monthly blog post on what changed and what users reported, cross-posted to LinkedIn. Use the existing blog instead of a separate channel. (~1.5 h per month)
+
+### Block 5 – Monitoring and evaluation (from Block 4 on, about 1 hour per week)
+
+- **Campaign links.** Matomo reads `mtm_campaign` and `utm_*` parameters without code changes. Define one naming scheme (for example `mtm_campaign=launch&mtm_source=hn`) and use tagged links in every post. (~0.5 h)
+- **Conversion events.** Link tracking is already enabled in the Matomo adapter, so outbound clicks to GitHub, npm and the documentation are recorded. Decide which further events matter (for example copying the `npm create` command) and implement them only if the existing data is not enough. (~1–2 h)
+- **Weekly review.** Compare the Block 1 baselines with visitors and referrers, GitHub stars, forks and traffic, npm downloads and Search Console data. Read npm downloads critically: mirrors, CI and bots inflate them; `create-sproutsite` downloads are a better signal for new websites than `sproutsite` downloads. Count real websites from the “Built with Sproutsite” discussion and from user reports. (~1 h per week)
+- **Feedback log.** Turn recurring feedback into items in this file, ranked by how many users it blocks; adjust the outreach plan after each block. (part of the weekly review)
+
+### Block 6 – Stable release and broader launch (after the public beta)
+
+- **Define 1.0.** Decide which APIs, content fields, components, theme slots and CSS classes become stable, and the quality bar (tests, accessibility checks, documentation coverage). Resolve “Lost section anchors and MCP section IDs” (Website content) first: stable anchors are part of a stable public surface, and articles from Block 3 will link to them.
+- **Trademark policy.** Apache-2.0 Section 6 only excludes trademark rights; it does not say what is allowed. Add a short `TRADEMARKS.md` (linked from the README and the About page) that covers permitted uses such as “Built with Sproutsite” and articles or talks, requires forks to use a different name, and allows the logo only unchanged. Examples: the Rust and Node.js trademark policies. _Needs the maintainer's decision_ on the permitted uses and possibly legal review, especially if the name is registered as a trademark. Do this before the 1.0 launch at the latest.
+- **Beta feedback and migration path.** Work the feedback log into the 1.0 scope. Test the update path from the oldest supported 0.x version with the existing “Updates and backups” guide and document the steps for 1.0.
+- **Release candidate.** Publish `1.0.0-rc` versions, ask beta users to test them on their websites, then release 1.0. Remind the `create-sproutsite` starters to raise their range.
+- **1.0 launch.** Launch article, a second Show HN only if the changes are substantial, and Product Hunt. Consider paid promotion only after evaluating the organic reach.
+
 ## Website content
 
-- **About page (`/info/`) for prospects.** Rewrite as a real “About” page: idea and principles, license, maturity, and who maintains Sproutsite. Move “How a page is assembled” into the documentation. _Blocked by the maintainer:_ how openly to describe the maturity (for example “version 0.5, actively developed, one maintainer”), who is behind the project, and whether reference websites may be named.
-- **FAQ: maturity question.** Add “How mature is Sproutsite and who is behind it?” once the About page information exists.
 - **Lost section anchors and MCP section IDs (from a Codex review).** Compared with 0.5.44, 326 existing anchors no longer resolve although their headings are still on the same pages: renumbering Showcase sections changed the heading IDs, which embed the file number. Example: on `showcase/layout` the section is now `11-dividers` in the MCP snapshot; `08-dividers` returns no section in English or German, and the existing MCP smoke test expects exactly that ID. The two removed overview pages are covered by 301 redirects; anchors and MCP section IDs are not. Moving the Showcase intros into heroes (after that review) renumbered ten more pages: 208 further MCP section IDs from the previous snapshot changed. Decide how to keep old anchors and section IDs working (for example stable IDs independent of the file number, aliases, or restoring the previous numbering) before renumbering any further sections.
-- **Link the MCP section from the manual setup guide.** People who add Sproutsite to an existing Astro project may never read the coding agents guide. Add one sentence (en/de) at the end of `getting-started/your-website/manual-setup` linking to its “Connect the Sproutsite MCP server” section.
 - **Showcase follow-ups.** All Showcase pages now address prospects first and keep a labeled “Details for implementation” part. When adding examples later: self-referencing anchors contain the section number and must move with it (the build reports missing fragments); pages with their own hero need no separate intro section; component checks in `scripts/test-a11y.ts` use the shared `implementation` locator instead of counting across the whole page.
 - **Showcase pages without prospect examples.** `sections`, `foundations` and `icons` (partly `navigation`) start with “How to change it” and technical demonstrations. Add one realistic example of the fictional IT company first (for example a page excerpt with alternating surfaces, contact details with icons, the website's brand colors). Adding sections at the start renumbers anchors: decide the anchor question first or extend the existing first section.
 - **Showcase hero subpages.** `heroes/small`, `big` and `fullscreen` describe themselves (“A title and a short introduction are enough”, eyebrow “Showcase”, button “View the configuration”). Show a realistic hero of the IT company matching the prompts on `heroes/` and a real content section below it.
@@ -17,17 +79,7 @@ Deferred follow-ups and open improvement suggestions. Add an item when work is p
 - **Images for realistic Showcase examples.** The pilot uses the existing abstract illustrations. Create fitting images (for example for the fictional IT company) following `docs/assets/README.md`, with prompts and provenance recorded.
 - **MCP mapping follows the component reference.** `tools/mcp-export/snapshot.ts` maps each component to a Showcase page; update it when technical component docs move.
 - **Documentation structure.** Reorganize into Getting started / Guides / Reference / Contributing; move `checks`, `package` and `storybook` to Contributing; remove the duplicate publishing topic; shorten URLs and register 301 redirects for every moved page (see `AGENTS.md`).
-- **Navigation decision.** After the FAQ and About rewrites, decide whether the header should link to FAQ or About.
-- **Sharing image.** The alt text “Sproutsite — The Agent-first Static CMS” matches the text inside `public/branding/sharing-image.png`; update both together if the positioning should change there too.
 - **Homepage “Next steps” card lengths.** The “Set up a website” card is much longer than the other three because it also holds the contributor link. Consider moving “contribute” to a plain link below the card row.
-- **Homepage claim on mobile.** “website.” wraps alone on narrow screens; `text-wrap: balance` in the hero claim style would fix it (theme change).
-
-## Project and legal
-
-- **Trademark policy.** Apache-2.0 Section 6 only excludes trademark rights; it does not say what is allowed. Add a short `TRADEMARKS.md` (and a link from README, NOTICE context and the About page) that covers permitted uses such as “Built with Sproutsite” and articles or talks, requires forks to use a different name, and allows the logo only unchanged. Examples: the Rust and Node.js trademark policies. _Needs the maintainer's decision_ on the permitted uses and possibly legal review, especially if the name is registered as a trademark.
-
-- **Submit the starter to the Astro themes directory.** `create-sproutsite` deliberately has no `withastro` keyword: the integrations library lists packages installed into an Astro project, and a second, uncategorized entry would confuse. Starters belong in https://astro.build/themes/, which uses its own submission process instead of npm keywords. Research the current requirements (for example a public demo, repository, screenshots and license), then decide whether to submit the Sproutsite starter. _Blocked by:_ the research and the maintainer's decision.
-- **After the next npm release: Astro integrations library.** The `withastro` and `tooling` keywords take effect with the next published `sproutsite` version. Wait for the weekly sync, check https://astro.build/integrations/ (Utilities), then file an issue at https://github.com/withastro/astro.build/issues/new/choose with a square SVG logo and, if needed, a corrected description or category.
 
 ## Code quality
 
