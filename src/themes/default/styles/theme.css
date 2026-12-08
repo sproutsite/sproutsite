@@ -32,8 +32,10 @@
 @import '../components/atoms/Eyebrow/Eyebrow.css';
 @import '../components/atoms/Icon/Icon.css';
 @import '../components/atoms/Tab/Tab.css';
+@import '../components/atoms/SelectPanel/SelectPanel.css';
 @import '../components/molecules/FoundationSample/FoundationSample.css';
 @import '../components/molecules/Tabs/Tabs.css';
+@import '../components/molecules/SelectPanels/SelectPanels.css';
 @import '../components/molecules/LanguageSwitcher/LanguageSwitcher.css';
 @import '../components/molecules/Alert/Alert.css';
 @import '../components/molecules/ContentTable/ContentTable.css';

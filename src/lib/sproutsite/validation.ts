@@ -121,6 +121,8 @@ const cardComponentImport =
     /^import\s*\{\s*Card(?:\s*,\s*CardActions)?\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const tabsComponentImport =
     /^import\s*\{\s*Tabs\s*,\s*Tab\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const selectPanelsComponentImport =
+    /^import\s*\{\s*SelectPanels\s*,\s*SelectPanel\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const contentTableImport =
     /^import\s*\{\s*ContentTable\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const foundationSampleImport =
@@ -260,6 +262,7 @@ function validateMdxLayout(
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
     const validatedTabs = new Set<MdxNode>();
+    const validatedSelectPanels = new Set<MdxNode>();
     const validatedCardActions = new Set<MdxNode>();
     const siteImports = new Set<string>();
     let hasSiteComponent = false;
@@ -316,6 +319,7 @@ function validateMdxLayout(
                     !contentImageComponentImport.test(importValue) &&
                     !cardComponentImport.test(importValue) &&
                     !tabsComponentImport.test(importValue) &&
+                    !selectPanelsComponentImport.test(importValue) &&
                     !foundationSampleImport.test(importValue) &&
                     !contentTableImport.test(importValue) &&
                     !buttonComponentImport.test(importValue) &&
@@ -850,6 +854,70 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'Tab must be a direct child of Tabs and accepts exactly one non-empty title',
+                    );
+            } else if (mdxNode.name === 'SelectPanels') {
+                usedComponents.add('SelectPanels');
+                const attributes = mdxNode.attributes ?? [];
+                const label = attributes.find(({ name }) => name === 'label');
+                const initial = attributes.find(
+                    ({ name }) => name === 'initial',
+                );
+                const children = (mdxNode.children ?? []).filter(
+                    (child) => child.type !== 'text' || child.value?.trim(),
+                );
+                const values = children.map((child) => {
+                    const value = child.attributes?.find(
+                        ({ name }) => name === 'value',
+                    )?.value;
+                    return typeof value === 'string' ? value.trim() : '';
+                });
+                if (
+                    mdxNode.type !== 'mdxJsxFlowElement' ||
+                    attributes.some(
+                        ({ name, type }) =>
+                            type !== 'mdxJsxAttribute' ||
+                            (name !== 'label' && name !== 'initial'),
+                    ) ||
+                    new Set(attributes.map(({ name }) => name)).size !==
+                        attributes.length ||
+                    typeof label?.value !== 'string' ||
+                    !label.value.trim() ||
+                    children.length === 0 ||
+                    children.some(
+                        (child) =>
+                            child.type !== 'mdxJsxFlowElement' ||
+                            child.name !== 'SelectPanel',
+                    ) ||
+                    values.some((value) => !value) ||
+                    new Set(values).size !== values.length ||
+                    (initial &&
+                        (typeof initial.value !== 'string' ||
+                            !values.includes(initial.value.trim())))
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, and an optional initial value matching one panel',
+                    );
+                children.forEach((child) => validatedSelectPanels.add(child));
+            } else if (mdxNode.name === 'SelectPanel') {
+                const attributes = mdxNode.attributes ?? [];
+                if (
+                    !validatedSelectPanels.has(mdxNode) ||
+                    attributes.length !== 2 ||
+                    !attributes.some(({ name }) => name === 'label') ||
+                    !attributes.some(({ name }) => name === 'value') ||
+                    attributes.some(
+                        ({ type, value }) =>
+                            type !== 'mdxJsxAttribute' ||
+                            typeof value !== 'string' ||
+                            !value.trim(),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'SelectPanel must be a direct child of SelectPanels and accepts exactly one non-empty value and label',
                     );
             } else if (mdxNode.name === 'Columns') {
                 usedComponents.add('Columns');

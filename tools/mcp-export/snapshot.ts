@@ -20,6 +20,8 @@ const componentPages: Record<string, string> = {
     FoundationSample: 'showcase/foundations',
     Tabs: 'showcase/tabs',
     Tab: 'showcase/tabs',
+    SelectPanels: 'showcase/select-panels',
+    SelectPanel: 'showcase/select-panels',
     Card: 'showcase/cards',
     CardActions: 'showcase/cards',
     ContentImage: 'showcase/images',

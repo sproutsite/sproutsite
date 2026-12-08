@@ -1161,6 +1161,54 @@ try {
                     fullPage: true,
                 });
             }
+            if (
+                [
+                    '/showcase/select-panels/',
+                    '/de/showcase/select-panels/',
+                ].includes(route)
+            ) {
+                const groups = page.locator('.ss-select-panels');
+                assert.equal(await groups.count(), 3);
+                const first = groups.nth(0).getByRole('combobox', {
+                    name: german
+                        ? 'Information auswählen'
+                        : 'Choose information',
+                });
+                const code = groups.nth(1).getByRole('combobox', {
+                    name: german
+                        ? 'Programmiersprache auswählen'
+                        : 'Choose a programming language',
+                });
+                assert.equal(await first.inputValue(), 'hours');
+                assert.equal(await code.inputValue(), 'typescript');
+                await code.focus();
+                await code.selectOption('python');
+                assert.equal(
+                    await code.evaluate(
+                        (select) => select === document.activeElement,
+                    ),
+                    true,
+                );
+                assert.equal(
+                    await groups
+                        .nth(1)
+                        .locator(':scope > .ss-select-panel:visible')
+                        .getAttribute('data-value'),
+                    'python',
+                );
+                assert.equal(await first.inputValue(), 'hours');
+                await groups
+                    .nth(2)
+                    .getByRole('combobox')
+                    .selectOption('kraftspur');
+                assert.match(
+                    await groups
+                        .nth(2)
+                        .locator('.ss-select-panel:visible')
+                        .innerText(),
+                    /Kraftspur/,
+                );
+            }
             if (['/showcase/tabs/', '/de/showcase/tabs/'].includes(route)) {
                 const examples = implementation.locator(
                     '.content-prose > .ss-tabs',
@@ -1825,6 +1873,12 @@ try {
         15,
     );
     assert.equal(await staticPage.locator('.ss-tabs__list:visible').count(), 0);
+    await staticPage.goto(`${baseUrl}/showcase/select-panels/`);
+    assert.equal(
+        await staticPage.locator('.ss-select-panel__label:visible').count(),
+        9,
+    );
+    assert.equal(await staticPage.getByRole('combobox').count(), 0);
     await staticPage.goto(`${baseUrl}/showcase/foundations/`);
     assert.equal(
         await staticPage.locator('.ss-foundation-sample:visible').count(),

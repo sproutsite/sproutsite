@@ -1,0 +1,25 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details zur Umsetzung
+
+Importiere `SelectPanels` und `SelectPanel` aus `sproutsite/components`. Jeder Eintrag im Auswahlfeld entspricht einem direkten `SelectPanel`-Kind. Die vollständigen MDX-Beispiele mit Import findest du im Reiter „Code“.
+
+| Baustein       | Prop      | Bedeutung                                                                                       |
+| -------------- | --------- | ----------------------------------------------------------------------------------------------- |
+| `SelectPanels` | `label`   | Pflicht. Sichtbare Beschriftung des Auswahlfelds, etwa „Programmiersprache auswählen“.          |
+| `SelectPanels` | `initial` | Optional. Die `value` des Bereichs, der zuerst erscheint. Ohne Angabe ist es der erste Bereich. |
+| `SelectPanel`  | `value`   | Pflicht. Eindeutiger Textwert innerhalb der Gruppe, etwa `typescript`.                          |
+| `SelectPanel`  | `label`   | Pflicht. Text des Eintrags im Auswahlfeld.                                                      |
+
+Die Inhaltsbereiche nehmen Markdown und freigegebene MDX-Bausteine auf. Beim Wechsel bleibt der Fokus auf dem Auswahlfeld. Mehrere Gruppen auf einer Seite arbeiten unabhängig. Ohne JavaScript sind alle Bereiche mit ihren Beschriftungen sichtbar.
+
+**Atomic Design.** `SelectPanels` ist ein Molecule und enthält das Atom `SelectPanel`.

@@ -1,0 +1,42 @@
+@layer components {
+    .ss-select-panels {
+        @apply my-6 min-w-0 text-base-content;
+
+        :where(.tone-brand) & {
+            @apply rounded-box bg-base-100 p-4;
+        }
+
+        .ss-select-panels__control {
+            @apply mb-3 grid w-full gap-2 sm:max-w-sm;
+
+            &[hidden] {
+                display: none;
+            }
+        }
+
+        .ss-select-panels__label {
+            @apply text-sm font-semibold;
+        }
+
+        .ss-select-panels__select {
+            @apply min-h-12 w-full rounded-field border-base-300 bg-base-100 text-base font-semibold shadow-sm;
+
+            &:hover {
+                @apply border-primary;
+            }
+
+            &:focus-visible {
+                outline: 3px solid var(--color-primary);
+                outline-offset: 3px;
+            }
+        }
+
+        &[data-enhanced] > .ss-select-panel > .ss-select-panel__label {
+            display: none;
+        }
+
+        &:not([data-enhanced]) > .ss-select-panel + .ss-select-panel {
+            @apply mt-2;
+        }
+    }
+}

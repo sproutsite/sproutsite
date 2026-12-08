@@ -1,0 +1,23 @@
+---
+interface Props {
+    value: string;
+    label: string;
+}
+
+const { value, label } = Astro.props;
+if (!value?.trim() || !label?.trim())
+    throw new Error('SelectPanel requires a non-empty value and label.');
+---
+
+<div
+    class="ss-select-panel"
+    data-value={value.trim()}
+    data-label={label.trim()}
+>
+    <p class="ss-select-panel__label">
+        <strong>{label.trim()}</strong>
+    </p>
+    <div class="ss-select-panel__content">
+        <slot />
+    </div>
+</div>

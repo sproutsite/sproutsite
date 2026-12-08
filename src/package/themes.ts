@@ -51,6 +51,14 @@ export const defaultTheme = {
             '../themes/default/components/atoms/Tab/Tab.astro',
             import.meta.url,
         ),
+        SelectPanels: new URL(
+            '../themes/default/components/molecules/SelectPanels/SelectPanels.astro',
+            import.meta.url,
+        ),
+        SelectPanel: new URL(
+            '../themes/default/components/atoms/SelectPanel/SelectPanel.astro',
+            import.meta.url,
+        ),
         Card: new URL(
             '../themes/default/components/molecules/Card/Card.astro',
             import.meta.url,
@@ -154,11 +162,17 @@ export const defaultTheme = {
     },
 } satisfies SproutsiteTheme;
 
+type OptionalThemeComponent = 'SelectPanels' | 'SelectPanel';
+
 export interface ResolvedTheme {
     name: string;
     colors: 'default' | 'none';
     styles: string[];
-    components: Record<keyof ThemeComponentProps, string>;
+    components: Record<
+        Exclude<keyof ThemeComponentProps, OptionalThemeComponent>,
+        string
+    > &
+        Partial<Record<OptionalThemeComponent, string>>;
 }
 
 function file(path: unknown, extension: string, context: string): string {
@@ -259,7 +273,11 @@ export function resolveTheme(
     for (const name of Object.keys(
         defaultTheme.components,
     ) as (keyof ThemeComponentProps)[])
-        if (!components[name])
+        if (
+            name !== 'SelectPanels' &&
+            name !== 'SelectPanel' &&
+            !components[name]
+        )
             throw new Error(
                 'Theme ' +
                     theme.name +

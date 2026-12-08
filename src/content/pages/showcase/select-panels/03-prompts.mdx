@@ -1,0 +1,181 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+## Prompts for three website ideas
+
+**When to use it:** When readers want a complete example for their line of work that they can copy into a coding agent.
+
+**How to ask your agent:** “Add a content selector with starter prompts readers can copy for Wurzelwerk, Speichenwerk, and Kraftspur.”
+
+<Tabs label="Prompts for three website ideas: Preview / Code" variant="border">
+    <Tab title="Preview">
+        <SelectPanels label="Choose a website idea">
+            <SelectPanel value="wurzelwerk" label="Wurzelwerk – plant studio">
+
+                ```text
+                Create a website with Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                The website is for Wurzelwerk, a fictional studio for houseplants, indoor greenery, and urban gardening.
+
+                The slogan is “More green. More life.”
+
+                Create a modern, responsive website with natural colors, appealing plant photos, and these pages:
+
+                - Home
+                - About
+                - Plants
+                - Workshops
+                - Contact
+
+                Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="speichenwerk" label="Speichenwerk – bicycle repair shop">
+
+                ```text
+                Create a website with Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                The website is for Speichenwerk, a fictional repair shop for commuter bikes, cargo bikes, and e-bikes.
+
+                The slogan is “Get your wheels rolling again.”
+
+                Create a clear, responsive website with workshop photos and these pages:
+
+                - Home
+                - Workshop
+                - Services and pricing
+                - Request an appointment
+                - Contact
+
+                Describe common repairs and explain how customers drop off and pick up a bike. Handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="kraftspur" label="Kraftspur – personal training">
+
+                ```text
+                Create a website with Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                The website is for Kraftspur, a fictional personal training business that helps people build strength or return to exercise.
+
+                The slogan is “Stronger at your own pace.”
+
+                Create a calm, responsive website with natural training photos and these pages:
+
+                - Home
+                - About me
+                - Personal training
+                - Process and pricing
+                - Contact
+
+                Explain what happens from the first consultation to the first session. Link the training options to the contact page and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+        <SelectPanels label="Choose a website idea">
+            <SelectPanel value="wurzelwerk" label="Wurzelwerk – plant studio">
+
+                ```text
+                Create a website with Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                The website is for Wurzelwerk, a fictional studio for houseplants, indoor greenery, and urban gardening.
+
+                The slogan is “More green. More life.”
+
+                Create a modern, responsive website with natural colors, appealing plant photos, and these pages:
+
+                - Home
+                - About
+                - Plants
+                - Workshops
+                - Contact
+
+                Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="speichenwerk" label="Speichenwerk – bicycle repair shop">
+
+                ```text
+                Create a website with Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                The website is for Speichenwerk, a fictional repair shop for commuter bikes, cargo bikes, and e-bikes.
+
+                The slogan is “Get your wheels rolling again.”
+
+                Create a clear, responsive website with workshop photos and these pages:
+
+                - Home
+                - Workshop
+                - Services and pricing
+                - Request an appointment
+                - Contact
+
+                Describe common repairs and explain how customers drop off and pick up a bike. Handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="kraftspur" label="Kraftspur – personal training">
+
+                ```text
+                Create a website with Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                The website is for Kraftspur, a fictional personal training business that helps people build strength or return to exercise.
+
+                The slogan is “Stronger at your own pace.”
+
+                Create a calm, responsive website with natural training photos and these pages:
+
+                - Home
+                - About me
+                - Personal training
+                - Process and pricing
+                - Contact
+
+                Explain what happens from the first consultation to the first session. Link the training options to the contact page and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>

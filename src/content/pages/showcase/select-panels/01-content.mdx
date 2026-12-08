@@ -1,0 +1,61 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+## Find practical information
+
+**When to use it:** When visitors need one specific detail, such as opening hours, directions, or pickup instructions.
+
+**How to ask your agent:** “Add a content selector for opening hours, directions, and pickup. Show opening hours first.”
+
+<Tabs label="Find practical information: Preview / Code" variant="border">
+    <Tab title="Preview">
+        <SelectPanels label="Choose information">
+            <SelectPanel value="hours" label="Opening hours">
+
+                The workshop is open Tuesday through Friday from 10 a.m. to 6 p.m. and Saturday from 10 a.m. to 2 p.m.
+
+            </SelectPanel>
+            <SelectPanel value="directions" label="Directions">
+
+                The workshop is a five-minute walk from the train station. Bike racks are available right outside.
+
+            </SelectPanel>
+            <SelectPanel value="pickup" label="Pickup">
+
+                We’ll contact you when your bike is ready. Please bring your repair ticket when you pick it up.
+
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+        <SelectPanels label="Choose information">
+            <SelectPanel value="hours" label="Opening hours">
+
+                The workshop is open Tuesday through Friday from 10 a.m. to 6 p.m. and Saturday from 10 a.m. to 2 p.m.
+
+            </SelectPanel>
+            <SelectPanel value="directions" label="Directions">
+
+                The workshop is a five-minute walk from the train station. Bike racks are available right outside.
+
+            </SelectPanel>
+            <SelectPanel value="pickup" label="Pickup">
+
+                We’ll contact you when your bike is ready. Please bring your repair ticket when you pick it up.
+
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>

@@ -7,6 +7,7 @@ fullWidth: true
 
 import accordionsImage from './_assets/accordions.png';
 import tabsImage from './_assets/tabs.png';
+import selectPanelsImage from './_assets/select-panels.png';
 import alertsImage from './_assets/alerts.png';
 import { Card, CardActions } from 'sproutsite/components';
 import { Column, Columns } from 'sproutsite/components';
@@ -19,7 +20,7 @@ import { Eyebrow } from 'sproutsite/components';
 Biete Details, ohne die Seite zu überladen.
 
 <Columns>
-    <Column span={4}>
+    <Column span={3}>
         <Card image={accordionsImage} imageAlt="Dreidimensionales Akkordeon mit einem geöffneten Antwortbereich und zwei geschlossenen Einträgen.">
             ### Akkordeons
 
@@ -31,7 +32,7 @@ Biete Details, ohne die Seite zu überladen.
         </Card>
     </Column>
 
-    <Column span={4}>
+    <Column span={3}>
         <Card image={tabsImage} imageAlt="Dreidimensionale Oberfläche mit drei Reitern und einem hervorgehobenen Inhaltsbereich.">
             ### Tabs
 
@@ -43,7 +44,19 @@ Biete Details, ohne die Seite zu überladen.
         </Card>
     </Column>
 
-    <Column span={4}>
+    <Column span={3}>
+        <Card image={selectPanelsImage} imageAlt="Weißes Browserfenster mit geöffnetem Auswahlfeld und sichtbarem Inhaltsbereich vor einer blau-türkisen Welle.">
+            ### Inhaltsauswahl
+
+            Texte, Codebeispiele und Prompts, die sich über ein Auswahlfeld wechseln lassen.
+
+            <CardActions>
+                [Inhaltsauswahl ansehen](/showcase/select-panels/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
         <Card image={alertsImage} imageAlt="Dreidimensionale Benachrichtigungen mit unterschiedlichen Statussymbolen und kurzen Textzeilen.">
             ### Hinweise
 

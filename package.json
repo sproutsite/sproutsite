@@ -63,6 +63,8 @@
         "#sproutsite/foundationsample": "./src/themes/default/components/molecules/FoundationSample/FoundationSample.astro",
         "#sproutsite/tabs": "./src/themes/default/components/molecules/Tabs/Tabs.astro",
         "#sproutsite/tab": "./src/themes/default/components/atoms/Tab/Tab.astro",
+        "#sproutsite/selectpanels": "./src/themes/default/components/molecules/SelectPanels/SelectPanels.astro",
+        "#sproutsite/selectpanel": "./src/themes/default/components/atoms/SelectPanel/SelectPanel.astro",
         "#sproutsite/card": "./src/themes/default/components/molecules/Card/Card.astro",
         "#sproutsite/cardactions": "./src/themes/default/components/molecules/CardActions/CardActions.astro",
         "#sproutsite/contentimage": "./src/themes/default/components/atoms/ContentImage/ContentImage.astro",

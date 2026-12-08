@@ -1,0 +1,24 @@
+---
+interface Props {
+    label: string;
+    initial?: string;
+}
+
+const { label, initial } = Astro.props;
+if (!label?.trim() || (initial !== undefined && !initial.trim()))
+    throw new Error(
+        'SelectPanels requires a label and an optional non-empty initial value.',
+    );
+---
+
+<div class="ss-select-panels" data-initial={initial?.trim()}>
+    <label class="ss-select-panels__control" hidden>
+        <span class="ss-select-panels__label">{label.trim()}</span>
+        <select class="ss-select-panels__select select select-lg"></select>
+    </label>
+    <slot />
+</div>
+
+<script>
+    import './select-panels';
+</script>

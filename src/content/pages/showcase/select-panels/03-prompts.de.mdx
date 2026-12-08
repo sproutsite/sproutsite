@@ -1,0 +1,181 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+## Prompts für drei Website-Ideen
+
+**Wann nutzen:** Wenn Leser ein vollständiges Beispiel für ihre Branche auswählen und in einen Coding-Agenten kopieren sollen.
+
+**So sagst du es deinem Agenten:** „Füge eine Inhaltsauswahl mit kopierbaren Startprompts für Wurzelwerk, Speichenwerk und Kraftspur hinzu.“
+
+<Tabs label="Prompts für drei Website-Ideen: Vorschau / Code" variant="border">
+    <Tab title="Vorschau">
+        <SelectPanels label="Website-Idee auswählen">
+            <SelectPanel value="wurzelwerk" label="Wurzelwerk – Pflanzenmanufaktur">
+
+                ```text
+                Erstelle eine Website mit Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                Die Website soll für „Wurzelwerk“ entstehen, eine fiktive Manufaktur für Zimmerpflanzen, Raumbegrünung und Urban Gardening.
+
+                Der Slogan lautet: „Mehr Grün. Mehr Leben.“
+
+                Gestalte eine moderne, responsive Website mit natürlichen Farben, ansprechenden Pflanzenbildern und folgenden Seiten:
+
+                - Startseite
+                - Über uns
+                - Pflanzen
+                - Workshops
+                - Kontakt
+
+                Erstelle passende Inhalte und übernimm selbstständig die vollständige Einrichtung des Projekts.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="speichenwerk" label="Speichenwerk – Fahrradwerkstatt">
+
+                ```text
+                Erstelle eine Website mit Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                Die Website soll für „Speichenwerk“ entstehen, eine fiktive Fahrradwerkstatt für Alltagsräder, Lastenräder und E-Bikes.
+
+                Der Slogan lautet: „Dein Rad. Wieder rund.“
+
+                Gestalte eine übersichtliche, responsive Website mit Werkstattfotos und folgenden Seiten:
+
+                - Startseite
+                - Werkstatt
+                - Leistungen und Preise
+                - Termin anfragen
+                - Kontakt
+
+                Beschreibe typische Reparaturen und erkläre, wie Kunden ihr Rad zur Werkstatt bringen und wieder abholen. Richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="kraftspur" label="Kraftspur – Personal Training">
+
+                ```text
+                Erstelle eine Website mit Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                Die Website soll für „Kraftspur“ entstehen, ein fiktives Angebot für Personal Training mit Schwerpunkt Kraftaufbau und Wiedereinstieg.
+
+                Der Slogan lautet: „Stärker in deinem Tempo.“
+
+                Gestalte eine ruhige, responsive Website mit natürlichen Trainingsbildern und folgenden Seiten:
+
+                - Startseite
+                - Über mich
+                - Personal Training
+                - Ablauf und Preise
+                - Kontakt
+
+                Erkläre den Ablauf vom Erstgespräch bis zur ersten Einheit und verlinke von den Trainingsangeboten auf die Kontaktseite. Richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+        <SelectPanels label="Website-Idee auswählen">
+            <SelectPanel value="wurzelwerk" label="Wurzelwerk – Pflanzenmanufaktur">
+
+                ```text
+                Erstelle eine Website mit Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                Die Website soll für „Wurzelwerk“ entstehen, eine fiktive Manufaktur für Zimmerpflanzen, Raumbegrünung und Urban Gardening.
+
+                Der Slogan lautet: „Mehr Grün. Mehr Leben.“
+
+                Gestalte eine moderne, responsive Website mit natürlichen Farben, ansprechenden Pflanzenbildern und folgenden Seiten:
+
+                - Startseite
+                - Über uns
+                - Pflanzen
+                - Workshops
+                - Kontakt
+
+                Erstelle passende Inhalte und übernimm selbstständig die vollständige Einrichtung des Projekts.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="speichenwerk" label="Speichenwerk – Fahrradwerkstatt">
+
+                ```text
+                Erstelle eine Website mit Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                Die Website soll für „Speichenwerk“ entstehen, eine fiktive Fahrradwerkstatt für Alltagsräder, Lastenräder und E-Bikes.
+
+                Der Slogan lautet: „Dein Rad. Wieder rund.“
+
+                Gestalte eine übersichtliche, responsive Website mit Werkstattfotos und folgenden Seiten:
+
+                - Startseite
+                - Werkstatt
+                - Leistungen und Preise
+                - Termin anfragen
+                - Kontakt
+
+                Beschreibe typische Reparaturen und erkläre, wie Kunden ihr Rad zur Werkstatt bringen und wieder abholen. Richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="kraftspur" label="Kraftspur – Personal Training">
+
+                ```text
+                Erstelle eine Website mit Sproutsite:
+
+                https://github.com/sproutsite/sproutsite
+
+                Die Website soll für „Kraftspur“ entstehen, ein fiktives Angebot für Personal Training mit Schwerpunkt Kraftaufbau und Wiedereinstieg.
+
+                Der Slogan lautet: „Stärker in deinem Tempo.“
+
+                Gestalte eine ruhige, responsive Website mit natürlichen Trainingsbildern und folgenden Seiten:
+
+                - Startseite
+                - Über mich
+                - Personal Training
+                - Ablauf und Preise
+                - Kontakt
+
+                Erkläre den Ablauf vom Erstgespräch bis zur ersten Einheit und verlinke von den Trainingsangeboten auf die Kontaktseite. Richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>

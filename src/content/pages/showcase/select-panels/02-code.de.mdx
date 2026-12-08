@@ -1,0 +1,99 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+## Dasselbe Beispiel in drei Programmiersprachen
+
+**Wann nutzen:** Wenn Leser die passende Sprache auswählen sollen. In jedem Beispiel ergibt der Stückpreis von 1250 Cent bei drei Stück einen Gesamtpreis von 3750 Cent.
+
+**So sagst du es deinem Agenten:** „Zeig dieselbe Berechnung eines Bestellwerts in PHP, TypeScript und Python als Inhaltsauswahl. Wähle TypeScript als Startansicht.“
+
+<Tabs label="Dasselbe Beispiel in drei Programmiersprachen: Vorschau / Code" variant="border">
+    <Tab title="Vorschau">
+        <SelectPanels label="Programmiersprache auswählen" initial="typescript">
+            <SelectPanel value="php" label="PHP">
+
+                ```php
+                <?php
+                function orderTotalCents(int $unitPriceCents, int $quantity): int {
+                    return $unitPriceCents * $quantity;
+                }
+
+                echo orderTotalCents(1250, 3); // 3750
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="typescript" label="TypeScript">
+
+                ```ts
+                function orderTotalCents(unitPriceCents: number, quantity: number): number {
+                    return unitPriceCents * quantity;
+                }
+
+                console.log(orderTotalCents(1250, 3)); // 3750
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="python" label="Python">
+
+                ```python
+                def order_total_cents(unit_price_cents: int, quantity: int) -> int:
+                    return unit_price_cents * quantity
+
+
+                print(order_total_cents(1250, 3))  # 3750
+                ```
+
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+        <SelectPanels label="Programmiersprache auswählen" initial="typescript">
+            <SelectPanel value="php" label="PHP">
+
+                ```php
+                <?php
+                function orderTotalCents(int $unitPriceCents, int $quantity): int {
+                    return $unitPriceCents * $quantity;
+                }
+
+                echo orderTotalCents(1250, 3); // 3750
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="typescript" label="TypeScript">
+
+                ```ts
+                function orderTotalCents(unitPriceCents: number, quantity: number): number {
+                    return unitPriceCents * quantity;
+                }
+
+                console.log(orderTotalCents(1250, 3)); // 3750
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="python" label="Python">
+
+                ```python
+                def order_total_cents(unit_price_cents: int, quantity: int) -> int:
+                    return unit_price_cents * quantity
+
+
+                print(order_total_cents(1250, 3))  # 3750
+                ```
+
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>

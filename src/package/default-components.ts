@@ -4,6 +4,8 @@ export { default as ContentTable } from '../themes/default/components/molecules/
 export { default as FoundationSample } from '../themes/default/components/molecules/FoundationSample/FoundationSample.astro';
 export { default as Tabs } from '../themes/default/components/molecules/Tabs/Tabs.astro';
 export { default as Tab } from '../themes/default/components/atoms/Tab/Tab.astro';
+export { default as SelectPanels } from '../themes/default/components/molecules/SelectPanels/SelectPanels.astro';
+export { default as SelectPanel } from '../themes/default/components/atoms/SelectPanel/SelectPanel.astro';
 export { default as Card } from '../themes/default/components/molecules/Card/Card.astro';
 export { default as CardActions } from '../themes/default/components/molecules/CardActions/CardActions.astro';
 export { default as ContentImage } from '../themes/default/components/atoms/ContentImage/ContentImage.astro';

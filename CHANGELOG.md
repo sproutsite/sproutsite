@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Added `SelectPanels` and `SelectPanel` for switching between Markdown, code, and prompts with a styled select field. The bilingual Showcase includes examples and their MDX source.
+
 ## [0.6.2] - 2026-12-07
 
 ### Changed

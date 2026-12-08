@@ -1,0 +1,25 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Implementation</Eyebrow>
+
+## Implementation details
+
+Import `SelectPanels` and `SelectPanel` from `sproutsite/components`. Each option in the selector corresponds to a direct `SelectPanel` child. The Code tab in each example includes the full MDX and its import.
+
+| Component      | Prop      | Purpose                                                                            |
+| -------------- | --------- | ---------------------------------------------------------------------------------- |
+| `SelectPanels` | `label`   | Required. Visible label for the selector, such as “Choose a programming language”. |
+| `SelectPanels` | `initial` | Optional. The `value` of the panel to show first. Defaults to the first panel.     |
+| `SelectPanel`  | `value`   | Required. A unique text value within the group, such as `typescript`.              |
+| `SelectPanel`  | `label`   | Required. The option text shown in the selector.                                   |
+
+Panels accept Markdown and supported MDX components. Focus stays on the selector when the choice changes. Multiple groups on the same page work independently. Without JavaScript, all panels and their labels are visible.
+
+**Atomic Design.** `SelectPanels` is a molecule containing `SelectPanel` atoms.

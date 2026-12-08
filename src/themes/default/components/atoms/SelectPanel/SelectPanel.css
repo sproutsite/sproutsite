@@ -1,0 +1,26 @@
+@layer components {
+    .ss-select-panel {
+        @apply min-w-0 rounded-box border border-base-300 bg-base-100 p-5 sm:p-6;
+
+        &[hidden] {
+            display: none;
+        }
+
+        .ss-select-panel__label {
+            @apply mt-0;
+        }
+
+        .ss-select-panel__content {
+            @apply min-w-0;
+            overflow-wrap: anywhere;
+
+            > :first-child:not(.ss-button) {
+                @apply mt-0;
+            }
+
+            > :last-child:not(.ss-button) {
+                @apply mb-0;
+            }
+        }
+    }
+}

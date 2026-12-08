@@ -1,0 +1,61 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+## Praktische Informationen auswählen
+
+**Wann nutzen:** Wenn Besucher gezielt eine Information brauchen, etwa zu Öffnungszeiten, Anfahrt oder Abholung.
+
+**So sagst du es deinem Agenten:** „Füge eine Inhaltsauswahl für Öffnungszeiten, Anfahrt und Abholung hinzu. Zeig zuerst die Öffnungszeiten.“
+
+<Tabs label="Praktische Informationen auswählen: Vorschau / Code" variant="border">
+    <Tab title="Vorschau">
+        <SelectPanels label="Information auswählen">
+            <SelectPanel value="hours" label="Öffnungszeiten">
+
+                Die Werkstatt ist Dienstag bis Freitag von 10 bis 18 Uhr und Samstag von 10 bis 14 Uhr geöffnet.
+
+            </SelectPanel>
+            <SelectPanel value="directions" label="Anfahrt">
+
+                Vom Bahnhof sind es fünf Minuten zu Fuß. Fahrradständer findest du direkt vor der Werkstatt.
+
+            </SelectPanel>
+            <SelectPanel value="pickup" label="Abholung">
+
+                Sobald dein Rad fertig ist, melden wir uns. Bring zur Abholung bitte deinen Auftragszettel mit.
+
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+        <SelectPanels label="Information auswählen">
+            <SelectPanel value="hours" label="Öffnungszeiten">
+
+                Die Werkstatt ist Dienstag bis Freitag von 10 bis 18 Uhr und Samstag von 10 bis 14 Uhr geöffnet.
+
+            </SelectPanel>
+            <SelectPanel value="directions" label="Anfahrt">
+
+                Vom Bahnhof sind es fünf Minuten zu Fuß. Fahrradständer findest du direkt vor der Werkstatt.
+
+            </SelectPanel>
+            <SelectPanel value="pickup" label="Abholung">
+
+                Sobald dein Rad fertig ist, melden wir uns. Bring zur Abholung bitte deinen Auftragszettel mit.
+
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>
