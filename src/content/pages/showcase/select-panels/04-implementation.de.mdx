@@ -20,6 +20,8 @@ Importiere `SelectPanels` und `SelectPanel` aus `sproutsite/components`. Jeder E
 | `SelectPanel`  | `value`   | Pflicht. Eindeutiger Textwert innerhalb der Gruppe, etwa `typescript`.                          |
 | `SelectPanel`  | `label`   | Pflicht. Text des Eintrags im Auswahlfeld.                                                      |
 
-Die Inhaltsbereiche nehmen Markdown und freigegebene MDX-Bausteine auf. Beim Wechsel bleibt der Fokus auf dem Auswahlfeld. Mehrere Gruppen auf einer Seite arbeiten unabhängig. Ohne JavaScript sind alle Bereiche mit ihren Beschriftungen sichtbar.
+Die Inhaltsbereiche nehmen Markdown und unterstützte MDX-Bausteine auf. Beim Wechsel bleibt der Fokus auf dem Auswahlfeld. Mehrere Gruppen auf einer Seite arbeiten unabhängig. Ohne JavaScript sind alle Bereiche mit ihren Beschriftungen sichtbar.
 
-**Atomic Design.** `SelectPanels` ist ein Molecule und enthält das Atom `SelectPanel`.
+**Atomic Design:** Molecule `SelectPanels` mit dem Atom `SelectPanel` für die einzelnen Inhaltsbereiche.
+
+Komponentenpfade unter `src/themes/default/components/`: `molecules/SelectPanels/` und `atoms/SelectPanel/`.
