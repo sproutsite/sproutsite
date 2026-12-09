@@ -234,6 +234,27 @@ await sharp(
 )
     .png()
     .toFile(fileURLToPath(new URL('social-card.png', output)));
+// GitHub's social preview for the repositories uses 1280 × 640. The same card
+// is centered on the larger canvas; the file is uploaded manually and is not
+// part of the npm package.
+await sharp(
+    Buffer.from(
+        svg(
+            `<rect width="1280" height="640" fill="${navy}"/><g transform="translate(40 5)"><g transform="translate(60 145)">${symbol()}</g>${socialWord.paths}${socialTagline.paths}</g>`,
+            1280,
+            640,
+        ),
+    ),
+)
+    .png()
+    .toFile(
+        fileURLToPath(
+            new URL(
+                '../docs/assets/github-social-preview.png',
+                import.meta.url,
+            ),
+        ),
+    );
 // The demo uses the same public paths and configuration as consumer websites.
 const demoOutput = new URL('../public/branding/', import.meta.url);
 await mkdir(demoOutput, { recursive: true });
