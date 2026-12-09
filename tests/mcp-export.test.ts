@@ -73,7 +73,7 @@ test('MCP normalization preserves examples, imports, tables and future-function 
         ),
     );
     assert.ok(result.markdown.includes('https://example.com/guide/'));
-    assert.equal(result.headings[0]?.anchor, '01-guide-de-examples');
+    assert.equal(result.headings[0]?.anchor, 'guide-examples');
     assert.deepEqual(result.unresolvedExpressions, [
         'globalThis.__mcp_export_must_not_execute()',
     ]);
@@ -95,7 +95,7 @@ test('MCP heading anchors retain original slug counters when duplicate preview h
         {
             depth: 2,
             text: 'Same heading',
-            anchor: '02-headings-same-heading-1',
+            anchor: 'headings-same-heading-1',
         },
     ]);
 });

@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+
+- Heading IDs no longer contain the section number: `## Dividers between columns` in `08-dividers.mdx` gets `#dividers-dividers-between-columns`, so reordering or renumbering sections keeps links to them. German files no longer add `-de`. The previous numbered IDs stay reachable, so existing links keep working. If two sections of a page share a name without their number, both keep numbered IDs and the check prints a warning.
+
 ### Fixed
 
 - The hero claim balances its lines, so a single word no longer wraps alone on narrow screens.

@@ -5,7 +5,7 @@ eyebrow: Example website of a fictional company
 tone: brand
 actions:
     - label: Book a first call
-      href: '#05-contact-book-a-first-call'
+      href: '#contact-book-a-first-call'
       variant: primary
 ---
 

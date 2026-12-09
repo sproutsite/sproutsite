@@ -21,4 +21,6 @@ fullWidth: true
 
 `tone` wählt `default`, `muted` oder `brand`. `fullWidth: true` hebt nur die innere Lesebreite auf; die äußere `site-shell` bleibt bestehen.
 
+Jede Überschrift erhält eine ID, über die man direkt zu dieser Stelle der Seite verlinken kann: den Namen der Section ohne Nummer, einen Bindestrich und den Überschriftentext in Kleinbuchstaben mit Bindestrichen. Aus `## Trennlinien zwischen Spalten` in `08-dividers.de.mdx` wird `#dividers-trennlinien-zwischen-spalten`. Da die Nummer nicht zur ID gehört, funktionieren solche Links auch nach dem Umsortieren oder Umnummerieren von Sections. Ändern sich der Dateiname oder der Überschriftentext, ändert sich die ID. Tragen zwei Sections einer Seite denselben Namen, etwa `02-icons.mdx` und `05-icons.mdx`, behalten ihre IDs die Nummer und die Prüfung gibt eine Warnung aus; benenne dann eine davon um. IDs mit Nummer, wie sie vor Sproutsite 0.6.4 entstanden, bleiben als Linkziele gültig.
+
 Externe Weblinks erhalten automatisch `target="_blank"` und `rel="noopener noreferrer"`. Das gilt auch für Referenzlinks in Markdown sowie für Links in Header und Footer. Maßgeblich ist die Produktionsadresse aus `site.yaml`: Weblinks zu einem anderen Ursprung öffnen in einem neuen Tab. Interne Links, Sprungziele sowie E-Mail- und Telefonlinks behalten ihr normales Verhalten.

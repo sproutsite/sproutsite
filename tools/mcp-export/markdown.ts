@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-import { basename } from 'node:path';
 import GithubSlugger from 'github-slugger';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -10,6 +9,7 @@ import { visit } from 'unist-util-visit';
 import type { Root, RootContent, PhrasingContent } from 'mdast';
 import type { Node as ExpressionNode } from 'estree';
 import type { ExportSection } from './schema.js';
+import { headingIdPrefixes } from '../../src/lib/sproutsite/heading-ids.js';
 
 type JsonValue =
     | string
@@ -123,6 +123,7 @@ export function normalizeMarkdown(
     body: string,
     file: string,
     resolveLink: (href: string) => string,
+    siblings: readonly string[] = [],
 ) {
     const tree = processor.parse(body);
     const imports: string[] = [];
@@ -130,9 +131,8 @@ export function normalizeMarkdown(
     const unresolvedExpressions: string[] = [];
     const headings: ExportSection['headings'] = [];
     const slugger = new GithubSlugger();
-    const prefix = basename(file)
-        .replace(/\.(?:md|mdx)$/, '')
-        .replace(/[^a-zA-Z0-9-]/g, '-');
+    // Same anchors as the website; see src/lib/sproutsite/rehype-ids.ts.
+    const prefix = headingIdPrefixes(file, siblings).stable;
     // Preview headings still affect the original website's slug counter.
     const anchors = new WeakMap<object, string>();
     visit(tree, 'heading', (node) => {

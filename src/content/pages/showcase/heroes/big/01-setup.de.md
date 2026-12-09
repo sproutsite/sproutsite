@@ -11,7 +11,7 @@ tone: brand
 claim: Mehr Raum für den Seiteneinstieg
 actions:
     - label: Konfiguration ansehen
-      href: '#01-setup-de-hero-konfigurieren'
+      href: '#setup-hero-konfigurieren'
       variant: primary
     - label: Varianten vergleichen
       href: /showcase/heroes/

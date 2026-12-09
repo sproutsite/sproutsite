@@ -12,33 +12,33 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Linked table of contents
 
-Fragment links lead to a heading on the same page. Sproutsite prefixes heading IDs with the source filename. This example refers to 03-in-page-links.mdx; change the prefix when using another filename.
+Fragment links lead to a heading on the same page. Sproutsite prefixes heading IDs with the section name without its number: in `05-in-page-links.mdx`, `### Further information` becomes `#in-page-links-further-information`. Reordering sections keeps these links; renaming the file changes the prefix.
 
 <Tabs label="Linked table of contents: Preview and code" variant="border">
     <Tab title="Preview">
 
         ### Start of the example
 
-        [Go to further information](#05-in-page-links-further-information)
+        [Go to further information](#in-page-links-further-information)
 
         ### Further information
 
         Headings receive unique IDs. The target here is in the same preview panel.
 
-        [Back to the start](#05-in-page-links-start-of-the-example)
+        [Back to the start](#in-page-links-start-of-the-example)
 
     </Tab>
     <Tab title="Code">
         ````markdown
         ### Start of the example
 
-        [Go to further information](#05-in-page-links-further-information)
+        [Go to further information](#in-page-links-further-information)
 
         ### Further information
 
         Headings receive unique IDs. The target here is in the same preview panel.
 
-        [Back to the start](#05-in-page-links-start-of-the-example)
+        [Back to the start](#in-page-links-start-of-the-example)
         ````
     </Tab>
 

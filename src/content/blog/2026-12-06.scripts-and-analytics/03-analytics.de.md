@@ -17,4 +17,4 @@ Für Google Analytics 4 kannst du den eingebauten Adapter verwenden. Füge dafü
 }
 ```
 
-[Matomo-Adapter und GA4-Konfiguration](/dokumentation/einstieg/deine-website/einstellungen/#03-statistics-consent-de-einwilligung-vor-dem-laden-von-statistikdiensten-einholen)
+[Matomo-Adapter und GA4-Konfiguration](/dokumentation/einstieg/deine-website/einstellungen/#statistics-consent-einwilligung-vor-dem-laden-von-statistikdiensten-einholen)

@@ -12,6 +12,10 @@ import { canonicalUrl, contentHref } from '../../src/lib/sproutsite/urls.js';
 import { loadSiteConfig } from '../../src/lib/sproutsite/site-config.js';
 import { pageDirectoryFromId } from '../../src/lib/sproutsite/urls.js';
 import { normalizeMarkdown, sha256, contentHash } from './markdown.js';
+import {
+    headingIdPrefixes,
+    sectionKey,
+} from '../../src/lib/sproutsite/heading-ids.js';
 import { snapshotSchema, type McpSnapshot } from './schema.js';
 
 const componentPages: Record<string, string> = {
@@ -167,31 +171,41 @@ export function createSnapshot(
             if (kind !== 'documentation' && kind !== 'showcase') continue;
             const url = canonicalUrl(page.route, site);
             const sectionTexts: string[] = [];
-            const sections = [page.hero, ...page.sections]
-                .filter((entry) => entry !== undefined)
-                .map((entry) => {
-                    const source = sourceFile(entry);
-                    if (entry.body === undefined)
-                        throw new Error(`Missing source body: ${source.path}`);
-                    const normalized = normalizeMarkdown(
-                        entry.body,
-                        source.path,
-                        (href) =>
-                            new URL(
-                                href.startsWith('/')
-                                    ? contentHref(href, site)
-                                    : href,
-                                url,
-                            ).href,
-                    );
-                    const { text, ...content } = normalized;
-                    sectionTexts.push(text);
-                    return {
-                        id: logicalId(entry.id).split('/').at(-1)!,
-                        source,
-                        ...content,
-                    };
-                });
+            const entries = [page.hero, ...page.sections].filter(
+                (entry) => entry !== undefined,
+            );
+            const siblings = entries.map((entry) =>
+                sourceFile(entry).path.split('/').at(-1)!,
+            );
+            const sections = entries.map((entry) => {
+                const source = sourceFile(entry);
+                const prefixes = headingIdPrefixes(source.path, siblings);
+                if (entry.body === undefined)
+                    throw new Error(`Missing source body: ${source.path}`);
+                const normalized = normalizeMarkdown(
+                    entry.body,
+                    source.path,
+                    (href) =>
+                        new URL(
+                            href.startsWith('/')
+                                ? contentHref(href, site)
+                                : href,
+                            url,
+                        ).href,
+                    siblings,
+                );
+                const { text, ...content } = normalized;
+                sectionTexts.push(text);
+                return {
+                    // Stable section IDs omit the number, like the
+                    // website's heading anchors.
+                    id: prefixes.collision
+                        ? logicalId(entry.id).split('/').at(-1)!
+                        : sectionKey(source.path),
+                    source,
+                    ...content,
+                };
+            });
             const heading = page.hero?.data.title ?? page.entry.data.title;
             const markdown = [
                 `# ${heading}`,

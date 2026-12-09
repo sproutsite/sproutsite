@@ -5,7 +5,7 @@ eyebrow: Beispiel-Website einer fiktiven Firma
 tone: brand
 actions:
     - label: Erstgespräch vereinbaren
-      href: '#05-contact-de-erstgespräch-vereinbaren'
+      href: '#contact-erstgespräch-vereinbaren'
       variant: primary
 ---
 

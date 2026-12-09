@@ -6,7 +6,7 @@ tone: brand
 claim: More room for the introduction
 actions:
     - label: View the configuration
-      href: '#01-setup-configure-the-hero'
+      href: '#setup-configure-the-hero'
       variant: primary
     - label: Compare variants
       href: /showcase/heroes/

@@ -11,6 +11,7 @@ import remarkParse from 'remark-parse';
 import remarkMdx from 'remark-mdx';
 import remarkGfm from 'remark-gfm';
 import { visit } from 'unist-util-visit';
+import { headingIdPrefixes } from './heading-ids.js';
 import { loadSiteConfig } from './site-config.js';
 import { heroTypes, sectionSpacings, tones } from './types.js';
 import { isHexColor } from './colors.js';
@@ -1622,6 +1623,18 @@ export function validateSproutsiteContent(
         const route = routeForDirectory(directory);
         const seen = headingsByRoute.get(route)!;
         const headingSlugger = new GithubSlugger();
+        const prefixes = headingIdPrefixes(
+            path,
+            allFiles
+                .filter(
+                    (file) => contentDirectory(contentRoot, file) === directory,
+                )
+                .map((file) => file.split('/').at(-1)!),
+        );
+        if (prefixes.collision)
+            console.warn(
+                `[sproutsite] ${relative(contentRoot, path)}: another section of this page has the same name without its number, so its heading IDs keep the number and change when sections are reordered. Rename one of the sections to make its anchors stable.`,
+            );
         let firstHeading: number | undefined;
         let previousHeading = 0;
         visit(tree, (node) => {
@@ -1665,7 +1678,8 @@ export function validateSproutsiteContent(
                 const text = node.children
                     .map((child) => ('value' in child ? child.value : ''))
                     .join('');
-                const id = `${filename.replace(/\.(?:md|mdx)$/, '')}-${headingSlugger.slug(text)}`;
+                const slug = headingSlugger.slug(text);
+                const id = `${prefixes.stable}-${slug}`;
                 if (seen.has(id))
                     fail(
                         contentRoot,
@@ -1673,6 +1687,8 @@ export function validateSproutsiteContent(
                         `duplicate generated heading id ${id}`,
                     );
                 seen.add(id);
+                // Numbered IDs from before 0.6.4 remain valid link targets.
+                seen.add(`${prefixes.legacy}-${slug}`);
             }
             if (node.type === 'link') {
                 const href = node.url;

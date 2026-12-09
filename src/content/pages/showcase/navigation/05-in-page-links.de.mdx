@@ -12,33 +12,33 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Verlinktes Inhaltsverzeichnis
 
-Fragmentlinks führen zu einer Überschrift auf derselben Seite. Sproutsite setzt den Dateinamen vor die Überschriften-ID. Der Code bezieht sich auf diese deutsche Datei, 03-in-page-links.de.mdx; ihr Präfix lautet 03-in-page-links-de. Bei einem anderen Dateinamen muss der Präfix angepasst werden.
+Fragmentlinks führen zu einer Überschrift auf derselben Seite. Sproutsite setzt den Namen der Section ohne Nummer vor die Überschriften-ID: In `05-in-page-links.de.mdx` wird aus `### Weitere Informationen` die ID `#in-page-links-weitere-informationen`. Umsortieren lässt diese Links unverändert; ein anderer Dateiname ändert den Präfix.
 
 <Tabs label="Verlinktes Inhaltsverzeichnis: Vorschau und Code" variant="border">
     <Tab title="Vorschau">
 
         ### Einstieg in das Beispiel
 
-        [Zu den weiteren Informationen](#05-in-page-links-de-weitere-informationen)
+        [Zu den weiteren Informationen](#in-page-links-weitere-informationen)
 
         ### Weitere Informationen
 
         Überschriften erhalten eindeutige IDs. Das Sprungziel liegt hier im selben Vorschau-Panel.
 
-        [Zurück zum Einstieg](#05-in-page-links-de-einstieg-in-das-beispiel)
+        [Zurück zum Einstieg](#in-page-links-einstieg-in-das-beispiel)
 
     </Tab>
     <Tab title="Code">
         ````markdown
         ### Einstieg in das Beispiel
 
-        [Zu den weiteren Informationen](#05-in-page-links-de-weitere-informationen)
+        [Zu den weiteren Informationen](#in-page-links-weitere-informationen)
 
         ### Weitere Informationen
 
         Überschriften erhalten eindeutige IDs. Das Sprungziel liegt hier im selben Vorschau-Panel.
 
-        [Zurück zum Einstieg](#05-in-page-links-de-einstieg-in-das-beispiel)
+        [Zurück zum Einstieg](#in-page-links-einstieg-in-das-beispiel)
         ````
     </Tab>
 

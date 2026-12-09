@@ -5,7 +5,7 @@ type: fullscreen
 tone: brand
 actions:
     - label: Konfiguration ansehen
-      href: '#01-setup-de-hero-konfigurieren'
+      href: '#setup-hero-konfigurieren'
       variant: primary
 ---
 

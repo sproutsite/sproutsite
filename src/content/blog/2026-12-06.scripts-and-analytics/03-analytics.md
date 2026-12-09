@@ -17,4 +17,4 @@ For Google Analytics 4, you can use the built-in adapter. Add the following entr
 }
 ```
 
-[Matomo adapter and GA4 configuration](/documentation/getting-started/your-website/settings/#03-statistics-consent-ask-for-consent-before-loading-analytics)
+[Matomo adapter and GA4 configuration](/documentation/getting-started/your-website/settings/#statistics-consent-ask-for-consent-before-loading-analytics)

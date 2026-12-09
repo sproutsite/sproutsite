@@ -296,7 +296,7 @@ Hier steht normaler Markdown-Inhalt.
 - One file renders one semantic content section. It starts with a meaningful `h2`; further levels must follow logically. Do not use `h1` in hero or section Markdown.
 - Do not use custom section directives, control comments, CSS classes, or inline styles in content files. MDX is allowed only in `.mdx` sections. It may import documented Sproutsite components, relative local images, and website-owned Astro components registered in `src/content-components.yaml`. Use matching default imports from `@site-components/Name` for registered components and pass literal text, numbers, or booleans. Place each component in its own block without children. Do not use browser scripts or arbitrary JSX elements in content.
 - For the MVP, the content contract supports normal Markdown without raw HTML or executable code. Check disallowed constructs using the existing Markdown AST; do not recreate a regex parser. Fenced code blocks remain normal content.
-- Heading IDs must be unique within the assembled page, including equal headings in different files. Use a small deterministic strategy and document anchor links.
+- Heading IDs must be unique within the assembled page, including equal headings in different files. They are the section name without its number plus the heading slug (`dividers-dividers-between-columns` for `10-dividers.mdx`), so reordering sections keeps anchors and MCP section IDs; numbered IDs from before 0.6.4 remain as aliases. Keep section names unique within a page; colliding names fall back to numbered IDs with a warning. Renaming a section file or heading changes its anchor: update links to it.
 
 ### MDX Layout Components
 

@@ -62,7 +62,7 @@ footer:
         - label: Datenschutz
           href: /datenschutz/
         - label: Sicherheitsprüfungen
-          href: /dokumentation/veroeffentlichen/#06-security-checks-de-https-und-sicherheitsheader
+          href: /dokumentation/veroeffentlichen/#security-checks-https-und-sicherheitsheader
 
 blog:
     hero:

@@ -15,6 +15,11 @@
         :where(h1, h2, h3, h4, h5, h6)[id] {
             scroll-margin-block-start: var(--ss-header-anchor-offset, 1rem);
         }
+
+        /* Numbered heading IDs from before 0.6.4 scroll like their heading. */
+        [data-heading-alias] {
+            scroll-margin-block-start: inherit;
+        }
     }
 
     b,
