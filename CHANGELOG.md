@@ -7,15 +7,17 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-10
+
 ### Added
 
 - Added `SelectPanels` and `SelectPanel` for switching between Markdown, code, and prompts with a styled select field. The optional `frameless` flag on `SelectPanel` removes the panel frame for content that has its own, such as code blocks. The bilingual Showcase includes examples and their MDX source.
 - Code blocks in Markdown and MDX content now have a copy button, labeled in English or German to match the content file. Optional settings after the language add a header title (`title="astro.config.ts"`), wrap long lines (`wrap`), and mark lines (`{2}`, `ins={3}`, `del={4}`); shell languages appear in a terminal frame. Rendering uses [Expressive Code](https://expressive-code.com/) with the previous high-contrast syntax colors on a dark blue background instead of near-black. Existing content needs no changes. A new Showcase page shows the options with examples.
-- Added a homepage section with copyable prompts for eight website ideas.
 
 ### Changed
 
 - Cards use the slightly stronger border of form fields, matching the select field and panels of `SelectPanels`.
+- Code blocks are rendered with Expressive Code markup instead of Astro's `astro-code` element. Website CSS that targets `.astro-code` or the previous `pre` structure needs adjusting; Sproutsite's own classes are unchanged.
 
 ## [0.6.2] - 2026-12-07
 
