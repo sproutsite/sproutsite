@@ -7,6 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Fixed
+
+- The hero claim balances its lines, so a single word no longer wraps alone on narrow screens.
+- Blockquotes on German pages use German quotation marks („…“) instead of English ones.
+
 ## [0.6.3] - 2026-12-10
 
 ### Added

@@ -74,6 +74,8 @@
                 font-size: clamp(1.75rem, 2.5vw, 2.25rem);
                 font-weight: var(--ss-heading-weight, 500);
                 line-height: var(--leading-heading-2);
+                /* Avoid a single word on the last line on narrow screens. */
+                text-wrap: balance;
             }
 
             .ss-hero__meta {

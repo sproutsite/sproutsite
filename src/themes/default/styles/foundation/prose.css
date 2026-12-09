@@ -12,6 +12,11 @@
             font-weight: 600;
         }
 
+        /* Typography quotes blockquotes with English marks; German uses „…“. */
+        blockquote:lang(de) {
+            quotes: '\201E' '\201C' '\201A' '\2018';
+        }
+
         h1 {
             font-size: var(--text-heading-1);
             @apply mb-5;
