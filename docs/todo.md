@@ -82,7 +82,6 @@ Start small, learn from the first reactions, then go broader. Follow each commun
 
 ## Code quality
 
-- **Content validation misses forward cross-page fragments.** `validateContent` in `src/lib/sproutsite/validation.ts` collects heading IDs and checks links in the same pass over the files, so a link to a fragment on a page that is processed later (for example from `showcase/example/02-services.mdx` to `showcase/example/services/#01-support-managed-it`) fails with “internal link fragment does not exist” although the heading exists. Collect all headings first, then check links. Until then, the Acme IT example links to the services page without fragments.
 - **Guard component docs in the MCP export.** Extend `scripts/verify-mcp-export.ts` so every page mapped in `tools/mcp-export/snapshot.ts` must contain at least one code example with the component import; today the check only ensures that pages are exported.
 - **Reproducible builds.** `Card.astro` creates tooltip IDs with `crypto.randomUUID()`, so two builds never match byte for byte. Derive stable IDs from page and position.
 - **Split `validateMdxLayout`.** Step 1 (counters → set) is done. Next: generate the 16 import patterns from a table, then one validator per component.

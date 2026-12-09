@@ -48,3 +48,38 @@ test('validates query links against their page path and preserves fragment check
         rmSync(directory, { recursive: true, force: true });
     }
 });
+
+test('accepts fragments of headings in files that are validated later', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'sproutsite-forward-links-'));
+    try {
+        writeFileSync(
+            join(directory, 'page.yaml'),
+            'title: Start\ndescription: Link examples.\n',
+        );
+        writeFileSync(
+            join(directory, '01-links.md'),
+            '## Links\n\n[Later section](/#02-details-more)\n\n[FAQ answer](/faq/#01-questions-shipping)\n',
+        );
+        writeFileSync(join(directory, '02-details.md'), '## More\n\nText.\n');
+        mkdirSync(join(directory, 'faq'));
+        writeFileSync(
+            join(directory, 'faq/page.yaml'),
+            'title: FAQ\ndescription: Answers.\n',
+        );
+        writeFileSync(
+            join(directory, 'faq/01-questions.md'),
+            '## Shipping\n\nAnswer.\n',
+        );
+        assert.doesNotThrow(() => validateSproutsiteContent(directory));
+        writeFileSync(
+            join(directory, '01-links.md'),
+            '## Links\n\n[Missing answer](/faq/#01-questions-returns)\n',
+        );
+        assert.throws(
+            () => validateSproutsiteContent(directory),
+            /01-links\.md.*internal link fragment does not exist/s,
+        );
+    } finally {
+        rmSync(directory, { recursive: true, force: true });
+    }
+});

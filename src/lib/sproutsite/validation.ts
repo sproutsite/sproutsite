@@ -1501,6 +1501,14 @@ export function validateSproutsiteContent(
     const pageDataByDirectory = new Map<string, z.infer<typeof pageSchema>>();
     const routes = new Set<string>();
     const headingsByRoute = new Map<string, Set<string>>();
+    // Fragments are checked after all files, so links may point to headings
+    // in files that are read later, including other pages.
+    const fragmentLinks: {
+        path: string;
+        href: string;
+        route: string;
+        fragment: string;
+    }[] = [];
     const landingHeadings = new Map<string, number>();
 
     for (const pagePath of pageFiles) {
@@ -1692,15 +1700,13 @@ export function validateSproutsiteContent(
                             path,
                             `internal link target does not exist: ${href}`,
                         );
-                    if (
-                        fragment &&
-                        !headingsByRoute.get(normalized)?.has(fragment)
-                    )
-                        fail(
-                            contentRoot,
+                    if (fragment)
+                        fragmentLinks.push({
                             path,
-                            `internal link fragment does not exist: ${href}`,
-                        );
+                            href,
+                            route: normalized,
+                            fragment,
+                        });
                 }
             }
         });
@@ -1711,6 +1717,14 @@ export function validateSproutsiteContent(
         )
             fail(contentRoot, path, 'a section must begin with an h2');
     }
+
+    for (const { path, href, route, fragment } of fragmentLinks)
+        if (!headingsByRoute.get(route)?.has(fragment))
+            fail(
+                contentRoot,
+                path,
+                `internal link fragment does not exist: ${href}`,
+            );
 
     for (const directory of pageDirectories) {
         if (

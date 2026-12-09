@@ -11,6 +11,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - The hero claim balances its lines, so a single word no longer wraps alone on narrow screens.
 - Blockquotes on German pages use German quotation marks („…“) instead of English ones.
+- Content validation accepts links to headings in files that are checked later, such as another page's sections or a later section of the same page. Missing fragments are still reported.
 
 ## [0.6.3] - 2026-12-10
 
