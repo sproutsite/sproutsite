@@ -1,0 +1,215 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+<Eyebrow>Get started</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## A new website from one prompt
+
+        Choose an idea and copy the prompt into Claude Code, Codex, or another coding agent. First adjust the name, offer, and pages to fit your website.
+
+        The agent sets up the project, writes first content, and starts the preview. You review the text and add your own photos.
+
+        Prefer to set it up yourself? [Create your own website](/documentation/getting-started/your-website/)
+
+    </Column>
+    <Column span={8}>
+        <SelectPanels label="Choose a website idea">
+            <SelectPanel value="speichenwerk" label="Bicycle repair shop" frameless>
+
+                ```text wrap
+                Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/.
+
+                The website is for Speichenwerk, a fictional repair shop for commuter bikes, cargo bikes, and e-bikes.
+
+                The slogan is “Get your wheels rolling again.”
+
+                Create a clear, responsive website with placeholders for my own photos and these pages:
+
+                - Home
+                - Services and pricing
+                - Team
+                - Contact
+
+                Describe common repairs and explain how customers drop off and pick up a bike. Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="kraftspur" label="Personal training" frameless>
+
+                ```text wrap
+                Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/.
+
+                The website is for Kraftspur, a fictional personal training business that helps people build strength or return to exercise.
+
+                The slogan is “Stronger at your own pace.”
+
+                Create a calm, responsive website with placeholders for my own photos and these pages:
+
+                - Home
+                - About me
+                - Personal training
+                - Process and pricing
+                - Contact
+
+                Explain what happens from the first consultation to the first session, and link the training options to the contact page. Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="glutbohne" label="Coffee roastery" frameless>
+
+                ```text wrap
+                Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/.
+
+                The website is for Glutbohne, a fictional small coffee roastery with a café.
+
+                The slogan is “Roasted slowly. Enjoyed fresh.”
+
+                Create a warm, responsive website with placeholders for my own photos and these pages:
+
+                - Home
+                - Coffees
+                - How we roast
+                - Hours and directions
+                - Contact
+
+                Present the coffees in cards with origin and flavor, and explain how the beans are roasted. Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="duenenruh" label="Vacation home" frameless>
+
+                ```text wrap
+                Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/.
+
+                The website is for Dünenruh, a fictional vacation home on the North Sea coast for up to six guests.
+
+                The slogan is “Arrive. Breathe out.”
+
+                Create a light, calm, responsive website with placeholders for my own photos and these pages:
+
+                - Home
+                - House and amenities
+                - Surroundings
+                - Rates and inquiries
+
+                Show the rooms and surroundings with photos. Guests inquire by email or phone; no booking system is needed. Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="lichtkorn" label="Photo studio" frameless>
+
+                ```text wrap
+                Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/.
+
+                The website is for Lichtkorn, a fictional photo studio for portraits, weddings, and business photos.
+
+                The slogan is “Pictures that last.”
+
+                Create a understated, responsive website with placeholders for my own photos and these pages:
+
+                - Home
+                - Portfolio
+                - Services and pricing
+                - About me
+                - Contact
+
+                Organize the portfolio into portraits, weddings, and business, and explain how a photo shoot works. Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="wurzelwerk" label="Plant studio" frameless>
+
+                ```text wrap
+                Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/.
+
+                The website is for Wurzelwerk, a fictional studio for houseplants, indoor greenery, and urban gardening.
+
+                The slogan is “More green. More life.”
+
+                Create a modern, responsive website with placeholders for my own photos and these pages:
+
+                - Home
+                - About
+                - Plants
+                - Workshops
+                - Plant care guide
+                - Contact
+
+                Set up the plant care guide as a blog with three first articles. Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="raumfuge" label="Architecture firm" frameless>
+
+                ```text wrap
+                Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/.
+
+                The website is for Raumfuge, a fictional architecture firm for houses, conversions, and renovations.
+
+                The slogan is “Spaces with character.”
+
+                Create a clear, matter-of-fact, responsive website with placeholders for my own photos and these pages:
+
+                - Home
+                - Projects
+                - Services
+                - Team
+                - Contact
+
+                Create three sample projects as separate pages under Projects, each with the brief, the solution, the floor area, and the construction time. Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="zeilenhof" label="Software company" frameless>
+
+                ```text wrap
+                Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/.
+
+                The website is for Zeilenhof, a fictional software company that builds time tracking for small teams.
+
+                The slogan is “Track time without thinking about it.”
+
+                Create a modern, technical, responsive website with placeholders for my own photos and these pages:
+
+                - Home
+                - Product
+                - Pricing
+                - Documentation
+                - Blog
+                - Roadmap
+                - Contact
+
+                Publish the website in English and German. Organize the documentation into getting started, features, and common questions, and add two first blog articles. Write suitable content and handle the full project setup.
+
+                Finally, start the website locally so I can view it directly in my browser.
+                ```
+
+            </SelectPanel>
+        </SelectPanels>
+    </Column>
+
+</Columns>

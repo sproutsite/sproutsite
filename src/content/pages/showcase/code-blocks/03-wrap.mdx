@@ -1,0 +1,31 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Wrap long text
+
+**When to use it:** For prompts, messages, or prose that should be readable without scrolling sideways. `wrap` breaks long lines. Without `wrap`, code and directory trees stay unchanged.
+
+**How to ask your agent:** “Show the prompt as a code block titled Prompt and wrap long lines.”
+
+<Tabs label="Wrap long text: Preview and Code" variant="border">
+    <Tab title="Preview">
+        ```text title="Prompt" wrap
+        Add our new opening hours to the contact page: Monday through Friday from 9 a.m. to 6 p.m., Saturday from 10 a.m. to 2 p.m. Add a short note that we are closed on public holidays.
+        ```
+
+    </Tab>
+    <Tab title="Code">
+        ````markdown
+        ```text title="Prompt" wrap
+        Add our new opening hours to the contact page: Monday through Friday from 9 a.m. to 6 p.m., Saturday from 10 a.m. to 2 p.m. Add a short note that we are closed on public holidays.
+        ```
+        ````
+    </Tab>
+
+</Tabs>

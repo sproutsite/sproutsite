@@ -1,0 +1,35 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Befehle zum Kopieren
+
+**Wann nutzen:** Wenn Besucher Befehle in ihr Terminal übernehmen sollen. Shell-Sprachen wie `sh` oder `bash` erscheinen im Terminal-Rahmen.
+
+**So sagst du es deinem Agenten:** „Zeig die drei Befehle zum Anlegen und Starten der Website als Shell-Codeblock.“
+
+<Tabs label="Befehle zum Kopieren: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        ```sh
+        npm create sproutsite@latest my-website
+        cd my-website
+        npm run dev
+        ```
+
+    </Tab>
+    <Tab title="Code">
+        ````markdown
+        ```sh
+        npm create sproutsite@latest my-website
+        cd my-website
+        npm run dev
+        ```
+        ````
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,28 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details zur Umsetzung
+
+Codeblöcke sind normales Markdown und funktionieren in `.md`- und `.mdx`-Abschnitten, auch innerhalb von Tabs, Akkordeons und der Inhaltsauswahl. Ein Import ist nicht nötig. Jeder Block erhält automatisch einen Kopier-Button. Die Optionen stehen hinter der Sprache in der ersten Zeile, etwa ` ```text title="Prompt" wrap `.
+
+| Angabe                       | Wirkung                                                           |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Sprache, etwa `ts` oder `sh` | Syntaxhervorhebung. Shell-Sprachen erscheinen im Terminal-Rahmen. |
+| `title="Prompt"`             | Dateiname oder Bezeichnung in der Kopfzeile.                      |
+| `wrap`                       | Lange Zeilen brechen um, statt seitlich zu scrollen.              |
+| `{2}` oder `{4-6}`           | Hebt Zeilen neutral hervor.                                       |
+| `ins={3}`, `del={2}`         | Markiert hinzugefügte und entfernte Zeilen.                       |
+
+Der Kopier-Button ist per Tastatur erreichbar und meldet das Kopieren auch Screenreadern. Ohne JavaScript bleibt der Code lesbar und lässt sich markieren.
+
+**Atomic Design:** Übergreifende Theme-Grundlage wie die Markdown-Typografie, keine eigene Astro-Komponente.
+
+Die Codeblöcke rendert [Expressive Code](https://expressive-code.com/). Die Einstellungen stehen in `src/package/code-blocks.ts`.

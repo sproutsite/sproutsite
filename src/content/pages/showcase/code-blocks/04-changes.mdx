@@ -1,0 +1,43 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Highlight changes
+
+**When to use it:** When a guide shows what changes in a file. `del` marks removed lines, `ins` marks added lines, and curly braces alone mark lines neutrally.
+
+**How to ask your agent:** “Show the navigation change in `site.yaml` and mark the removed line and the new line.”
+
+<Tabs label="Highlight changes: Preview and Code" variant="border">
+    <Tab title="Preview">
+        ```yaml title="src/content/site.yaml" del={5} ins={6}
+        header:
+            links:
+                - label: Home
+                  href: /
+                - label: Services
+                - label: Services and pricing
+                  href: /services/
+        ```
+
+    </Tab>
+    <Tab title="Code">
+        ````markdown
+        ```yaml title="src/content/site.yaml" del={5} ins={6}
+        header:
+            links:
+                - label: Home
+                  href: /
+                - label: Services
+                - label: Services and pricing
+                  href: /services/
+        ```
+        ````
+    </Tab>
+
+</Tabs>

@@ -46,10 +46,20 @@ test('rejects duplicate values, unknown initial values, and unwrapped content', 
     }
 });
 
+test('accepts frameless as a boolean flag on a panel', () => {
+    assert.doesNotThrow(() =>
+        validate(
+            `<SelectPanels label="Group">\n${details.replace('label="Details"', 'label="Details" frameless')}\n${overview}\n</SelectPanels>`,
+        ),
+    );
+});
+
 test('rejects orphan panels and missing labels', () => {
     for (const body of [
         details,
         `<SelectPanels label="Group">\n${details.replace('label="Details"', 'label=""')}\n</SelectPanels>`,
+        `<SelectPanels label="Group">\n${details.replace('label="Details"', 'label="Details" frameless="yes"')}\n</SelectPanels>`,
+        `<SelectPanels label="Group">\n${details.replace('label="Details"', 'label="Details" frameless={false}')}\n</SelectPanels>`,
     ]) {
         assert.throws(
             () => validate(body),

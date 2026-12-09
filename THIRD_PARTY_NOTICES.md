@@ -45,6 +45,8 @@ The default theme uses the following MIT-licensed CSS packages. Unmodified copie
 | Tailwind CSS            | 4.3.3            | [tailwindcss-LICENSE](third-party-licenses/tailwindcss-LICENSE)                       |
 | Tailwind CSS Typography | 0.5.20           | [tailwindcss-typography-LICENSE](third-party-licenses/tailwindcss-typography-LICENSE) |
 
+Code blocks are rendered by [Expressive Code](https://expressive-code.com/) 0.44.4 (`astro-expressive-code` and its `expressive-code`, `rehype-expressive-code` and `@expressive-code/*` packages, MIT, Copyright (c) 2023 Tibor Schiemann). Generated websites contain its code-block styles and the small browser script for the copy button. The unmodified [license text](third-party-licenses/expressive-code-LICENSE), identical across these packages, is included with the npm package.
+
 Other direct runtime and peer dependencies declare MIT (`astro`, `@astrojs/mdx`, `@astrojs/markdown-remark`, `@astrojs/sitemap`, `@shikijs/langs`, `@tailwindcss/vite`, `remark-gfm`, `remark-mdx`, `remark-parse`, `unified`, `unist-util-visit`, and `zod`) or ISC (`github-slugger` and `yaml`). Their installed upstream licenses are not changed by the project's Apache-2.0 declaration. Review the actual distributed dependency versions again when preparing a release or bundling their code.
 
 The installed dependency tree also contains components requiring distinct treatment:

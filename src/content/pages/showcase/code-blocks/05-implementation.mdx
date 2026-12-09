@@ -1,0 +1,28 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Implementation</Eyebrow>
+
+## Implementation details
+
+Code blocks are regular Markdown and work in `.md` and `.mdx` sections, including inside tabs, accordions, and content selectors. No import is needed. Every block gets a copy button automatically. Options follow the language on the first line, such as ` ```text title="Prompt" wrap `.
+
+| Option                         | Effect                                                     |
+| ------------------------------ | ---------------------------------------------------------- |
+| Language, such as `ts` or `sh` | Syntax highlighting. Shell languages use a terminal frame. |
+| `title="Prompt"`               | File name or label in the header.                          |
+| `wrap`                         | Long lines wrap instead of scrolling sideways.             |
+| `{2}` or `{4-6}`               | Highlights lines neutrally.                                |
+| `ins={3}`, `del={2}`           | Marks added and removed lines.                             |
+
+The copy button is keyboard accessible and announces the result to screen readers. Without JavaScript, the code stays readable and selectable.
+
+**Atomic Design:** A shared theme foundation like Markdown typography, not a separate Astro component.
+
+Code blocks are rendered by [Expressive Code](https://expressive-code.com/). The settings live in `src/package/code-blocks.ts`.

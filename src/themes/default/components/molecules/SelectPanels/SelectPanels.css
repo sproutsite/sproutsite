@@ -19,7 +19,11 @@
         }
 
         .ss-select-panels__select {
-            @apply min-h-12 w-full rounded-field border-base-300 bg-base-100 text-base font-semibold shadow-sm;
+            /* DaisyUI's select reads these variables in a later layer: body text
+               size and the same corner radius as panels and cards. */
+            --font-size: var(--text-base);
+            --radius-field: var(--radius-box);
+            @apply w-full bg-base-100 font-semibold;
 
             &:hover {
                 @apply border-primary;

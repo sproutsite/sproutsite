@@ -107,10 +107,11 @@ src/content/
     ├── page.yaml
     ├── hero.md
     ├── 01-claim.mdx        # MDX layout section
-    ├── 02-workflow.mdx
-    ├── 03-included.mdx
-    ├── 04-fit.mdx
-    ├── 05-next-steps.mdx
+    ├── 02-start.mdx
+    ├── 03-workflow.mdx
+    ├── 04-included.mdx
+    ├── 05-fit.mdx
+    ├── 06-next-steps.mdx
     ├── faq/
     │   ├── page.yaml
     │   ├── hero.md

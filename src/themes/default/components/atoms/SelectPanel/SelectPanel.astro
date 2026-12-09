@@ -2,15 +2,20 @@
 interface Props {
     value: string;
     label: string;
+    /** Removes the border, background and padding, for panels that hold one framed block such as code. */
+    frameless?: boolean;
 }
 
-const { value, label } = Astro.props;
+const { value, label, frameless = false } = Astro.props;
 if (!value?.trim() || !label?.trim())
     throw new Error('SelectPanel requires a non-empty value and label.');
 ---
 
 <div
-    class="ss-select-panel"
+    class:list={[
+        'ss-select-panel',
+        { 'ss-select-panel--frameless': frameless },
+    ]}
     data-value={value.trim()}
     data-label={label.trim()}
 >

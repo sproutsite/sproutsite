@@ -1,4 +1,5 @@
 import mdx from '@astrojs/mdx';
+import expressiveCode from 'astro-expressive-code';
 import { existsSync, renameSync, rmdirSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
@@ -27,6 +28,7 @@ import { createSitemapMetadata } from '../lib/sproutsite/sitemap.js';
 import { validateBrandingImages } from '../lib/sproutsite/branding.js';
 import { validatePublicBackgroundImage } from '../lib/sproutsite/hero-background.js';
 import { colorStyles } from '../themes/default/colors.js';
+import { codeBlockOptions } from './code-blocks.js';
 import { createStylesPlugin } from './styles.js';
 import { redirectIntegration } from './redirects.js';
 import { siteScriptsIntegration } from './site-scripts.js';
@@ -93,6 +95,9 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
             routing: { prefixDefaultLocale: false },
         },
         integrations: [
+            // Expressive Code must precede MDX so code blocks in .mdx sections
+            // receive the copy button, frames and optional word wrapping.
+            expressiveCode(codeBlockOptions),
             mdx(),
             siteScriptsIntegration,
             statisticsConsentIntegration(options.statisticsConsent),
@@ -229,10 +234,8 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
             resolve: { alias: componentAliases },
         },
         markdown: {
-            // A high-contrast Shiki theme keeps code comments readable in the
-            // documentation as well as in regular content.
+            // Expressive Code renders code blocks and reuses these languages.
             shikiConfig: {
-                theme: 'github-dark-high-contrast',
                 // MDX embeds TSX lazily; preload it to highlight imports and JSX.
                 langs: tsx,
             } satisfies ShikiConfig,

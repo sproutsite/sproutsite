@@ -1,0 +1,215 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+<Eyebrow>Loslegen</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Eine neue Website mit einem Prompt
+
+        Wähle eine Idee und kopiere den Prompt in Claude Code, Codex oder einen anderen Coding-Agenten. Passe vorher Name, Angebot und Seiten an deine Website an.
+
+        Der Agent richtet das Projekt ein, schreibt erste Inhalte und startet die Vorschau. Die Texte prüfst du, Fotos setzt du selbst ein.
+
+        Lieber selbst einrichten? [Deine eigene Website starten](/dokumentation/einstieg/deine-website/)
+
+    </Column>
+    <Column span={8}>
+        <SelectPanels label="Website-Idee auswählen">
+            <SelectPanel value="speichenwerk" label="Fahrradwerkstatt" frameless>
+
+                ```text wrap
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+
+                Die Website soll für „Speichenwerk“ entstehen, eine fiktive Fahrradwerkstatt für Alltagsräder, Lastenräder und E-Bikes.
+
+                Der Slogan lautet: „Dein Rad. Wieder rund.“
+
+                Gestalte eine übersichtliche, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+
+                - Startseite
+                - Leistungen und Preise
+                - Team
+                - Kontakt
+
+                Beschreibe typische Reparaturen und erkläre, wie Kunden ihr Rad zur Werkstatt bringen und wieder abholen. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="kraftspur" label="Personal Training" frameless>
+
+                ```text wrap
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+
+                Die Website soll für „Kraftspur“ entstehen, ein fiktives Angebot für Personal Training mit Schwerpunkt Kraftaufbau und Wiedereinstieg.
+
+                Der Slogan lautet: „Stärker in deinem Tempo.“
+
+                Gestalte eine ruhige, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+
+                - Startseite
+                - Über mich
+                - Personal Training
+                - Ablauf und Preise
+                - Kontakt
+
+                Erkläre den Ablauf vom Erstgespräch bis zur ersten Einheit und verlinke von den Trainingsangeboten auf die Kontaktseite. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="glutbohne" label="Kaffeerösterei" frameless>
+
+                ```text wrap
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+
+                Die Website soll für „Glutbohne“ entstehen, eine fiktive kleine Kaffeerösterei mit Ladencafé.
+
+                Der Slogan lautet: „Langsam geröstet. Frisch getrunken.“
+
+                Gestalte eine warme, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+
+                - Startseite
+                - Sortiment
+                - Unsere Röstung
+                - Öffnungszeiten und Anfahrt
+                - Kontakt
+
+                Stelle die Kaffeesorten mit Herkunft und Geschmack in Karten vor und erkläre, wie die Bohnen geröstet werden. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="duenenruh" label="Ferienhaus" frameless>
+
+                ```text wrap
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+
+                Die Website soll für „Dünenruh“ entstehen, ein fiktives Ferienhaus an der Nordsee für bis zu sechs Personen.
+
+                Der Slogan lautet: „Ankommen. Durchatmen.“
+
+                Gestalte eine helle, ruhige, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+
+                - Startseite
+                - Haus und Ausstattung
+                - Umgebung
+                - Preise und Anfrage
+
+                Zeige Räume und Umgebung mit Fotos. Gäste fragen per E-Mail oder Telefon an, ein Buchungssystem ist nicht nötig. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="lichtkorn" label="Fotostudio" frameless>
+
+                ```text wrap
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+
+                Die Website soll für „Lichtkorn“ entstehen, ein fiktives Fotostudio für Porträts, Hochzeiten und Businessfotos.
+
+                Der Slogan lautet: „Bilder, die bleiben.“
+
+                Gestalte eine zurückhaltende, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+
+                - Startseite
+                - Portfolio
+                - Leistungen und Preise
+                - Über mich
+                - Kontakt
+
+                Gliedere das Portfolio nach Porträts, Hochzeiten und Business und erkläre den Ablauf eines Shootings. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="wurzelwerk" label="Pflanzenmanufaktur" frameless>
+
+                ```text wrap
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+
+                Die Website soll für „Wurzelwerk“ entstehen, eine fiktive Manufaktur für Zimmerpflanzen, Raumbegrünung und Urban Gardening.
+
+                Der Slogan lautet: „Mehr Grün. Mehr Leben.“
+
+                Gestalte eine moderne, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+
+                - Startseite
+                - Über uns
+                - Pflanzen
+                - Workshops
+                - Ratgeber
+                - Kontakt
+
+                Lege den Ratgeber als Blog mit drei ersten Artikeln zur Pflanzenpflege an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="raumfuge" label="Architekturbüro" frameless>
+
+                ```text wrap
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+
+                Die Website soll für „Raumfuge“ entstehen, ein fiktives Architekturbüro für Wohnhäuser, Umbauten und Sanierungen.
+
+                Der Slogan lautet: „Räume mit Haltung.“
+
+                Gestalte eine klare, sachliche, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+
+                - Startseite
+                - Projekte
+                - Leistungen
+                - Team
+                - Kontakt
+
+                Lege drei Beispielprojekte als eigene Unterseiten unter „Projekte“ an, jeweils mit Aufgabe, Lösung, Fläche und Bauzeit. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+            <SelectPanel value="zeilenhof" label="Softwareunternehmen" frameless>
+
+                ```text wrap
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+
+                Die Website soll für „Zeilenhof“ entstehen, ein fiktives Softwareunternehmen, das eine Zeiterfassung für kleine Teams entwickelt.
+
+                Der Slogan lautet: „Zeit erfassen, ohne nachzudenken.“
+
+                Gestalte eine moderne, technische, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+
+                - Startseite
+                - Produkt
+                - Preise
+                - Dokumentation
+                - Blog
+                - Roadmap
+                - Kontakt
+
+                Veröffentliche die Website auf Deutsch und Englisch. Gliedere die Dokumentation in Einstieg, Funktionen und häufige Fragen, und lege im Blog zwei erste Artikel an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                ```
+
+            </SelectPanel>
+        </SelectPanels>
+    </Column>
+
+</Columns>

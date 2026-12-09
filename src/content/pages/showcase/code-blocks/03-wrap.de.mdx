@@ -1,0 +1,31 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Lange Texte umbrechen
+
+**Wann nutzen:** Für Prompts, Meldungen oder Fließtext, die ohne seitliches Scrollen lesbar sein sollen. `wrap` bricht lange Zeilen um. Code und Verzeichnisbäume bleiben ohne `wrap` unverändert.
+
+**So sagst du es deinem Agenten:** „Stell den Prompt als Codeblock mit dem Titel Prompt dar und lass lange Zeilen umbrechen.“
+
+<Tabs label="Lange Texte umbrechen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        ```text title="Prompt" wrap
+        Ergänze auf der Kontaktseite unsere neuen Öffnungszeiten: Montag bis Freitag von 9 bis 18 Uhr, samstags von 10 bis 14 Uhr. Weise in einem kurzen Hinweis darauf hin, dass wir an Feiertagen geschlossen haben.
+        ```
+
+    </Tab>
+    <Tab title="Code">
+        ````markdown
+        ```text title="Prompt" wrap
+        Ergänze auf der Kontaktseite unsere neuen Öffnungszeiten: Montag bis Freitag von 9 bis 18 Uhr, samstags von 10 bis 14 Uhr. Weise in einem kurzen Hinweis darauf hin, dass wir an Feiertagen geschlossen haben.
+        ```
+        ````
+    </Tab>
+
+</Tabs>

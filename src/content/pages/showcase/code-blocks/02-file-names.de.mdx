@@ -1,0 +1,37 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Code mit Dateinamen
+
+**Wann nutzen:** Wenn klar sein soll, in welche Datei der Code gehört. `title` setzt den Dateinamen in die Kopfzeile.
+
+**So sagst du es deinem Agenten:** „Zeig die vollständige `astro.config.ts` als Codeblock mit Dateinamen.“
+
+<Tabs label="Code mit Dateinamen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        ```ts title="astro.config.ts"
+        import { defineConfig } from 'astro/config';
+        import { createSproutsiteConfig } from 'sproutsite/config';
+
+        export default defineConfig(createSproutsiteConfig());
+        ```
+
+    </Tab>
+    <Tab title="Code">
+        ````markdown
+        ```ts title="astro.config.ts"
+        import { defineConfig } from 'astro/config';
+        import { createSproutsiteConfig } from 'sproutsite/config';
+
+        export default defineConfig(createSproutsiteConfig());
+        ```
+        ````
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,43 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Änderungen hervorheben
+
+**Wann nutzen:** Wenn eine Anleitung zeigt, was sich in einer Datei ändert. `del` markiert entfernte, `ins` hinzugefügte Zeilen, geschweifte Klammern allein markieren Zeilen neutral.
+
+**So sagst du es deinem Agenten:** „Zeig die Änderung an der Navigation in `site.yaml` und markiere die entfernte und die neue Zeile.“
+
+<Tabs label="Änderungen hervorheben: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        ```yaml title="src/content/site.yaml" del={5} ins={6}
+        header:
+            links:
+                - label: Home
+                  href: /
+                - label: Services
+                - label: Services and pricing
+                  href: /services/
+        ```
+
+    </Tab>
+    <Tab title="Code">
+        ````markdown
+        ```yaml title="src/content/site.yaml" del={5} ins={6}
+        header:
+            links:
+                - label: Home
+                  href: /
+                - label: Services
+                - label: Services and pricing
+                  href: /services/
+        ```
+        ````
+    </Tab>
+
+</Tabs>

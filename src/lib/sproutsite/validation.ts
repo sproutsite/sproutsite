@@ -902,22 +902,33 @@ function validateMdxLayout(
                 children.forEach((child) => validatedSelectPanels.add(child));
             } else if (mdxNode.name === 'SelectPanel') {
                 const attributes = mdxNode.attributes ?? [];
+                const textAttributes = attributes.filter(
+                    ({ name }) => name !== 'frameless',
+                );
+                const frameless = attributes.filter(
+                    ({ name }) => name === 'frameless',
+                );
                 if (
                     !validatedSelectPanels.has(mdxNode) ||
-                    attributes.length !== 2 ||
-                    !attributes.some(({ name }) => name === 'label') ||
-                    !attributes.some(({ name }) => name === 'value') ||
-                    attributes.some(
+                    textAttributes.length !== 2 ||
+                    !textAttributes.some(({ name }) => name === 'label') ||
+                    !textAttributes.some(({ name }) => name === 'value') ||
+                    textAttributes.some(
                         ({ type, value }) =>
                             type !== 'mdxJsxAttribute' ||
                             typeof value !== 'string' ||
                             !value.trim(),
+                    ) ||
+                    frameless.length > 1 ||
+                    frameless.some(
+                        ({ type, value }) =>
+                            type !== 'mdxJsxAttribute' || value !== null,
                     )
                 )
                     fail(
                         contentRoot,
                         path,
-                        'SelectPanel must be a direct child of SelectPanels and accepts exactly one non-empty value and label',
+                        'SelectPanel must be a direct child of SelectPanels and accepts exactly one non-empty value and label, and an optional frameless flag',
                     );
             } else if (mdxNode.name === 'Columns') {
                 usedComponents.add('Columns');

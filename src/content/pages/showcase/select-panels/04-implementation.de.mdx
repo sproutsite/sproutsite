@@ -13,12 +13,13 @@ import { Eyebrow } from 'sproutsite/components';
 
 Importiere `SelectPanels` und `SelectPanel` aus `sproutsite/components`. Jeder Eintrag im Auswahlfeld entspricht einem direkten `SelectPanel`-Kind. Die vollständigen MDX-Beispiele mit Import findest du im Reiter „Code“.
 
-| Baustein       | Prop      | Bedeutung                                                                                       |
-| -------------- | --------- | ----------------------------------------------------------------------------------------------- |
-| `SelectPanels` | `label`   | Pflicht. Sichtbare Beschriftung des Auswahlfelds, etwa „Programmiersprache auswählen“.          |
-| `SelectPanels` | `initial` | Optional. Die `value` des Bereichs, der zuerst erscheint. Ohne Angabe ist es der erste Bereich. |
-| `SelectPanel`  | `value`   | Pflicht. Eindeutiger Textwert innerhalb der Gruppe, etwa `typescript`.                          |
-| `SelectPanel`  | `label`   | Pflicht. Text des Eintrags im Auswahlfeld.                                                      |
+| Baustein       | Prop        | Bedeutung                                                                                                                                                                            |
+| -------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SelectPanels` | `label`     | Pflicht. Sichtbare Beschriftung des Auswahlfelds, etwa „Programmiersprache auswählen“.                                                                                               |
+| `SelectPanels` | `initial`   | Optional. Die `value` des Bereichs, der zuerst erscheint. Ohne Angabe ist es der erste Bereich.                                                                                      |
+| `SelectPanel`  | `value`     | Pflicht. Eindeutiger Textwert innerhalb der Gruppe, etwa `typescript`.                                                                                                               |
+| `SelectPanel`  | `label`     | Pflicht. Text des Eintrags im Auswahlfeld.                                                                                                                                           |
+| `SelectPanel`  | `frameless` | Optionaler Schalter. Entfernt Rahmen, Hintergrund und Innenabstand des Bereichs. Sinnvoll, wenn der Bereich nur einen Codeblock oder ein anderes Element mit eigenem Rahmen enthält. |
 
 Die Inhaltsbereiche nehmen Markdown und unterstützte MDX-Bausteine auf. Beim Wechsel bleibt der Fokus auf dem Auswahlfeld. Mehrere Gruppen auf einer Seite arbeiten unabhängig. Ohne JavaScript sind alle Bereiche mit ihren Beschriftungen sichtbar.
 

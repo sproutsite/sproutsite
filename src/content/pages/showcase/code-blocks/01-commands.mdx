@@ -1,0 +1,35 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Commands to copy
+
+**When to use it:** When visitors should run commands in their terminal. Shell languages such as `sh` or `bash` appear in a terminal frame.
+
+**How to ask your agent:** “Show the three commands to create and start the website as a shell code block.”
+
+<Tabs label="Commands to copy: Preview and Code" variant="border">
+    <Tab title="Preview">
+        ```sh
+        npm create sproutsite@latest my-website
+        cd my-website
+        npm run dev
+        ```
+
+    </Tab>
+    <Tab title="Code">
+        ````markdown
+        ```sh
+        npm create sproutsite@latest my-website
+        cd my-website
+        npm run dev
+        ```
+        ````
+    </Tab>
+
+</Tabs>
