@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-10
+
 ### Added
 
 - The default footer shows the Sproutsite icon and a “Built with Sproutsite” link to https://sproutsite.dev/ after the copyright and version. Set `footer.builtWith: false` in `site.yaml` to hide it. New starter websites contain `builtWith: true`, so the switch is easy to find.
