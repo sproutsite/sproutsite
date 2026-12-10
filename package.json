@@ -157,7 +157,7 @@
         "@storybook/addon-docs": "^10.6.6",
         "@storybook/builder-vite": "^10.6.6",
         "@types/fontkit": "^2.0.9",
-        "astro": "^7.4.12",
+        "astro": "^7.5.0",
         "axe-core": "^4.13.0",
         "fontkit": "^2.0.4",
         "hast-util-from-html": "^2.1.0",
