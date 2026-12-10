@@ -119,6 +119,7 @@ footer:
     text: Open-source static CMS for Astro.
     copyright: © 2026 Sproutsite
     showVersion: true
+    builtWith: false
     languageSwitcher: true
     groups:
         - title: Product

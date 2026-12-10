@@ -94,6 +94,7 @@ export interface SiteConfig {
         };
         copyright?: string;
         showVersion?: boolean;
+        builtWith?: boolean;
         languageSwitcher?: boolean;
     };
 }

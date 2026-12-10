@@ -41,6 +41,7 @@ test('footer preserves legacy links and validates optional groups, socials and c
             'background-position-mobile': 'right',
             copyright: '© 2026 Example',
             showVersion: false,
+            builtWith: false,
             languageSwitcher: true,
             groups: [
                 {
@@ -104,6 +105,7 @@ test('footer preserves legacy links and validates optional groups, socials and c
             },
             { ...basic, languageSwitcher: 'true' },
             { ...basic, showVersion: 0 },
+            { ...basic, builtWith: 'false' },
             ...[
                 'javascript:alert(1)',
                 '//example.com',

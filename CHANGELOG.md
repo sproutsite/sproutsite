@@ -7,8 +7,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- The default footer shows the Sproutsite icon and a “Built with Sproutsite” link to https://sproutsite.dev/ after the copyright and version. Set `footer.builtWith: false` in `site.yaml` to hide it. New starter websites contain `builtWith: true`, so the switch is easy to find.
+
 ### Changed
 
+- `footer.showVersion` now defaults to `false`, so websites no longer show the Sproutsite library version unless they ask for it. To keep the previous footer, set `footer.showVersion: true` and, if you do not want the new link, `footer.builtWith: false`.
 - Heading IDs no longer contain the section number: `## Dividers between columns` in `08-dividers.mdx` gets `#dividers-dividers-between-columns`, so reordering or renumbering sections keeps links to them. German files no longer add `-de`. The previous numbered IDs stay reachable, so existing links keep working. If two sections of a page share a name without their number, both keep numbered IDs and the check prints a warning.
 
 ### Fixed

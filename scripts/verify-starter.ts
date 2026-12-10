@@ -139,6 +139,27 @@ export function verifyStarter(
             ).length,
             `${url}: hero image is missing or points to the wrong path.`,
         );
+        const builtWith = elements(tree, (node) =>
+            hasClass(node, 'ss-footer__built-with'),
+        );
+        assert.ok(
+            builtWith.some(
+                (node) =>
+                    elements(
+                        node,
+                        (link) =>
+                            link.tagName === 'a' &&
+                            link.properties.href === 'https://sproutsite.dev/',
+                    ).length,
+            ),
+            `${url}: footer link “Built with Sproutsite” is missing.`,
+        );
+        assert.equal(
+            elements(tree, (node) => hasClass(node, 'ss-footer__version'))
+                .length,
+            0,
+            `${url}: footer shows the library version, which starters hide.`,
+        );
         assert.ok(
             footerBackground.some(
                 (node) =>

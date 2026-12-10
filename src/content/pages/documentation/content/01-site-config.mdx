@@ -145,6 +145,7 @@ footer:
     text: Your website description.
     copyright: © 2026 Your organisation
     showVersion: true
+    builtWith: false
     languageSwitcher: true
     groups:
         - title: Explore
@@ -163,7 +164,7 @@ footer:
           href: /legal-notice/
 ```
 
-`links` remains the lower link row and supports existing configurations unchanged. Omit `groups` or `social` to hide those areas. Social platforms currently supported are `github`, `instagram` and `facebook`, using local Simple Icons logos. `label` is the accessible name of each icon link. `showVersion` defaults to `true` and reads the installed library's `VERSION`; set it to `false` to hide it. `copyright` is literal text you maintain yourself. `languageSwitcher` defaults to `false`; enabling it reuses the header's language selection, including matching translated pages and homepage fallback. The dropdown opens upward in the footer. Internal links use the active language and deployment base; external links open in a new tab.
+`links` remains the lower link row and supports existing configurations unchanged. Omit `groups` or `social` to hide those areas. Social platforms currently supported are `github`, `instagram` and `facebook`, using local Simple Icons logos. `label` is the accessible name of each icon link. The bottom row shows `copyright`, the library version and a “Built with Sproutsite” link in that order, separated by dots. `copyright` is literal text you maintain yourself; without it, no copyright notice appears. `showVersion` defaults to `false`; set it to `true` to show the installed library's `VERSION` with a link to its release notes. `builtWith` defaults to `true` and links the Sproutsite icon and “Built with Sproutsite” to `https://sproutsite.dev/`; set it to `false` to hide it. The link is a courtesy, not a license requirement. `languageSwitcher` defaults to `false`; enabling it reuses the header's language selection, including matching translated pages and homepage fallback. The dropdown opens upward in the footer. Internal links use the active language and deployment base; external links open in a new tab.
 
 Set `footer.background-image` to a file under `public/`, written as a website-root-relative path without a deployment or language prefix. SVG, PNG, JPEG, WebP and AVIF are supported. A language configuration can override the path or set it to `null` to hide the image. With no image configured, the footer shows its theme gradient.
 

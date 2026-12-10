@@ -198,12 +198,37 @@
                 font-size: 0.875rem;
                 .ss-footer__credits {
                     display: flex;
+                    flex-wrap: wrap;
                     align-items: center;
-                    gap: 1rem;
+                    justify-content: center;
+                    gap: 0.5rem 1rem;
 
+                    > span {
+                        display: inline-flex;
+                        align-items: center;
+                    }
                     > span + span::before {
-                        content: '·';
+                        content: '·' / '';
                         margin-inline-end: 1rem;
+                    }
+                    @media (width < 64rem) {
+                        flex-direction: column;
+                        > span + span::before {
+                            content: none;
+                        }
+                    }
+                    .ss-footer__built-with a {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.4em;
+                        img {
+                            width: 1.25em;
+                            height: 1.25em;
+                        }
+                        &::after {
+                            /* Offset the flex gap to match inline link arrows. */
+                            margin-inline-start: calc(0.2em - 0.4em);
+                        }
                     }
                 }
                 .ss-footer__utilities,

@@ -68,7 +68,7 @@ All commands run from the repository root.
 | `npm run pack:check`     | Lists the files `npm pack` would include.                                                    |
 | `npm run prepublishOnly` | Runs all publication checks without publishing.                                              |
 
-`test:a11y` checks every generated page. To check only some pages, set `SPROUTSITE_A11Y_ROUTES` to a comma-separated list of routes, for example `SPROUTSITE_A11Y_ROUTES=/faq/,/de/faq/ npm run test:a11y`.
+`test:a11y` checks every generated page. With 194 routes in December 2026, a full run took about 10 to 15 minutes on a developer laptop, including the build. To check only some pages, set `SPROUTSITE_A11Y_ROUTES` to a comma-separated list of routes, for example `SPROUTSITE_A11Y_ROUTES=/faq/,/de/faq/ npm run test:a11y`.
 
 ### Forms, MCP and assets
 

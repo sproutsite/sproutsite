@@ -6,6 +6,7 @@ import BrandLogo from '#sproutsite/brandlogo';
 import Icon from '#sproutsite/icon';
 import LanguageSwitcher from '#sproutsite/languageswitcher';
 import version from '../../../../../../VERSION?raw';
+import sproutsiteIcon from '../../../assets/branding/icon.svg?url&no-inline';
 import { t } from '../../../i18n/index.js';
 import type { FooterProps } from '../../../../../lib/sproutsite/types.js';
 import StatisticsSettingsButton from '../../../../../package/StatisticsSettingsButton.astro';
@@ -131,7 +132,7 @@ const linkAttributes = (href: string) => ({
         <div class="ss-footer__bottom">
             <div class="ss-footer__credits">
                 {site.footer.copyright && <span>{site.footer.copyright}</span>}
-                {site.footer.showVersion !== false && (
+                {site.footer.showVersion === true && (
                     <span class="ss-footer__version">
                         <a
                             {...linkAttributes(
@@ -139,6 +140,19 @@ const linkAttributes = (href: string) => ({
                             )}
                         >
                             Version {version.trim()}
+                        </a>
+                    </span>
+                )}
+                {site.footer.builtWith !== false && (
+                    <span class="ss-footer__built-with">
+                        <a {...linkAttributes('https://sproutsite.dev/')}>
+                            <img
+                                src={sproutsiteIcon}
+                                width="320"
+                                height="320"
+                                alt=""
+                            />
+                            Built with Sproutsite
                         </a>
                     </span>
                 )}

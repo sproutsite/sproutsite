@@ -410,9 +410,20 @@ function verifyBuild(base: string) {
                         : 'ss-package-global',
                 ),
             );
-        assert.ok(html.includes(`Version ${manifest.version}`));
         assert.equal(
-            html.includes('sproutsite.dev'),
+            html.includes(`Version ${manifest.version}`),
+            false,
+            'Consumer websites hide the library version by default.',
+        );
+        const builtWith =
+            /<span class="ss-footer__built-with"[^>]*>\s*<a href="https:\/\/sproutsite\.dev\/"[^>]*>[\s\S]*?Built with Sproutsite\s*<\/a>\s*<\/span>/;
+        assert.match(
+            html,
+            builtWith,
+            'Consumer websites show “Built with Sproutsite” by default.',
+        );
+        assert.equal(
+            html.replace(builtWith, '').includes('sproutsite.dev'),
             false,
             'Demo branding leaked into the consumer website.',
         );

@@ -145,6 +145,7 @@ footer:
     text: Eine Beschreibung deiner Website.
     copyright: © 2026 Deine Organisation
     showVersion: true
+    builtWith: false
     languageSwitcher: true
     groups:
         - title: Entdecken
@@ -163,7 +164,7 @@ footer:
           href: /impressum/
 ```
 
-`links` bleibt die untere Linkzeile und unterstützt vorhandene Konfigurationen unverändert. Ohne `groups` oder `social` entfällt der jeweilige Bereich. Als Social-Plattformen werden derzeit `github`, `instagram` und `facebook` mit lokal eingebundenen Logos aus Simple Icons unterstützt. `label` ist der zugängliche Name des jeweiligen Icon-Links. `showVersion` liest die `VERSION` der installierten Bibliothek und ist standardmäßig `true`; mit `false` blendest du die Version aus. `copyright` ist ein Text, den du selbst aktuell hältst. `languageSwitcher` ist standardmäßig `false`; mit `true` nutzt der Footer die vorhandene Sprachauswahl einschließlich übersetzter Unterseiten und Startseiten-Fallback. Das Auswahlmenü öffnet sich im Footer nach oben. Interne Links berücksichtigen Sprache und Base-Pfad; externe Links öffnen in einem neuen Tab.
+`links` bleibt die untere Linkzeile und unterstützt vorhandene Konfigurationen unverändert. Ohne `groups` oder `social` entfällt der jeweilige Bereich. Als Social-Plattformen werden derzeit `github`, `instagram` und `facebook` mit lokal eingebundenen Logos aus Simple Icons unterstützt. `label` ist der zugängliche Name des jeweiligen Icon-Links. Die untere Zeile zeigt `copyright`, die Bibliotheksversion und einen Link „Built with Sproutsite“ in dieser Reihenfolge, getrennt durch Punkte. `copyright` ist ein Text, den du selbst aktuell hältst; ohne ihn erscheint kein Copyright-Hinweis. `showVersion` ist standardmäßig `false`; mit `true` zeigt der Footer die `VERSION` der installierten Bibliothek mit einem Link zu ihren Release-Notes. `builtWith` ist standardmäßig `true` und verlinkt das Sproutsite-Symbol und „Built with Sproutsite“ auf `https://sproutsite.dev/`; mit `false` blendest du den Hinweis aus. Der Link ist freiwillig und keine Lizenzpflicht. `languageSwitcher` ist standardmäßig `false`; mit `true` nutzt der Footer die vorhandene Sprachauswahl einschließlich übersetzter Unterseiten und Startseiten-Fallback. Das Auswahlmenü öffnet sich im Footer nach oben. Interne Links berücksichtigen Sprache und Base-Pfad; externe Links öffnen in einem neuen Tab.
 
 Lege das Bild unter `public/` ab und trage den Pfad ab Website-Wurzel in `footer.background-image` ein. Gib den Pfad ohne Sprach- oder Deployment-Präfix an. Unterstützt werden SVG, PNG, JPEG, WebP und AVIF. In einer Sprachkonfiguration kannst du ein anderes Bild angeben oder das geerbte Bild mit `null` ausblenden. Ohne Bild bleibt der Verlauf des Themes sichtbar.
 

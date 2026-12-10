@@ -239,6 +239,7 @@ const siteSchema = z.object({
             .optional(),
         copyright: z.string().trim().min(1).optional(),
         showVersion: z.boolean().optional(),
+        builtWith: z.boolean().optional(),
         languageSwitcher: z.boolean().optional(),
     }),
 });
