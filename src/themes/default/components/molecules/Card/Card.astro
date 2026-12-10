@@ -6,6 +6,7 @@ import {
     type CardBadge,
 } from '../../../../../lib/sproutsite/badges.js';
 import Badge from '#sproutsite/badge';
+import { cardHintPrefix } from './hintId.js';
 
 type CardShadow = 'none' | 'sm' | 'md' | 'lg' | 'xl';
 
@@ -24,7 +25,7 @@ interface Props {
 const { image, imageAlt, shadow = 'sm', badges } = Astro.props;
 const labels = normalizeCardBadges(badges);
 const hintPrefix = labels.some((label) => label.hover)
-    ? `ss-card-hint-${crypto.randomUUID()}`
+    ? cardHintPrefix(Astro.request)
     : '';
 const shadowClasses: Record<CardShadow, string> = {
     none: 'shadow-none',
