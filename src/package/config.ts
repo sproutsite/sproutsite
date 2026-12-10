@@ -175,6 +175,11 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
                             ),
                             prerender: true,
                         });
+                        injectRoute({
+                            pattern: '/[...locale]/blog/rss.xml',
+                            entrypoint: new URL('./rss.ts', import.meta.url),
+                            prerender: true,
+                        });
                     },
                     'astro:build:done': ({ dir }) => {
                         // Keep Astro's XML generation; publish one file when no

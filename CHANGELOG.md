@@ -10,6 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Added
 
 - The default footer shows the Sproutsite icon and a “Built with Sproutsite” link to https://sproutsite.dev/ after the copyright and version. Set `footer.builtWith: false` in `site.yaml` to hide it. New starter websites contain `builtWith: true`, so the switch is easy to find.
+- Websites with blog articles publish an RSS feed per language at `/blog/rss.xml` (other languages, for example, at `/de/blog/rss.xml`). It lists title, description, date and link of each article, newest first. Every page links to it in the HTML head, and the blog overview shows a “Subscribe via RSS” link below the article list. Websites without articles get no feed.
 
 ### Changed
 

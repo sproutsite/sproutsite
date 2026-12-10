@@ -517,6 +517,15 @@ function verifyBuild(base: string) {
     ) as { name: string; start_url: string };
     assert.equal(webManifest.name, 'Consumer fixture');
     assert.equal(webManifest.start_url, base);
+    // A website without articles keeps its blog quiet: no feed and no feed links.
+    for (const feed of ['blog/rss.xml', 'de/blog/rss.xml'])
+        assert.equal(existsSync(join(output, feed)), false, feed);
+    for (const file of ['index.html', 'blog/index.html'])
+        assert.equal(
+            readFileSync(join(output, file), 'utf8').includes('rss.xml'),
+            false,
+            `Unexpected blog feed link: ${file}`,
+        );
     const assets = readdirSync(join(output, '_astro'));
     const css = assets
         .filter((file) => file.endsWith('.css'))

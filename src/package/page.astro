@@ -10,7 +10,12 @@ import BlogPost from '#sproutsite/blogpost';
 import Hero from '#sproutsite/hero';
 import PageTitle from '#sproutsite/pagetitle';
 import Section from '#sproutsite/section';
-import { getBlogCollection } from './blog.js';
+import {
+    blogDescription,
+    blogTitle,
+    getBlogCollection,
+    getBlogPosts,
+} from './blog.js';
 import { getImage } from 'astro:assets';
 
 import type { Locale } from '../lib/sproutsite/locales.js';
@@ -39,12 +44,7 @@ export async function getSproutsiteStaticPaths(
         },
         props: { page, locale },
     }));
-    const posts = (await getBlogCollection('blogPages'))
-        .filter((entry) => localeOf(entry.id) === locale)
-        .sort(
-            (left, right) =>
-                right.data.pubDate.getTime() - left.data.pubDate.getTime(),
-        );
+    const posts = await getBlogPosts(locale);
     const assembledPosts = assemblePages(
         posts,
         (await getBlogCollection('blogDocuments')).filter(
@@ -129,13 +129,8 @@ const postSections = post
 ) : blogIndex && posts ? (
     <PageLayout
         site={site}
-        title={site.blog?.hero.title ?? 'Blog'}
-        description={
-            site.blog?.hero.description ??
-            (locale === 'de'
-                ? 'Neuigkeiten, Entscheidungen und Meilensteine.'
-                : 'Updates, decisions, and milestones.')
-        }
+        title={blogTitle(site)}
+        description={blogDescription(site)}
         route="/blog/"
     >
         <BlogIndex posts={posts} site={site} />

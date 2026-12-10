@@ -100,6 +100,9 @@ export function canonicalUrl(route: string, site: SiteConfig): string {
     return new URL(contentHref(route, site), site.url).toString();
 }
 
+/** Root-relative path of each locale's blog feed; `contentHref` localizes it. */
+export const blogFeedRoute = '/blog/rss.xml';
+
 /** Derives a safe static route for a dated blog directory identifier. */
 export function blogRouteFromId(id: string): string {
     const normalized = logicalId(id.replace(/^\/+|\/+$/g, ''));

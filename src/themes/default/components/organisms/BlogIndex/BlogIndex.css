@@ -9,6 +9,18 @@
                 }
             }
 
+            .ss-blog-index__feed {
+                @apply mt-10 mb-0 text-sm text-base-content/70;
+
+                a {
+                    @apply inline-flex min-h-6 items-center gap-2 font-normal text-inherit no-underline;
+
+                    &:hover {
+                        @apply text-base-content underline;
+                    }
+                }
+            }
+
             .ss-blog-index__date {
                 @apply text-sm font-semibold tracking-wide text-base-content/70 uppercase;
                 font-family: var(--font-eyebrow);

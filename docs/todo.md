@@ -36,7 +36,6 @@ Reserve about a third of the weekly time for answering feedback once outreach st
 - **Example prompts.** The coding agents guide already contains first tasks and ideas; extend it into a short, tested prompt collection (create a page, change the hero, add cards, move a page with redirects, translate a page) for Codex and Claude Code. (~2 h)
 - **Launch article “Introducing Sproutsite”.** On the Sproutsite blog (en/de): the problem, how it works, public beta status, what is missing, how to try it and give feedback. This is the link for every launch post in Block 4. (~3 h)
 - **Technical articles, one every one or two weeks.** Publish on the Sproutsite blog first, then cross-post to DEV Community with `canonical_url` pointing to sproutsite.dev. Suggested order: “Building and maintaining a website with Claude Code or Codex and Astro” (one tutorial for both agents instead of two), “Why your Git repository can be your CMS”, “Do we still need a CMS in the age of AI agents?”. Write “How MCP helps coding agents edit websites” only with concrete before/after examples; do not claim reliability gains without evidence. (~3 h each)
-- **Blog RSS feed.** The blog has no feed, so followers cannot subscribe. Add one with the official `@astrojs/rss` package (theme/package change, ships with a patch release) before the article series starts. (~2 h)
 
 ### Block 4 – Community outreach (about 2–3 weeks, then ongoing)
 

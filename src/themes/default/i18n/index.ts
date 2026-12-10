@@ -17,6 +17,7 @@ const messagesSchema = z
         blogDescription: z.string().trim().min(1),
         blogHeading: z.string().trim().min(1),
         readMore: z.string().trim().min(1),
+        blogFeed: z.string().trim().min(1),
         foundationDefault: z.string().trim().min(1),
         foundationMuted: z.string().trim().min(1),
         foundationBorder: z.string().trim().min(1),

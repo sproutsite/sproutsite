@@ -2,6 +2,7 @@
 import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import type { CollectionEntry } from 'astro:content';
 import {
+    blogFeedRoute,
     blogRouteFromId,
     contentHref,
 } from '../../../../../lib/sproutsite/urls.js';
@@ -9,6 +10,7 @@ import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
 import { t } from '../../../i18n/index.js';
 import Card from '#sproutsite/card';
 import CardActions from '#sproutsite/cardactions';
+import Icon from '#sproutsite/icon';
 import PageTitle from '#sproutsite/pagetitle';
 
 interface Props {
@@ -74,6 +76,14 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
                     </Card>
                 ))}
             </div>
+            {posts.length > 0 && (
+                <p class="ss-blog-index__feed">
+                    <a href={contentHref(blogFeedRoute, site)}>
+                        <Icon name="Rss" size={16} />
+                        {t(locale, 'blogFeed')}
+                    </a>
+                </p>
+            )}
         </div>
     </div>
 </section>

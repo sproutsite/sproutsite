@@ -4,6 +4,7 @@ import { assertSafeNewTabLinks } from './check-link-security.js';
 import { assertStructuredData } from './check-structured-data.js';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
 import {
+    blogFeedRoute,
     canonicalUrl,
     contentHref,
     withBase,
@@ -139,6 +140,60 @@ if (site.name === 'Sproutsite') {
         throw new Error('Missing absolute product social image');
     emittedFile(image);
 }
+// Each locale's blog feed: emitted file, absolute base-prefixed article
+// links that exist, and discovery from every page head and the overview.
+for (const locale of site.i18n.locales) {
+    const localeSite = loadSiteConfig(locale);
+    const feedHref = contentHref(blogFeedRoute, localeSite);
+    const feedFile = join('dist', feedHref.slice(site.base.length));
+    if (!existsSync(feedFile))
+        throw new Error(`Missing blog feed: ${feedFile}`);
+    const feed = readFileSync(feedFile, 'utf8');
+    const links = [...feed.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)];
+    if (
+        !feed.includes(`<language>${locale}</language>`) ||
+        !feed.includes(
+            `<atom:link href="${canonicalUrl(blogFeedRoute, localeSite)}"`,
+        ) ||
+        links.length === 0
+    )
+        throw new Error(`Blog feed contract failed: ${feedHref}`);
+    for (const [, link] of links) {
+        const target = new URL(link!);
+        if (
+            target.origin !== new URL(site.url).origin ||
+            !existsSync(
+                join(
+                    'dist',
+                    target.pathname.slice(site.base.length),
+                    'index.html',
+                ),
+            )
+        )
+            throw new Error(`Blog feed links to a missing article: ${link}`);
+    }
+    const overview = readFileSync(
+        join(
+            'dist',
+            contentHref('/blog/', localeSite).slice(site.base.length),
+            'index.html',
+        ),
+        'utf8',
+    );
+    const discovery = new RegExp(
+        `<link rel="alternate" type="application/rss\\+xml" title="[^"]+" href="${feedHref}">`,
+    );
+    const heads = [overview, ...(locale === site.i18n.locale ? [home] : [])];
+    if (heads.some((html) => !discovery.test(html.split('</head>', 1)[0]!)))
+        throw new Error(`Missing blog feed discovery link for ${locale}`);
+    if (
+        !overview.includes(
+            `<p class="ss-blog-index__feed"><a href="${feedHref}"`,
+        )
+    )
+        throw new Error(`Missing visible blog feed link for ${locale}`);
+}
+
 if (!home.includes(`href="${withBase('/faq/', site.base)}"`))
     throw new Error(
         'Base-prefixed internal links are missing from built output',

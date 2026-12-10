@@ -7,7 +7,13 @@ import {
     createStructuredData,
     serializeStructuredData,
 } from '../lib/sproutsite/structured-data.js';
-import { canonicalUrl, withBase } from '../lib/sproutsite/urls.js';
+import {
+    blogFeedRoute,
+    canonicalUrl,
+    contentHref,
+    withBase,
+} from '../lib/sproutsite/urls.js';
+import { blogFeedTitle, getBlogPosts } from './blog.js';
 import { resolveBranding } from './branding.js';
 import Layout from '#sproutsite/layout';
 import { paletteStyles as themePaletteStyles } from 'virtual:sproutsite/theme';
@@ -38,6 +44,7 @@ const canonical = noindex
     ? new URL(withBase(route, site.base), site.url).href
     : canonicalUrl(route, site);
 const branding = await resolveBranding(site);
+const hasBlogFeed = (await getBlogPosts(site.i18n.locale)).length > 0;
 const socialImage = branding.sharingImage;
 const llmsUrl =
     'llmsUrl' in Astro.locals && typeof Astro.locals.llmsUrl === 'string'
@@ -86,6 +93,14 @@ const paletteStyles = themePaletteStyles(
             href={branding.appleTouch}
         />
         <link rel="manifest" href={withBase('/site.webmanifest', site.base)} />
+        {hasBlogFeed && (
+            <link
+                rel="alternate"
+                type="application/rss+xml"
+                title={blogFeedTitle(site)}
+                href={contentHref(blogFeedRoute, site)}
+            />
+        )}
         <meta property="og:title" content={documentTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
