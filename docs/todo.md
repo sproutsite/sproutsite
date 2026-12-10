@@ -87,3 +87,4 @@ Start small, learn from the first reactions, then go broader. Follow each commun
 - **Further locales.** Step 1 (central `locales.ts`) is done. Next: derive file suffixes from `i18n.locales`, generalize validation, sitemap, error pages and theme messages, and test with a third locale fixture.
 - **Unused dev dependencies.** `vitest` (only an optional Storybook peer) and `@playwright/test` are not imported; check `@storybook/builder-vite` with `npm run build:storybook` before removing anything.
 - **Split `scripts/test-a11y.ts`** (about 1,800 lines) into modules per check area without changing its output.
+- **Remove the `css-what` override.** `package.json` overrides `css-what` with `^8.1.0` because `svgo` 4.1.0 (via Astro) still requires the vulnerable `css-what` 7. _Blocked until_ a `svgo` release depends on `css-what` 8.1.0 or later; then remove the override, run `npm audit` and update “Dependency security” in `CONTRIBUTING.md`.
