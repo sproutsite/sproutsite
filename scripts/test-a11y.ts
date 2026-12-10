@@ -432,7 +432,9 @@ try {
             // checks count only the implementation examples that follow the
             // "Details for implementation" section.
             const implementation = page.locator(
-                'main .ss-section:has(h2[id*="-implementation-"]) ~ .ss-section',
+                // Stable heading IDs start with the section name; numbered ones remain
+                // for pages whose section names collide.
+                'main .ss-section:has(h2:is([id^="implementation-"], [id*="-implementation-"])) ~ .ss-section',
             );
             const header = page.locator('.ss-header');
             const initialHeaderPosition = await header.evaluate(
@@ -510,7 +512,11 @@ try {
                 assert.equal(surfaces[1]!.background, 'rgb(233, 239, 223)');
                 const samples = page
                     .locator('main .ss-section')
-                    .filter({ has: page.locator('h2[id*="-icon-sizes-"]') })
+                    .filter({
+                        has: page.locator(
+                            'h2:is([id^="icon-sizes-"], [id*="-icon-sizes-"])',
+                        ),
+                    })
                     .locator('.ss-feature');
                 assert.equal(await samples.count(), 5);
                 const dimensions = await samples.evaluateAll((features) =>
@@ -1862,7 +1868,7 @@ try {
     const staticPage = await staticContext.newPage();
     await staticPage.goto(`${baseUrl}/showcase/tabs/`);
     const staticTabExamples = staticPage.locator(
-        'main .ss-section:has(h2[id*="-implementation-"]) ~ .ss-section',
+        'main .ss-section:has(h2:is([id^="implementation-"], [id*="-implementation-"])) ~ .ss-section',
     );
     assert.equal(
         await staticTabExamples.locator('.ss-tab:visible').count(),
@@ -1886,7 +1892,7 @@ try {
     );
     await staticPage.goto(`${baseUrl}/showcase/tables/`);
     const staticImplementation = staticPage.locator(
-        'main .ss-section:has(h2[id*="-implementation-"]) ~ .ss-section',
+        'main .ss-section:has(h2:is([id^="implementation-"], [id*="-implementation-"])) ~ .ss-section',
     );
     assert.equal(
         await staticImplementation.locator('.ss-content-table:visible').count(),
