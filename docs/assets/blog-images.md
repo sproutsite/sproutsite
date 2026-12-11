@@ -107,3 +107,13 @@ Reference inputs:
 
 - `src/content/blog/_assets/native-forms.png`
 - `src/content/pages/showcase/_assets/buttons.png`
+
+## December 11, 2026 — blog RSS feeds
+
+Output: `src/content/blog/_assets/blog-rss.png`
+
+The English and German blog cards share this PNG. OpenAI's built-in image-generation tool used `src/content/blog/_assets/scripts-and-analytics.png` as the input for the wave, palette, and framing.
+
+```text
+Create a new 16:9 Sproutsite blog cover by editing the attached Browser Scripts and Analytics blog illustration. Treat the source as a locked studio photograph. Keep its exact pale cool gray-blue wall around #d9e3eb, including both upper corners; keep the exact silhouette, crest position, scale and navy-to-petrol color transition of its one broad wave, with its soft lower fade into the pale studio floor. Preserve the same white oval plinth, little muted green leaves, shadows, camera, crop, matte ceramic lighting and prominent close framing. Change only the foreground motif. Keep a single rounded white browser with a navy header and three small pale dots. Replace the code symbol, consent bar and analytics chart with three simple editorial article rows (short navy and pale blue placeholder lines on white), and put one large rounded petrol-teal ceramic tile in front of the browser's lower right, embossed with the unmistakable white RSS symbol: a small circular dot in the bottom left and exactly two concentric quarter arcs, opening upwards and to the right, no other symbols. The RSS tile should be central enough that its whole symbol stays visible in a narrow card crop. The motif fills approximately 80% of width and 70% of height, with the objects centered and a modest breathing margin. No readable text, numbers, watermarks, orange, dark upper wall, extra waves, hard horizon, gloss, or neon. Keep strong visual continuity with the original blog cover.
+```
