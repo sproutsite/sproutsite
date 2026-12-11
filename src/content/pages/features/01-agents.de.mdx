@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Coding-Agenten</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Für Coding-Agenten gemacht
+
+        Claude Code, Codex und andere Coding-Agenten bearbeiten deine Website wie ein Entwickler: in Dateien, nach festen Regeln, mit Prüfungen am Ende. Sproutsite bringt keine eigene KI mit.
+
+        [Mit Coding-Agenten arbeiten](/dokumentation/einstieg/deine-website/coding-agenten/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Regeln für den Agenten:** Jede neue Website enthält eine `AGENTS.md`, die erklärt, wie Seiten, Abschnitte, URLs und Übersetzungen funktionieren.
+        - **Ein Skill für Seitenänderungen:** Der mitgelieferte Skill `sproutsite-edit-page` führt Claude Code und Codex durch das Anlegen, Bearbeiten, Verschieben und Entfernen von Seiten.
+        - **Aktuelle Dokumentation auf Abruf:** Der nur lesende MCP-Server unter `mcp.sproutsite.dev` liefert dem Agenten die Sproutsite-Dokumentation und Komponentenbeispiele auf Deutsch und Englisch. Neue Websites sind bereits damit verbunden.
+        - **Fehler stoppen den Build:** Ein kaputter Link oder ein fehlendes Pflichtfeld beendet den Build mit Dateiname und Ursache. So kann der Agent den Fehler beheben, bevor etwas online geht.
+
+    </Column>
+
+</Columns>

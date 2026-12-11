@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Datenschutz</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Statistik nur mit Einwilligung
+
+        Ohne Konfiguration lädt eine Sproutsite-Website keinen Tracking-Code und keine externen Schriften. Willst du Besucherstatistiken, fragt Sproutsite vorher nach der Einwilligung.
+
+        [Vor dem Laden von Statistikdiensten fragen](/dokumentation/einstieg/deine-website/einstellungen/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Einwilligungsbanner:** Besucher erlauben oder lehnen Statistik ab. Über **Datenschutzeinstellungen** im Footer ändern sie ihre Wahl später.
+        - **Google Analytics 4 und Matomo:** GA4 braucht nur die Mess-ID. Matomo und andere Dienste bindest du über einen kleinen TypeScript-Adapter an.
+        - **Neue Einwilligung bei Bedarf:** Kommt ein Dienst hinzu oder fällt einer weg, werden Besucher erneut gefragt.
+        - **Skripte für alle Seiten:** TypeScript-Dateien in `src/site-scripts/` laden auf jeder Seite, ohne dass du das Theme änderst.
+        - **Betreiberangaben außerhalb von Git:** Die Impressums-Komponente liest Name und Anschrift aus einer lokalen `.env`-Datei, damit sie nicht im Repository landen.
+
+    </Column>
+
+</Columns>

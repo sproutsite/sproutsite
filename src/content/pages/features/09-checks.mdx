@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Checks</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Checks before anything goes online
+
+        `npm run build` validates the whole website. When something is wrong, it stops and names the file, the field and what was expected.
+
+        [Checks and troubleshooting](/documentation/getting-started/your-website/checks-and-troubleshooting/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Content rules:** Required fields, allowed values, section numbering and the assignment of files to pages.
+        - **Links and anchors:** Internal links and their fragments are checked against the finished pages.
+        - **Colors:** Text and background pairs from your color settings need enough contrast.
+        - **Code:** `npm run check` reports Astro and TypeScript problems.
+        - **Tested releases:** Before each release, Sproutsite itself runs unit, package, accessibility and starter tests. These tests run in the Sproutsite repository, not in your website.
+
+    </Column>
+
+</Columns>

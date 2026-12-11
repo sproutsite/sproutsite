@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Sprachen</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Deutsch, Englisch oder beides
+
+        Starte mit einer Sprache und ergänze die zweite später, oder lege die Website gleich zweisprachig an.
+
+        [Weitere Sprachen](/dokumentation/einstieg/deine-website/sprachen/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Von Anfang an zweisprachig:** `npm create sproutsite@latest meine-website -- --language de --bilingual` richtet beide Sprachen ein.
+        - **Übersetzungen nebeneinander:** `page.de.yaml` und `01-intro.de.md` liegen neben den Dateien der anderen Sprache.
+        - **Übersetzte URLs:** Deutsche Seiten können eigene Adressen nutzen, etwa `/de/dokumentation/` statt `/de/documentation/`.
+        - **Sprachumschalter:** Die Navigation verlinkt jede Seite mit ihrer Übersetzung, und Suchmaschinen erhalten die passenden `hreflang`-Alternativen.
+        - **Je Sprache:** Website-Einstellungen, Fehlerseiten, RSS-Feed und Suchindex gibt es für jede Sprache getrennt.
+
+    </Column>
+
+</Columns>

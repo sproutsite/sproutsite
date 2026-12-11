@@ -15,11 +15,35 @@ import { Feature } from 'sproutsite/components';
 <Columns>
     <Column span={3}>
         <Feature
+            icon="Bot"
+            title="Made for coding agents"
+            layout="card"
+            iconSize="lg"
+            color="#527442"
+        >
+            Rules, a page-editing skill and an MCP server give your agent the
+            current documentation.
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="ShieldCheck"
+            title="Checks before publishing"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Broken links, missing fields and weak color contrast stop the build
+            with a clear message.
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
             icon="Puzzle"
             title="A ready-made design"
             layout="card"
             iconSize="lg"
-            color="#527442"
+            color="#527B37"
         >
             Cards, images, columns, tables and other building blocks are ready
             to use and fit together.
@@ -31,10 +55,10 @@ import { Feature } from 'sproutsite/components';
             title="A blog"
             layout="card"
             iconSize="lg"
-            color="#456E70"
+            color="#456B43"
         >
-            Articles with a date and an image, and an overview page that lists
-            them automatically.
+            Articles with a date and an image, an overview page and an RSS feed
+            for each language.
         </Feature>
     </Column>
     <Column span={3}>
@@ -43,10 +67,10 @@ import { Feature } from 'sproutsite/components';
             title="Site search"
             layout="card"
             iconSize="lg"
-            color="#527B37"
+            color="#527442"
         >
-            Full-text search across your whole website. Turn it on when you need
-            it.
+            Full-text search across your whole website, without a search server.
+            Turn it on when you need it.
         </Feature>
     </Column>
     <Column span={3}>
@@ -55,10 +79,36 @@ import { Feature } from 'sproutsite/components';
             title="English and German"
             layout="card"
             iconSize="lg"
+            color="#456E70"
+        >
+            Publish in one language or both, with translated URLs and a language
+            switcher.
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="Globe"
+            title="Found by search engines"
+            layout="card"
+            iconSize="lg"
+            color="#527B37"
+        >
+            Titles, sitemap, structured data and sharing previews come from your
+            page metadata.
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="Cookie"
+            title="Statistics with consent"
+            layout="card"
+            iconSize="lg"
             color="#456B43"
         >
-            Publish in one language or both, with a language switcher in the
-            navigation.
+            No tracking by default. Matomo or Google Analytics load only after
+            visitors agree.
         </Feature>
     </Column>
 </Columns>
+
+[See all features](/features/)

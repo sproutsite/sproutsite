@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Design</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## A finished design you can adapt
+
+        The default theme covers what a business or project website usually needs. Web designers adjust it in one place instead of styling every page.
+
+        [Browse the building blocks](/showcase/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Building blocks:** Columns, cards, features, tables, tabs, accordions, alerts, badges, buttons, images, code blocks, forms and more. The Showcase shows each one with examples.
+        - **Colors:** Set brand and surface colors in `site.yaml`. The build checks the contrast of text and background pairs and stops if a pair is too weak.
+        - **Fonts:** Two bundled font families, EB Garamond and Nunito, served from your own website without an external font service.
+        - **Logo and icons:** Logo, favicons, app icons and the web app manifest come from one configuration.
+        - **Header and footer:** Edit links and texts in `site.yaml`, or replace either area with your own Astro component.
+        - **Your own theme:** Extend the default theme or replace it completely. Your content stays as it is.
+
+    </Column>
+
+</Columns>

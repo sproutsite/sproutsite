@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Search engines</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Found by search engines, shared with a preview
+
+        Search engine metadata is generated from the titles and descriptions you already write for each page. There is no second list to keep in sync.
+
+        [Search and page previews](/documentation/getting-started/your-website/seo/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Title and description:** Every page gets its own HTML title and meta description in each language.
+        - **Canonical URLs:** Derived from your production address and deployment path.
+        - **Sitemap:** `sitemap.xml` with modification dates and language alternatives, built with Astro's sitemap integration.
+        - **Structured data:** JSON-LD for the website, every page and blog articles, including publication date, article image and optional author.
+        - **Sharing preview:** Open Graph and Twitter Card tags with a sharing image, which can differ per language.
+        - **RSS discovery:** Feed readers find the blog feed through a link in the page head.
+        - **Error pages:** 404 and 500 pages are marked `noindex` and are not listed in the sitemap.
+        - **robots.txt and llms.txt:** The documentation includes ready examples for both. When your website provides an `llms.txt` guide for coding agents, Sproutsite can link it from every page head.
+
+    </Column>
+
+</Columns>

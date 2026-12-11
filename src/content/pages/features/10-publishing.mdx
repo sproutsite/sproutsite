@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Publishing</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Publish on any web host
+
+        The build produces plain HTML, CSS, images and a little JavaScript. Your web host needs no database, no PHP and no CMS server.
+
+        [Publish your website](/documentation/getting-started/your-website/deployment/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Any static host:** Upload the `dist/` folder. The documentation includes examples for Apache and Nginx.
+        - **Error pages:** 404 and 500 pages in each language, ready to connect to your web server.
+        - **Security headers:** HTTPS and security headers are set by your web server. The documentation shows how to check them with SSL Labs and SecurityHeaders; sproutsite.dev scored A+ in both on November 18, 2026.
+        - **Contact forms:** The form component sends entries to an address you choose. Sproutsite has no form backend of its own; [Sproutsite API](https://github.com/sproutsite/sproutsite-api) is an example you can host yourself.
+        - **Updates:** `npm update` installs bug fixes and compatible improvements. Larger version steps are documented in the changelog.
+
+    </Column>
+
+</Columns>

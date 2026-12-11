@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Site search</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Search without a search server
+
+        Pagefind builds the search index together with your website. Searches run in the visitor's browser, so you need no search service.
+
+        [Search your website](/documentation/getting-started/your-website/search/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Turn it on when you need it:** One setting adds a search button to the navigation.
+        - **Full text in each language:** Each language has its own index and searches only its own pages.
+        - **Useful results:** Matching words are highlighted, the best result comes first, and a result opens the matching section of the page.
+        - **Keyboard support:** Arrow keys move through the results, Enter opens one and Escape closes the dialog.
+        - **No consent needed:** The search sends nothing to a third party and works without analytics consent.
+        - **Search event:** Your own scripts can react to searches, for example to count searches without results in your analytics.
+
+    </Column>
+
+</Columns>

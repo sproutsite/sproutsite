@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Suchmaschinen</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Gefunden werden, mit Vorschau geteilt werden
+
+        Die Angaben für Suchmaschinen entstehen aus den Titeln und Beschreibungen, die du ohnehin für jede Seite schreibst. Eine zweite Liste musst du nicht pflegen.
+
+        [Auffindbarkeit und Vorschau](/dokumentation/einstieg/deine-website/auffindbarkeit/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Titel und Beschreibung:** Jede Seite bekommt in jeder Sprache einen eigenen HTML-Titel und eine Meta-Beschreibung.
+        - **Canonical-URLs:** Abgeleitet aus deiner Produktionsadresse und dem Bereitstellungspfad.
+        - **Sitemap:** `sitemap.xml` mit Änderungsdatum und Sprachalternativen, erzeugt mit der Sitemap-Integration von Astro.
+        - **Strukturierte Daten:** JSON-LD für die Website, jede Seite und Blogbeiträge, mit Veröffentlichungsdatum, Beitragsbild und optionaler Autorenangabe.
+        - **Vorschau beim Teilen:** Open-Graph- und Twitter-Card-Angaben mit Vorschaubild, das je Sprache unterschiedlich sein kann.
+        - **RSS-Erkennung:** Feedreader finden den Blog-Feed über einen Link im Seitenkopf.
+        - **Fehlerseiten:** 404- und 500-Seiten sind mit `noindex` markiert und stehen nicht in der Sitemap.
+        - **robots.txt und llms.txt:** Die Dokumentation enthält fertige Beispiele für beide. Stellt deine Website eine `llms.txt` für Coding-Agenten bereit, kann Sproutsite sie im Kopf jeder Seite verlinken.
+
+    </Column>
+
+</Columns>

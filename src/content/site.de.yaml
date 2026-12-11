@@ -24,6 +24,9 @@ footer:
     groups:
         - title: Produkt
           links:
+              - label: Funktionen
+                href: /funktionen/
+                icon: ListChecks
               - label: Dokumentation
                 href: /dokumentation/
                 icon: BookOpen

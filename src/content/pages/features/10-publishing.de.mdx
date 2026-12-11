@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Veröffentlichen</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Auf jedem Webspace veröffentlichen
+
+        Der Build erzeugt einfaches HTML, CSS, Bilder und etwas JavaScript. Dein Webspace braucht keine Datenbank, kein PHP und keinen CMS-Server.
+
+        [Deine Website veröffentlichen](/dokumentation/einstieg/deine-website/veroeffentlichen/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Jeder statische Webspace:** Lade den Ordner `dist/` hoch. Die Dokumentation enthält Beispiele für Apache und Nginx.
+        - **Fehlerseiten:** 404- und 500-Seiten in jeder Sprache, bereit zum Einbinden in deinen Webserver.
+        - **Sicherheitsheader:** HTTPS und Sicherheitsheader setzt dein Webserver. Die Dokumentation zeigt, wie du sie mit SSL Labs und SecurityHeaders prüfst; sproutsite.dev erreichte am 18. November 2026 in beiden A+.
+        - **Kontaktformulare:** Die Formular-Komponente sendet Einträge an eine Adresse deiner Wahl. Sproutsite hat kein eigenes Formular-Backend; die [Sproutsite API](https://github.com/sproutsite/sproutsite-api) ist ein Beispiel, das du selbst betreiben kannst.
+        - **Updates:** `npm update` installiert Fehlerbehebungen und kompatible Verbesserungen. Größere Versionsschritte stehen im Changelog.
+
+    </Column>
+
+</Columns>

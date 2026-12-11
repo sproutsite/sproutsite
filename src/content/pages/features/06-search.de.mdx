@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Website-Suche</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Suche ohne Suchserver
+
+        Pagefind erstellt den Suchindex zusammen mit deiner Website. Gesucht wird im Browser der Besucher, einen Suchdienst brauchst du nicht.
+
+        [Website-Suche einrichten](/dokumentation/einstieg/deine-website/suche/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Einschalten, wenn du sie brauchst:** Eine Einstellung ergänzt eine Lupe in der Navigation.
+        - **Volltext je Sprache:** Jede Sprache hat einen eigenen Index und durchsucht nur ihre eigenen Seiten.
+        - **Hilfreiche Treffer:** Gefundene Wörter sind hervorgehoben, der beste Treffer steht oben, und ein Treffer öffnet den passenden Abschnitt der Seite.
+        - **Per Tastatur:** Pfeiltasten wechseln zwischen Treffern, Enter öffnet einen, Escape schließt den Dialog.
+        - **Ohne Einwilligung:** Die Suche sendet nichts an Dritte und funktioniert ohne Zustimmung zur Statistik.
+        - **Suchereignis:** Eigene Skripte können auf Suchen reagieren, etwa um Suchen ohne Treffer in der Statistik zu zählen.
+
+    </Column>
+
+</Columns>

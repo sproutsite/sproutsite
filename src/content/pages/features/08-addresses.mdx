@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Addresses</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Addresses that keep working
+
+        Moving or renaming a page should not lead visitors from search results or bookmarks to an error page.
+
+        [Set up redirects](/documentation/deployment/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Redirects in one file:** List moved pages in `redirects.yaml` as permanent `301` redirects.
+        - **Server rules included:** The build writes matching rules for Apache and Nginx, and `npm run dev` follows the same redirects.
+        - **Checked by the build:** Missing targets, redirect chains and collisions with existing pages stop the build.
+        - **Stable anchors:** Links to a section keep working when you reorder sections. Older numbered anchors keep working too.
+        - **Any folder:** A website can run at the domain root or in a subfolder such as `/studio/`. Links and assets follow the configured path.
+
+    </Column>
+
+</Columns>

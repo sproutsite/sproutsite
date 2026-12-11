@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Adressen</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Adressen, die erhalten bleiben
+
+        Wer eine Seite verschiebt oder umbenennt, soll Besucher aus Suchergebnissen und Lesezeichen nicht auf eine Fehlerseite schicken.
+
+        [Weiterleitungen einrichten](/dokumentation/veroeffentlichen/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Weiterleitungen in einer Datei:** Verschobene Seiten trägst du in `redirects.yaml` als dauerhafte `301`-Weiterleitungen ein.
+        - **Server-Regeln inklusive:** Der Build schreibt passende Regeln für Apache und Nginx, und `npm run dev` folgt denselben Weiterleitungen.
+        - **Vom Build geprüft:** Fehlende Ziele, Weiterleitungsketten und Überschneidungen mit bestehenden Seiten stoppen den Build.
+        - **Stabile Anker:** Links auf einen Abschnitt funktionieren weiter, wenn du Abschnitte umsortierst. Ältere, nummerierte Anker funktionieren ebenfalls.
+        - **Jeder Ordner:** Eine Website läuft im Hauptverzeichnis der Domain oder in einem Unterordner wie `/atelier/`. Links und Dateien folgen dem eingestellten Pfad.
+
+    </Column>
+
+</Columns>

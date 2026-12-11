@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Design</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## Ein fertiges Design, das du anpassen kannst
+
+        Das Standard-Theme deckt ab, was eine Unternehmens- oder Projektwebsite meist braucht. Webdesigner passen es an einer Stelle an, statt jede Seite einzeln zu gestalten.
+
+        [Bausteine ansehen](/showcase/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Bausteine:** Spalten, Karten, Features, Tabellen, Tabs, Akkordeons, Hinweise, Badges, Buttons, Bilder, Codeblöcke, Formulare und mehr. Der Showcase zeigt jeden mit Beispielen.
+        - **Farben:** Marken- und Flächenfarben stellst du in `site.yaml` ein. Der Build prüft den Kontrast von Text- und Hintergrundpaaren und stoppt, wenn ein Paar zu schwach ist.
+        - **Schriften:** Zwei mitgelieferte Schriftfamilien, EB Garamond und Nunito, ausgeliefert von deiner eigenen Website ohne externen Schriftdienst.
+        - **Logo und Icons:** Logo, Favicons, App-Icons und das Web-App-Manifest kommen aus einer Konfiguration.
+        - **Header und Footer:** Links und Texte änderst du in `site.yaml`, oder du ersetzt einen der Bereiche durch eine eigene Astro-Komponente.
+        - **Eigenes Theme:** Erweitere das Standard-Theme oder ersetze es ganz. Deine Inhalte bleiben, wie sie sind.
+
+    </Column>
+
+</Columns>

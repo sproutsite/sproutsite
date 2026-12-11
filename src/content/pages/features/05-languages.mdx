@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Languages</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## English, German or both
+
+        Start with one language and add the second later, or create a bilingual website from the start.
+
+        [More languages](/documentation/getting-started/your-website/languages/)
+
+    </Column>
+    <Column span={8}>
+
+        - **Bilingual from the start:** `npm create sproutsite@latest my-website -- --language en --bilingual` sets up both languages.
+        - **Translations side by side:** `page.de.yaml` and `01-intro.de.md` sit next to the English files of the same page.
+        - **Translated URLs:** German pages can use their own addresses, such as `/de/dokumentation/` instead of `/de/documentation/`.
+        - **Language switcher:** The navigation links each page to its translation, and search engines receive the matching `hreflang` alternatives.
+        - **Per language:** Website settings, error pages, the RSS feed and the search index exist separately for each language.
+
+    </Column>
+
+</Columns>

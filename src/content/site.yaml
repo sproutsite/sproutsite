@@ -124,6 +124,9 @@ footer:
     groups:
         - title: Product
           links:
+              - label: Features
+                href: /features/
+                icon: ListChecks
               - label: Documentation
                 href: /documentation/
                 icon: BookOpen

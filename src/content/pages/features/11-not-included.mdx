@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Limits</Eyebrow>
+
+<Columns gap="lg">
+    <Column span={4}>
+
+        ## What Sproutsite does not include
+
+        Some websites need more than a static CMS. Check these points before you start.
+
+        [Is Sproutsite right for me?](/faq/)
+
+    </Column>
+    <Column span={8}>
+
+        - **No admin area:** There is no browser interface and no editor login. Content is edited in files, by you or a coding agent.
+        - **No built-in AI:** You bring your own coding agent, such as Claude Code or Codex.
+        - **No server features:** No shop, member area or comments. Contact forms need a separate endpoint.
+        - **Two languages:** English and German. Other languages are not available yet.
+        - **Before version 1.0:** A minor release can require small changes to your website. The changelog describes each one.
+
+    </Column>
+
+</Columns>
