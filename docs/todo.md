@@ -76,7 +76,24 @@ Start small, learn from the first reactions, then go broader. Follow each commun
 - **Documentation structure.** Reorganize into Getting started / Guides / Reference / Contributing; move `checks`, `package` and `storybook` to Contributing; remove the duplicate publishing topic; shorten URLs and register 301 redirects for every moved page (see `AGENTS.md`).
 - **Showcase card for code blocks.** The new page `showcase/code-blocks/` is linked from the typography page but has no card in the overview yet, because every card there has an illustration. Generate a card illustration following `docs/assets/README.md` (for example a white browser panel with a dark code block, a small copy icon and a wrapped text line), record prompt and provenance in `docs/assets/showcase-images.md`, then add the card to the “Look and feel” group (`showcase/05-look`, four cards at `span={3}`).
 - **Test the homepage prompts.** The eight prompts in `src/content/pages/02-start(.de).mdx` are untested; only the earlier Wurzelwerk wording worked with Codex. Run at least one with Codex and one with Claude Code, check that the agent uses `npm create sproutsite@latest` and placeholders instead of downloaded photos, and adjust the shared wording if needed. Also align the three Showcase prompts in `showcase/select-panels/03-prompts` with the homepage wording.
+- **Features page in the navigation and maintenance.** `/features/` (`/de/funktionen/`) is linked from the homepage and the footer only. Decide together with the FAQ-or-About question in Block 1 whether the header links to it. Update the page when a release adds or removes a user-visible feature.
 - **Homepage “Next steps” card lengths.** The “Set up a website” card is much longer than the other three because it also holds the contributor link. Consider moving “contribute” to a plain link below the card row.
+
+## Framework feature ideas
+
+Suggestions from a feature review of version 0.6.4 that go beyond content work. Each needs the maintainer's decision; check the Versioning rules in `AGENTS.md` before shipping one.
+
+- **`noindex` per page.** An optional `page.yaml` field that renders `<meta name="robots" content="noindex, follow">`, drops the canonical link and leaves the page out of the sitemap, for example for thank-you or campaign pages. Today only error pages are `noindex`.
+- **Sharing image per page.** An optional `page.yaml` image that overrides `branding.sharingImage` for Open Graph and Twitter Cards; blog articles could fall back to their card image. Today only the website-wide image exists.
+- **Canonical override per page.** An optional absolute canonical URL for content that is also published elsewhere.
+- **Built-in `robots.txt`.** Generate `robots.txt` with the sitemap entry by default, with an opt-out and room for custom rules. Today the documentation provides an endpoint example.
+- **Generated `llms.txt`.** Optionally build an `llms.txt` from page titles and descriptions and set the discovery link automatically. Today websites write their own file and middleware.
+- **Security header configuration.** Sproutsite cannot set headers in static output, but it could generate a configuration for administrators, like the redirect rules: Apache and Nginx snippets in `artifacts/` with HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and a Content Security Policy derived from what the website actually loads (Pagefind needs `'wasm-unsafe-eval'`, consent services need their hosts). Start with a documented baseline, then decide whether the CSP is generated.
+- **SEO report after the build.** A short summary of missing or duplicate titles and descriptions, overlong descriptions and pages without a sharing image.
+- **More structured data.** `Organization` or `LocalBusiness` JSON-LD from operator settings, and `BreadcrumbList` from the page tree. Only from real data; do not invent values.
+- **Temporary redirects.** Allow `302`, `307` and `308` in `redirects.yaml` next to the current `301`.
+- **More feed formats.** Atom or JSON Feed in addition to RSS; low priority, RSS covers the common readers.
+- **Image sitemap and IndexNow.** Low priority; evaluate the benefit for small websites first.
 
 ## Code quality
 
