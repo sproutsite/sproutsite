@@ -177,7 +177,8 @@ function selectTheme(project: string, theme: string) {
 
 function prepareDevConfig(project: string) {
     const devConfig = '.astro/starter.config.ts';
-    // Vite serves linked theme assets from their real path outside the project.
+    // Vite serves linked theme assets and the shared CSS entry from their
+    // real paths outside the project.
     mkdirSync(join(project, '.astro'));
     writeFileSync(
         join(project, devConfig),
@@ -195,7 +196,7 @@ export default defineConfig({
             ...config.vite?.server,
             fs: {
                 ...config.vite?.server?.fs,
-                allow: ${JSON.stringify([project, join(root, 'src', 'themes')])},
+                allow: ${JSON.stringify([project, join(root, 'src', 'themes'), join(root, 'src', 'package')])},
             },
         },
     },
