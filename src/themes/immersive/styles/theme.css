@@ -10,7 +10,7 @@
  */
 
 /* Typography and spacing. site.yaml typography still overrides the fonts. */
-/* Immersive palette: deep indigo to violet with magenta and an ember accent.
+/* Immersive palette: deep-sea petrol with coral and peach accents.
  * Mirrors immersiveColors in src/themes/base/colors.ts, which checks contrast
  * for site.yaml overrides; keep both in sync. Status colors stay shared. */
 /* :root raises specificity above DaisyUI's theme block, which follows in
@@ -18,27 +18,27 @@
 @layer base {
     :root[data-theme='sproutsite'] {
         --color-base-100: #ffffff;
-        --color-base-200: #f6f3fb;
-        --color-base-300: #e4dcf1;
-        --color-base-content: #1e1b2e;
-        --color-primary: #6d28d9;
+        --color-base-200: #f2f7f7;
+        --color-base-300: #d8e6e7;
+        --color-base-content: #132a2e;
+        --color-primary: #0e6670;
         --color-primary-content: #ffffff;
-        --color-secondary: #be185d;
+        --color-secondary: #b73a26;
         --color-secondary-content: #ffffff;
-        --color-accent: #c2410c;
+        --color-accent: #a16207;
         --color-accent-content: #ffffff;
-        --color-neutral: #2e1065;
+        --color-neutral: #0f3d44;
         --color-neutral-content: #ffffff;
     }
 }
 
 @theme {
     --color-brand-content: #ffffff;
-    --color-hero-navy: #140f2e;
-    --color-hero-midnight: #2e1065;
-    --color-hero-ocean: #7c3aed;
-    --color-hero-cyan: #f9a8d4;
-    --color-hero-green: #fb923c;
+    --color-hero-navy: #0a2a30;
+    --color-hero-midnight: #0f3d44;
+    --color-hero-ocean: #17656d;
+    --color-hero-cyan: #ffc9a8;
+    --color-hero-green: #ff8a65;
 }
 
 @theme {

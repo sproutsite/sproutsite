@@ -56,30 +56,30 @@ export const minimalColors = {
     },
 } satisfies SiteColors;
 
-/** Immersive: deep indigo to violet with magenta and an ember accent. */
+/** Immersive: deep-sea petrol with coral and peach accents. */
 export const immersiveColors = {
     surfaces: {
         default: '#ffffff',
-        muted: '#f6f3fb',
-        border: '#e4dcf1',
-        text: '#1e1b2e',
+        muted: '#f2f7f7',
+        border: '#d8e6e7',
+        text: '#132a2e',
     },
-    primary: { color: '#6d28d9', content: '#ffffff' },
-    secondary: { color: '#be185d', content: '#ffffff' },
-    accent: { color: '#c2410c', content: '#ffffff' },
-    neutral: { color: '#2e1065', content: '#ffffff' },
+    primary: { color: '#0e6670', content: '#ffffff' },
+    secondary: { color: '#b73a26', content: '#ffffff' },
+    accent: { color: '#a16207', content: '#ffffff' },
+    neutral: { color: '#0f3d44', content: '#ffffff' },
     // Status colors are shared by every official theme.
     info: defaultColors.info,
     success: defaultColors.success,
     warning: defaultColors.warning,
     error: defaultColors.error,
     brand: {
-        background: '#140f2e',
-        backgroundEnd: '#2e1065',
-        gradient: '#7c3aed',
+        background: '#0a2a30',
+        backgroundEnd: '#0f3d44',
+        gradient: '#17656d',
         content: '#ffffff',
-        highlight: '#f9a8d4',
-        accent: '#fb923c',
+        highlight: '#ffc9a8',
+        accent: '#ff8a65',
     },
 } satisfies SiteColors;
 
