@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-12
+
 ### Added
 
 - Two new official themes next to Default: **Minimal** (light surfaces, a solid header above the content, system fonts, flat cards, more white space; decorative hero and footer background images are not shown) and **Immersive** (tall heroes with the text at the bottom, bold Nunito headings, rounded cards; heroes without a background image get a brand-color gradient). Select one with `extends: minimalTheme` or `extends: immersiveTheme` from `sproutsite/themes` in `src/themes/website/theme.ts`. Content, URLs and `site.yaml` settings stay the same in every theme.
@@ -14,7 +16,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
-- The official themes now share an internal base. Components, layouts and shared CSS moved from `src/themes/default/` to `src/themes/base/`; the Default theme keeps only its own look. Public imports (`sproutsite/themes`, `sproutsite/components`, `sproutsite/default-components`) and `defaultTheme.components` are unchanged, and Default looks the same. The stylesheet order is now base, selected theme, website styles; website CSS still loads last.
+- The official themes now share an internal base. Components, layouts and shared CSS moved from `src/themes/default/` to `src/themes/base/`; the Default theme keeps only its own look. Public imports (`sproutsite/themes`, `sproutsite/components`, `sproutsite/default-components`) and `defaultTheme.components` are unchanged, and Default looks the same. The stylesheet order is now base, selected theme, website styles; website CSS still loads last. Websites that reference package files directly, for example `node_modules/sproutsite/src/themes/default/…` in `styles` or a CSS `@import`, must change the path to `src/themes/base/…` or use the public exports.
 - `typography` fields in `site.yaml` are optional without a fixed default: omitted values use the selected theme's fonts and weights (Default: EB Garamond at 500, as before). The rendered `data-heading-font` and `data-eyebrow-font` attributes and the inline weight variables are only set when the site configures them. Custom components that read `site.typography.headings.family` or `.weight` must handle `undefined`.
 
 ## [0.6.4] - 2026-12-10
