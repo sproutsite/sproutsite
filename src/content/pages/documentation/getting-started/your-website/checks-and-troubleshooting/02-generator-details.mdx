@@ -18,13 +18,15 @@ cd my-website
 npm run dev
 ```
 
-The assistant asks for your website name and whether to install dependencies. Accept installation, or run `npm install` before starting the preview. Use `--language de` for a German website. The generator refuses non-empty target directories and leaves your files intact if dependency installation fails; run `npm install` in the created project to retry.
+The assistant asks for your website name, the theme and whether to install dependencies. Accept installation, or run `npm install` before starting the preview. Use `--language de` for a German website. The generator refuses non-empty target directories and leaves your files intact if dependency installation fails; run `npm install` in the created project to retry.
 
 Open the local address printed by the terminal. Keep that terminal running while you work; saved content changes appear in the preview. Stop the server with Ctrl+C when you are finished.
 
 You receive a small homepage with a hero, Markdown and a Feature example, the required Astro configuration, and an `AGENTS.md` with editorial guidance. Your website uses `sproutsite` as an installed dependency. You do not need to copy theme files or clone the framework repository. Set the real production URL in `src/content/site.yaml` before deployment.
 
 The generator's [repository](https://github.com/sproutsite/create-sproutsite) documents its options. For an unattended setup, add `--yes`; to create files without installing dependencies, add `--yes --no-install`.
+
+Choose the design with `--theme default`, `--theme minimal` or `--theme immersive`; without the option, unattended runs use Default. You can switch later in `src/themes/website/theme.ts`, as described in [Choose or build a theme](/documentation/getting-started/your-website/custom-theme/).
 
 Use `--bilingual` with `--language de` or `--language en`. The chosen language opens at `/`. The [bilingual starter guide](/documentation/getting-started/your-website/languages/) walks through both options.
 
