@@ -59,12 +59,12 @@ test('Minimal and Immersive palettes match their theme CSS and pass the contrast
         assert.deepEqual(colorStyles(undefined, 'test', name), {});
     }
     // A partial override is checked against the selected theme's palette:
-    // pale-orange button text passes on Minimal's black primary but not on
-    // Immersive's violet one.
-    const paleText = { primary: { content: '#fdba74' } };
-    assert.doesNotThrow(() => colorStyles(paleText, 'test', 'minimal'));
+    // pale-lavender button text passes on Immersive's violet primary but not
+    // on Minimal's sage green one.
+    const paleText = { primary: { content: '#ddd6fe' } };
+    assert.doesNotThrow(() => colorStyles(paleText, 'test', 'immersive'));
     assert.throws(
-        () => colorStyles(paleText, 'test', 'immersive'),
+        () => colorStyles(paleText, 'test', 'minimal'),
         /colors\.primary\.content/,
     );
 });

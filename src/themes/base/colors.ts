@@ -29,30 +29,30 @@ export const defaultColors = {
     },
 } satisfies SiteColors;
 
-/** Minimal: warm black and white with one burnt-orange accent. */
+/** Minimal: sage green on warm paper with a terracotta accent. */
 export const minimalColors = {
     surfaces: {
         default: '#ffffff',
-        muted: '#f5f5f4',
-        border: '#e7e5e4',
-        text: '#1c1917',
+        muted: '#f7f5f0',
+        border: '#e8e4da',
+        text: '#2b2a26',
     },
-    primary: { color: '#1c1917', content: '#ffffff' },
-    secondary: { color: '#57534e', content: '#ffffff' },
-    accent: { color: '#c2410c', content: '#ffffff' },
-    neutral: { color: '#292524', content: '#ffffff' },
+    primary: { color: '#2f6b5a', content: '#ffffff' },
+    secondary: { color: '#5b6470', content: '#ffffff' },
+    accent: { color: '#b4532a', content: '#ffffff' },
+    neutral: { color: '#34403b', content: '#ffffff' },
     // Status colors are shared by every official theme.
     info: defaultColors.info,
     success: defaultColors.success,
     warning: defaultColors.warning,
     error: defaultColors.error,
     brand: {
-        background: '#1c1917',
-        backgroundEnd: '#292524',
-        gradient: '#44403c',
+        background: '#2f6b5a',
+        backgroundEnd: '#285c4d',
+        gradient: '#3a7a66',
         content: '#ffffff',
-        highlight: '#fdba74',
-        accent: '#f97316',
+        highlight: '#f6dfb5',
+        accent: '#f4a261',
     },
 } satisfies SiteColors;
 

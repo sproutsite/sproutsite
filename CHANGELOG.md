@@ -10,7 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Added
 
 - Two new official themes next to Default: **Minimal** (light surfaces, a solid header above the content, system fonts, flat cards, more white space; decorative hero and footer background images are not shown) and **Immersive** (tall heroes with the text at the bottom, bold Nunito headings, rounded cards; heroes without a background image get a brand-color gradient). Select one with `extends: minimalTheme` or `extends: immersiveTheme` from `sproutsite/themes` in `src/themes/website/theme.ts`. Content, URLs and `site.yaml` settings stay the same in every theme.
-- Each official theme brings its own color palette: Default keeps navy and blue, Minimal uses warm black and white with a burnt-orange accent, and Immersive uses indigo and violet with magenta and orange (background images are tinted to match). Colors set under `colors` in `site.yaml` replace only those roles in any theme, and the contrast check uses the selected theme's palette. Theme descriptors accept `colors: 'minimal'` and `colors: 'immersive'` in addition to `'default'` and `'none'`.
+- Each official theme brings its own color palette: Default keeps navy and blue, Minimal uses sage green on warm off-white with a terracotta accent, and Immersive uses indigo and violet with magenta and orange (background images are tinted to match). Colors set under `colors` in `site.yaml` replace only those roles in any theme, and the contrast check uses the selected theme's palette. Theme descriptors accept `colors: 'minimal'` and `colors: 'immersive'` in addition to `'default'` and `'none'`.
 
 ### Changed
 
