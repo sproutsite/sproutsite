@@ -1,4 +1,5 @@
 /* Shared layout CSS entry. The styles option appends website imports here;
- * the default theme's own import order remains in its unchanged entry file.
+ * the base and Default theme entries keep their own import order.
  */
+@import '../themes/base/styles/base.css';
 @import '../themes/default/styles/theme.css';

@@ -1,4 +1,4 @@
-import Button from '../../../src/themes/default/components/atoms/Button/Button.astro';
+import Button from '../../../src/themes/base/components/atoms/Button/Button.astro';
 
 export default {
     title: 'Atoms/Button',

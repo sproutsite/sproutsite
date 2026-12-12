@@ -6,7 +6,7 @@ import { createSproutsiteConfig } from 'sproutsite/config';
 import type { StatisticsConsentOptions } from 'sproutsite';
 import { z } from 'zod';
 import theme from './src/themes/website/theme';
-import { siteSearch } from './starters/minimal/common/src/search/integration';
+import { siteSearch } from './starters/website/common/src/search/integration';
 import { loadSiteConfig } from './src/lib/sproutsite/site-config';
 import { formProxy } from './tools/forms/proxy';
 

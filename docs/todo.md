@@ -82,6 +82,12 @@ Start small, learn from the first reactions, then go broader. Follow each commun
 
 Suggestions from a feature review of version 0.6.4 that go beyond content work. Each needs the maintainer's decision; check the Versioning rules in `AGENTS.md` before shipping one.
 
+- **Theme architecture (in progress).** Official themes share an internal base (`src/themes/base/`); Default, Minimal and Immersive extend it. Follow-ups after the first release with three themes:
+    - **Editorial and Tech themes.** Editorial (magazine- and text-oriented) and Tech (modern, technical, high contrast) as further official themes once Minimal and Immersive have shown which parts of the base hold.
+    - **Export the base for own themes.** Keep `baseTheme` internal while it still changes often; export it later as a documented starting point for independent themes (a compatible addition).
+    - **Theme palettes.** All official themes currently share the default palette from `src/themes/base/colors.ts`, which `site.yaml` colors and the contrast checks use. Per-theme default palettes need theme-aware defaults in the contrast checks.
+    - **Release order for the generator.** `create-sproutsite` already has `--theme` and `templates/starter/` (uncommitted), but Minimal and Immersive only build with a Sproutsite release that exports them. After releasing Sproutsite (0.7.0): move the starter import pin to that release, change the import prefix in `scripts/import-starter.ts` from `starters/minimal/` to `starters/website/` and the path in `RELEASING.md`, raise the starter range to `~0.7.0`, run `npm run starter:import` and the starter tests with each theme, then release the generator. Only then document `--theme` in the “Create your website” guide (en/de).
+    - **Theme gallery on sproutsite.dev.** Show the same example content in every official theme (for example builds of the Acme IT example per theme) so visitors see that content and design are separate.
 - **`noindex` per page.** An optional `page.yaml` field that renders `<meta name="robots" content="noindex, follow">`, drops the canonical link and leaves the page out of the sitemap, for example for thank-you or campaign pages. Today only error pages are `noindex`.
 - **Sharing image per page.** An optional `page.yaml` image that overrides `branding.sharingImage` for Open Graph and Twitter Cards; blog articles could fall back to their card image. Today only the website-wide image exists.
 - **Canonical override per page.** An optional absolute canonical URL for content that is also published elsewhere.

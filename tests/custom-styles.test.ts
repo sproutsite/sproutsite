@@ -36,9 +36,7 @@ test('preserves the physical theme entry before project styles in configured ord
             plugin.transform(source, entry.replaceAll('/', '\\')),
             css,
         );
-        assert.ok(
-            source.includes("@import '../themes/default/styles/theme.css';"),
-        );
+        assert.ok(source.includes("@import '../themes/base/styles/base.css';"));
         const imports = css.slice(source.length).trim().split('\n');
         assert.equal(
             imports[0],

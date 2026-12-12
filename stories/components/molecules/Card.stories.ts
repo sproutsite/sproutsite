@@ -1,5 +1,5 @@
 import layoutLandscape from '../../../src/content/pages/showcase/_assets/layout-landscape.png';
-import Card from '../../../src/themes/default/components/molecules/Card/Card.astro';
+import Card from '../../../src/themes/base/components/molecules/Card/Card.astro';
 
 export default {
     title: 'Molecules/Card',

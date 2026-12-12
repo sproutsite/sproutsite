@@ -20,4 +20,4 @@ The [theme documentation](/documentation/theme/) lists complete token values, so
 
 **Atomic Design:** Design foundations apply across all levels. The molecule `FoundationSample` renders these visual specimens.
 
-Component path within `src/themes/default/components/`: `molecules/FoundationSample/`.
+Component path within `src/themes/base/components/`: `molecules/FoundationSample/`.

@@ -12,13 +12,13 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 Diese Referenz dokumentiert die gemeinsamen Gestaltungswerte des Default-Themes: Farben, Schriften, Abstände, Radien, Schatten und Fokusregeln. „Vorschau“ zeigt die kompakte Referenz, „Code“ die zugehörigen CSS-Ausschnitte. Die Ausschnitte erläutern den bestehenden Stand; sie sind keine zusätzlichen Styles für Inhaltsdateien.
 
-Alle Projektpfade beziehen sich auf `src/themes/default/`. Werte werden in den jeweiligen Theme-Dateien gepflegt; diese Referenz wird bei Änderungen mit aktualisiert. Das Theme wird ausschließlich über `styles/theme.css` eingebunden. Seine dokumentierte Importreihenfolge bleibt maßgeblich.
+Alle Projektpfade beziehen sich auf `src/themes/base/`, die gemeinsame Basis der offiziellen Themes. Werte werden in den jeweiligen Theme-Dateien gepflegt; diese Referenz wird bei Änderungen mit aktualisiert. Die Basis wird über `styles/base.css` eingebunden. Ihre dokumentierte Importreihenfolge bleibt maßgeblich. Das Default-Theme ergänzt `src/themes/default/styles/theme.css` mit EB Garamond für Überschriften und Eyebrows sowie dem Navy-Verlauf im Hero. Minimal und Immersive überschreiben einige dieser Tokens in ihrer eigenen `theme.css`.
 
 Die [visuelle Foundations-Seite](/showcase/foundations/) zeigt die Gestaltung in Aktion. Die Anwendung einzelner Bausteine zeigen die Detailseiten: [Typografie](/showcase/typografie/), [Layout](/showcase/layout/), [Sections](/showcase/sections/), [Cards](/showcase/cards/), [Alerts](/showcase/alerts/) und [Tabs](/showcase/tabs/).
 
 ### Farbtokens
 
-Quelle: styles/theme.css. Die Namen in der Tabelle erhalten den Präfix --color-. Sie beschreiben Aufgaben innerhalb der Palette; nicht jeder definierte Farbton wird bereits von einem Baustein verwendet.
+Quelle: styles/base.css. Die Namen in der Tabelle erhalten den Präfix --color-. Sie beschreiben Aufgaben innerhalb der Palette; nicht jeder definierte Farbton wird bereits von einem Baustein verwendet.
 
 <Tabs label="Farbtokens: Referenz und CSS" variant="border">
     <Tab title="Vorschau">
@@ -44,7 +44,7 @@ Quelle: styles/theme.css. Die Namen in der Tabelle erhalten den Präfix --color-
     <Tab title="Code">
 
         ````css
-        /* styles/theme.css: Farbausschnitt des vorhandenen Themes */
+        /* styles/base.css: Farbausschnitt des vorhandenen Themes */
         @plugin "daisyui/theme" {
             name: "sproutsite";
             --color-base-100: #ffffff;
@@ -76,7 +76,7 @@ Quelle: styles/theme.css. Die Namen in der Tabelle erhalten den Präfix --color-
 
 ### Schriftfamilien
 
-Quellen: styles/foundation/tokens.css und fonts.css. EB Garamond und Nunito werden lokal geladen. Über `typography.headings.family` und `typography.eyebrow.family` in der jeweiligen Website-YAML wählst du Titel- und Eyebrow-Schrift getrennt: `serif` wählt EB Garamond (Standard), `sans-serif` wählt Nunito. Die Gewichte stellst du separat über `typography.headings.weight` und `typography.eyebrow.weight` ein (Standard 500): EB Garamond unterstützt ganze Zahlen von 400 bis 800, Nunito von 200 bis 1000. Die live ausgegebene Wortmarke in Header und Footer folgt der Titel-Auswahl. Der Fließtext verwendet die verfügbare Systemschrift; zusätzliche externe Schriftanfragen sind nicht erforderlich.
+Quellen: styles/foundation/tokens.css und fonts.css. EB Garamond und Nunito werden lokal geladen. Über `typography.headings.family` und `typography.eyebrow.family` in der jeweiligen Website-YAML wählst du Titel- und Eyebrow-Schrift getrennt: `serif` wählt EB Garamond, `sans-serif` wählt Nunito. Die Gewichte stellst du separat über `typography.headings.weight` und `typography.eyebrow.weight` ein. Ohne Wert entscheidet das gewählte Theme; Default nutzt EB Garamond mit 500: EB Garamond unterstützt ganze Zahlen von 400 bis 800, Nunito von 200 bis 1000. Die live ausgegebene Wortmarke in Header und Footer folgt der Titel-Auswahl. Der Fließtext verwendet die verfügbare Systemschrift; zusätzliche externe Schriftanfragen sind nicht erforderlich.
 
 <Tabs label="Schriftfamilien: Referenz und CSS" variant="border">
     <Tab title="Vorschau">
@@ -205,7 +205,7 @@ Quelle: styles/foundation/tokens.css. Die Tabellennamen erhalten den Präfix --s
 
 ### Radien und Schatten
 
-Radien werden in styles/theme.css festgelegt. Die zusätzlichen Schattenwerte stehen in styles/foundation/tokens.css. Definierte Tokens und tatsächlich eingesetzte Schatten sind hier bewusst getrennt.
+Radien werden in styles/base.css festgelegt. Die zusätzlichen Schattenwerte stehen in styles/foundation/tokens.css. Definierte Tokens und tatsächlich eingesetzte Schatten sind hier bewusst getrennt.
 
 <Tabs label="Radien und Schatten: Referenz und CSS" variant="border">
     <Tab title="Vorschau">
@@ -223,7 +223,7 @@ Radien werden in styles/theme.css festgelegt. Die zusätzlichen Schattenwerte st
     <Tab title="Code">
 
         ````css
-        /* styles/theme.css: Ausschnitt */
+        /* styles/base.css: Ausschnitt */
         @plugin "daisyui/theme" {
             name: "sproutsite";
             --radius-selector: 0.5rem;

@@ -8,24 +8,43 @@ import { Eyebrow } from 'sproutsite/components';
 
 <Eyebrow>Contribute to Sproutsite</Eyebrow>
 
-## Change the default theme in its source checkout
+## Change the official themes in their source checkout
 
-This guide is for Sproutsite contributors editing `src/themes/default/`. Use the [website theme guide](/documentation/getting-started/your-website/custom-theme/) to customize your own site. The [theme contract guide](/documentation/getting-started/contributing/theme-extensions/) explains how to maintain that public API.
+This guide is for Sproutsite contributors editing `src/themes/`. Use the [website theme guide](/documentation/getting-started/your-website/custom-theme/) to customize your own site. The [theme contract guide](/documentation/getting-started/contributing/theme-extensions/) explains how to maintain that public API.
 
-### Preserve the style entry point
+### Base and themes
 
-`src/themes/default/styles/theme.css` is the only default-theme style entry. It loads the framework, global foundations, semantic tone mappings and component styles in a documented order. Keep that cascade stable unless the result is checked deliberately.
+The official themes Default, Minimal and Immersive share an internal base in `src/themes/base/`. It holds every Astro component, the page layouts, the palette mapping and the shared CSS. Each theme adds one stylesheet with its own identity:
 
-Global foundations live in `styles/foundation/`; semantic section tones live in `styles/themes/section-tones.css`. Concrete component presentation belongs in that component’s own CSS, not in a growing global overrides file.
+| Directory               | Contains                                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `src/themes/base/`      | Components, layouts, foundations, tones, fonts and branding assets; style entry `styles/base.css`.         |
+| `src/themes/default/`   | The Sproutsite look; style entry `styles/theme.css`, theme-specific component CSS in `styles/components/`. |
+| `src/themes/minimal/`   | Light surfaces, system fonts, flat components; style entry `styles/theme.css`.                             |
+| `src/themes/immersive/` | Tall image-led heroes, bold display type, rounded cards; style entry `styles/theme.css`.                   |
+
+The descriptors live in `src/package/themes.ts`; the internal `baseTheme` lives in `src/package/base-theme.ts` and is not exported. Every official theme extends it, so styles load as base, theme, then website styles.
+
+Put a change where it belongs. A fix that every theme needs goes into the base. A rule that only one theme needs goes into that theme, so it cannot change the others. When a theme has to undo a base rule, move the rule out of the base into the themes that want it.
+
+### Preserve the style entry points
+
+`src/themes/base/styles/base.css` loads the framework, global foundations, semantic tone mappings and component styles in a documented order. Keep that cascade stable unless the result is checked deliberately. A theme entry only adds rules after it.
+
+Global foundations live in `src/themes/base/styles/foundation/`; semantic section tones live in `styles/themes/section-tones.css`. Concrete component presentation belongs in that component’s own CSS, not in a growing global overrides file. Theme tokens use the contract in `foundation/tokens.css`: a theme overrides values there instead of inventing new names.
+
+### Preview another theme
+
+Run the demo in another official theme with `SPROUTSITE_THEME=minimal npm run dev` or `SPROUTSITE_THEME=immersive npm run dev`. The starter preview takes `--theme`, for example `npm run dev:starter -- --language en --theme immersive`. The starter content shows the themes more clearly, because the demo fixes its fonts and hero background in `site.yaml`.
 
 ### Reuse the existing design
 
-Use the current navy, blue, teal and restrained green palette. Preserve the shared `site-shell` edge, typography hierarchy and responsive behavior. Read the active tokens and theme mappings before adding another color or spacing value.
+All official themes share the palette in `src/themes/base/colors.ts`. Use the current navy, blue, teal and restrained green colors. Preserve the shared `site-shell` edge, typography hierarchy and responsive behavior. Read the active tokens and theme mappings before adding another color or spacing value.
 
 Theme classes use `ss-` and native CSS nesting. Scope elements and modifiers inside their component block. Content files do not take arbitrary styling classes or inline styles.
 
 ### Verify all relevant states
 
-Check default, muted and brand contexts when they apply. A small spacing change should not hide focus, cut off a tooltip or create horizontal overflow. Test desktop and mobile, then use [Storybook](/documentation/getting-started/contributing/storybook/) and the [accessibility checks](/documentation/getting-started/contributing/accessibility/) for the affected component.
+Check every official theme that uses the changed file, and default, muted and brand contexts when they apply. A small spacing change should not hide focus, cut off a tooltip or create horizontal overflow. Test desktop and mobile, then use [Storybook](/documentation/getting-started/contributing/storybook/) and the [accessibility checks](/documentation/getting-started/contributing/accessibility/) for the affected component.
 
 [Back to the quick start and more topics](/documentation/getting-started/contributing/)

@@ -13,6 +13,40 @@ import { Alert } from 'sproutsite/components';
 
 Die Inhaltsdateien bleiben erhalten, während du die Darstellung deiner Website änderst. Für Farben und Schriftarten reichen häufig die Einstellungen oder eigenes CSS. Ein Theme ist sinnvoll, wenn das Team deiner Website anderes HTML, andere Komponenten oder einen anderen Seitenaufbau benötigt. Die Redaktion arbeitet weiterhin mit denselben Markdown-Dateien.
 
+### Ein offizielles Theme wählen
+
+Sproutsite bringt drei Themes mit. Sie stellen dieselben Inhalte mit denselben Komponenten dar. Du kannst also jederzeit wechseln, ohne Seiten zu bearbeiten.
+
+| Theme     | Deskriptor       | Aussehen                                                                                                                                                                                  |
+| --------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default   | `defaultTheme`   | Das Sproutsite-Design: ein transparenter Header über einem dunklen Hero, Überschriften in EB Garamond und ein dunkler Footer.                                                             |
+| Minimal   | `minimalTheme`   | Hell und ruhig: ein weißer Header über dem Inhalt, Systemschriften, flache Karten und mehr Weißraum. Dekorative Hintergrundbilder in Hero und Footer werden nicht angezeigt.              |
+| Immersive | `immersiveTheme` | Bildbetont: hohe Heros mit dem Text am unteren Rand, kräftige Überschriften in Nunito und abgerundete Karten. Ein Hero ohne Hintergrundbild bekommt einen Verlauf in deinen Markenfarben. |
+
+Eine mit `npm create sproutsite@latest` erstellte Website hat bereits `src/themes/website/theme.ts`. Ändere dort den Import und den Wert von `extends`, zum Beispiel für Minimal:
+
+```ts
+import { minimalTheme, type SproutsiteTheme } from 'sproutsite/themes';
+
+export default {
+    name: 'website',
+    extends: minimalTheme,
+    components: {
+        Header: new URL('../../components/Header.astro', import.meta.url),
+        Footer: new URL('../../components/Footer.astro', import.meta.url),
+    },
+} satisfies SproutsiteTheme;
+```
+
+Starte danach den Dev-Server neu. Alles andere bleibt, wie es ist:
+
+- **Inhalte, URLs und Metadaten** ändern sich nicht. Suchmaschinen sehen dieselben Seiten.
+- **Einstellungen in `site.yaml`** gelten in jedem Theme: Farben, Logo, Navigation und Footer. Schriften unter `typography` haben Vorrang vor den Schriften des Themes; lässt du sie weg, entscheidet das Theme.
+- **Dein CSS** in `src/styles/custom.css` und weiteren Dateien unter `styles` wird weiterhin zuletzt geladen und gewinnt. Prüfe Regeln, die du für das vorherige Theme geschrieben hast, zum Beispiel für den dunklen Default-Header.
+- **Hero-Klassen** wie `ss-hero--theme-1` gehören zu dem Theme, das sie definiert. Default zeichnet damit seinen Navy-Verlauf; Minimal und Immersive ignorieren sie.
+
+Die Styles werden in fester Reihenfolge geladen: die gemeinsame Basis der offiziellen Themes, das gewählte Theme, deine eigenen Theme-Dateien und zuletzt die Dateien unter `styles` in `astro.config.ts`. Die gemeinsame Basis ist intern und lässt sich nicht allein auswählen.
+
 ### Ein lokales Theme auswählen
 
 Lege `src/themes/website/theme.ts` an und wähle es in `astro.config.ts` aus:
@@ -32,9 +66,9 @@ export default defineConfig(
 
 Ohne `theme` wird das mitgelieferte Default-Theme verwendet. Die Auswahl ist technische Konfiguration und kein Feld in `site.yaml`. Starte den Dev-Server neu, wenn du den Deskriptor, ausgewählte Komponentenpfade oder die CSS-Liste änderst. Änderungen an ausgewählten Astro- und CSS-Dateien übernimmt Astro/Vite wie gewohnt.
 
-### Vom Default-Theme ableiten
+### Von einem mitgelieferten Theme ableiten
 
-In `src/themes/website/theme.ts`:
+Leite in `src/themes/website/theme.ts` von `defaultTheme`, `minimalTheme` oder `immersiveTheme` ab:
 
 ```ts
 import { defaultTheme, type SproutsiteTheme } from 'sproutsite/themes';

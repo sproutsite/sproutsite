@@ -25,11 +25,17 @@ const { values } = parseArgs({
         language: { type: 'string', default: 'en' },
         bilingual: { type: 'boolean', default: false },
         port: { type: 'string', default: '4322' },
+        theme: { type: 'string', default: 'default' },
     },
 });
-const { language, bilingual, port } = values;
+const { language, bilingual, port, theme } = values;
+const officialThemes = ['default', 'minimal', 'immersive'] as const;
+if (!officialThemes.includes(theme as (typeof officialThemes)[number]))
+    throw new Error(
+        `--theme must be one of ${officialThemes.join(', ')}; received ${theme}.`,
+    );
 const root = fileURLToPath(new URL('../', import.meta.url));
-const templates = join(root, 'starters', 'minimal');
+const templates = join(root, 'starters', 'website');
 const previewRoot = join(root, 'artifacts', 'starter');
 
 function prepareStarter(language: 'en' | 'de', bilingual: boolean) {
@@ -52,6 +58,7 @@ function prepareStarter(language: 'en' | 'de', bilingual: boolean) {
         }
     }
     renameSync(join(project, 'gitignore'), join(project, '.gitignore'));
+    selectTheme(project, theme);
 
     const skillPath = '.agents/skills/sproutsite-edit-page/SKILL.md';
     const sharedFiles = [
@@ -157,6 +164,17 @@ function prepareStarter(language: 'en' | 'de', bilingual: boolean) {
     return project;
 }
 
+/** Point the starter's website theme at another official theme. */
+function selectTheme(project: string, theme: string) {
+    if (theme === 'default') return;
+    const path = join(project, 'src', 'themes', 'website', 'theme.ts');
+    const source = readFileSync(path, 'utf8');
+    const selected = source.replaceAll('defaultTheme', `${theme}Theme`);
+    if (selected === source)
+        throw new Error(`Cannot select the ${theme} theme in ${path}.`);
+    writeFileSync(path, selected);
+}
+
 function prepareDevConfig(project: string) {
     const devConfig = '.astro/starter.config.ts';
     // Vite serves linked theme assets from their real path outside the project.
@@ -177,7 +195,7 @@ export default defineConfig({
             ...config.vite?.server,
             fs: {
                 ...config.vite?.server?.fs,
-                allow: ${JSON.stringify([project, join(root, 'src', 'themes', 'default')])},
+                allow: ${JSON.stringify([project, join(root, 'src', 'themes')])},
             },
         },
     },

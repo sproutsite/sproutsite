@@ -37,7 +37,7 @@ Use these as starting points and check the current theme tokens before generatin
 
 Green is a small organic accent, such as a leaf or a detail within a thumbnail. It must not dominate the image. Avoid coral, vivid orange, bright cobalt and fluorescent green as large surfaces.
 
-The semantic palette is maintained in [theme.css](../../src/themes/default/styles/theme.css); additional brand and hero tokens live in [tokens.css](../../src/themes/default/styles/foundation/tokens.css).
+The semantic palette is maintained in [base.css](../../src/themes/base/styles/base.css); additional brand and hero tokens live in [tokens.css](../../src/themes/base/styles/foundation/tokens.css).
 
 ## Composition and responsive crops
 

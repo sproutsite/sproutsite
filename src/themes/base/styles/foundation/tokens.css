@@ -1,4 +1,4 @@
-/* Shared typography, spacing, radius, and elevation tokens for the default theme. */
+/* Shared token contract with neutral defaults; each theme sets its own values. */
 @theme {
     /* Sproutsite identity; separate from the existing semantic UI palette. */
     --color-brand-navy: #0b1f3a;
@@ -19,8 +19,9 @@
     --font-sans: ui-sans-serif, system-ui, sans-serif;
     --font-heading-sans: 'Nunito', var(--font-sans);
     --font-heading-serif: 'EB Garamond', ui-serif, Georgia, serif;
-    --font-heading: var(--font-heading-serif);
-    --font-eyebrow: var(--font-heading-serif);
+    /* Themes choose the heading and eyebrow fonts; site.yaml can override. */
+    --font-heading: var(--font-heading-sans);
+    --font-eyebrow: var(--font-heading-sans);
 
     --text-display: clamp(2.25rem, 5vw, 4rem);
     --text-display--line-height: var(--leading-heading-1);

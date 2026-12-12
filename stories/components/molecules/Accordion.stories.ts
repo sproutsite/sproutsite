@@ -1,5 +1,5 @@
-import Accordion from '../../../src/themes/default/components/molecules/Accordion/Accordion.astro';
-import AccordionItem from '../../../src/themes/default/components/molecules/AccordionItem/AccordionItem.astro';
+import Accordion from '../../../src/themes/base/components/molecules/Accordion/Accordion.astro';
+import AccordionItem from '../../../src/themes/base/components/molecules/AccordionItem/AccordionItem.astro';
 
 // Storybook Astro's configured component slots render the real children.
 const item = (title: string, answer: string, open = false) => ({

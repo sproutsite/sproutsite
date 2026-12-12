@@ -20,4 +20,4 @@ Die vollständigen Tokenwerte, Quelldateien und Verwendungsdetails stehen in der
 
 **Atomic Design:** Die Gestaltungsgrundlagen gelten für alle Ebenen. Die sichtbaren Proben rendert das Molecule `FoundationSample`.
 
-Komponentenpfad unter `src/themes/default/components/`: `molecules/FoundationSample/`.
+Komponentenpfad unter `src/themes/base/components/`: `molecules/FoundationSample/`.

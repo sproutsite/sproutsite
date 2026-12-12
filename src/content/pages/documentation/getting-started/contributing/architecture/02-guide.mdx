@@ -14,7 +14,7 @@ Use the source-tree map above before editing. The same visible problem can have 
 
 ### Content, presentation and core
 
-`src/content/` is the demo and documentation, not fixed framework content. The installed library must work with another website’s files. `src/themes/default/` owns the supplied design, Astro components, page layouts and CSS. `src/lib/sproutsite/` owns reusable page assembly, schemas, links and validation.
+`src/content/` is the demo and documentation, not fixed framework content. The installed library must work with another website’s files. `src/themes/base/` owns the Astro components, page layouts and shared CSS; `src/themes/default/`, `minimal/` and `immersive/` add each theme's look. `src/lib/sproutsite/` owns reusable page assembly, schemas, links and validation.
 
 `src/package/` connects these boundaries to the public imports and Astro integration. Read the package’s existing exports before introducing another entry point. Files under `src/pages/` are the small Astro route adapters; do not add a hand-written route for each demo page.
 

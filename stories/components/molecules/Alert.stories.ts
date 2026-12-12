@@ -1,4 +1,4 @@
-import Alert from '../../../src/themes/default/components/molecules/Alert/Alert.astro';
+import Alert from '../../../src/themes/base/components/molecules/Alert/Alert.astro';
 
 export default {
     title: 'Molecules/Alert',

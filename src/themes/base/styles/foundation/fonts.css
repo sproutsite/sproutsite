@@ -28,6 +28,15 @@
 }
 
 @layer base {
+    /* site.yaml typography overrides the theme's font choice. */
+    [data-heading-font='serif'] {
+        --font-heading: var(--font-heading-serif);
+    }
+
+    [data-eyebrow-font='serif'] {
+        --font-eyebrow: var(--font-heading-serif);
+    }
+
     [data-heading-font='sans-serif'] {
         --font-heading: var(--font-heading-sans);
     }

@@ -1,4 +1,4 @@
-import LegalIdentity from '../../../src/themes/default/components/molecules/LegalIdentity/LegalIdentity.astro';
+import LegalIdentity from '../../../src/themes/base/components/molecules/LegalIdentity/LegalIdentity.astro';
 
 export default {
     title: 'Molecules/LegalIdentity',

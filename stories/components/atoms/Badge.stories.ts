@@ -1,4 +1,4 @@
-import Badge from '../../../src/themes/default/components/atoms/Badge/Badge.astro';
+import Badge from '../../../src/themes/base/components/atoms/Badge/Badge.astro';
 
 export default {
     title: 'Atoms/Badge',

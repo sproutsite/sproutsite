@@ -1,0 +1,156 @@
+/*
+ * Immersive theme stylesheet entry point.
+ *
+ * Loads after the shared base (src/themes/base/styles/base.css). Immersive
+ * gives every hero a tall, full-width stage: background images fill it with a
+ * readable gradient, and heroes without an image use a deep brand gradient.
+ * Bold sans-serif display type, larger section headings, generous spacing and
+ * rounded image cards carry the look. Website styles load after this file and
+ * take precedence.
+ */
+
+/* Typography and spacing. site.yaml typography still overrides the fonts. */
+@theme {
+    --font-heading: var(--font-heading-sans);
+    --font-eyebrow: var(--font-heading-sans);
+    --spacing-section: clamp(3.5rem, 7vw, 7rem);
+    --text-heading-2: clamp(2rem, 4vw, 3.25rem);
+    --text-heading-3: 1.75rem;
+}
+
+:root {
+    --ss-heading-weight: 800;
+    --ss-eyebrow-weight: 700;
+}
+
+@layer base {
+    :root {
+        --radius-box: 1.25rem;
+        --radius-field: 999px;
+        --radius-selector: 999px;
+    }
+}
+
+@layer components {
+    /* Every hero is a tall stage with its content at the bottom. */
+    .ss-hero {
+        display: grid;
+        align-items: end;
+        min-block-size: clamp(30rem, 78vh, 52rem);
+        padding-bottom: clamp(3rem, 7vw, 6rem);
+
+        .ss-hero__inner {
+            .ss-hero__title {
+                max-width: 18ch;
+                font-size: clamp(3.25rem, 8vw, 7.5rem);
+                line-height: 0.95;
+                letter-spacing: -0.035em;
+            }
+
+            .ss-hero__claim {
+                font-family: var(--font-heading-sans);
+                font-weight: 600;
+            }
+
+            .ss-hero__content {
+                font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+            }
+        }
+
+        /* Without an image: a deep brand gradient instead of a plain surface. */
+        &:not(.ss-hero--has-background-image) {
+            --ss-hero-content: var(--color-brand-content);
+            --ss-tone-content: var(--color-brand-content);
+            --ss-eyebrow-color: var(--color-hero-cyan);
+            color: var(--color-brand-content);
+            background-color: var(--color-hero-navy);
+            background-image:
+                radial-gradient(
+                    ellipse 60% 70% at 85% 15%,
+                    color-mix(in srgb, var(--color-secondary) 55%, transparent),
+                    transparent 70%
+                ),
+                radial-gradient(
+                    ellipse 50% 60% at 10% 100%,
+                    color-mix(
+                        in srgb,
+                        var(--color-hero-ocean) 60%,
+                        transparent
+                    ),
+                    transparent 70%
+                ),
+                linear-gradient(
+                    160deg,
+                    var(--color-hero-midnight),
+                    var(--color-hero-navy) 70%
+                );
+        }
+
+        /* With an image: keep it visible and darken only behind the text. */
+        &.ss-hero--has-background-image:not(.ss-hero--background-svg)::before {
+            background: linear-gradient(
+                0deg,
+                color-mix(
+                        in srgb,
+                        var(--ss-hero-image-overlay, #021543) 88%,
+                        transparent
+                    )
+                    0%,
+                color-mix(
+                        in srgb,
+                        var(--ss-hero-image-overlay, #021543) 45%,
+                        transparent
+                    )
+                    45%,
+                color-mix(
+                        in srgb,
+                        var(--ss-hero-image-overlay, #021543) 15%,
+                        transparent
+                    )
+                    100%
+            );
+        }
+    }
+
+    /* Section headings carry more weight; eyebrows use the accent color. */
+    .ss-section .content-prose > h2 {
+        letter-spacing: -0.025em;
+    }
+
+    .ss-eyebrow {
+        letter-spacing: 0.14em;
+
+        &::before {
+            flex-basis: 2rem;
+            height: 3px;
+        }
+    }
+
+    /* Large rounded cards with taller images. */
+    .ss-card {
+        border: 0;
+        border-radius: var(--radius-box);
+        box-shadow: var(--shadow-raised);
+
+        .ss-card__figure {
+            min-height: 17rem;
+        }
+    }
+
+    /* Round icon boxes at every size. */
+    .ss-feature .ss-feature__icon {
+        border-radius: 999px;
+    }
+
+    .tone-brand {
+        background-image: linear-gradient(
+            135deg,
+            var(--color-primary),
+            color-mix(in srgb, var(--color-primary) 70%, var(--color-secondary))
+        );
+    }
+
+    .ss-footer .ss-footer__inner {
+        padding-block: 6rem 9rem;
+    }
+}

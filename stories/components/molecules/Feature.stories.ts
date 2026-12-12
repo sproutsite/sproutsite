@@ -1,4 +1,4 @@
-import Feature from '../../../src/themes/default/components/molecules/Feature/Feature.astro';
+import Feature from '../../../src/themes/base/components/molecules/Feature/Feature.astro';
 
 export default {
     title: 'Molecules/Feature',

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cardHintPrefix } from '../src/themes/default/components/molecules/Card/hintId.js';
+import { cardHintPrefix } from '../src/themes/base/components/molecules/Card/hintId.js';
 
 test('card hint IDs count per page render and repeat for every build', () => {
     const page = new Request('https://example.com/showcase/cards/');

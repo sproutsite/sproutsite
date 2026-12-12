@@ -10,14 +10,14 @@ Nunito is third-party font software licensed under the SIL Open Font License 1.1
 
 > Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
-| File                                                                     | License and copyright notice | Distribution                                                |
-| ------------------------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------- |
-| `src/themes/default/styles/foundation/fonts/nunito-latin-variable.woff2` | Adjacent `OFL.txt`           | Included in the npm package                                 |
-| `scripts/assets/nunito-variable.ttf`                                     | Adjacent `OFL.txt`           | Repository development asset; excluded from the npm package |
+| File                                                                  | License and copyright notice | Distribution                                                |
+| --------------------------------------------------------------------- | ---------------------------- | ----------------------------------------------------------- |
+| `src/themes/base/styles/foundation/fonts/nunito-latin-variable.woff2` | Adjacent `OFL.txt`           | Included in the npm package                                 |
+| `scripts/assets/nunito-variable.ttf`                                  | Adjacent `OFL.txt`           | Repository development asset; excluded from the npm package |
 
 Both existing `OFL.txt` files are retained unchanged. The source font is from the [official Nunito distribution](https://github.com/google/fonts/tree/main/ofl/nunito). Apache-2.0 does not replace the OFL. The project's artwork license below does not relicense Nunito or remove its applicable notices.
 
-EB Garamond is third-party font software under SIL Open Font License 1.1. The unmodified copyright and license text is retained in `src/themes/default/styles/foundation/fonts/eb-garamond-OFL.txt`, alongside the locally bundled normal and italic Latin variable WOFF2 files (weights 400–800). All three files are included in the npm package. The original notice identifies Copyright 2017 The EB Garamond Project Authors. These files retain their OFL license; Apache-2.0 does not replace it.
+EB Garamond is third-party font software under SIL Open Font License 1.1. The unmodified copyright and license text is retained in `src/themes/base/styles/foundation/fonts/eb-garamond-OFL.txt`, alongside the locally bundled normal and italic Latin variable WOFF2 files (weights 400–800). All three files are included in the npm package. The original notice identifies Copyright 2017 The EB Garamond Project Authors. These files retain their OFL license; Apache-2.0 does not replace it.
 
 The WOFF2 files were downloaded unchanged on 2026-11-19 from the official Google Fonts distribution (`fonts.gstatic.com/s/ebgaramond/v33/`): [normal](https://fonts.gstatic.com/s/ebgaramond/v33/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2) and [italic](https://fonts.gstatic.com/s/ebgaramond/v33/SlGWmQSNjdsmc35JDF1K5GRweDs1Zw.woff2). The corresponding source and license are documented in the [official EB Garamond repository](https://github.com/octaviopardo/EBGaramond12/tree/106a4a6d377987459ae5e68673a4570f13b957fb), referenced by Google Fonts metadata. The license was copied unchanged from that source revision. No browser requests to Google Fonts are needed; ordinary builds use the committed files.
 
@@ -31,7 +31,7 @@ Language-selector flags are local SVG assets from `flag-icons` 7.6.0, licensed u
 
 Lucide icons are rendered from `@lucide/astro` 1.73.0. Its full, unmodified [license text](third-party-licenses/lucide-LICENSE) is included with the npm package: ISC for Lucide, plus the upstream MIT notice and icon list for Feather-derived artwork. These icons retain their upstream licensing independently of the project-branding artwork below. Preserve the applicable notices when distributing rendered SVGs or a generated website containing them.
 
-The default theme also includes Lucide's ArrowUpRight paths in `src/themes/default/assets/arrow-up-right.svg` for the shared CSS link indicator. The same Lucide license applies.
+The default theme also includes Lucide's ArrowUpRight paths in `src/themes/base/assets/arrow-up-right.svg` for the shared CSS link indicator. The same Lucide license applies.
 
 Dependencies remain separately licensed packages. This review inspected the root manifest, locked license metadata, and the license/NOTICE files present in the installed dependencies. It is not a certification of every transitive component or a grant of rights to their code.
 
@@ -67,7 +67,7 @@ On 2026-11-16, project maintainer Björn Hempel confirmed that the supplied logo
 
 | Asset scope                                                               | Recorded origin and derivation                                                                                                                                                                               | Release status                                                          |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `src/themes/default/assets/branding/icon.svg` and the other branding SVGs | Reconstructed and subsequently refined as vector artwork for Sproutsite from the maintainer's AI-created logo reference. `scripts/generate-branding.ts` contains the vector geometry and generation process. | Apache-2.0 under the maintainer's authorization stated above.           |
+| `src/themes/base/assets/branding/icon.svg` and the other branding SVGs    | Reconstructed and subsequently refined as vector artwork for Sproutsite from the maintainer's AI-created logo reference. `scripts/generate-branding.ts` contains the vector geometry and generation process. | Apache-2.0 under the maintainer's authorization stated above.           |
 | Favicons, app icons, and `social-card.png` in the same branding directory | Generated from the project's vector artwork by `npm run branding:generate`.                                                                                                                                  | Apache-2.0 under the same authorization, including these derived files. |
 | `public/backgrounds/hero-waves.svg`                                       | The maintainer supplied the AI-created `sproutsite-hero-waves.svg` for integration. The project subsequently adjusted its composition, gradients, and positioning.                                           | Apache-2.0 under the maintainer's authorization stated above.           |
 

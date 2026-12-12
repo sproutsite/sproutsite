@@ -68,7 +68,7 @@ All commands run from the repository root.
 | `npm run pack:check`     | Lists the files `npm pack` would include.                                                    |
 | `npm run prepublishOnly` | Runs all publication checks without publishing.                                              |
 
-`test:a11y` checks every generated page. With 194 routes in December 2026, a full run took about 10 to 15 minutes on a developer laptop, including the build. To check only some pages, set `SPROUTSITE_A11Y_ROUTES` to a comma-separated list of routes, for example `SPROUTSITE_A11Y_ROUTES=/faq/,/de/faq/ npm run test:a11y`.
+`test:a11y` checks every generated page. With 194 routes in December 2026, a full run took about 10 to 15 minutes on a developer laptop, including the build. To check only some pages, set `SPROUTSITE_A11Y_ROUTES` to a comma-separated list of routes, for example `SPROUTSITE_A11Y_ROUTES=/faq/,/de/faq/ npm run test:a11y`. To check another official theme, set `SPROUTSITE_THEME`, for example `SPROUTSITE_THEME=minimal npm run test:a11y`; checks of the transparent overlay header are skipped for Minimal, which keeps a solid header.
 
 ### Forms, MCP and assets
 
@@ -154,15 +154,16 @@ npm run dev:starter -- --language en
 npm run dev:starter -- --language de
 npm run dev:starter -- --language de --bilingual
 npm run dev:starter -- --language en --bilingual
+npm run dev:starter -- --language en --theme minimal
 npm run build:starter -- --language de
 npm run build:starter -- --language de --bilingual
 ```
 
-The starter defaults to English and uses port 4322 for development. Follow the URL printed by Astro. Use `--port 4323` to run a second starter alongside it. Each command generates a fresh project under ignored `artifacts/starter/` and prints its path. The build writes to that project's `dist/`.
+The starter defaults to English and the Default theme and uses port 4322 for development. `--theme minimal` or `--theme immersive` selects another official theme in the generated `src/themes/website/theme.ts`. Follow the URL printed by Astro. Use `--port 4323` to run a second starter alongside it. Each command generates a fresh project under ignored `artifacts/starter/` and prints its path. The build writes to that project's `dist/`.
 
-For bilingual previews, `--language` selects the default language at `/`. With `de`, the About page switches between `/ueber-uns/` and `/en/about/`. With `en`, it switches between `/about/` and `/de/ueber-uns/`. The preview combines both sets of content with the route and site settings in `starters/minimal/de-en/` or `starters/minimal/en-de/`. The published generator supports the same options through `npm create sproutsite@latest`.
+For bilingual previews, `--language` selects the default language at `/`. With `de`, the About page switches between `/ueber-uns/` and `/en/about/`. With `en`, it switches between `/about/` and `/de/ueber-uns/`. The preview combines both sets of content with the route and site settings in `starters/website/de-en/` or `starters/website/en-de/`. The published generator supports the same options through `npm create sproutsite@latest`.
 
-Edit the shared and locale-specific files under `starters/minimal/`, then rerun the command to regenerate the starter. Sproutsite maintains these templates and the neutral artwork in `src/package/starter-assets/`. The generator imports both from a pinned Sproutsite commit. The preview copies the repository's agent instructions for Codex and Claude Code. Its Sproutsite dependency points to this checkout, so theme and component updates use Astro's live reload with the repository's existing dependencies. The existing `npm run dev` serves the full demo and Showcase independently.
+Edit the shared and locale-specific files under `starters/website/`, then rerun the command to regenerate the starter. Sproutsite maintains these templates and the neutral artwork in `src/package/starter-assets/`. The generator imports both from a pinned Sproutsite commit. The preview copies the repository's agent instructions for Codex and Claude Code. Its Sproutsite dependency points to this checkout, so theme and component updates use Astro's live reload with the repository's existing dependencies. The existing `npm run dev` serves the full demo and Showcase independently.
 
 The starter templates and generated previews are excluded from the Sproutsite npm package.
 
@@ -178,7 +179,7 @@ Run `npm run starter-assets:generate` after editing the starter's vector sources
 
 ## Branding sources
 
-The Sproutsite demo uses the same configuration with its own files in `public/branding/`. Source artwork remains in `src/themes/default/assets/branding/`; `npm run branding:generate` reproduces it and synchronizes the demo's public copies, then regenerates the neutral starter set. It also writes `docs/assets/github-social-preview.png` (1280 × 640), the social preview of the Sproutsite repositories; upload it manually under each repository's **Settings → General → Social preview**.
+The Sproutsite demo uses the same configuration with its own files in `public/branding/`. Source artwork remains in `src/themes/base/assets/branding/`; `npm run branding:generate` reproduces it and synchronizes the demo's public copies, then regenerates the neutral starter set. It also writes `docs/assets/github-social-preview.png` (1280 × 640), the social preview of the Sproutsite repositories; upload it manually under each repository's **Settings → General → Social preview**.
 
 Brand colors are separate `--color-brand-*` tokens in `styles/foundation/tokens.css`; the existing semantic UI palette is unchanged. Run `npm run branding:generate` after changing the vector geometry or brand tokens, then `npm run format`. The TypeScript generator uses `fontkit` and `sharp` only during development. Its local source font is `scripts/assets/nunito-variable.ttf` from the [official Nunito distribution](https://github.com/google/fonts/tree/main/ofl/nunito), covered by the adjacent SIL Open Font License. Generated assets are committed and ordinary builds do not regenerate or download them.
 
@@ -245,13 +246,13 @@ This MDX component requires the Sproutsite configuration: a small rehype transfo
 
 `FoundationSample` is a fixed visual theme specimen exported from `sproutsite/components`. Its required `kind` prop accepts `colors`, `type`, `spacing`, `radius`, `shadow`, or `focus`; it accepts no other props or children. For example, `<FoundationSample kind="colors" />` displays labeled swatches using the actual theme variables. It illustrates the theme rather than providing a general layout language. `/showcase/foundations/` contains live specimens and usage/CSS examples; the detailed token reference lives on `/documentation/theme/`.
 
-The small reusable content and URL logic lives in `src/lib/sproutsite/`. It knows neither demo text nor Tailwind or DaisyUI classes. The default theme lives in `src/themes/default/` and includes the layout, header, hero, sections, and footer. DaisyUI is actively used there for navigation and theme elements.
+The small reusable content and URL logic lives in `src/lib/sproutsite/`. It knows neither demo text nor Tailwind or DaisyUI classes. The shared base of the official themes lives in `src/themes/base/` and includes the layout, header, hero, sections, and footer. DaisyUI is actively used there for navigation and theme elements. Default, Minimal and Immersive add their own look in `src/themes/<name>/styles/theme.css`.
 
 A small build-time Vite CSS entry imports the unchanged theme entry followed by the configured files. Astro/Vite retain responsibility for compilation, asset URLs and HMR; no stylesheet registry or browser script is added.
 
 Internally, the shared layout uses two private [Node package imports](https://nodejs.org/api/packages.html#subpath-imports) with default targets. Configured replacements use standard [Vite aliases](https://vite.dev/config/shared-options.html#resolve-alias), then Astro compiles the selected files normally. There is no browser-side resolver or component registry. Website components must use the public default exports rather than the private `#sproutsite/` aliases.
 
-The entry point for the default theme is `src/themes/default/styles/theme.css`. It documents the import order and remains the only central import. Global foundations live in `styles/foundation/`, semantic content variants in `styles/themes/`. Components follow Atomic Design: `atoms/`, `molecules/`, `organisms/`, and `layout/` for technical layout primitives. Every visible building block is organized locally as a pair, for example `components/organisms/Header/Header.astro` and `components/organisms/Header/Header.css`; `layouts/PageLayout/` follows the same pattern. Theme-owned classes begin with `ss-`, for example `ss-header` and `ss-header__inner`. The default descriptor is named `default`; its DaisyUI theme is named `sproutsite`, is intentionally light, and centrally defines semantic DaisyUI tokens, font sizes, spacing, radii, and shadows in its theme and foundation files.
+The shared style entry point is `src/themes/base/styles/base.css`. It documents the import order and remains the only central import of the base; each official theme adds one `theme.css` after it. Preview the demo in another theme with `SPROUTSITE_THEME=minimal npm run dev` or `SPROUTSITE_THEME=immersive npm run dev`, and a starter with `npm run dev:starter -- --theme minimal`. Global foundations live in `styles/foundation/`, semantic content variants in `styles/themes/`. Components follow Atomic Design: `atoms/`, `molecules/`, `organisms/`, and `layout/` for technical layout primitives. Every visible building block is organized locally as a pair, for example `components/organisms/Header/Header.astro` and `components/organisms/Header/Header.css`; `layouts/PageLayout/` follows the same pattern. Theme-owned classes begin with `ss-`, for example `ss-header` and `ss-header__inner`. The descriptors are named `default`, `minimal` and `immersive`; the internal base is `base`. The shared DaisyUI theme is named `sproutsite`, is intentionally light, and centrally defines semantic DaisyUI tokens, font sizes, spacing, radii, and shadows in its theme and foundation files.
 
 ### Accordions
 

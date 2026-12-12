@@ -4,8 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import test from 'node:test';
+import * as publicThemes from '../src/package/themes.js';
 import {
     defaultTheme,
+    immersiveTheme,
+    minimalTheme,
     resolveTheme,
     themeAliases,
     type SproutsiteTheme,
@@ -45,7 +48,7 @@ test('themes inherit components individually and append CSS base to child to web
         assert.equal(result.components.Hero, resolveTheme().components.Hero);
         assert.deepEqual(
             result.styles.map((p) => p.split('/').at(-1)),
-            ['theme.css', 'parent.css', 'child.css'],
+            ['base.css', 'theme.css', 'parent.css', 'child.css'],
         );
         file('site.css');
         const css = createStylesPlugin(
@@ -126,4 +129,30 @@ test('theme validation rejects cycles, typos, malformed objects and unusable fil
     ]) {
         assert.throws(() => resolveTheme(theme as unknown as SproutsiteTheme));
     }
+});
+
+test('official themes share the internal base and add one stylesheet each', () => {
+    const base = resolveTheme(defaultTheme);
+    for (const [theme, directory] of [
+        [defaultTheme, 'default'],
+        [minimalTheme, 'minimal'],
+        [immersiveTheme, 'immersive'],
+    ] as const) {
+        const resolved = resolveTheme(theme);
+        assert.equal(resolved.name, directory);
+        assert.equal(resolved.colors, 'default');
+        assert.deepEqual(
+            resolved.styles.map((path) => path.split('/src/themes/')[1]),
+            ['base/styles/base.css', `${directory}/styles/theme.css`],
+        );
+        assert.deepEqual(resolved.components, base.components);
+        // Documented reuse: `...minimalTheme.components` lists every component.
+        assert.deepEqual(
+            Object.keys(theme.components).sort(),
+            Object.keys(defaultTheme.components).sort(),
+        );
+    }
+    // The base is internal: the public entry exports only selectable themes.
+    assert.equal('baseTheme' in publicThemes, false);
+    assert.equal('baseComponents' in publicThemes, false);
 });

@@ -1,6 +1,6 @@
 import layoutLandscape from '../../../src/content/pages/showcase/_assets/layout-landscape.png';
 import layoutPortrait from '../../../src/content/pages/showcase/_assets/layout-portrait.png';
-import ContentImage from '../../../src/themes/default/components/atoms/ContentImage/ContentImage.astro';
+import ContentImage from '../../../src/themes/base/components/atoms/ContentImage/ContentImage.astro';
 
 export default {
     title: 'Atoms/ContentImage',

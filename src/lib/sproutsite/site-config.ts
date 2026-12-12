@@ -46,13 +46,15 @@ const heroClass = z.string().regex(/^ss-[a-z0-9][a-z0-9_-]*$/, {
 
 const fontSelectionSchema = z
     .object({
-        family: z.enum(['serif', 'sans-serif']).default('serif'),
-        weight: z.number().int().min(200).max(1000).default(500),
+        // Omitted values leave the choice to the selected theme.
+        family: z.enum(['serif', 'sans-serif']).optional(),
+        weight: z.number().int().min(200).max(1000).optional(),
     })
     .strict()
     .superRefine((font, context) => {
         if (
             font.family === 'serif' &&
+            font.weight !== undefined &&
             (font.weight < 400 || font.weight > 800)
         ) {
             context.addIssue({
@@ -62,7 +64,7 @@ const fontSelectionSchema = z
             });
         }
     })
-    .default({ family: 'serif', weight: 500 });
+    .default({});
 
 const siteSchema = z.object({
     forms: z
@@ -84,10 +86,7 @@ const siteSchema = z.object({
             eyebrow: fontSelectionSchema,
         })
         .strict()
-        .default({
-            headings: { family: 'serif', weight: 500 },
-            eyebrow: { family: 'serif', weight: 500 },
-        }),
+        .default({ headings: {}, eyebrow: {} }),
     links: z
         .object({
             external: z

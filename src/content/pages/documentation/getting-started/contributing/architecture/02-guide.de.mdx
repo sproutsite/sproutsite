@@ -14,7 +14,7 @@ Nutze vor einer Änderung die Verzeichnisübersicht oben. Ein sichtbares Problem
 
 ### Inhalt, Darstellung und Core
 
-`src/content/` enthält Demo und Dokumentation, keine fest eingebauten Framework-Inhalte. Die installierte Bibliothek muss mit den Dateien einer anderen Website arbeiten. `src/themes/default/` enthält Gestaltung, Astro-Komponenten, Seitenlayouts und CSS. `src/lib/sproutsite/` übernimmt wiederverwendbaren Seitenaufbau, Schemas, Links und Validierung.
+`src/content/` enthält Demo und Dokumentation, keine fest eingebauten Framework-Inhalte. Die installierte Bibliothek muss mit den Dateien einer anderen Website arbeiten. `src/themes/base/` enthält Astro-Komponenten, Seitenlayouts und gemeinsames CSS; `src/themes/default/`, `minimal/` und `immersive/` ergänzen das Aussehen des jeweiligen Themes. `src/lib/sproutsite/` übernimmt wiederverwendbaren Seitenaufbau, Schemas, Links und Validierung.
 
 `src/package/` verbindet diese Bereiche mit öffentlichen Imports und Astro-Integration. Lies vor einem zusätzlichen Einstieg die vorhandenen Paketexporte. Die Dateien unter `src/pages/` sind kleine Astro-Routenadapter; lege keine handgeschriebene Route für jede Demoseite an.
 

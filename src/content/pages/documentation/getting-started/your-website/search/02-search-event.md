@@ -6,7 +6,7 @@ tone: muted
 
 The search component in the Sproutsite demo dispatches `sproutsite:search` on `window`. Its `CustomEvent.detail` contains `query` (the trimmed search term) and `resultCount` (the total number of Pagefind results, including `0`). After a query returns a result count, the event fires on Enter, when someone opens a result, or after about one second without typing. The component skips empty queries, failed or superseded searches, and repeat actions on the same input.
 
-Existing starter websites may have an earlier copy of `src/components/SiteSearch/search.ts`. If your file does not dispatch the event yet, merge the event implementation from the [Sproutsite search component](https://github.com/sproutsite/sproutsite/blob/main/starters/minimal/common/src/components/SiteSearch/search.ts) into your local copy.
+Existing starter websites may have an earlier copy of `src/components/SiteSearch/search.ts`. If your file does not dispatch the event yet, merge the event implementation from the [Sproutsite search component](https://github.com/sproutsite/sproutsite/blob/main/starters/website/common/src/components/SiteSearch/search.ts) into your local copy.
 
 Matomo accepts the term and total as a site search. The [Matomo adapter in Website settings](/documentation/getting-started/your-website/settings/) already registers this listener. For an adapter of your own, check the event detail before passing it on, and register the listener in `start(signal)` after the tracker has started. Sproutsite aborts `signal` on withdrawal and the browser removes the listener. The adapter declares `window._paq` globally; without that declaration, TypeScript reports `window._paq` as unknown.
 

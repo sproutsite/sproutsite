@@ -1,5 +1,5 @@
-import AccordionItem from '../../../src/themes/default/components/molecules/AccordionItem/AccordionItem.astro';
-import Button from '../../../src/themes/default/components/atoms/Button/Button.astro';
+import AccordionItem from '../../../src/themes/base/components/molecules/AccordionItem/AccordionItem.astro';
+import Button from '../../../src/themes/base/components/atoms/Button/Button.astro';
 
 export default {
     title: 'Molecules/AccordionItem',

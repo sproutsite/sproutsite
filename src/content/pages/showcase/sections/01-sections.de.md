@@ -19,4 +19,4 @@ Drei Beispiele zeigen die Farbvarianten, zwei weitere vergleichen Lesebreite und
 
 **Atomic Design:** Organism `Section`. Der gemeinsame Seitenaufbau rendert die Inhaltsdateien als Sections.
 
-Komponentenpfad unter `src/themes/default/components/`: `organisms/Section/`.
+Komponentenpfad unter `src/themes/base/components/`: `organisms/Section/`.

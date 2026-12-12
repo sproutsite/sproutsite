@@ -304,7 +304,7 @@ async function verifyDevBlogLifecycle() {
         const assetDirectory = join(blog, '_assets');
         mkdirSync(assetDirectory, { recursive: true });
         cpSync(
-            join(root, 'src/themes/default/assets/branding/favicon-32x32.png'),
+            join(root, 'src/themes/base/assets/branding/favicon-32x32.png'),
             join(assetDirectory, 'article.png'),
         );
         const stagedArticle = join(temporary, 'first-article');
@@ -598,10 +598,10 @@ try {
         'src/package/starter-assets/public/branding/apple-touch-icon.png',
         'src/package/starter-assets/public/branding/icon-192.png',
         'src/package/starter-assets/public/branding/icon-512.png',
-        'src/themes/default/styles/foundation/fonts/OFL.txt',
-        'src/themes/default/styles/foundation/fonts/eb-garamond-OFL.txt',
-        'src/themes/default/styles/foundation/fonts/eb-garamond-latin-variable.woff2',
-        'src/themes/default/styles/foundation/fonts/eb-garamond-latin-variable-italic.woff2',
+        'src/themes/base/styles/foundation/fonts/OFL.txt',
+        'src/themes/base/styles/foundation/fonts/eb-garamond-OFL.txt',
+        'src/themes/base/styles/foundation/fonts/eb-garamond-latin-variable.woff2',
+        'src/themes/base/styles/foundation/fonts/eb-garamond-latin-variable-italic.woff2',
         'third-party-licenses/lucide-LICENSE',
         ...Object.values(manifest.exports).map((file) =>
             file.replace(/^\.\//, ''),

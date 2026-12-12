@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { navigationCurrent } from '../src/themes/default/components/organisms/Header/navigation.js';
+import { navigationCurrent } from '../src/themes/base/components/organisms/Header/navigation.js';
 
 test('marks exact routes as pages and descendant routes as locations', () => {
     assert.equal(navigationCurrent('/', '/'), 'page');

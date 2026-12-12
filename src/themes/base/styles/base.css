@@ -1,0 +1,106 @@
+/*
+ * Shared base stylesheet for all official themes. It is not a selectable
+ * theme; every official theme loads it first and adds its own entry after it.
+ *
+ * Import order is intentional: Tailwind and DaisyUI establish the framework,
+ * foundation files establish shared behavior, semantic tones map content
+ * values, and component/layout files add the shared presentation. Keep this
+ * order stable unless the resulting cascade is verified.
+ */
+
+/* Framework */
+@import 'tailwindcss';
+
+/* Foundation */
+@import './foundation/fonts.css';
+@import './foundation/tokens.css';
+@import './foundation/base.css';
+@import './foundation/links.css';
+@import './foundation/prose.css';
+@import './foundation/focus.css';
+@import './foundation/layout.css';
+
+/* Semantic content variants */
+@import './themes/section-tones.css';
+
+/* Theme components: atoms, molecules, organisms, then layout primitives */
+@import '../components/atoms/BrandLogo/BrandLogo.css';
+@import '../components/atoms/HeroBackground/HeroBackground.css';
+@import '../components/atoms/Badge/Badge.css';
+@import '../components/atoms/Button/Button.css';
+@import '../components/atoms/ContentImage/ContentImage.css';
+@import '../components/atoms/Eyebrow/Eyebrow.css';
+@import '../components/atoms/Icon/Icon.css';
+@import '../components/atoms/Tab/Tab.css';
+@import '../components/atoms/SelectPanel/SelectPanel.css';
+@import '../components/molecules/FoundationSample/FoundationSample.css';
+@import '../components/molecules/Tabs/Tabs.css';
+@import '../components/molecules/SelectPanels/SelectPanels.css';
+@import '../components/molecules/LanguageSwitcher/LanguageSwitcher.css';
+@import '../components/molecules/Alert/Alert.css';
+@import '../components/molecules/ContentTable/ContentTable.css';
+@import '../components/molecules/Card/Card.css';
+@import '../components/molecules/Feature/Feature.css';
+@import '../components/molecules/Form/Form.css';
+@import '../components/molecules/LegalIdentity/LegalIdentity.css';
+@import '../components/molecules/PrivacyInfrastructure/PrivacyInfrastructure.css';
+@import '../components/molecules/Accordion/Accordion.css';
+@import '../components/molecules/AccordionItem/AccordionItem.css';
+@import '../components/molecules/CardActions/CardActions.css';
+@import '../components/organisms/Header/Header.css';
+@import '../components/organisms/Footer/Footer.css';
+@import '../components/organisms/Hero/Hero.css';
+@import '../components/organisms/PageTitle/PageTitle.css';
+@import '../components/organisms/Section/Section.css';
+@import '../components/organisms/BlogIndex/BlogIndex.css';
+@import '../components/organisms/BlogPost/BlogPost.css';
+@import '../components/layout/Columns/Columns.css';
+@import '../components/layout/Column/Column.css';
+@import '../layouts/PageLayout/PageLayout.css';
+
+@plugin "daisyui" {
+    themes: false;
+}
+@plugin "daisyui/theme" {
+    name: 'sproutsite';
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-base-100: #ffffff;
+    --color-base-200: #f5f7fa;
+    --color-base-300: #e2e8f0;
+    --color-base-content: #0b1f3a;
+    --color-primary: #134b70;
+    --color-primary-content: #ffffff;
+    --color-secondary: #0f766e;
+    --color-secondary-content: #ffffff;
+    --color-accent: #b45309;
+    --color-accent-content: #ffffff;
+    --color-neutral: #26334a;
+    --color-neutral-content: #ffffff;
+    --color-info: #1769aa;
+    --color-info-content: #ffffff;
+    --color-success: #19764b;
+    --color-success-content: #ffffff;
+    --color-warning: #9a5b00;
+    --color-warning-content: #ffffff;
+    --color-error: #b42318;
+    --color-error-content: #ffffff;
+
+    --radius-selector: 0.5rem;
+    --radius-field: 0.5rem;
+    --radius-box: 0.75rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@plugin "@tailwindcss/typography";
+
+/* Tailwind does not scan installed packages by default; include the shared components explicitly. */
+@source "../components";
+@source "../layouts";
+@source "../../../package";

@@ -77,6 +77,10 @@ const routes = (await readdir(distDirectory, { recursive: true }))
     )
     .sort();
 const requestedRoutes = process.env.SPROUTSITE_A11Y_ROUTES?.split(',');
+// Default and Immersive lay a transparent header over the hero that turns into
+// a fixed glass bar on scroll; Minimal keeps a solid sticky header instead.
+// SPROUTSITE_THEME selects the demo theme, as in src/themes/website/theme.ts.
+const overlayHeader = process.env.SPROUTSITE_THEME !== 'minimal';
 if (requestedRoutes) {
     for (const route of requestedRoutes)
         assert.ok(routes.includes(route), `Unknown test route: ${route}`);
@@ -139,10 +143,12 @@ async function checkFullscreenHero(page: Page) {
     const viewport = page.viewportSize()!;
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     const bounds = (await hero.boundingBox())!;
-    assert.ok(Math.abs(bounds.y) < 1, `Hero begins at ${bounds.y}px.`);
+    // An overlay header sits on the hero; a solid header sits above it.
+    const top = overlayHeader ? 0 : (await header.boundingBox())!.height;
+    assert.ok(Math.abs(bounds.y - top) < 1, `Hero begins at ${bounds.y}px.`);
     assert.ok(
-        Math.abs(bounds.height - viewport.height) < 1,
-        `Expected a ${viewport.height}px hero, got ${bounds.height}px.`,
+        Math.abs(bounds.height - (viewport.height - top)) < 1,
+        `Expected a ${viewport.height - top}px hero, got ${bounds.height}px.`,
     );
     assert.ok(
         (await heading.boundingBox())!.y >=
@@ -284,11 +290,12 @@ async function checkMobileNavigation(page: Page, german: boolean) {
     );
     const scrollPosition = await page.evaluate(() => window.scrollY);
     await trigger.click();
+    // The brand follows the menu's colors, not the scrolled header's.
     assert.equal(
         await dialog
             .locator('.ss-header__dialog-brand')
             .evaluate((element) => getComputedStyle(element).color),
-        'rgb(255, 255, 255)',
+        await dialog.evaluate((element) => getComputedStyle(element).color),
     );
     await close.click();
     await waitForMenuClosed();
@@ -440,7 +447,7 @@ try {
             const initialHeaderPosition = await header.evaluate(
                 (element) => getComputedStyle(element).position,
             );
-            if (initialHeaderPosition !== 'absolute')
+            if (overlayHeader && initialHeaderPosition !== 'absolute')
                 throw new Error(
                     `${viewport.name} ${route}: header is not transparent before scrolling`,
                 );
@@ -1850,8 +1857,9 @@ try {
                 };
             });
             if (
-                scrolledHeader.position !== 'fixed' ||
-                scrolledHeader.backdropFilter === 'none'
+                overlayHeader &&
+                (scrolledHeader.position !== 'fixed' ||
+                    scrolledHeader.backdropFilter === 'none')
             )
                 throw new Error(
                     `${viewport.name} ${route}: header does not use the fixed glass state after scrolling`,

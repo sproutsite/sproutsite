@@ -13,6 +13,40 @@ import { Alert } from 'sproutsite/components';
 
 Keep your content files and change how your website looks. For color and typography changes, start with the existing settings or your own CSS. A theme is useful when your website team needs different markup, components or page composition. Editorial users continue editing the same Markdown files.
 
+### Choose an official theme
+
+Sproutsite includes three themes. They render the same content with the same components, so you can switch at any time without editing pages.
+
+| Theme     | Descriptor       | Look                                                                                                                                                                        |
+| --------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default   | `defaultTheme`   | The Sproutsite look: a transparent header over a dark hero, EB Garamond headings and a dark footer.                                                                         |
+| Minimal   | `minimalTheme`   | Light and quiet: a white header above the content, system fonts, flat cards and more white space. Decorative background images in the hero and footer are not shown.        |
+| Immersive | `immersiveTheme` | Image-led: tall heroes with the text at the bottom, bold Nunito headings and rounded cards. A hero without a background image gets a gradient in your brand colors instead. |
+
+A website created with `npm create sproutsite@latest` already has `src/themes/website/theme.ts`. Change the imported theme and the `extends` value to switch, for example to Minimal:
+
+```ts
+import { minimalTheme, type SproutsiteTheme } from 'sproutsite/themes';
+
+export default {
+    name: 'website',
+    extends: minimalTheme,
+    components: {
+        Header: new URL('../../components/Header.astro', import.meta.url),
+        Footer: new URL('../../components/Footer.astro', import.meta.url),
+    },
+} satisfies SproutsiteTheme;
+```
+
+Restart the dev server after the change. Everything else stays as it is:
+
+- **Content, URLs and metadata** do not change. Search engines see the same pages.
+- **Settings in `site.yaml`** apply in every theme: colors, logo, navigation and footer. Fonts set under `typography` override the theme's fonts; omit them to use the theme's choice.
+- **Your CSS** in `src/styles/custom.css` and other files listed under `styles` still loads last and wins. Review rules you wrote for the previous theme, for example for the dark Default header.
+- **Hero classes** such as `ss-hero--theme-1` belong to the theme that defines them. Default draws its navy gradient with it; Minimal and Immersive ignore it.
+
+Styles load in a fixed order: the shared base of the official themes, the selected theme, your own theme files, and finally the files listed under `styles` in `astro.config.ts`. The shared base is internal; it cannot be selected on its own.
+
 ### Select a local theme
 
 Create `src/themes/website/theme.ts` and select it in `astro.config.ts`:
@@ -32,9 +66,9 @@ export default defineConfig(
 
 Omit `theme` to use the supplied default theme. Theme selection is technical configuration, not a field in `site.yaml`. Restart the dev server when changing the descriptor, selected component paths or stylesheet list. Edits to the selected Astro and CSS files use normal Astro/Vite updates.
 
-### Extend the default theme
+### Extend a supplied theme
 
-In `src/themes/website/theme.ts`:
+In `src/themes/website/theme.ts`, extend `defaultTheme`, `minimalTheme` or `immersiveTheme`:
 
 ```ts
 import { defaultTheme, type SproutsiteTheme } from 'sproutsite/themes';

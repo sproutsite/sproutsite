@@ -19,4 +19,4 @@ Three examples demonstrate tones; two compare reading width with full content wi
 
 **Atomic Design:** Organism `Section`. The shared page assembly renders content files as sections.
 
-Component path within `src/themes/default/components/`: `organisms/Section/`.
+Component path within `src/themes/base/components/`: `organisms/Section/`.

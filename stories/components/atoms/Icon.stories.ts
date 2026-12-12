@@ -1,4 +1,4 @@
-import Icon from '../../../src/themes/default/components/atoms/Icon/Icon.astro';
+import Icon from '../../../src/themes/base/components/atoms/Icon/Icon.astro';
 
 export default {
     title: 'Atoms/Icon',

@@ -18,7 +18,7 @@ import {
     colorVariables,
     defaultColors,
     colorContrastIssues,
-} from '../src/themes/default/colors.js';
+} from '../src/themes/base/colors.js';
 
 test('validates partial opaque palettes and rejects unknown fields or CSS expressions', () => {
     assert.deepEqual(siteColorsSchema.parse({ primary: { color: '#ABC' } }), {
@@ -42,8 +42,8 @@ test('validates partial opaque palettes and rejects unknown fields or CSS expres
 
 test('palette defaults match the standalone CSS and omission emits no overrides', () => {
     const css =
-        readFileSync('src/themes/default/styles/theme.css', 'utf8') +
-        readFileSync('src/themes/default/styles/foundation/tokens.css', 'utf8');
+        readFileSync('src/themes/base/styles/base.css', 'utf8') +
+        readFileSync('src/themes/base/styles/foundation/tokens.css', 'utf8');
     for (const group of Object.keys(
         defaultColors,
     ) as (keyof typeof defaultColors)[]) {

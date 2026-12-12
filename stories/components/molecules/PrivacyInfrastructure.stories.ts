@@ -1,4 +1,4 @@
-import PrivacyInfrastructure from '../../../src/themes/default/components/molecules/PrivacyInfrastructure/PrivacyInfrastructure.astro';
+import PrivacyInfrastructure from '../../../src/themes/base/components/molecules/PrivacyInfrastructure/PrivacyInfrastructure.astro';
 
 export default {
     title: 'Molecules/PrivacyInfrastructure',

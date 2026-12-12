@@ -133,8 +133,12 @@ const paletteStyles = themePaletteStyles(
         data-heading-font={site.typography.headings.family}
         data-eyebrow-font={site.typography.eyebrow.family}
         style={{
-            '--ss-heading-weight': String(site.typography.headings.weight),
-            '--ss-eyebrow-weight': String(site.typography.eyebrow.weight),
+            ...(site.typography.headings.weight !== undefined && {
+                '--ss-heading-weight': String(site.typography.headings.weight),
+            }),
+            ...(site.typography.eyebrow.weight !== undefined && {
+                '--ss-eyebrow-weight': String(site.typography.eyebrow.weight),
+            }),
         }}
         class:list={{
             'ss-page--landing': layout === 'landing',

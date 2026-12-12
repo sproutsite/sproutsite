@@ -1,4 +1,4 @@
-import Form from '../../../src/themes/default/components/molecules/Form/Form.astro';
+import Form from '../../../src/themes/base/components/molecules/Form/Form.astro';
 
 export default {
     title: 'Molecules/Form',

@@ -3,6 +3,7 @@ import { statSync } from 'node:fs';
 import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ThemeComponentProps } from './theme-types.js';
+import { baseComponents, baseTheme } from './base-theme.js';
 export type {
     ThemeProps,
     ThemeComponentProps,
@@ -22,144 +23,31 @@ export interface SproutsiteTheme {
     colors?: 'default' | 'none';
 }
 
+/**
+ * The Sproutsite look. `components` lists the shared markup so independent
+ * themes can reuse it explicitly with `...defaultTheme.components`.
+ */
 export const defaultTheme = {
     name: 'default',
-    colors: 'default',
+    extends: baseTheme,
     styles: [new URL('../themes/default/styles/theme.css', import.meta.url)],
-    components: {
-        Layout: new URL(
-            '../themes/default/layouts/ThemeLayout/ThemeLayout.astro',
-            import.meta.url,
-        ),
-        Alert: new URL(
-            '../themes/default/components/molecules/Alert/Alert.astro',
-            import.meta.url,
-        ),
-        ContentTable: new URL(
-            '../themes/default/components/molecules/ContentTable/ContentTable.astro',
-            import.meta.url,
-        ),
-        FoundationSample: new URL(
-            '../themes/default/components/molecules/FoundationSample/FoundationSample.astro',
-            import.meta.url,
-        ),
-        Tabs: new URL(
-            '../themes/default/components/molecules/Tabs/Tabs.astro',
-            import.meta.url,
-        ),
-        Tab: new URL(
-            '../themes/default/components/atoms/Tab/Tab.astro',
-            import.meta.url,
-        ),
-        SelectPanels: new URL(
-            '../themes/default/components/molecules/SelectPanels/SelectPanels.astro',
-            import.meta.url,
-        ),
-        SelectPanel: new URL(
-            '../themes/default/components/atoms/SelectPanel/SelectPanel.astro',
-            import.meta.url,
-        ),
-        Card: new URL(
-            '../themes/default/components/molecules/Card/Card.astro',
-            import.meta.url,
-        ),
-        CardActions: new URL(
-            '../themes/default/components/molecules/CardActions/CardActions.astro',
-            import.meta.url,
-        ),
-        ContentImage: new URL(
-            '../themes/default/components/atoms/ContentImage/ContentImage.astro',
-            import.meta.url,
-        ),
-        Eyebrow: new URL(
-            '../themes/default/components/atoms/Eyebrow/Eyebrow.astro',
-            import.meta.url,
-        ),
-        Badge: new URL(
-            '../themes/default/components/atoms/Badge/Badge.astro',
-            import.meta.url,
-        ),
-        Button: new URL(
-            '../themes/default/components/atoms/Button/Button.astro',
-            import.meta.url,
-        ),
-        Icon: new URL(
-            '../themes/default/components/atoms/Icon/Icon.astro',
-            import.meta.url,
-        ),
-        Feature: new URL(
-            '../themes/default/components/molecules/Feature/Feature.astro',
-            import.meta.url,
-        ),
-        LegalIdentity: new URL(
-            '../themes/default/components/molecules/LegalIdentity/LegalIdentity.astro',
-            import.meta.url,
-        ),
-        PrivacyInfrastructure: new URL(
-            '../themes/default/components/molecules/PrivacyInfrastructure/PrivacyInfrastructure.astro',
-            import.meta.url,
-        ),
-        Accordion: new URL(
-            '../themes/default/components/molecules/Accordion/Accordion.astro',
-            import.meta.url,
-        ),
-        AccordionItem: new URL(
-            '../themes/default/components/molecules/AccordionItem/AccordionItem.astro',
-            import.meta.url,
-        ),
-        Column: new URL(
-            '../themes/default/components/layout/Column/Column.astro',
-            import.meta.url,
-        ),
-        Columns: new URL(
-            '../themes/default/components/layout/Columns/Columns.astro',
-            import.meta.url,
-        ),
-        Header: new URL(
-            '../themes/default/components/organisms/Header/Header.astro',
-            import.meta.url,
-        ),
-        Footer: new URL(
-            '../themes/default/components/organisms/Footer/Footer.astro',
-            import.meta.url,
-        ),
-        Hero: new URL(
-            '../themes/default/components/organisms/Hero/Hero.astro',
-            import.meta.url,
-        ),
-        PageTitle: new URL(
-            '../themes/default/components/organisms/PageTitle/PageTitle.astro',
-            import.meta.url,
-        ),
-        Section: new URL(
-            '../themes/default/components/organisms/Section/Section.astro',
-            import.meta.url,
-        ),
-        BlogIndex: new URL(
-            '../themes/default/components/organisms/BlogIndex/BlogIndex.astro',
-            import.meta.url,
-        ),
-        BlogPost: new URL(
-            '../themes/default/components/organisms/BlogPost/BlogPost.astro',
-            import.meta.url,
-        ),
-        ErrorPage: new URL(
-            '../themes/default/layouts/ErrorPage/ErrorPage.astro',
-            import.meta.url,
-        ),
-        BrandLogo: new URL(
-            '../themes/default/components/atoms/BrandLogo/BrandLogo.astro',
-            import.meta.url,
-        ),
-        HeroBackground: new URL(
-            '../themes/default/components/atoms/HeroBackground/HeroBackground.astro',
-            import.meta.url,
-        ),
-        LanguageSwitcher: new URL(
-            '../themes/default/components/molecules/LanguageSwitcher/LanguageSwitcher.astro',
-            import.meta.url,
-        ),
-    },
+    components: baseComponents,
+} satisfies SproutsiteTheme;
+
+/** Light, reduced design with system fonts, flat components and more white space. */
+export const minimalTheme = {
+    name: 'minimal',
+    extends: baseTheme,
+    styles: [new URL('../themes/minimal/styles/theme.css', import.meta.url)],
+    components: baseComponents,
+} satisfies SproutsiteTheme;
+
+/** Image-led design with tall heroes, bold display type and rounded image cards. */
+export const immersiveTheme = {
+    name: 'immersive',
+    extends: baseTheme,
+    styles: [new URL('../themes/immersive/styles/theme.css', import.meta.url)],
+    components: baseComponents,
 } satisfies SproutsiteTheme;
 
 type OptionalThemeComponent = 'SelectPanels' | 'SelectPanel';
@@ -259,7 +147,7 @@ export function resolveTheme(
             )
                 throw new Error('Theme components must be an object.');
             for (const [name, path] of Object.entries(layer.components)) {
-                if (!Object.hasOwn(defaultTheme.components, name))
+                if (!Object.hasOwn(baseComponents, name))
                     throw new Error('Unknown theme component: ' + name);
                 const key = name as keyof ThemeComponentProps;
                 components[key] = file(
@@ -271,7 +159,7 @@ export function resolveTheme(
         }
     }
     for (const name of Object.keys(
-        defaultTheme.components,
+        baseComponents,
     ) as (keyof ThemeComponentProps)[])
         if (
             name !== 'SelectPanels' &&
@@ -304,7 +192,7 @@ export function themeAliases(theme: ResolvedTheme) {
 export function themeDataPlugin(colors: ResolvedTheme['colors']) {
     const id = 'virtual:sproutsite/theme';
     const path = fileURLToPath(
-        new URL('../themes/default/colors.ts', import.meta.url),
+        new URL('../themes/base/colors.ts', import.meta.url),
     ).replaceAll('\\', '/');
     return {
         name: 'sproutsite/theme-data',

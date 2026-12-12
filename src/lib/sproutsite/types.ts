@@ -70,8 +70,9 @@ export interface SiteConfig {
         'background-image'?: string;
     };
     typography: {
-        headings: { family: 'serif' | 'sans-serif'; weight: number };
-        eyebrow: { family: 'serif' | 'sans-serif'; weight: number };
+        /** Omitted values use the selected theme's choice. */
+        headings: { family?: 'serif' | 'sans-serif'; weight?: number };
+        eyebrow: { family?: 'serif' | 'sans-serif'; weight?: number };
     };
     links?: {
         external?: { newTab?: boolean; icon?: boolean };

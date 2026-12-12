@@ -8,24 +8,43 @@ import { Eyebrow } from 'sproutsite/components';
 
 <Eyebrow>An Sproutsite mitarbeiten</Eyebrow>
 
-## Das Default-Theme in seiner Arbeitskopie ändern
+## Die offiziellen Themes in ihrer Arbeitskopie ändern
 
-Diese Anleitung richtet sich an Sproutsite-Mitwirkende, die `src/themes/default/` bearbeiten. Für Änderungen an deiner eigenen Website nutze die [Theme-Anleitung](/dokumentation/einstieg/deine-website/eigenes-theme/). Die getrennte [Beschreibung des Theme-Vertrags](/dokumentation/einstieg/mitarbeiten/theme-erweiterungen/) erklärt die Pflege dieser öffentlichen Schnittstelle.
+Diese Anleitung richtet sich an Sproutsite-Mitwirkende, die `src/themes/` bearbeiten. Für Änderungen an deiner eigenen Website nutze die [Theme-Anleitung](/dokumentation/einstieg/deine-website/eigenes-theme/). Die getrennte [Beschreibung des Theme-Vertrags](/dokumentation/einstieg/mitarbeiten/theme-erweiterungen/) erklärt die Pflege dieser öffentlichen Schnittstelle.
 
-### Den Style-Einstieg erhalten
+### Basis und Themes
 
-`src/themes/default/styles/theme.css` ist der einzige Style-Einstieg des Default-Themes. Er lädt Framework, globale Grundlagen, semantische Töne und Komponenten-Styles in dokumentierter Reihenfolge. Erhalte diese Kaskade, solange du eine Änderung nicht bewusst überprüfst.
+Die offiziellen Themes Default, Minimal und Immersive teilen sich eine interne Basis in `src/themes/base/`. Sie enthält alle Astro-Komponenten, die Seitenlayouts, die Farbzuordnung und das gemeinsame CSS. Jedes Theme ergänzt ein Stylesheet mit seinem eigenen Aussehen:
 
-Globale Grundlagen liegen in `styles/foundation/`, semantische Section-Töne in `styles/themes/section-tones.css`. Die konkrete Darstellung einer Komponente gehört in ihre eigene CSS-Datei, nicht in eine wachsende globale Sammlung von Überschreibungen.
+| Verzeichnis             | Enthält                                                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `src/themes/base/`      | Komponenten, Layouts, Grundlagen, Töne, Schriften und Branding-Dateien; Style-Einstieg `styles/base.css`.        |
+| `src/themes/default/`   | Das Sproutsite-Design; Style-Einstieg `styles/theme.css`, theme-eigenes Komponenten-CSS in `styles/components/`. |
+| `src/themes/minimal/`   | Helle Flächen, Systemschriften, flache Komponenten; Style-Einstieg `styles/theme.css`.                           |
+| `src/themes/immersive/` | Hohe, bildbetonte Heros, kräftige Schrift, abgerundete Karten; Style-Einstieg `styles/theme.css`.                |
+
+Die Deskriptoren liegen in `src/package/themes.ts`; das interne `baseTheme` liegt in `src/package/base-theme.ts` und wird nicht exportiert. Jedes offizielle Theme leitet davon ab. Die Styles laden deshalb in der Reihenfolge Basis, Theme, Website.
+
+Lege eine Änderung dorthin, wo sie hingehört. Eine Korrektur, die jedes Theme braucht, gehört in die Basis. Eine Regel, die nur ein Theme braucht, gehört in dieses Theme, damit sie die anderen nicht verändert. Muss ein Theme eine Regel der Basis rückgängig machen, verschiebe die Regel aus der Basis in die Themes, die sie brauchen.
+
+### Die Style-Einstiege erhalten
+
+`src/themes/base/styles/base.css` lädt Framework, globale Grundlagen, semantische Töne und Komponenten-Styles in dokumentierter Reihenfolge. Erhalte diese Kaskade, solange du eine Änderung nicht bewusst überprüfst. Ein Theme-Einstieg ergänzt nur Regeln danach.
+
+Globale Grundlagen liegen in `src/themes/base/styles/foundation/`, semantische Section-Töne in `styles/themes/section-tones.css`. Die konkrete Darstellung einer Komponente gehört in ihre eigene CSS-Datei, nicht in eine wachsende globale Sammlung von Überschreibungen. Theme-Tokens folgen dem Vertrag in `foundation/tokens.css`: Ein Theme überschreibt die dortigen Werte, statt neue Namen zu erfinden.
+
+### Ein anderes Theme ansehen
+
+Starte die Demo in einem anderen offiziellen Theme mit `SPROUTSITE_THEME=minimal npm run dev` oder `SPROUTSITE_THEME=immersive npm run dev`. Die Starter-Vorschau nimmt `--theme` an, zum Beispiel `npm run dev:starter -- --language de --theme immersive`. Die Starter-Inhalte zeigen die Themes deutlicher, weil die Demo Schriften und Hero-Hintergrund in `site.yaml` festlegt.
 
 ### Die vorhandene Gestaltung weiterverwenden
 
-Nutze die aktuelle Palette aus Navy, Blau, Petrol und sparsamem Grün. Erhalte die gemeinsame `site-shell`-Kante, die Überschriftenhierarchie und das responsive Verhalten. Lies vorhandene Tokens und Theme-Zuordnungen, bevor du weitere Farben oder Abstände ergänzt.
+Alle offiziellen Themes teilen die Palette in `src/themes/base/colors.ts`. Nutze die aktuellen Farben Navy, Blau, Petrol und sparsames Grün. Erhalte die gemeinsame `site-shell`-Kante, die Überschriftenhierarchie und das responsive Verhalten. Lies vorhandene Tokens und Theme-Zuordnungen, bevor du weitere Farben oder Abstände ergänzt.
 
 Theme-Klassen beginnen mit `ss-` und verwenden natives CSS-Nesting. Elemente und Varianten bleiben im Block ihrer Komponente. Inhaltsdateien nehmen keine beliebigen Styling-Klassen oder Inline-Styles auf.
 
 ### Die relevanten Zustände prüfen
 
-Kontrolliere passende Kontexte mit default, muted und brand. Eine kleine Abstandsänderung darf weder Fokus verdecken noch Hinweise abschneiden oder horizontale Überläufe erzeugen. Prüfe Desktop und Mobilgeräte und nutze danach [Storybook](/dokumentation/einstieg/mitarbeiten/storybook/) sowie die [Barrierefreiheitsprüfung](/dokumentation/einstieg/mitarbeiten/barrierefreiheit/) für den betroffenen Baustein.
+Kontrolliere jedes offizielle Theme, das die geänderte Datei nutzt, und passende Kontexte mit default, muted und brand. Eine kleine Abstandsänderung darf weder Fokus verdecken noch Hinweise abschneiden oder horizontale Überläufe erzeugen. Prüfe Desktop und Mobilgeräte und nutze danach [Storybook](/dokumentation/einstieg/mitarbeiten/storybook/) sowie die [Barrierefreiheitsprüfung](/dokumentation/einstieg/mitarbeiten/barrierefreiheit/) für den betroffenen Baustein.
 
 [Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/mitarbeiten/)

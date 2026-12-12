@@ -33,10 +33,15 @@ test('validates independent heading and eyebrow families, defaults and locale se
     try {
         const serif = { family: 'serif', weight: 500 };
         const sans = { family: 'sans-serif', weight: 600 };
-        assert.deepEqual(configure(), { headings: serif, eyebrow: serif });
+        // Omitted values stay unset so the selected theme decides.
+        assert.deepEqual(configure(), { headings: {}, eyebrow: {} });
         assert.deepEqual(configure({ eyebrow: { family: 'sans-serif' } }), {
-            headings: serif,
-            eyebrow: { family: 'sans-serif', weight: 500 },
+            headings: {},
+            eyebrow: { family: 'sans-serif' },
+        });
+        assert.deepEqual(configure({ headings: { weight: 300 } }), {
+            headings: { weight: 300 },
+            eyebrow: {},
         });
         for (const headings of ['serif', 'sans-serif']) {
             for (const eyebrow of ['serif', 'sans-serif']) {
@@ -101,7 +106,7 @@ test('validates independent heading and eyebrow families, defaults and locale se
 test('bundled EB Garamond fonts cover required weights and German characters', () => {
     for (const suffix of ['', '-italic']) {
         const font = openSync(
-            `src/themes/default/styles/foundation/fonts/eb-garamond-latin-variable${suffix}.woff2`,
+            `src/themes/base/styles/foundation/fonts/eb-garamond-latin-variable${suffix}.woff2`,
         );
         assert.ok('variationAxes' in font);
         assert.equal(font.familyName, 'EB Garamond');

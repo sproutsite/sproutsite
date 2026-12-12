@@ -1,0 +1,173 @@
+/*
+ * Minimal theme stylesheet entry point.
+ *
+ * Loads after the shared base (src/themes/base/styles/base.css). Minimal keeps
+ * every surface light: a solid header above the content instead of a header
+ * over a dark hero, a light footer, system fonts, flat cards and more white
+ * space. Decorative hero and footer background images from site.yaml or
+ * hero.md are not shown; content images are. Website styles load after this
+ * file and take precedence.
+ */
+
+/* Typography and spacing. site.yaml typography still overrides the fonts. */
+@theme {
+    --font-heading: var(--font-sans);
+    --font-eyebrow: var(--font-sans);
+    --spacing-section: clamp(3rem, 6vw, 6rem);
+    --spacing-section-hero: clamp(4rem, 9vw, 8rem);
+    --spacing-section-hero-bottom: clamp(3rem, 6vw, 5rem);
+    /* Barely visible elevation that keeps the shadow levels distinct. */
+    --shadow-soft: 0 1px 2px rgb(23 32 51 / 5%);
+    --shadow-raised: 0 1px 3px rgb(23 32 51 / 10%);
+}
+
+/* The header sits above the hero, so heroes need no extra top space. */
+:root {
+    --spacing-header-overlay: 0rem;
+    --ss-heading-weight: 600;
+    --ss-eyebrow-weight: 600;
+}
+
+@layer base {
+    :root {
+        --radius-selector: 0.25rem;
+        --radius-field: 0.25rem;
+        --radius-box: 0.375rem;
+    }
+
+    :is(h1, h2, h3, h4, h5, h6) {
+        letter-spacing: -0.015em;
+    }
+}
+
+@layer components {
+    /*
+     * Header, its mobile dialog and a footer without background image use
+     * light surfaces. Remapping the brand tokens locally keeps the shared
+     * component CSS unchanged.
+     */
+    .ss-header,
+    .ss-footer {
+        --color-brand-content: var(--color-base-content);
+        --color-hero-navy: var(--color-base-100);
+        --color-hero-midnight: var(--color-base-100);
+        --color-hero-ocean: var(--color-base-300);
+        --color-hero-cyan: var(--color-primary);
+        --color-hero-green: var(--color-primary);
+        --ss-logo-light-visibility: visible;
+        --ss-logo-dark-visibility: hidden;
+    }
+
+    .ss-header {
+        --ss-header-active-underline: currentColor;
+        --ss-brand-highlight: var(--color-primary);
+        --ss-language-hover: var(--color-primary);
+        --ss-language-focus: var(--color-primary);
+
+        &,
+        &.ss-header--scrolled {
+            position: sticky;
+            top: 0;
+            border-bottom-color: var(--color-base-300);
+            background-color: var(--color-base-100);
+            box-shadow: none;
+            backdrop-filter: none;
+        }
+
+        .ss-header__inner,
+        &.ss-header--scrolled .ss-header__inner {
+            padding-block: 1.25rem;
+        }
+
+        .ss-header__dialog {
+            --ss-logo-light-visibility: visible;
+            --ss-logo-dark-visibility: hidden;
+            background: var(--color-base-100);
+        }
+    }
+
+    html:has(.ss-header) {
+        --ss-header-anchor-offset: 6rem;
+    }
+
+    .ss-footer {
+        border-top-color: var(--color-base-300);
+        background-image: none;
+        background-color: var(--color-base-100);
+
+        .ss-footer__background {
+            display: none;
+        }
+
+        .ss-footer__inner {
+            padding-block: 4rem 5rem;
+        }
+    }
+
+    /* A fullscreen hero fills the viewport below the solid header. The
+     * header script sets --ss-fullscreen-header-height on the hero. */
+    .ss-hero.ss-hero--fullscreen {
+        min-block-size: calc(100vh - var(--ss-fullscreen-header-height, 0px));
+        min-block-size: calc(100svh - var(--ss-fullscreen-header-height, 0px));
+        padding-block-start: var(--spacing-section-hero);
+    }
+
+    /* Decorative background images and their overlays are omitted. */
+    .ss-hero.ss-hero--has-background-image {
+        .ss-hero-background {
+            display: none;
+        }
+
+        &::before {
+            content: none;
+        }
+
+        &:not(.tone-brand) {
+            --ss-hero-content: var(--color-base-content);
+            --ss-tone-content: var(--color-base-content);
+            --ss-eyebrow-color: var(--color-primary);
+            color: var(--color-base-content);
+        }
+    }
+
+    .ss-hero {
+        .ss-hero__inner {
+            .ss-hero__title {
+                font-size: clamp(2.5rem, 5vw, 4.25rem);
+                letter-spacing: -0.03em;
+
+                .ss-hero__title-highlight {
+                    color: inherit;
+                    opacity: 0.6;
+                }
+            }
+
+            .ss-hero__claim {
+                font-size: clamp(1.375rem, 2vw, 1.75rem);
+            }
+        }
+    }
+
+    /* Flat eyebrow without the leading rule. */
+    .ss-eyebrow {
+        letter-spacing: 0.08em;
+
+        &::before {
+            display: none;
+        }
+    }
+
+    .ss-card {
+        border-color: var(--color-base-300);
+        box-shadow: none;
+    }
+
+    /* Square icon boxes at every size. */
+    .ss-feature .ss-feature__icon {
+        border-radius: 0.375rem;
+    }
+
+    .ss-button {
+        font-weight: 600;
+    }
+}

@@ -6,7 +6,7 @@ import sharp from 'sharp';
 // The reference is redrawn as vector geometry. Raster assets are derived from
 // these paths, never cropped from the reference. Nunito is already licensed
 // and stored in this repository; standalone SVG wordmarks contain outlines.
-const theme = new URL('../src/themes/default/', import.meta.url);
+const theme = new URL('../src/themes/base/', import.meta.url);
 const output = new URL('assets/branding/', theme);
 await mkdir(output, { recursive: true });
 const tokens = await readFile(

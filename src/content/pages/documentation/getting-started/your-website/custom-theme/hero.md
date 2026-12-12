@@ -1,8 +1,8 @@
 ---
-title: Your own theme
+title: Choose or build a theme
 eyebrow: Design and components
 type: small
 tone: brand
 ---
 
-Extend an existing theme or start with independent presentation. Keep your Markdown content and shared page processing.
+Choose one of three supplied themes, extend it or start with independent presentation. Your Markdown content and shared page processing stay the same.
