@@ -1528,7 +1528,19 @@ try {
                                             .borderTopLeftRadius,
                                 ),
                             );
-                        assert.deepEqual(radii, ['0px', '8px', '12px']);
+                        // Values differ per theme: the first sample is square,
+                        // the field and box samples are rounded.
+                        const sizes = radii.map((radius) => parseFloat(radius));
+                        assert.equal(sizes[0], 0);
+                        assert.ok(
+                            sizes.slice(1).every((size) => size > 0),
+                            `Expected rounded samples: ${radii.join(', ')}`,
+                        );
+                        if (
+                            (process.env.SPROUTSITE_THEME ?? 'default') ===
+                            'default'
+                        )
+                            assert.deepEqual(radii, ['0px', '8px', '12px']);
                     }
                     if (index === 4) {
                         const shadows = await sample

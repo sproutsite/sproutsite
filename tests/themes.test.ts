@@ -140,7 +140,8 @@ test('official themes share the internal base and add one stylesheet each', () =
     ] as const) {
         const resolved = resolveTheme(theme);
         assert.equal(resolved.name, directory);
-        assert.equal(resolved.colors, 'default');
+        // Each official theme brings its own palette.
+        assert.equal(resolved.colors, directory);
         assert.deepEqual(
             resolved.styles.map((path) => path.split('/src/themes/')[1]),
             ['base/styles/base.css', `${directory}/styles/theme.css`],

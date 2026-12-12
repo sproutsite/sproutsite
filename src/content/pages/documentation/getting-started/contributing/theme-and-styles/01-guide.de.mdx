@@ -39,7 +39,7 @@ Starte die Demo in einem anderen offiziellen Theme mit `SPROUTSITE_THEME=minimal
 
 ### Die vorhandene Gestaltung weiterverwenden
 
-Alle offiziellen Themes teilen die Palette in `src/themes/base/colors.ts`. Nutze die aktuellen Farben Navy, Blau, Petrol und sparsames Grün. Erhalte die gemeinsame `site-shell`-Kante, die Überschriftenhierarchie und das responsive Verhalten. Lies vorhandene Tokens und Theme-Zuordnungen, bevor du weitere Farben oder Abstände ergänzt.
+Jedes offizielle Theme hat eine eigene Standardpalette in `src/themes/base/colors.ts`, ausgewählt über das Feld `colors` im Deskriptor: Default nutzt Navy, Blau, Petrol und sparsames Grün; Minimal und Immersive setzen ihre Palette zusätzlich in ihrer `theme.css`. Ändere eine Palette an beiden Stellen; `npm test` meldet Abweichungen. Die Statusfarben (info, success, warning, error) sind gemeinsam. Erhalte die gemeinsame `site-shell`-Kante, die Überschriftenhierarchie und das responsive Verhalten. Lies vorhandene Tokens und Theme-Zuordnungen, bevor du weitere Farben oder Abstände ergänzt.
 
 Theme-Klassen beginnen mit `ss-` und verwenden natives CSS-Nesting. Elemente und Varianten bleiben im Block ihrer Komponente. Inhaltsdateien nehmen keine beliebigen Styling-Klassen oder Inline-Styles auf.
 

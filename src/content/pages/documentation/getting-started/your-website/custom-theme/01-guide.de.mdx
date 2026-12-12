@@ -17,11 +17,11 @@ Die Inhaltsdateien bleiben erhalten, während du die Darstellung deiner Website 
 
 Sproutsite bringt drei Themes mit. Sie stellen dieselben Inhalte mit denselben Komponenten dar. Du kannst also jederzeit wechseln, ohne Seiten zu bearbeiten.
 
-| Theme     | Deskriptor       | Aussehen                                                                                                                                                                                  |
-| --------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Default   | `defaultTheme`   | Das Sproutsite-Design: ein transparenter Header über einem dunklen Hero, Überschriften in EB Garamond und ein dunkler Footer.                                                             |
-| Minimal   | `minimalTheme`   | Hell und ruhig: ein weißer Header über dem Inhalt, Systemschriften, flache Karten und mehr Weißraum. Dekorative Hintergrundbilder in Hero und Footer werden nicht angezeigt.              |
-| Immersive | `immersiveTheme` | Bildbetont: hohe Heros mit dem Text am unteren Rand, kräftige Überschriften in Nunito und abgerundete Karten. Ein Hero ohne Hintergrundbild bekommt einen Verlauf in deinen Markenfarben. |
+| Theme     | Deskriptor       | Aussehen                                                                                                                                                                                                                                                                                                  |
+| --------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default   | `defaultTheme`   | Das Sproutsite-Design: ein transparenter Header über einem dunklen Hero, Überschriften in EB Garamond und ein dunkler Footer. Farben in Navy und Blau.                                                                                                                                                    |
+| Minimal   | `minimalTheme`   | Hell und ruhig: ein weißer Header über dem Inhalt, Systemschriften, flache Karten und mehr Weißraum. Warmes Schwarz und Weiß mit einem Akzent in gebranntem Orange. Dekorative Hintergrundbilder in Hero und Footer werden nicht angezeigt.                                                               |
+| Immersive | `immersiveTheme` | Bildbetont: hohe Heros mit dem Text am unteren Rand, kräftige Überschriften in Nunito und abgerundete Karten. Tiefes Indigo und Violett mit Akzenten in Magenta und Orange; Hintergrundbilder werden in diesen Farben getönt. Ein Hero ohne Hintergrundbild bekommt einen Verlauf in deinen Markenfarben. |
 
 Eine mit `npm create sproutsite@latest` erstellte Website hat bereits `src/themes/website/theme.ts`. Ändere dort den Import und den Wert von `extends`, zum Beispiel für Minimal:
 
@@ -147,7 +147,7 @@ Erforderliche Einträge:
 
 `Layout, Header, Footer, Hero, PageTitle, Section, BlogIndex, BlogPost, ErrorPage, BrandLogo, HeroBackground, LanguageSwitcher, Alert, ContentTable, FoundationSample, Tabs, Tab, Card, CardActions, ContentImage, Eyebrow, Badge, Button, Icon, Feature, LegalIdentity, PrivacyInfrastructure, Accordion, AccordionItem, Column, Columns`
 
-`colors: 'none'` ist der Standard eines unabhängigen Themes. Damit entfallen die Standard-Zuordnung zu CSS-Variablen und deren themespezifische Kontrastprüfungen. Die Farben aus `site.yaml` stehen weiterhin als validierte Daten in `site` bereit. Dein Theme muss sie selbst zuordnen und die eigenen Kontraste prüfen. Abgeleitete Themes erben `colors: 'default'` und damit die dokumentierte Farbzuordnung samt Prüfungen. Setze ausdrücklich `colors: 'none'`, wenn du dieses System ersetzt.
+`colors: 'none'` ist der Standard eines unabhängigen Themes. Damit entfallen die Standard-Zuordnung zu CSS-Variablen und deren themespezifische Kontrastprüfungen. Die Farben aus `site.yaml` stehen weiterhin als validierte Daten in `site` bereit. Dein Theme muss sie selbst zuordnen und die eigenen Kontraste prüfen. Abgeleitete Themes erben die Palette des Themes, von dem sie ableiten (`'default'`, `'minimal'` oder `'immersive'`), und damit die dokumentierte Farbzuordnung samt Prüfungen gegen dessen Farben. Setze ausdrücklich `colors: 'none'`, wenn du dieses System ersetzt.
 
 ### Komponentenvertrag und Dokumentstruktur
 

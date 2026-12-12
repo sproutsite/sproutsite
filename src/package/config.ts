@@ -77,11 +77,12 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
     ];
     validateSproutsiteContent(undefined, contentComponents);
     const site = loadSiteConfig();
-    if (theme.colors === 'default') {
+    if (theme.colors !== 'none') {
         for (const locale of site.i18n.locales)
             colorStyles(
                 loadSiteConfig(locale).colors,
                 `src/content/site.yaml / site.${locale}.yaml`,
+                theme.colors,
             );
     }
     let sitemapMetadata: ReturnType<typeof createSitemapMetadata> | undefined;

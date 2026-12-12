@@ -1,8 +1,9 @@
 import type { SiteColors } from '../../lib/sproutsite/site-colors.js';
 import { contrastRatio, mixWithBlack } from '../../lib/sproutsite/colors.js';
 
-// CSS supplies the no-config defaults. The palette contract test keeps this
-// contrast reference aligned with theme.css and foundation/tokens.css.
+// CSS supplies the no-config defaults: the Default palette in base.css and
+// foundation/tokens.css, the other palettes in their theme's theme.css. The
+// palette contract test keeps these contrast references aligned with the CSS.
 export const defaultColors = {
     surfaces: {
         default: '#ffffff',
@@ -27,6 +28,68 @@ export const defaultColors = {
         accent: '#74e33d',
     },
 } satisfies SiteColors;
+
+/** Minimal: warm black and white with one burnt-orange accent. */
+export const minimalColors = {
+    surfaces: {
+        default: '#ffffff',
+        muted: '#f5f5f4',
+        border: '#e7e5e4',
+        text: '#1c1917',
+    },
+    primary: { color: '#1c1917', content: '#ffffff' },
+    secondary: { color: '#57534e', content: '#ffffff' },
+    accent: { color: '#c2410c', content: '#ffffff' },
+    neutral: { color: '#292524', content: '#ffffff' },
+    // Status colors are shared by every official theme.
+    info: defaultColors.info,
+    success: defaultColors.success,
+    warning: defaultColors.warning,
+    error: defaultColors.error,
+    brand: {
+        background: '#1c1917',
+        backgroundEnd: '#292524',
+        gradient: '#44403c',
+        content: '#ffffff',
+        highlight: '#fdba74',
+        accent: '#f97316',
+    },
+} satisfies SiteColors;
+
+/** Immersive: deep indigo to violet with magenta and an ember accent. */
+export const immersiveColors = {
+    surfaces: {
+        default: '#ffffff',
+        muted: '#f6f3fb',
+        border: '#e4dcf1',
+        text: '#1e1b2e',
+    },
+    primary: { color: '#6d28d9', content: '#ffffff' },
+    secondary: { color: '#be185d', content: '#ffffff' },
+    accent: { color: '#c2410c', content: '#ffffff' },
+    neutral: { color: '#2e1065', content: '#ffffff' },
+    // Status colors are shared by every official theme.
+    info: defaultColors.info,
+    success: defaultColors.success,
+    warning: defaultColors.warning,
+    error: defaultColors.error,
+    brand: {
+        background: '#140f2e',
+        backgroundEnd: '#2e1065',
+        gradient: '#7c3aed',
+        content: '#ffffff',
+        highlight: '#f9a8d4',
+        accent: '#fb923c',
+    },
+} satisfies SiteColors;
+
+/** Default palette of each official theme, selected by the theme's `colors`. */
+export const palettes = {
+    default: defaultColors,
+    minimal: minimalColors,
+    immersive: immersiveColors,
+};
+export type PaletteName = keyof typeof palettes;
 
 export const colorVariables = {
     surfaces: {
@@ -78,25 +141,32 @@ type Palette = {
     >;
 };
 
-export function resolveColors(input?: SiteColors): Palette {
+export function resolveColors(
+    input?: SiteColors,
+    palette: PaletteName = 'default',
+): Palette {
+    const base = palettes[palette];
     return {
-        surfaces: { ...defaultColors.surfaces, ...input?.surfaces },
-        primary: { ...defaultColors.primary, ...input?.primary },
-        secondary: { ...defaultColors.secondary, ...input?.secondary },
-        accent: { ...defaultColors.accent, ...input?.accent },
-        neutral: { ...defaultColors.neutral, ...input?.neutral },
-        info: { ...defaultColors.info, ...input?.info },
-        success: { ...defaultColors.success, ...input?.success },
-        warning: { ...defaultColors.warning, ...input?.warning },
-        error: { ...defaultColors.error, ...input?.error },
-        brand: { ...defaultColors.brand, ...input?.brand },
+        surfaces: { ...base.surfaces, ...input?.surfaces },
+        primary: { ...base.primary, ...input?.primary },
+        secondary: { ...base.secondary, ...input?.secondary },
+        accent: { ...base.accent, ...input?.accent },
+        neutral: { ...base.neutral, ...input?.neutral },
+        info: { ...base.info, ...input?.info },
+        success: { ...base.success, ...input?.success },
+        warning: { ...base.warning, ...input?.warning },
+        error: { ...base.error, ...input?.error },
+        brand: { ...base.brand, ...input?.brand },
     };
 }
 
 /** Checks known solid text/surface pairs, not image overlays or all component states. */
-export function colorContrastIssues(input?: SiteColors): string[] {
+export function colorContrastIssues(
+    input?: SiteColors,
+    paletteName: PaletteName = 'default',
+): string[] {
     if (!input) return [];
-    const palette = resolveColors(input);
+    const palette = resolveColors(input, paletteName);
     const issues: string[] = [];
     const check = (
         foreground: string,
@@ -174,8 +244,9 @@ export function colorContrastIssues(input?: SiteColors): string[] {
 export function colorStyles(
     input?: SiteColors,
     source = 'site configuration',
+    palette: PaletteName = 'default',
 ): Record<string, string> {
-    const issues = colorContrastIssues(input);
+    const issues = colorContrastIssues(input, palette);
     if (issues.length)
         throw new Error(`Invalid ${source}: ${issues.join('; ')}`);
     const styles: Record<string, string> = {};
@@ -188,7 +259,7 @@ export function colorStyles(
     }
     if (input?.brand?.background)
         styles['--ss-hero-image-overlay'] = input.brand.background;
-    Object.assign(styles, buttonHoverStyles(input));
+    Object.assign(styles, buttonHoverStyles(input, palette));
     return styles;
 }
 
@@ -199,10 +270,13 @@ export function colorStyles(
  * where it still reaches 4.5:1, otherwise use the role's content color on the
  * darkened background, and as a last resort keep the regular button colors.
  */
-function buttonHoverStyles(input?: SiteColors): Record<string, string> {
+function buttonHoverStyles(
+    input: SiteColors | undefined,
+    paletteName: PaletteName,
+): Record<string, string> {
     if (!input || !(buttonRoles.some((role) => input[role]) || input.brand))
         return {};
-    const palette = resolveColors(input);
+    const palette = resolveColors(input, paletteName);
     const styles: Record<string, string> = {};
     for (const role of buttonRoles) {
         const { color, content } = palette[role];

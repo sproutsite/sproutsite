@@ -39,7 +39,7 @@ Run the demo in another official theme with `SPROUTSITE_THEME=minimal npm run de
 
 ### Reuse the existing design
 
-All official themes share the palette in `src/themes/base/colors.ts`. Use the current navy, blue, teal and restrained green colors. Preserve the shared `site-shell` edge, typography hierarchy and responsive behavior. Read the active tokens and theme mappings before adding another color or spacing value.
+Each official theme has its own default palette in `src/themes/base/colors.ts`, selected by the descriptor's `colors` field: Default uses navy, blue, teal and a restrained green; Minimal and Immersive set their palettes in their `theme.css`. Change a palette in both places; `npm test` reports any drift. Status colors (info, success, warning, error) are shared. Preserve the shared `site-shell` edge, typography hierarchy and responsive behavior. Read the active tokens and theme mappings before adding another color or spacing value.
 
 Theme classes use `ss-` and native CSS nesting. Scope elements and modifiers inside their component block. Content files do not take arbitrary styling classes or inline styles.
 

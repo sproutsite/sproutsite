@@ -21,11 +21,11 @@ colors:
 
 `color` ist die Hauptfarbe dieser Rolle. `content` bestimmt die Text- und Iconfarbe auf ihrer gefüllten Fläche. Verwende deckende Hex-Werte in Anführungszeichen: `#RGB` oder `#RRGGBB`. Farbnamen, Alphakanäle, CSS-Funktionen und beliebige CSS-Variablen sind hier nicht erlaubt.
 
-Wenn bereits ein `colors`-Block vorhanden ist, ergänze dort die Angaben. Lege keinen zweiten gleichnamigen YAML-Schlüssel an. Nicht angegebene Felder behalten die mitgelieferten Theme-Farben. Ohne `colors` bleibt die bisherige Palette erhalten. Eine neue Farbe wählt nicht automatisch eine andere `content`-Farbe.
+Wenn bereits ein `colors`-Block vorhanden ist, ergänze dort die Angaben. Lege keinen zweiten gleichnamigen YAML-Schlüssel an. Nicht angegebene Felder behalten die Farben deines gewählten Themes. Ohne `colors` bleibt dessen Palette erhalten. Default, Minimal und Immersive bringen jeweils eine eigene Palette mit; der Build prüft die Kontraste gegen die Palette des gewählten Themes. Eine neue Farbe wählt nicht automatisch eine andere `content`-Farbe.
 
 ### Flächen und Markenfarben festlegen
 
-Dieses Beispiel enthält die aktuellen Standardfarben:
+Dieses Beispiel enthält die Farben des Default-Themes:
 
 ```yaml
 colors:

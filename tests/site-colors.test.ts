@@ -18,6 +18,7 @@ import {
     colorVariables,
     defaultColors,
     colorContrastIssues,
+    palettes,
 } from '../src/themes/base/colors.js';
 
 test('validates partial opaque palettes and rejects unknown fields or CSS expressions', () => {
@@ -38,6 +39,34 @@ test('validates partial opaque palettes and rejects unknown fields or CSS expres
         { primary: { color: '#123; color: red' } },
     ])
         assert.equal(siteColorsSchema.safeParse(invalid).success, false);
+});
+
+test('Minimal and Immersive palettes match their theme CSS and pass the contrast rules', () => {
+    for (const name of ['minimal', 'immersive'] as const) {
+        const css =
+            readFileSync(`src/themes/${name}/styles/theme.css`, 'utf8') +
+            readFileSync('src/themes/base/styles/base.css', 'utf8');
+        const palette = palettes[name];
+        for (const group of Object.keys(palette) as (keyof typeof palette)[]) {
+            const variables: Record<string, string> = colorVariables[group];
+            for (const [key, value] of Object.entries(palette[group]))
+                assert.ok(
+                    css.includes(`${variables[key]}: ${value};`),
+                    `${name} drift: ${group}.${key}`,
+                );
+        }
+        assert.deepEqual(colorContrastIssues(palette, name), []);
+        assert.deepEqual(colorStyles(undefined, 'test', name), {});
+    }
+    // A partial override is checked against the selected theme's palette:
+    // pale-orange button text passes on Minimal's black primary but not on
+    // Immersive's violet one.
+    const paleText = { primary: { content: '#fdba74' } };
+    assert.doesNotThrow(() => colorStyles(paleText, 'test', 'minimal'));
+    assert.throws(
+        () => colorStyles(paleText, 'test', 'immersive'),
+        /colors\.primary\.content/,
+    );
 });
 
 test('palette defaults match the standalone CSS and omission emits no overrides', () => {

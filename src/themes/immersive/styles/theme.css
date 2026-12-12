@@ -10,6 +10,37 @@
  */
 
 /* Typography and spacing. site.yaml typography still overrides the fonts. */
+/* Immersive palette: deep indigo to violet with magenta and an ember accent.
+ * Mirrors immersiveColors in src/themes/base/colors.ts, which checks contrast
+ * for site.yaml overrides; keep both in sync. Status colors stay shared. */
+/* :root raises specificity above DaisyUI's theme block, which follows in
+ * the same layer; unlayered website CSS such as custom.css still wins. */
+@layer base {
+    :root[data-theme='sproutsite'] {
+        --color-base-100: #ffffff;
+        --color-base-200: #f6f3fb;
+        --color-base-300: #e4dcf1;
+        --color-base-content: #1e1b2e;
+        --color-primary: #6d28d9;
+        --color-primary-content: #ffffff;
+        --color-secondary: #be185d;
+        --color-secondary-content: #ffffff;
+        --color-accent: #c2410c;
+        --color-accent-content: #ffffff;
+        --color-neutral: #2e1065;
+        --color-neutral-content: #ffffff;
+    }
+}
+
+@theme {
+    --color-brand-content: #ffffff;
+    --color-hero-navy: #140f2e;
+    --color-hero-midnight: #2e1065;
+    --color-hero-ocean: #7c3aed;
+    --color-hero-cyan: #f9a8d4;
+    --color-hero-green: #fb923c;
+}
+
 @theme {
     --font-heading: var(--font-heading-sans);
     --font-eyebrow: var(--font-heading-sans);
@@ -24,7 +55,7 @@
 }
 
 @layer base {
-    :root {
+    :root[data-theme='sproutsite'] {
         --radius-box: 1.25rem;
         --radius-field: 999px;
         --radius-selector: 999px;
@@ -92,24 +123,47 @@
                 0deg,
                 color-mix(
                         in srgb,
-                        var(--ss-hero-image-overlay, #021543) 88%,
+                        var(--ss-hero-image-overlay, var(--color-hero-navy)) 88%,
                         transparent
                     )
                     0%,
                 color-mix(
                         in srgb,
-                        var(--ss-hero-image-overlay, #021543) 45%,
+                        var(--ss-hero-image-overlay, var(--color-hero-navy)) 45%,
                         transparent
                     )
                     45%,
                 color-mix(
                         in srgb,
-                        var(--ss-hero-image-overlay, #021543) 15%,
+                        var(--ss-hero-image-overlay, var(--color-hero-navy)) 15%,
                         transparent
                     )
                     100%
             );
         }
+    }
+
+    /* Background images take on the palette's hue; their light and dark
+     * areas stay, so photos and textures remain recognizable. */
+    .ss-hero.ss-hero--has-background-image:not(.ss-hero--background-svg)::after,
+    .ss-footer .ss-footer__background::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+            160deg,
+            var(--color-hero-ocean),
+            var(--color-hero-midnight)
+        );
+        mix-blend-mode: color;
+        opacity: 0.75;
+    }
+
+    .ss-hero.ss-hero--has-background-image:not(
+            .ss-hero--background-svg
+        )::after {
+        z-index: 1;
     }
 
     /* Section headings carry more weight; eyebrows use the accent color. */

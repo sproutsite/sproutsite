@@ -10,6 +10,37 @@
  */
 
 /* Typography and spacing. site.yaml typography still overrides the fonts. */
+/* Minimal palette: warm black and white with one burnt-orange accent.
+ * Mirrors minimalColors in src/themes/base/colors.ts, which checks contrast
+ * for site.yaml overrides; keep both in sync. Status colors stay shared. */
+/* :root raises specificity above DaisyUI's theme block, which follows in
+ * the same layer; unlayered website CSS such as custom.css still wins. */
+@layer base {
+    :root[data-theme='sproutsite'] {
+        --color-base-100: #ffffff;
+        --color-base-200: #f5f5f4;
+        --color-base-300: #e7e5e4;
+        --color-base-content: #1c1917;
+        --color-primary: #1c1917;
+        --color-primary-content: #ffffff;
+        --color-secondary: #57534e;
+        --color-secondary-content: #ffffff;
+        --color-accent: #c2410c;
+        --color-accent-content: #ffffff;
+        --color-neutral: #292524;
+        --color-neutral-content: #ffffff;
+    }
+}
+
+@theme {
+    --color-brand-content: #ffffff;
+    --color-hero-navy: #1c1917;
+    --color-hero-midnight: #292524;
+    --color-hero-ocean: #44403c;
+    --color-hero-cyan: #fdba74;
+    --color-hero-green: #f97316;
+}
+
 @theme {
     --font-heading: var(--font-sans);
     --font-eyebrow: var(--font-sans);
@@ -29,7 +60,7 @@
 }
 
 @layer base {
-    :root {
+    :root[data-theme='sproutsite'] {
         --radius-selector: 0.25rem;
         --radius-field: 0.25rem;
         --radius-box: 0.375rem;

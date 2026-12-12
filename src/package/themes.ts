@@ -4,6 +4,15 @@ import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ThemeComponentProps } from './theme-types.js';
 import { baseComponents, baseTheme } from './base-theme.js';
+
+/** Palettes of the official themes; `none` opts out of the palette mapping. */
+export const themePalettes = [
+    'default',
+    'minimal',
+    'immersive',
+    'none',
+] as const;
+export type ThemePalette = (typeof themePalettes)[number];
 export type {
     ThemeProps,
     ThemeComponentProps,
@@ -19,8 +28,11 @@ export interface SproutsiteTheme {
     extends?: SproutsiteTheme;
     styles?: readonly URL[];
     components?: ThemeComponents;
-    /** Inherit the default palette mapping, or opt out for independent CSS. */
-    colors?: 'default' | 'none';
+    /**
+     * Palette whose defaults site.yaml colors are checked against, or `none`
+     * to opt out of the palette mapping for independent CSS.
+     */
+    colors?: ThemePalette;
 }
 
 /**
@@ -39,6 +51,7 @@ export const minimalTheme = {
     name: 'minimal',
     extends: baseTheme,
     styles: [new URL('../themes/minimal/styles/theme.css', import.meta.url)],
+    colors: 'minimal',
     components: baseComponents,
 } satisfies SproutsiteTheme;
 
@@ -47,6 +60,7 @@ export const immersiveTheme = {
     name: 'immersive',
     extends: baseTheme,
     styles: [new URL('../themes/immersive/styles/theme.css', import.meta.url)],
+    colors: 'immersive',
     components: baseComponents,
 } satisfies SproutsiteTheme;
 
@@ -54,7 +68,7 @@ type OptionalThemeComponent = 'SelectPanels' | 'SelectPanel';
 
 export interface ResolvedTheme {
     name: string;
-    colors: 'default' | 'none';
+    colors: ThemePalette;
     styles: string[];
     components: Record<
         Exclude<keyof ThemeComponentProps, OptionalThemeComponent>,
@@ -125,9 +139,13 @@ export function resolveTheme(
     let colors: ResolvedTheme['colors'] = 'none';
     for (const layer of chain) {
         if (layer.colors !== undefined) {
-            if (layer.colors !== 'default' && layer.colors !== 'none')
+            if (!themePalettes.includes(layer.colors))
                 throw new Error(
-                    'Theme ' + layer.name + '.colors must be default or none.',
+                    'Theme ' +
+                        layer.name +
+                        '.colors must be ' +
+                        themePalettes.join(', ') +
+                        '.',
                 );
             colors = layer.colors;
         }
@@ -201,11 +219,13 @@ export function themeDataPlugin(colors: ResolvedTheme['colors']) {
         },
         load(source: string) {
             if (source === '\0' + id)
-                return colors === 'default'
-                    ? 'export { colorStyles as paletteStyles } from ' +
+                return colors === 'none'
+                    ? 'export function paletteStyles() { return {}; }'
+                    : 'import { colorStyles } from ' +
                           JSON.stringify(path) +
-                          ';'
-                    : 'export function paletteStyles() { return {}; }';
+                          ';\nexport function paletteStyles(colors, source) { return colorStyles(colors, source, ' +
+                          JSON.stringify(colors) +
+                          '); }';
         },
     };
 }

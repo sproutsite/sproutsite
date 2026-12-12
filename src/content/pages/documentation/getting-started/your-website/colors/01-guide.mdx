@@ -21,11 +21,11 @@ colors:
 
 `color` is the role's main color; `content` is the text and icon color on its solid background. Use quoted, opaque hex values: `#RGB` or `#RRGGBB`. Color names, alpha channels, CSS functions and arbitrary CSS variables are not accepted here.
 
-Add these fields to the existing `colors` block if one is already present. Do not create a second YAML key. Omitted fields retain the supplied theme colors; omitting `colors` entirely preserves the existing palette. Changing a color does not automatically choose a new `content` color.
+Add these fields to the existing `colors` block if one is already present. Do not create a second YAML key. Omitted fields retain the colors of your selected theme; omitting `colors` entirely keeps that theme's palette. Default, Minimal and Immersive each bring their own palette, and the build checks contrast against the palette of the selected theme. Changing a color does not automatically choose a new `content` color.
 
 ### Choose surfaces and brand colors
 
-This example uses the current default colors:
+This example uses the colors of the Default theme:
 
 ```yaml
 colors:
