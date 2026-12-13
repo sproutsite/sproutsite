@@ -31,6 +31,11 @@ import { colorStyles } from '../themes/base/colors.js';
 import { codeBlockOptions } from './code-blocks.js';
 import { createStylesPlugin } from './styles.js';
 import { redirectIntegration } from './redirects.js';
+import {
+    legalPlaceholdersIntegration,
+    resolveLegalPlaceholders,
+    type LegalPlaceholders,
+} from './legal-placeholders.js';
 import { siteScriptsIntegration } from './site-scripts.js';
 import {
     statisticsConsentIntegration,
@@ -58,6 +63,12 @@ export interface SproutsiteConfigOptions {
     components?: ComponentOverrides;
     /** Optional visitor statistics, loaded after consent in dev and build. */
     statisticsConsent?: StatisticsConsentOptions;
+    /**
+     * How builds treat incomplete LegalIdentity and PrivacyInfrastructure
+     * details in .env: `error` (default) stops the build, `warn` publishes
+     * marked example data and lists the affected pages.
+     */
+    legalPlaceholders?: LegalPlaceholders;
 }
 
 /** Returns the Astro shared Astro configuration and selected presentation theme. */
@@ -72,6 +83,9 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
         options.styles,
         process.cwd(),
         theme.styles,
+    );
+    const legalPlaceholders = resolveLegalPlaceholders(
+        options.legalPlaceholders,
     );
     const contentComponents = loadContentComponents();
     const componentAliases = [
@@ -108,6 +122,7 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
             mdx(),
             siteScriptsIntegration,
             statisticsConsentIntegration(options.statisticsConsent),
+            legalPlaceholdersIntegration(legalPlaceholders),
             sitemap({
                 namespaces: {
                     news: false,

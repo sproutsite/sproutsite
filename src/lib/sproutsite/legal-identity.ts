@@ -32,6 +32,8 @@ const schema = z.object({
         }
     }, 'must be an HTTPS LinkedIn profile URL'),
 });
+// LinkedIn is optional: an empty or omitted value hides the profile link.
+const optionalKeys = new Set<string>(['LEGAL_LINKEDIN']);
 
 export const legalIdentityExamples = {
     LEGAL_NAME: 'Max Mustermann',
@@ -57,6 +59,10 @@ export function loadLegalIdentity(
     >;
     const invalid: string[] = [];
     for (const key of Object.keys(schema.shape) as (keyof typeof values)[]) {
+        if (optionalKeys.has(key) && present && !raw[key]?.trim()) {
+            values[key] = '';
+            continue;
+        }
         const result = schema.shape[key].safeParse(raw[key]);
         if (result.success) values[key] = result.data;
         else invalid.push(key);

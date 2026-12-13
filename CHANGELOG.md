@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- `createSproutsiteConfig({ legalPlaceholders: 'warn' })` lets builds complete while `.env` lacks `LegalIdentity` or `PrivacyInfrastructure` details. Pages then show marked example data with a visible note, and the build ends with a warning that lists them. The default `'error'` keeps stopping the build.
+- `LegalIdentity` no longer requires `LEGAL_LINKEDIN`. Without it, the contact card shows no LinkedIn link.
 - `SelectPanels` accepts `control="buttons"` to show one button per panel instead of the select field, for a few short options. `SelectPanel` accepts an optional Lucide `icon` shown in its button. The selected button is filled, marked with a check, and announced as pressed. Without `control`, groups keep the select field.
 - `SelectPanels` accepts `framed` for a card frame around the group, `labelIcon` to show its label as a heading with an icon, `panelTitle` and `panelTitleIcon` for a shared heading above the selected panel, and `copy` with an optional `copyHint` for a button that copies the selected panel's code block.
 - `SelectPanels` accepts `toggle`, the label of a switch below the control. Every panel then holds two `SelectPanelVariant` children; the switch shows the first or the second version in all panels and keeps its position when visitors choose another option. The copy button copies the version that is shown. The optional `toggleOff` sets a different switch label for the off position.

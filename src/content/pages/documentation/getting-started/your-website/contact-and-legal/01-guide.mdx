@@ -46,11 +46,23 @@ LEGAL_EMAIL="hello@example.com"
 LEGAL_LINKEDIN="https://www.linkedin.com/in/your-profile/"
 ```
 
-These are examples, not production-ready values. Use the two-letter country code for your address. The current component requires all seven fields, including LinkedIn, even when a selected display part does not show every value. If you do not have a LinkedIn profile, use your own Markdown contact information rather than inventing one.
+These are examples, not production-ready values. Use the two-letter country code for your address. `LEGAL_LINKEDIN` is optional: leave it empty or omit it, and the contact card shows no LinkedIn link. All other fields are required, even when a selected display part does not show every value.
 
 ### Keep configuration and publication separate
 
-Exclude `.env` from Git and create a separate `.env.dist` with example data if your team needs a template. Restart the local server after changing environment values. Development can show placeholders, but a production build using this component requires complete valid details and rejects known example values.
+Exclude `.env` from Git and create a separate `.env.dist` with example data if your team needs a template. Restart the local server after changing environment values. Development shows marked example data while details are missing. By default, a production build using this component requires complete valid details and rejects known example values.
+
+### Build with example data first
+
+If you want to build before your details are ready, set `legalPlaceholders: 'warn'` in `astro.config.ts`:
+
+```ts
+export default defineConfig(
+    createSproutsiteConfig({ legalPlaceholders: 'warn' }),
+);
+```
+
+The build then completes with marked example data and a visible note on the page, and it ends with a warning that lists the affected pages. Once your `.env` is complete, the build shows your details without a note or warning. This applies to `LegalIdentity` and `PrivacyInfrastructure`. Do not publish a page while the warning appears.
 
 The values rendered into `dist` become public website content. An ignored `.env` keeps them out of source control, not out of the published contact page.
 

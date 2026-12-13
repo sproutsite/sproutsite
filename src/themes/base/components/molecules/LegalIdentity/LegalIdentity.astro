@@ -1,6 +1,7 @@
 ---
 import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import { loadLegalIdentity } from '../../../../../lib/sproutsite/legal-identity.js';
+import { requireCompleteLegalDetails } from '../../../../../lib/sproutsite/legal-placeholders.js';
 import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 import { externalLinkAttributes } from '../../../../../lib/sproutsite/urls.js';
 import Column from '#sproutsite/column';
@@ -16,7 +17,9 @@ if (!['contact', 'name', 'email', 'controller'].includes(part))
     throw new Error(
         'LegalIdentity part must be contact, name, email or controller.',
     );
-const { values, placeholder } = loadLegalIdentity(import.meta.env.PROD);
+const { values, placeholder } = loadLegalIdentity(
+    requireCompleteLegalDetails(import.meta.env.PROD),
+);
 const locale = supportedLocale(Astro.currentLocale);
 const german = locale === 'de';
 const site = loadSiteConfig(locale);
@@ -27,16 +30,30 @@ const country =
 ---
 
 {part === 'name' ? (
-    values.LEGAL_NAME
+    placeholder ? (
+        <span data-sproutsite-placeholder="legal-identity">
+            {values.LEGAL_NAME}
+        </span>
+    ) : (
+        values.LEGAL_NAME
+    )
 ) : part === 'email' ? (
-    <a href={`mailto:${values.LEGAL_EMAIL}`}>{values.LEGAL_EMAIL}</a>
+    <a
+        href={`mailto:${values.LEGAL_EMAIL}`}
+        data-sproutsite-placeholder={placeholder ? 'legal-identity' : undefined}
+    >
+        {values.LEGAL_EMAIL}
+    </a>
 ) : (
-    <div class="ss-legal-identity">
+    <div
+        class="ss-legal-identity"
+        data-sproutsite-placeholder={placeholder ? 'legal-identity' : undefined}
+    >
         {placeholder && (
             <Alert variant="info">
                 {german
-                    ? 'Vorschau mit Beispieldaten: Die Betreiberangaben in der lokalen .env fehlen, sind unvollständig oder enthalten noch Musterwerte.'
-                    : 'Preview with example data: Operator details in the local .env are missing, incomplete or still contain example values.'}
+                    ? 'Beispieldaten: Die Betreiberangaben in .env fehlen, sind unvollständig oder enthalten noch Musterwerte. Trage deine Angaben vor der Veröffentlichung ein.'
+                    : 'Example data: The operator details in .env are missing, incomplete or still contain example values. Enter your details before publishing.'}
             </Alert>
         )}
         <Columns>
@@ -71,7 +88,7 @@ const country =
                             {values.LEGAL_EMAIL}
                         </a>
                     </p>
-                    {part !== 'controller' && (
+                    {part !== 'controller' && values.LEGAL_LINKEDIN && (
                         <p>
                             <strong>LinkedIn</strong>
                             <br />

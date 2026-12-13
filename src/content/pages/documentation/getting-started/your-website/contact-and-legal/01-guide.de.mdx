@@ -46,11 +46,23 @@ LEGAL_EMAIL="hallo@example.com"
 LEGAL_LINKEDIN="https://www.linkedin.com/in/dein-profil/"
 ```
 
-Das sind Beispiele, keine fertigen Produktionsangaben. Verwende den zweistelligen Ländercode deiner Anschrift. Die aktuelle Komponente benötigt alle sieben Felder einschließlich LinkedIn, auch wenn ein gewählter Ausgabeteil nicht alle Werte zeigt. Wenn du kein LinkedIn-Profil hast, verwende eigene Markdown-Kontaktdaten, statt eines zu erfinden.
+Das sind Beispiele, keine fertigen Produktionsangaben. Verwende den zweistelligen Ländercode deiner Anschrift. `LEGAL_LINKEDIN` ist optional: Lässt du es leer oder weg, zeigt die Kontaktkarte keinen LinkedIn-Link. Alle anderen Felder sind Pflicht, auch wenn ein gewählter Ausgabeteil nicht alle Werte zeigt.
 
 ### Konfiguration und Veröffentlichung unterscheiden
 
-Schließe `.env` über Git aus. Für dein Team kannst du eine getrennte `.env.dist` mit Beispieldaten anlegen. Starte nach Änderungen an Umgebungswerten den lokalen Server neu. Die Entwicklung kann Platzhalter anzeigen; ein Produktionsbuild mit dieser Komponente benötigt vollständige gültige Angaben und lehnt bekannte Musterwerte ab.
+Schließe `.env` über Git aus. Für dein Team kannst du eine getrennte `.env.dist` mit Beispieldaten anlegen. Starte nach Änderungen an Umgebungswerten den lokalen Server neu. Solange Angaben fehlen, zeigt die Entwicklung markierte Beispieldaten. Standardmäßig benötigt ein Produktionsbuild mit dieser Komponente vollständige gültige Angaben und lehnt bekannte Musterwerte ab.
+
+### Zuerst mit Beispieldaten bauen
+
+Wenn du bauen möchtest, bevor deine Angaben feststehen, setze `legalPlaceholders: 'warn'` in `astro.config.ts`:
+
+```ts
+export default defineConfig(
+    createSproutsiteConfig({ legalPlaceholders: 'warn' }),
+);
+```
+
+Der Build läuft dann mit markierten Beispieldaten und einem sichtbaren Hinweis auf der Seite durch und endet mit einer Warnung, die die betroffenen Seiten nennt. Sobald deine `.env` vollständig ist, zeigt der Build deine Angaben ohne Hinweis und ohne Warnung. Das gilt für `LegalIdentity` und `PrivacyInfrastructure`. Veröffentliche keine Seite, solange die Warnung erscheint.
 
 Die in `dist` ausgegebenen Werte werden öffentlich auf deiner Website sichtbar. Eine ausgeschlossene `.env` hält sie aus der Versionsverwaltung heraus, nicht aus der veröffentlichten Kontaktseite.
 

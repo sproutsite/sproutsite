@@ -49,6 +49,17 @@ test('legal identity permits preview examples but requires a complete non-exampl
             loadLegalIdentity(true, root).values.LEGAL_POSTAL_CODE,
             '01234',
         );
+        const { LEGAL_LINKEDIN: _linkedIn, ...withoutLinkedIn } = valid;
+        for (const optional of [
+            withoutLinkedIn,
+            { ...withoutLinkedIn, LEGAL_LINKEDIN: '' },
+        ]) {
+            writeFileSync(join(root, '.env'), envFile(optional));
+            assert.deepEqual(loadLegalIdentity(true, root), {
+                values: { ...withoutLinkedIn, LEGAL_LINKEDIN: '' },
+                placeholder: false,
+            });
+        }
         for (const invalid of [
             { ...valid, LEGAL_EMAIL: 'not-an-email' },
             { ...valid, LEGAL_LINKEDIN: 'not-a-url' },

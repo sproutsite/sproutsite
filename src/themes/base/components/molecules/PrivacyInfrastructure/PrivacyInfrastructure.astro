@@ -1,6 +1,7 @@
 ---
 import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import { loadPrivacyInfrastructure } from '../../../../../lib/sproutsite/privacy-infrastructure.js';
+import { requireCompleteLegalDetails } from '../../../../../lib/sproutsite/legal-placeholders.js';
 import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 import { externalLinkAttributes } from '../../../../../lib/sproutsite/urls.js';
 import Feature from '#sproutsite/feature';
@@ -15,7 +16,9 @@ if (
     )
 )
     throw new Error('Invalid PrivacyInfrastructure part.');
-const { values, placeholder } = loadPrivacyInfrastructure(import.meta.env.PROD);
+const { values, placeholder } = loadPrivacyInfrastructure(
+    requireCompleteLegalDetails(import.meta.env.PROD),
+);
 const locale = supportedLocale(Astro.currentLocale);
 const german = locale === 'de';
 const site = loadSiteConfig(locale);
@@ -26,9 +29,21 @@ const country =
 ---
 
 {part === 'email-retention' ? (
-    values.PRIVACY_EMAIL_RETENTION_MONTHS
+    placeholder ? (
+        <span data-sproutsite-placeholder="privacy-infrastructure">
+            {values.PRIVACY_EMAIL_RETENTION_MONTHS}
+        </span>
+    ) : (
+        values.PRIVACY_EMAIL_RETENTION_MONTHS
+    )
 ) : part === 'log-size-limit' ? (
-    <>{values.PRIVACY_LOG_SIZE_LIMIT_MIB} MiB</>
+    placeholder ? (
+        <span data-sproutsite-placeholder="privacy-infrastructure">
+            {values.PRIVACY_LOG_SIZE_LIMIT_MIB} MiB
+        </span>
+    ) : (
+        <>{values.PRIVACY_LOG_SIZE_LIMIT_MIB} MiB</>
+    )
 ) : part === 'log-retention' ? (
     values.PRIVACY_LOG_RETENTION_DAYS ? (
         <p>
@@ -44,12 +59,17 @@ const country =
         </Alert>
     )
 ) : (
-    <div class="ss-privacy-infrastructure">
+    <div
+        class="ss-privacy-infrastructure"
+        data-sproutsite-placeholder={
+            placeholder ? 'privacy-infrastructure' : undefined
+        }
+    >
         {placeholder && (
             <Alert variant="info">
                 {german
-                    ? 'Vorschau mit Beispieldaten: Hostingangaben in .env ergänzen.'
-                    : 'Preview with example data: Complete the hosting details in .env.'}
+                    ? 'Beispieldaten: Trage die Hostingangaben vor der Veröffentlichung in .env ein.'
+                    : 'Example data: Enter the hosting details in .env before publishing.'}
             </Alert>
         )}
         <Feature

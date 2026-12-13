@@ -207,9 +207,57 @@ function verifyLegalIdentityBuilds() {
         !html.includes('Max Mustermann') &&
             !html.includes('never-render-this-token'),
     );
+    const completeEnv = readFileSync(envFile, 'utf8');
+    rmSync(envFile);
+
+    // Opt-in for generated websites: build with marked examples and warn.
+    const astroConfig = join(consumer, 'astro.config.ts');
+    const originalConfig = readFileSync(astroConfig, 'utf8');
+    assert.ok(originalConfig.includes('createSproutsiteConfig({ '));
+    writeFileSync(
+        astroConfig,
+        originalConfig.replace(
+            'createSproutsiteConfig({ ',
+            "createSproutsiteConfig({ legalPlaceholders: 'warn', ",
+        ),
+    );
+    const buildOutput = () => {
+        const result = spawnSync(process.execPath, [npmCli!, 'run', 'build'], {
+            cwd: consumer,
+            env: {
+                ...process.env,
+                npm_config_dry_run: 'false',
+                SPROUTSITE_BASE: '/',
+            },
+            encoding: 'utf8',
+            maxBuffer: 10 * 1024 * 1024,
+        });
+        if (result.error) throw result.error;
+        assert.equal(result.status, 0, result.stderr);
+        return `${result.stdout}\n${result.stderr}`;
+    };
+    const fixtureHtml = () =>
+        readFileSync(join(consumer, 'dist/legal-fixture/index.html'), 'utf8');
+    assert.match(
+        buildOutput(),
+        /Example legal details are published on \/legal-fixture\//,
+    );
+    assert.ok(
+        fixtureHtml().includes('Max Mustermann') &&
+            fixtureHtml().includes('data-sproutsite-placeholder') &&
+            fixtureHtml().includes('Enter your details before publishing'),
+    );
+    writeFileSync(envFile, completeEnv.replace(/^LEGAL_LINKEDIN=.*$/m, ''));
+    assert.doesNotMatch(buildOutput(), /Example legal details/);
+    assert.ok(
+        fixtureHtml().includes('Test Operator') &&
+            !fixtureHtml().includes('data-sproutsite-placeholder') &&
+            !fixtureHtml().includes('LinkedIn'),
+    );
+    writeFileSync(astroConfig, originalConfig);
     rmSync(envFile);
     console.log(
-        'PASS legal identity: missing, incomplete and example .env rejected; complete private values rendered from the installed package.',
+        'PASS legal identity: missing, incomplete and example .env rejected; complete private values rendered from the installed package; legalPlaceholders "warn" builds marked examples with a warning and real values without one.',
     );
 }
 
@@ -298,7 +346,7 @@ async function verifyDevBlogLifecycle() {
             (response, html) =>
                 response.ok &&
                 html.includes('Max Mustermann') &&
-                html.includes('Preview with example data'),
+                html.includes('Example data: The operator details'),
         );
         assertQuietBlog(output);
         const assetDirectory = join(blog, '_assets');
