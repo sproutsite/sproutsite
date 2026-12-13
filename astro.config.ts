@@ -89,8 +89,9 @@ const config = createSproutsiteConfig({
         : undefined,
 });
 
-// Each theme preview from `npm run dev:themes` (or SPROUTSITE_THEME) gets its
-// own Astro and Vite caches, so parallel dev servers do not share them.
+// Each theme selected with SPROUTSITE_THEME (also by `npm run preview:themes`)
+// keeps its own Astro and Vite caches, so switching themes does not
+// invalidate the caches of the others.
 const themeCache = process.env.SPROUTSITE_THEME
     ? `-${process.env.SPROUTSITE_THEME}`
     : '';
