@@ -164,12 +164,12 @@ function prepareStarter(language: 'en' | 'de', bilingual: boolean) {
     return project;
 }
 
-/** Point the starter's website theme at another official theme. */
+/** Select another official theme through `theme` in the starter's site.yaml. */
 function selectTheme(project: string, theme: string) {
     if (theme === 'default') return;
-    const path = join(project, 'src', 'themes', 'website', 'theme.ts');
+    const path = join(project, 'src', 'content', 'site.yaml');
     const source = readFileSync(path, 'utf8');
-    const selected = source.replaceAll('defaultTheme', `${theme}Theme`);
+    const selected = source.replace(/^theme: default$/m, `theme: ${theme}`);
     if (selected === source)
         throw new Error(`Cannot select the ${theme} theme in ${path}.`);
     writeFileSync(path, selected);

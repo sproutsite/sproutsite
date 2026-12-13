@@ -12,6 +12,9 @@ import { brandingSchema, validateBrandingFiles } from './branding.js';
 import { siteColorsSchema } from './site-colors.js';
 import { formVariants, isFormAction } from './forms.js';
 
+/** Official themes that `theme` in site.yaml can select. */
+export const officialThemeNames = ['default', 'minimal', 'immersive'] as const;
+
 const linkSchema = z.object({
     label: z.string().trim().min(1),
     href: z
@@ -203,6 +206,7 @@ const siteSchema = z.object({
     }),
     search: z.object({ enabled: z.boolean() }).strict().optional(),
     breadcrumbs: z.object({ enabled: z.boolean() }).strict().optional(),
+    theme: z.enum(officialThemeNames).optional(),
     footer: z.object({
         text: z.string().trim().min(1),
         'background-image': publicBackgroundImage.nullable().optional(),
@@ -395,6 +399,10 @@ export function loadSiteConfig(
         const layer = existsSync(localized)
             ? readConfig(localized, false, primary.i18n.defaultLocale)
             : {};
+        if ('theme' in layer)
+            throw new Error(
+                `Invalid src/content/${filename}: theme is shared by all languages; set it only in site.yaml`,
+            );
         const override = mergeConfig({ i18n: { locale: target } }, layer);
         config = parseConfig(mergeConfig(primaryRaw, override), filename, root);
         if (config.i18n.locale !== target)

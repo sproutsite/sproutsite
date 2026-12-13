@@ -25,14 +25,20 @@ Sproutsite includes three themes. They render the same content with the same com
 
 Each theme name links to its live demo: the same complete website, built with that theme, so you can compare them page by page.
 
-For a new website, choose the theme when you create it, for example `npm create sproutsite@latest my-website -- --theme minimal`. A website created with `npm create sproutsite@latest` already has `src/themes/website/theme.ts`. Change the imported theme and the `extends` value to switch, for example to Minimal:
+For a new website, choose the theme when you create it, for example `npm create sproutsite@latest my-website -- --theme minimal`. To switch later, set `theme` in `src/content/site.yaml`:
+
+```yaml
+theme: minimal
+```
+
+This works because `src/themes/website/theme.ts` extends `siteTheme`, the placeholder for the theme named in `site.yaml`. If your file still names an official theme directly, for example `extends: defaultTheme`, change it once:
 
 ```ts
-import { minimalTheme, type SproutsiteTheme } from 'sproutsite/themes';
+import { siteTheme, type SproutsiteTheme } from 'sproutsite/themes';
 
 export default {
     name: 'website',
-    extends: minimalTheme,
+    extends: siteTheme,
     components: {
         Header: new URL('../../components/Header.astro', import.meta.url),
         Footer: new URL('../../components/Footer.astro', import.meta.url),
@@ -40,7 +46,9 @@ export default {
 } satisfies SproutsiteTheme;
 ```
 
-Restart the dev server after the change. Everything else stays as it is:
+As long as the file names an official theme directly, it decides and `theme` in `site.yaml` stops the build with a message instead of being ignored.
+
+Restart `npm run dev` after the change; the dev server reminds you when `theme` changes. Everything else stays as it is:
 
 - **Content, URLs and metadata** do not change. Search engines see the same pages.
 - **Settings in `site.yaml`** apply in every theme: colors, logo, navigation and footer. Each theme brings its own colors; the colors you set under `colors` replace only those roles, and the rest comes from the selected theme. Fonts set under `typography` override the theme's fonts; omit them to use the theme's choice.

@@ -287,7 +287,24 @@ export default {name:'complete', styles:[new URL('./theme.css',import.meta.url)]
         assert.equal(source.includes('ss-hero'), false);
         assert.equal(source.includes('ss-card'), false);
     }
+    // site.yaml chooses the official look only through siteTheme.
+    const siteFile = join(consumer, 'src/content/site.yaml');
+    const siteSource = readFileSync(siteFile, 'utf8');
+    writeFileSync(siteFile, siteSource + '\ntheme: minimal\n');
+    assert.throws(build, 'theme in site.yaml must not be ignored silently.');
+    write(
+        'theme.ts',
+        `import {siteTheme, type SproutsiteTheme} from 'sproutsite/themes';
+export default {name:'website', extends:siteTheme} satisfies SproutsiteTheme;
+`,
+    );
+    build();
+    assert.ok(
+        styles().includes('#2f6b5a'),
+        'siteTheme did not select the Minimal theme from site.yaml.',
+    );
+    writeFileSync(siteFile, siteSource);
     console.log(
-        'PASS themes: multilevel inheritance, nested MDX/blog replacements, website override precedence, shared metadata/errors, CSS order, and independent styles without default fonts or palette.',
+        'PASS themes: multilevel inheritance, nested MDX/blog replacements, website override precedence, shared metadata/errors, CSS order, independent styles without default fonts or palette, and siteTheme selection from site.yaml.',
     );
 }

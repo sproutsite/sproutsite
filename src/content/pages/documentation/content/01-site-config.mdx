@@ -46,6 +46,16 @@ Restart `npm run dev` after changing enabled languages, the default locale, prod
 
 The starter includes optional Pagefind search as of `create-sproutsite@0.4.0`. Set `search.enabled: true` in the shared `site.yaml` and run `npm run build`. The [search guide](/documentation/getting-started/your-website/search/) covers previewing, indexing, and publishing.
 
+### Theme
+
+`theme` selects the official look: `default`, `minimal` or `immersive`. Without the field, the website uses Default. The value applies to all languages; setting it in `site.<locale>.yaml` is an error. Restart `npm run dev` after a change; the dev server prints a reminder.
+
+```yaml
+theme: minimal
+```
+
+The field takes effect when the theme passed to `createSproutsiteConfig()` extends `siteTheme`, or when no theme is passed at all. If `theme` is set but the configured theme names an official theme directly, for example `extends: defaultTheme`, the build stops with a message. [Choose or build a theme](/documentation/getting-started/your-website/custom-theme/) explains the switch.
+
 ### Breadcrumbs
 
 Set `breadcrumbs.enabled: true` in the shared `site.yaml` to show the parent pages above the title of every page from the second level on, for example “Home › Services”. The default is `false`. Short labels for long page titles go into the optional `breadcrumb` field of `page.yaml`. The [breadcrumbs example](/showcase/breadcrumbs/) shows the rules for the homepage, grouping folders, blog articles and landing pages.

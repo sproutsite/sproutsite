@@ -46,6 +46,16 @@ Nach Änderungen an Sprachliste, Standardsprache, Produktionsadresse, Basispfad 
 
 Der Starter enthält ab `create-sproutsite@0.4.0` die Pagefind-Suche zum Einschalten. Setze `search.enabled: true` in der gemeinsamen `site.yaml` und führe `npm run build` aus. Der [Leitfaden zur Suche](/dokumentation/einstieg/deine-website/suche/) erklärt Vorschau, Index und Veröffentlichung.
 
+### Theme
+
+`theme` wählt das offizielle Aussehen: `default`, `minimal` oder `immersive`. Ohne das Feld nutzt die Website Default. Der Wert gilt für alle Sprachen; in `site.<locale>.yaml` ist er ein Fehler. Starte `npm run dev` nach einer Änderung neu; der Dev-Server weist darauf hin.
+
+```yaml
+theme: minimal
+```
+
+Das Feld wirkt, wenn das an `createSproutsiteConfig()` übergebene Theme von `siteTheme` erbt oder gar kein Theme übergeben wird. Ist `theme` gesetzt, das konfigurierte Theme nennt aber direkt ein offizielles Theme, zum Beispiel `extends: defaultTheme`, stoppt der Build mit einer Meldung. Wie du wechselst, steht unter [Theme wählen oder bauen](/dokumentation/einstieg/deine-website/eigenes-theme/).
+
 ### Breadcrumbs
 
 Setze `breadcrumbs.enabled: true` in der gemeinsamen `site.yaml`, um ab der zweiten Ebene über dem Titel jeder Seite die übergeordneten Seiten anzuzeigen, zum Beispiel „Startseite › Leistungen“. Der Standard ist `false`. Kurze Bezeichnungen für lange Seitentitel gehören in das optionale Feld `breadcrumb` der `page.yaml`. Das [Breadcrumbs-Beispiel](/showcase/breadcrumbs/) zeigt die Regeln für Startseite, Gruppierungsordner, Blogartikel und Landingpages.

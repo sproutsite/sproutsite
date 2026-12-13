@@ -12,9 +12,11 @@ import { Eyebrow } from 'sproutsite/components';
 
 Sproutsite bringt drei Themes mit: [Default](https://demo-default.sproutsite.dev/), [Minimal](https://demo-minimal.sproutsite.dev/) und [Immersive](https://demo-immersive.sproutsite.dev/). Jeder Link öffnet dieselbe Demo-Website im jeweiligen Theme. Alle drei nutzen dieselben Inhalte, du kannst also jederzeit wechseln, ohne Seiten zu bearbeiten.
 
-**Theme:** Wähle es beim Anlegen, zum Beispiel mit `--theme minimal`, oder bitte später deinen Agenten:
+**Theme:** Wähle es beim Anlegen, zum Beispiel mit `--theme minimal`. Später änderst du eine Zeile in `src/content/site.yaml` und startest `npm run dev` neu:
 
-> Stell meine Website auf das Theme Minimal um, wie in der Sproutsite-Dokumentation beschrieben.
+```yaml
+theme: minimal
+```
 
 **Farben:** Du legst sie in `src/content/site.yaml` fest. Trag nur die Farben ein, die du ändern willst; der Rest kommt aus dem Theme. `primary` färbt Buttons, Links und Eyebrows:
 

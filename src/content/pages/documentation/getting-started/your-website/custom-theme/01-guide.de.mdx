@@ -25,14 +25,20 @@ Sproutsite bringt drei Themes mit. Sie stellen dieselben Inhalte mit denselben K
 
 Jeder Theme-Name führt zu seiner Live-Demo: dieselbe vollständige Website, gebaut mit dem jeweiligen Theme. So kannst du die Themes Seite für Seite vergleichen.
 
-Bei einer neuen Website wählst du das Theme gleich beim Anlegen, zum Beispiel mit `npm create sproutsite@latest meine-website -- --theme minimal`. Eine mit `npm create sproutsite@latest` erstellte Website hat bereits `src/themes/website/theme.ts`. Ändere dort den Import und den Wert von `extends`, zum Beispiel für Minimal:
+Bei einer neuen Website wählst du das Theme gleich beim Anlegen, zum Beispiel mit `npm create sproutsite@latest meine-website -- --theme minimal`. Später wechselst du über `theme` in `src/content/site.yaml`:
+
+```yaml
+theme: minimal
+```
+
+Das funktioniert, weil `src/themes/website/theme.ts` von `siteTheme` erbt, dem Platzhalter für das in `site.yaml` genannte Theme. Nennt deine Datei noch direkt ein offizielles Theme, zum Beispiel `extends: defaultTheme`, ändere sie einmalig:
 
 ```ts
-import { minimalTheme, type SproutsiteTheme } from 'sproutsite/themes';
+import { siteTheme, type SproutsiteTheme } from 'sproutsite/themes';
 
 export default {
     name: 'website',
-    extends: minimalTheme,
+    extends: siteTheme,
     components: {
         Header: new URL('../../components/Header.astro', import.meta.url),
         Footer: new URL('../../components/Footer.astro', import.meta.url),
@@ -40,7 +46,9 @@ export default {
 } satisfies SproutsiteTheme;
 ```
 
-Starte danach den Dev-Server neu. Alles andere bleibt, wie es ist:
+Solange die Datei direkt ein offizielles Theme nennt, entscheidet sie, und `theme` in `site.yaml` stoppt den Build mit einer Meldung, statt ignoriert zu werden.
+
+Starte `npm run dev` danach neu; der Dev-Server erinnert dich daran, wenn sich `theme` ändert. Alles andere bleibt, wie es ist:
 
 - **Inhalte, URLs und Metadaten** ändern sich nicht. Suchmaschinen sehen dieselben Seiten.
 - **Einstellungen in `site.yaml`** gelten in jedem Theme: Farben, Logo, Navigation und Footer. Schriften unter `typography` haben Vorrang vor den Schriften des Themes; lässt du sie weg, entscheidet das Theme.

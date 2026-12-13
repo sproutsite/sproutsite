@@ -1,9 +1,11 @@
 /// <reference path="./theme-env.d.ts" />
-import { statSync } from 'node:fs';
-import { extname } from 'node:path';
+import { readFileSync, statSync } from 'node:fs';
+import { extname, resolve } from 'node:path';
+import { parse } from 'yaml';
 import { fileURLToPath } from 'node:url';
 import type { ThemeComponentProps } from './theme-types.js';
 import { baseComponents, baseTheme } from './base-theme.js';
+import { officialThemeNames } from '../lib/sproutsite/site-config.js';
 
 /** Palettes of the official themes; `none` opts out of the palette mapping. */
 export const themePalettes = [
@@ -64,10 +66,29 @@ export const immersiveTheme = {
     components: baseComponents,
 } satisfies SproutsiteTheme;
 
+export { officialThemeNames };
+export type OfficialThemeName = (typeof officialThemeNames)[number];
+
+const officialThemes: Record<OfficialThemeName, SproutsiteTheme> = {
+    default: defaultTheme,
+    minimal: minimalTheme,
+    immersive: immersiveTheme,
+};
+
+/**
+ * Placeholder for the official theme named by `theme` in
+ * src/content/site.yaml; Default when the field is omitted. Use it as
+ * `extends: siteTheme` so the website keeps its own components and styles
+ * while site.yaml chooses the look.
+ */
+export const siteTheme: SproutsiteTheme = { name: 'site' };
+
 type OptionalThemeComponent = 'SelectPanels' | 'SelectPanel';
 
 export interface ResolvedTheme {
     name: string;
+    /** Whether the chain contains siteTheme, i.e. site.yaml chooses the look. */
+    usesSiteTheme: boolean;
     colors: ThemePalette;
     styles: string[];
     components: Record<
@@ -102,14 +123,24 @@ function file(path: unknown, extension: string, context: string): string {
     return absolute.replaceAll('\\', '/');
 }
 
-/** Resolve one inheritance chain; no default fallbacks for independent themes. */
+/**
+ * Resolve one inheritance chain; no default fallbacks for independent themes.
+ * `siteTheme` resolves to the official theme named by `site` (Default when
+ * omitted).
+ */
 export function resolveTheme(
     theme: SproutsiteTheme = defaultTheme,
+    site?: OfficialThemeName,
 ): ResolvedTheme {
     const chain: SproutsiteTheme[] = [];
     const visited = new Set<SproutsiteTheme>();
+    let usesSiteTheme = false;
     let current: SproutsiteTheme | undefined = theme;
     while (current !== undefined) {
+        if (current === siteTheme) {
+            usesSiteTheme = true;
+            current = officialThemes[site ?? 'default'];
+        }
         if (!current || typeof current !== 'object' || Array.isArray(current))
             throw new Error('Sproutsite theme must be an object.');
         if (visited.has(current))
@@ -192,10 +223,46 @@ export function resolveTheme(
                     '. Provide it or extend a complete theme.',
             );
     return {
-        name: theme.name,
+        name: chain.at(-1)?.name ?? theme.name,
+        usesSiteTheme,
         colors,
         styles,
         components: components as ResolvedTheme['components'],
+    };
+}
+
+/**
+ * The theme is resolved once at startup. Tell the person to restart the dev
+ * server when `theme` in site.yaml changes; other site.yaml edits reload as usual.
+ */
+export function siteThemeWatchPlugin(selected: OfficialThemeName | undefined) {
+    const path = resolve('src/content/site.yaml');
+    return {
+        name: 'sproutsite/site-theme-watch',
+        configureServer(server: {
+            watcher: {
+                on(event: 'change', listener: (file: string) => void): unknown;
+            };
+            config: { logger: { warn(message: string): void } };
+        }) {
+            server.watcher.on('change', (file) => {
+                if (resolve(file) !== path) return;
+                let current: unknown;
+                try {
+                    current = (
+                        parse(readFileSync(path, 'utf8')) as {
+                            theme?: unknown;
+                        } | null
+                    )?.theme;
+                } catch {
+                    return; // The content validation reports invalid YAML.
+                }
+                if (current !== selected)
+                    server.config.logger.warn(
+                        `theme in src/content/site.yaml changed to ${String(current ?? 'default')}. Restart npm run dev to apply it.`,
+                    );
+            });
+        },
     };
 }
 

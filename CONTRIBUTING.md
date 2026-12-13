@@ -160,7 +160,7 @@ npm run build:starter -- --language de
 npm run build:starter -- --language de --bilingual
 ```
 
-The starter defaults to English and the Default theme and uses port 4322 for development. `--theme minimal` or `--theme immersive` selects another official theme in the generated `src/themes/website/theme.ts`. Follow the URL printed by Astro. Use `--port 4323` to run a second starter alongside it. Each command generates a fresh project under ignored `artifacts/starter/` and prints its path. The build writes to that project's `dist/`.
+The starter defaults to English and the Default theme and uses port 4322 for development. `--theme minimal` or `--theme immersive` sets `theme` in the generated `src/content/site.yaml`. Follow the URL printed by Astro. Use `--port 4323` to run a second starter alongside it. Each command generates a fresh project under ignored `artifacts/starter/` and prints its path. The build writes to that project's `dist/`.
 
 For bilingual previews, `--language` selects the default language at `/`. With `de`, the About page switches between `/ueber-uns/` and `/en/about/`. With `en`, it switches between `/about/` and `/de/ueber-uns/`. The preview combines both sets of content with the route and site settings in `starters/website/de-en/` or `starters/website/en-de/`. The published generator supports the same options through `npm create sproutsite@latest`.
 

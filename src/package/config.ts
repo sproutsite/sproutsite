@@ -38,6 +38,8 @@ import {
 } from './statistics-consent.js';
 import {
     resolveTheme,
+    siteTheme,
+    siteThemeWatchPlugin,
     themeAliases,
     themeDataPlugin,
     type SproutsiteTheme,
@@ -60,7 +62,12 @@ export interface SproutsiteConfigOptions {
 
 /** Returns the Astro shared Astro configuration and selected presentation theme. */
 export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
-    const theme = resolveTheme(options.theme);
+    const site = loadSiteConfig();
+    const theme = resolveTheme(options.theme ?? siteTheme, site.theme);
+    if (site.theme !== undefined && !theme.usesSiteTheme)
+        throw new Error(
+            `src/content/site.yaml sets theme: ${site.theme}, but the theme passed to createSproutsiteConfig() does not use siteTheme. Set extends: siteTheme in your theme, or remove theme from site.yaml.`,
+        );
     const stylesPlugin = createStylesPlugin(
         options.styles,
         process.cwd(),
@@ -76,7 +83,6 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
         })),
     ];
     validateSproutsiteContent(undefined, contentComponents);
-    const site = loadSiteConfig();
     if (theme.colors !== 'none') {
         for (const locale of site.i18n.locales)
             colorStyles(
@@ -235,6 +241,9 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
             plugins: [
                 stylesPlugin,
                 themeDataPlugin(theme.colors),
+                ...(theme.usesSiteTheme
+                    ? [siteThemeWatchPlugin(site.theme)]
+                    : []),
                 tailwindcss(),
             ],
             resolve: { alias: componentAliases },

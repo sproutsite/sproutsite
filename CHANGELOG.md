@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Optional `theme` field in `src/content/site.yaml` (`default`, `minimal` or `immersive`) selects the official look without editing TypeScript. Theme descriptors opt in with `extends: siteTheme` from `sproutsite/themes`; a website without its own theme uses the field directly. Existing websites keep working unchanged: as long as `theme.ts` names an official theme directly, it decides, and a `theme` in `site.yaml` stops the build with a message instead of being ignored. The field is shared by all languages, and the dev server reminds you to restart when it changes.
+
 ## [0.7.3] - 2026-12-13
 
 ### Added
