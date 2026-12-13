@@ -911,9 +911,13 @@ function validateMdxLayout(
                                 'copy',
                                 'copyHint',
                                 'toggle',
+                                'toggleOff',
                             ].includes(name ?? ''),
                     ) ||
                     !isText('toggle') ||
+                    !isText('toggleOff') ||
+                    (attribute('toggleOff') !== undefined &&
+                        attribute('toggle') === undefined) ||
                     children.some((child) => {
                         const variants = (child.children ?? []).filter(
                             (item) =>
@@ -964,7 +968,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, an optional initial value matching one panel, an optional control of select or buttons, optional PascalCase labelIcon and panelTitleIcon, a framed flag, non-empty panelTitle, copy, copyHint and toggle text (panelTitleIcon needs panelTitle, copyHint needs copy), and with toggle exactly two SelectPanelVariant children in every panel',
+                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, an optional initial value matching one panel, an optional control of select or buttons, optional PascalCase labelIcon and panelTitleIcon, a framed flag, non-empty panelTitle, copy, copyHint, toggle and toggleOff text (panelTitleIcon needs panelTitle, copyHint needs copy, toggleOff needs toggle), and with toggle exactly two SelectPanelVariant children in every panel',
                     );
                 children.forEach((child) => {
                     validatedSelectPanels.add(child);

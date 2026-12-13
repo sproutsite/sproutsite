@@ -55,7 +55,13 @@ function setUpToggle(group: HTMLElement, panels: HTMLElement[]): void {
         ),
     );
     if (versions.some((items) => items.length !== 2)) return;
+    const text = label.querySelector<HTMLElement>(
+        '.ss-select-panels__toggle-text',
+    );
     function show(on: boolean): void {
+        // The label names what the current position does.
+        if (text)
+            text.textContent = (on ? text.dataset.on : text.dataset.off) ?? '';
         for (const [off, onVersion] of versions) {
             off.hidden = on;
             onVersion.hidden = !on;

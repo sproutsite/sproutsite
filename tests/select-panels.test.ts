@@ -122,7 +122,7 @@ const variants =
 test('accepts a toggle when every panel has exactly two variants', () => {
     assert.doesNotThrow(() =>
         validate(
-            `<SelectPanels label="Group" toggle="Show gross prices">\n${variants}\n${variants.replace('value="plan"', 'value="other"')}\n</SelectPanels>`,
+            `<SelectPanels label="Group" toggle="Show gross prices" toggleOff="Show net prices">\n${variants}\n${variants.replace('value="plan"', 'value="other"')}\n</SelectPanels>`,
         ),
     );
 });
@@ -143,6 +143,10 @@ test('rejects variants without toggle, a missing second variant, and stray varia
         ],
         [
             `<SelectPanels label="Group" toggle="">\n${variants}\n</SelectPanels>`,
+            /SelectPanels requires/,
+        ],
+        [
+            `<SelectPanels label="Group" toggleOff="Off">\n${overview}\n</SelectPanels>`,
             /SelectPanels requires/,
         ],
         [

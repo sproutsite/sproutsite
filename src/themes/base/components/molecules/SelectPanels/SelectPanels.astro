@@ -27,6 +27,8 @@ interface Props {
     copyHint?: string;
     /** Label of a switch below the control. Every panel then holds two SelectPanelVariant children: off shows the first, on the second. */
     toggle?: string;
+    /** Label of the switch while it is off; defaults to `toggle`. */
+    toggleOff?: string;
 }
 
 const {
@@ -40,21 +42,24 @@ const {
     copy,
     copyHint,
     toggle,
+    toggleOff,
 } = Astro.props;
-const optionalText = [panelTitle, copy, copyHint, toggle];
+const optionalText = [panelTitle, copy, copyHint, toggle, toggleOff];
 if (
     !label?.trim() ||
     (initial !== undefined && !initial.trim()) ||
     optionalText.some((value) => value !== undefined && !value.trim())
 )
     throw new Error(
-        'SelectPanels requires a label; initial, panelTitle, copy, copyHint and toggle must be non-empty when provided.',
+        'SelectPanels requires a label; initial, panelTitle, copy, copyHint, toggle and toggleOff must be non-empty when provided.',
     );
 if (control !== 'select' && control !== 'buttons')
     throw new Error('SelectPanels control must be select or buttons.');
 if (panelTitleIcon && !panelTitle)
     throw new Error('SelectPanels panelTitleIcon requires panelTitle.');
 if (copyHint && !copy) throw new Error('SelectPanels copyHint requires copy.');
+if (toggleOff && !toggle)
+    throw new Error('SelectPanels toggleOff requires toggle.');
 
 const german = supportedLocale(Astro.currentLocale) === 'de';
 const copiedText = german ? 'Kopiert.' : 'Copied.';
@@ -108,7 +113,13 @@ const copyFailedText = german
                 class="toggle toggle-primary"
                 role="switch"
             />
-            <span>{toggle.trim()}</span>
+            <span
+                class="ss-select-panels__toggle-text"
+                data-on={toggle.trim()}
+                data-off={(toggleOff ?? toggle).trim()}
+            >
+                {(toggleOff ?? toggle).trim()}
+            </span>
         </label>
     )}
     {panelTitle && (
