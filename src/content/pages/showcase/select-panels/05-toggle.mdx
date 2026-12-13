@@ -1,0 +1,87 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import {
+    SelectPanels,
+    SelectPanel,
+    SelectPanelVariant,
+} from 'sproutsite/components';
+
+## Switch between two versions
+
+**When to use it:** When every option exists in two versions and visitors choose one for all of them, such as prices with or without VAT. The switch keeps its position when visitors pick another option.
+
+**How to ask your agent:** “Add a switch below the service buttons that shows the prices including VAT.”
+
+<Tabs label="Switch between two versions: Preview and Code" variant="border">
+    <Tab title="Preview">
+        <SelectPanels label="Choose a service" control="buttons" toggle="Show prices including VAT">
+            <SelectPanel value="repair" label="Repair" icon="Wrench">
+                <SelectPanelVariant label="Excluding VAT">
+
+                    A flat tire costs €15, a brake service €39, both excluding VAT.
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Including VAT">
+
+                    A flat tire costs €17.85, a brake service €46.41, both including 19% VAT.
+
+                </SelectPanelVariant>
+            </SelectPanel>
+            <SelectPanel value="inspection" label="Inspection" icon="ClipboardCheck">
+                <SelectPanelVariant label="Excluding VAT">
+
+                    The basic inspection costs €49, the e-bike inspection €79, both excluding VAT.
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Including VAT">
+
+                    The basic inspection costs €58.31, the e-bike inspection €94.01, both including 19% VAT.
+
+                </SelectPanelVariant>
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import {
+            SelectPanels,
+            SelectPanel,
+            SelectPanelVariant,
+        } from 'sproutsite/components';
+
+        <SelectPanels label="Choose a service" control="buttons" toggle="Show prices including VAT">
+            <SelectPanel value="repair" label="Repair" icon="Wrench">
+                <SelectPanelVariant label="Excluding VAT">
+
+                    A flat tire costs €15, a brake service €39, both excluding VAT.
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Including VAT">
+
+                    A flat tire costs €17.85, a brake service €46.41, both including 19% VAT.
+
+                </SelectPanelVariant>
+            </SelectPanel>
+            <SelectPanel value="inspection" label="Inspection" icon="ClipboardCheck">
+                <SelectPanelVariant label="Excluding VAT">
+
+                    The basic inspection costs €49, the e-bike inspection €79, both excluding VAT.
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Including VAT">
+
+                    The basic inspection costs €58.31, the e-bike inspection €94.01, both including 19% VAT.
+
+                </SelectPanelVariant>
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>

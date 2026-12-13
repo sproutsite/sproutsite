@@ -1,0 +1,29 @@
+@layer components {
+    .ss-select-panel-variant {
+        @apply min-w-0;
+
+        &[hidden] {
+            display: none;
+        }
+
+        & + .ss-select-panel-variant {
+            @apply mt-6;
+        }
+
+        .ss-select-panel-variant__label {
+            @apply mt-0 mb-2 text-sm;
+        }
+
+        .ss-select-panel-variant__content {
+            @apply min-w-0;
+
+            > :first-child {
+                @apply mt-0;
+            }
+
+            > :last-child {
+                @apply mb-0;
+            }
+        }
+    }
+}

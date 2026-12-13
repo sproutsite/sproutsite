@@ -34,6 +34,10 @@ export const baseComponents = {
         '../themes/base/components/atoms/SelectPanel/SelectPanel.astro',
         import.meta.url,
     ),
+    SelectPanelVariant: new URL(
+        '../themes/base/components/atoms/SelectPanelVariant/SelectPanelVariant.astro',
+        import.meta.url,
+    ),
     Card: new URL(
         '../themes/base/components/molecules/Card/Card.astro',
         import.meta.url,

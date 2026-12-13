@@ -1181,7 +1181,25 @@ try {
                 ].includes(route)
             ) {
                 const groups = page.locator('.ss-select-panels');
-                assert.equal(await groups.count(), 4);
+                assert.equal(await groups.count(), 5);
+                // Toggle: a labeled switch chooses the version in every panel.
+                const prices = groups.nth(4);
+                const priceSwitch = prices.getByRole('switch');
+                const shownVersion = () =>
+                    prices
+                        .locator(
+                            '.ss-select-panel:visible .ss-select-panel-variant:visible',
+                        )
+                        .getAttribute('data-label');
+                assert.equal(await priceSwitch.isChecked(), false);
+                assert.match((await shownVersion()) ?? '', /VAT|MwSt/);
+                const firstVersion = await shownVersion();
+                await priceSwitch.focus();
+                await page.keyboard.press('Space');
+                assert.equal(await priceSwitch.isChecked(), true);
+                assert.notEqual(await shownVersion(), firstVersion);
+                await prices.getByRole('button').nth(1).click();
+                assert.notEqual(await shownVersion(), firstVersion);
                 // Button control: a labeled group of toggle buttons, operable by keyboard.
                 const buttonGroup = groups.nth(3).getByRole('group', {
                     name: german ? 'Leistung auswählen' : 'Choose a service',
@@ -1960,7 +1978,17 @@ try {
     await staticPage.goto(`${baseUrl}/showcase/select-panels/`);
     assert.equal(
         await staticPage.locator('.ss-select-panel__label:visible').count(),
-        13,
+        15,
+    );
+    assert.equal(
+        await staticPage
+            .locator('.ss-select-panel-variant__label:visible')
+            .count(),
+        4,
+    );
+    assert.equal(
+        await staticPage.locator('.ss-select-panels__toggle:visible').count(),
+        0,
     );
     assert.equal(
         await staticPage.locator('.ss-select-panels__buttons:visible').count(),

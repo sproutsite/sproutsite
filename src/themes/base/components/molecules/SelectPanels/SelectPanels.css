@@ -129,6 +129,24 @@
             }
         }
 
+        .ss-select-panels__toggle {
+            @apply mb-5 flex w-fit cursor-pointer items-center gap-3 text-sm font-semibold;
+
+            &[hidden] {
+                display: none;
+            }
+
+            .toggle:focus-visible {
+                outline: 3px solid var(--color-primary);
+                outline-offset: 3px;
+            }
+        }
+
+        /* With the switch, the version labels are redundant. */
+        &[data-enhanced] .ss-select-panel-variant__label {
+            display: none;
+        }
+
         /* Headings for the control and the selected panel, each with an icon. */
         .ss-select-panels__title {
             @apply mt-0 mb-4 flex items-center gap-3 text-xl;

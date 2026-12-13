@@ -83,7 +83,8 @@ const officialThemes: Record<OfficialThemeName, SproutsiteTheme> = {
  */
 export const siteTheme: SproutsiteTheme = { name: 'site' };
 
-type OptionalThemeComponent = 'SelectPanels' | 'SelectPanel';
+type OptionalThemeComponent =
+    'SelectPanels' | 'SelectPanel' | 'SelectPanelVariant';
 
 export interface ResolvedTheme {
     name: string;
@@ -213,6 +214,7 @@ export function resolveTheme(
         if (
             name !== 'SelectPanels' &&
             name !== 'SelectPanel' &&
+            name !== 'SelectPanelVariant' &&
             !components[name]
         )
             throw new Error(

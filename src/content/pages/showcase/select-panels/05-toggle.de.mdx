@@ -1,0 +1,87 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import {
+    SelectPanels,
+    SelectPanel,
+    SelectPanelVariant,
+} from 'sproutsite/components';
+
+## Zwischen zwei Fassungen umschalten
+
+**Wann nutzen:** Wenn es jede Option in zwei Fassungen gibt und Besucher eine für alle wählen, etwa Preise ohne oder mit Mehrwertsteuer. Der Schalter behält seine Stellung, wenn Besucher eine andere Option wählen.
+
+**So sagst du es deinem Agenten:** „Füge unter den Leistungs-Buttons einen Schalter hinzu, der die Preise inklusive Mehrwertsteuer zeigt.“
+
+<Tabs label="Zwischen zwei Fassungen umschalten: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <SelectPanels label="Leistung auswählen" control="buttons" toggle="Preise inklusive MwSt. anzeigen">
+            <SelectPanel value="repair" label="Reparatur" icon="Wrench">
+                <SelectPanelVariant label="Ohne MwSt.">
+
+                    Ein Platten kostet 15 €, ein Bremsenservice 39 €, jeweils zuzüglich MwSt.
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit MwSt.">
+
+                    Ein Platten kostet 17,85 €, ein Bremsenservice 46,41 €, jeweils inklusive 19 % MwSt.
+
+                </SelectPanelVariant>
+            </SelectPanel>
+            <SelectPanel value="inspection" label="Inspektion" icon="ClipboardCheck">
+                <SelectPanelVariant label="Ohne MwSt.">
+
+                    Die Basis-Inspektion kostet 49 €, die E-Bike-Inspektion 79 €, jeweils zuzüglich MwSt.
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit MwSt.">
+
+                    Die Basis-Inspektion kostet 58,31 €, die E-Bike-Inspektion 94,01 €, jeweils inklusive 19 % MwSt.
+
+                </SelectPanelVariant>
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import {
+            SelectPanels,
+            SelectPanel,
+            SelectPanelVariant,
+        } from 'sproutsite/components';
+
+        <SelectPanels label="Leistung auswählen" control="buttons" toggle="Preise inklusive MwSt. anzeigen">
+            <SelectPanel value="repair" label="Reparatur" icon="Wrench">
+                <SelectPanelVariant label="Ohne MwSt.">
+
+                    Ein Platten kostet 15 €, ein Bremsenservice 39 €, jeweils zuzüglich MwSt.
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit MwSt.">
+
+                    Ein Platten kostet 17,85 €, ein Bremsenservice 46,41 €, jeweils inklusive 19 % MwSt.
+
+                </SelectPanelVariant>
+            </SelectPanel>
+            <SelectPanel value="inspection" label="Inspektion" icon="ClipboardCheck">
+                <SelectPanelVariant label="Ohne MwSt.">
+
+                    Die Basis-Inspektion kostet 49 €, die E-Bike-Inspektion 79 €, jeweils zuzüglich MwSt.
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit MwSt.">
+
+                    Die Basis-Inspektion kostet 58,31 €, die E-Bike-Inspektion 94,01 €, jeweils inklusive 19 % MwSt.
+
+                </SelectPanelVariant>
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>

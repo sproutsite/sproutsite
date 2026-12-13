@@ -1,0 +1,20 @@
+---
+/** One of two versions of a SelectPanel's content; the `toggle` switch of SelectPanels chooses between them. */
+interface Props {
+    /** Names the version; visible as a heading when JavaScript is unavailable. */
+    label: string;
+}
+
+const { label } = Astro.props;
+if (!label?.trim())
+    throw new Error('SelectPanelVariant requires a non-empty label.');
+---
+
+<div class="ss-select-panel-variant" data-label={label.trim()}>
+    <p class="ss-select-panel-variant__label">
+        <strong>{label.trim()}</strong>
+    </p>
+    <div class="ss-select-panel-variant__content">
+        <slot />
+    </div>
+</div>

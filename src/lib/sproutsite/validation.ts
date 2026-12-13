@@ -123,7 +123,7 @@ const cardComponentImport =
 const tabsComponentImport =
     /^import\s*\{\s*Tabs\s*,\s*Tab\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const selectPanelsComponentImport =
-    /^import\s*\{\s*SelectPanels\s*,\s*SelectPanel\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+    /^import\s*\{\s*SelectPanels\s*,\s*SelectPanel(?:\s*,\s*SelectPanelVariant)?\s*,?\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const contentTableImport =
     /^import\s*\{\s*ContentTable\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const foundationSampleImport =
@@ -264,6 +264,7 @@ function validateMdxLayout(
     const validatedColumns = new Set<MdxNode>();
     const validatedTabs = new Set<MdxNode>();
     const validatedSelectPanels = new Set<MdxNode>();
+    const validatedSelectPanelVariants = new Set<MdxNode>();
     const validatedCardActions = new Set<MdxNode>();
     const siteImports = new Set<string>();
     let hasSiteComponent = false;
@@ -909,8 +910,27 @@ function validateMdxLayout(
                                 'panelTitleIcon',
                                 'copy',
                                 'copyHint',
+                                'toggle',
                             ].includes(name ?? ''),
                     ) ||
+                    !isText('toggle') ||
+                    children.some((child) => {
+                        const variants = (child.children ?? []).filter(
+                            (item) =>
+                                item.type === 'mdxJsxFlowElement' &&
+                                item.name === 'SelectPanelVariant',
+                        );
+                        if (attribute('toggle') === undefined)
+                            return variants.length > 0;
+                        const content = (child.children ?? []).filter(
+                            (item) =>
+                                item.type !== 'text' || item.value?.trim(),
+                        );
+                        return (
+                            variants.length !== 2 ||
+                            content.length !== variants.length
+                        );
+                    }) ||
                     (attribute('framed') !== undefined &&
                         attribute('framed')?.value !== null) ||
                     !isIcon('labelIcon') ||
@@ -944,9 +964,30 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, an optional initial value matching one panel, an optional control of select or buttons, optional PascalCase labelIcon and panelTitleIcon, a framed flag, and non-empty panelTitle, copy and copyHint text (panelTitleIcon needs panelTitle, copyHint needs copy)',
+                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, an optional initial value matching one panel, an optional control of select or buttons, optional PascalCase labelIcon and panelTitleIcon, a framed flag, non-empty panelTitle, copy, copyHint and toggle text (panelTitleIcon needs panelTitle, copyHint needs copy), and with toggle exactly two SelectPanelVariant children in every panel',
                     );
-                children.forEach((child) => validatedSelectPanels.add(child));
+                children.forEach((child) => {
+                    validatedSelectPanels.add(child);
+                    if (attribute('toggle') !== undefined)
+                        for (const item of child.children ?? [])
+                            if (item.name === 'SelectPanelVariant')
+                                validatedSelectPanelVariants.add(item);
+                });
+            } else if (mdxNode.name === 'SelectPanelVariant') {
+                const attributes = mdxNode.attributes ?? [];
+                if (
+                    !validatedSelectPanelVariants.has(mdxNode) ||
+                    attributes.length !== 1 ||
+                    attributes[0].type !== 'mdxJsxAttribute' ||
+                    attributes[0].name !== 'label' ||
+                    typeof attributes[0].value !== 'string' ||
+                    !attributes[0].value.trim()
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'SelectPanelVariant must be one of exactly two direct children of a SelectPanel in a SelectPanels group with toggle, and accepts exactly one non-empty label',
+                    );
             } else if (mdxNode.name === 'SelectPanel') {
                 const attributes = mdxNode.attributes ?? [];
                 const textAttributes = attributes.filter(

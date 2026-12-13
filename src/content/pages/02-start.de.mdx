@@ -6,7 +6,11 @@ fullWidth: true
 ---
 
 import { Column, Columns, Eyebrow } from 'sproutsite/components';
-import { SelectPanels, SelectPanel } from 'sproutsite/components';
+import {
+    SelectPanels,
+    SelectPanel,
+    SelectPanelVariant,
+} from 'sproutsite/components';
 import { Icon } from 'sproutsite/components';
 import { Feature } from 'sproutsite/components';
 
@@ -17,7 +21,7 @@ import { Feature } from 'sproutsite/components';
 
         ## Eine neue Website mit einem Prompt
 
-        Wähle eine Idee, passe Name, Angebot und Seiten an und kopiere den Prompt. Der Agent richtet das Projekt ein und schreibt erste Inhalte. Die Texte prüfst du, Fotos setzt du selbst ein.
+        Wähle eine Idee, passe Name, Angebot und Seiten an und kopiere den Prompt. Der Agent richtet das Projekt ein und schreibt erste Inhalte. Die Texte prüfst du. Fotos setzt du selbst ein oder lässt sie vom Agenten erstellen.
 
         - <Icon name="Check" size={16} strokeWidth={3} background="primary" /> Schneller Start mit Beispiel-Prompts
         - <Icon name="Check" size={16} strokeWidth={3} background="primary" /> Für Claude Code, Codex und weitere Agenten
@@ -41,207 +45,440 @@ import { Feature } from 'sproutsite/components';
 
     </Column>
     <Column span={8}>
-        <SelectPanels label="Website-Idee auswählen" control="buttons" labelIcon="Layers" framed panelTitle="Dein Prompt" panelTitleIcon="SquareTerminal" copy="Prompt kopieren" copyHint="Füge den kopierten Prompt in Claude Code, Codex oder einen anderen Coding-Agenten ein.">
+        <SelectPanels label="Website-Idee auswählen" toggle="Bilder vom Agenten erstellen lassen" control="buttons" labelIcon="Layers" framed panelTitle="Dein Prompt" panelTitleIcon="SquareTerminal" copy="Prompt kopieren" copyHint="Füge den kopierten Prompt in Claude Code, Codex oder einen anderen Coding-Agenten ein.">
             <SelectPanel value="speichenwerk" label="Fahrrad&shy;werkstatt" icon="Bike" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
 
-                ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
 
-                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
-                Die Website soll für „Speichenwerk“ entstehen, eine fiktive Fahrradwerkstatt für Alltagsräder, Lastenräder und E-Bikes.
+                    Die Website soll für „Speichenwerk“ entstehen, eine fiktive Fahrradwerkstatt für Alltagsräder, Lastenräder und E-Bikes.
 
-                Der Slogan lautet: „Dein Rad. Wieder rund.“
+                    Der Slogan lautet: „Dein Rad. Wieder rund.“
 
-                Gestalte eine übersichtliche, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+                    Gestalte eine übersichtliche, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
 
-                - Startseite
-                - Leistungen und Preise
-                - Team
-                - Kontakt
+                    - Startseite
+                    - Leistungen und Preise
+                    - Team
+                    - Kontakt
 
-                Beschreibe typische Reparaturen und erkläre, wie Kunden ihr Rad zur Werkstatt bringen und wieder abholen. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+                    Beschreibe typische Reparaturen und erkläre, wie Kunden ihr Rad zur Werkstatt bringen und wieder abholen. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
-                ```
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
 
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Die Website soll für „Speichenwerk“ entstehen, eine fiktive Fahrradwerkstatt für Alltagsräder, Lastenräder und E-Bikes.
+
+                    Der Slogan lautet: „Dein Rad. Wieder rund.“
+
+                    Gestalte eine übersichtliche, responsive Website mit passenden Bildern und folgenden Seiten:
+
+                    - Startseite
+                    - Leistungen und Preise
+                    - Team
+                    - Kontakt
+
+                    Beschreibe typische Reparaturen und erkläre, wie Kunden ihr Rad zur Werkstatt bringen und wieder abholen. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                    Erzeuge die Bilder mit deinem Bildwerkzeug: je ein Bild für den Hero der Startseite und für jede Unterseite, realistisch, ohne Text und Logos im Bild und ohne erkennbare echte Personen. Speichere jedes Bild im `_assets`-Ordner seiner Seite und gib ihm einen aussagekräftigen Alternativtext. Lade keine Bilder aus dem Internet. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
             </SelectPanel>
             <SelectPanel value="kraftspur" label="Personal Training" icon="Dumbbell" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
 
-                ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
 
-                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
-                Die Website soll für „Kraftspur“ entstehen, ein fiktives Angebot für Personal Training mit Schwerpunkt Kraftaufbau und Wiedereinstieg.
+                    Die Website soll für „Kraftspur“ entstehen, ein fiktives Angebot für Personal Training mit Schwerpunkt Kraftaufbau und Wiedereinstieg.
 
-                Der Slogan lautet: „Stärker in deinem Tempo.“
+                    Der Slogan lautet: „Stärker in deinem Tempo.“
 
-                Gestalte eine ruhige, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+                    Gestalte eine ruhige, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
 
-                - Startseite
-                - Über mich
-                - Personal Training
-                - Ablauf und Preise
-                - Kontakt
+                    - Startseite
+                    - Über mich
+                    - Personal Training
+                    - Ablauf und Preise
+                    - Kontakt
 
-                Erkläre den Ablauf vom Erstgespräch bis zur ersten Einheit und verlinke von den Trainingsangeboten auf die Kontaktseite. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+                    Erkläre den Ablauf vom Erstgespräch bis zur ersten Einheit und verlinke von den Trainingsangeboten auf die Kontaktseite. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
-                ```
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
 
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Die Website soll für „Kraftspur“ entstehen, ein fiktives Angebot für Personal Training mit Schwerpunkt Kraftaufbau und Wiedereinstieg.
+
+                    Der Slogan lautet: „Stärker in deinem Tempo.“
+
+                    Gestalte eine ruhige, responsive Website mit passenden Bildern und folgenden Seiten:
+
+                    - Startseite
+                    - Über mich
+                    - Personal Training
+                    - Ablauf und Preise
+                    - Kontakt
+
+                    Erkläre den Ablauf vom Erstgespräch bis zur ersten Einheit und verlinke von den Trainingsangeboten auf die Kontaktseite. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                    Erzeuge die Bilder mit deinem Bildwerkzeug: je ein Bild für den Hero der Startseite und für jede Unterseite, realistisch, ohne Text und Logos im Bild und ohne erkennbare echte Personen. Speichere jedes Bild im `_assets`-Ordner seiner Seite und gib ihm einen aussagekräftigen Alternativtext. Lade keine Bilder aus dem Internet. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
             </SelectPanel>
             <SelectPanel value="glutbohne" label="Kaffee&shy;rösterei" icon="Coffee" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
 
-                ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
 
-                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
-                Die Website soll für „Glutbohne“ entstehen, eine fiktive kleine Kaffeerösterei mit Ladencafé.
+                    Die Website soll für „Glutbohne“ entstehen, eine fiktive kleine Kaffeerösterei mit Ladencafé.
 
-                Der Slogan lautet: „Langsam geröstet. Frisch getrunken.“
+                    Der Slogan lautet: „Langsam geröstet. Frisch getrunken.“
 
-                Gestalte eine warme, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+                    Gestalte eine warme, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
 
-                - Startseite
-                - Sortiment
-                - Unsere Röstung
-                - Öffnungszeiten und Anfahrt
-                - Kontakt
+                    - Startseite
+                    - Sortiment
+                    - Unsere Röstung
+                    - Öffnungszeiten und Anfahrt
+                    - Kontakt
 
-                Stelle die Kaffeesorten mit Herkunft und Geschmack in Karten vor und erkläre, wie die Bohnen geröstet werden. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+                    Stelle die Kaffeesorten mit Herkunft und Geschmack in Karten vor und erkläre, wie die Bohnen geröstet werden. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
-                ```
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
 
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Die Website soll für „Glutbohne“ entstehen, eine fiktive kleine Kaffeerösterei mit Ladencafé.
+
+                    Der Slogan lautet: „Langsam geröstet. Frisch getrunken.“
+
+                    Gestalte eine warme, responsive Website mit passenden Bildern und folgenden Seiten:
+
+                    - Startseite
+                    - Sortiment
+                    - Unsere Röstung
+                    - Öffnungszeiten und Anfahrt
+                    - Kontakt
+
+                    Stelle die Kaffeesorten mit Herkunft und Geschmack in Karten vor und erkläre, wie die Bohnen geröstet werden. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                    Erzeuge die Bilder mit deinem Bildwerkzeug: je ein Bild für den Hero der Startseite und für jede Unterseite, realistisch, ohne Text und Logos im Bild und ohne erkennbare echte Personen. Speichere jedes Bild im `_assets`-Ordner seiner Seite und gib ihm einen aussagekräftigen Alternativtext. Lade keine Bilder aus dem Internet. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
             </SelectPanel>
             <SelectPanel value="duenenruh" label="Ferienhaus" icon="House" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
 
-                ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
 
-                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
-                Die Website soll für „Dünenruh“ entstehen, ein fiktives Ferienhaus an der Nordsee für bis zu sechs Personen.
+                    Die Website soll für „Dünenruh“ entstehen, ein fiktives Ferienhaus an der Nordsee für bis zu sechs Personen.
 
-                Der Slogan lautet: „Ankommen. Durchatmen.“
+                    Der Slogan lautet: „Ankommen. Durchatmen.“
 
-                Gestalte eine helle, ruhige, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+                    Gestalte eine helle, ruhige, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
 
-                - Startseite
-                - Haus und Ausstattung
-                - Umgebung
-                - Preise und Anfrage
+                    - Startseite
+                    - Haus und Ausstattung
+                    - Umgebung
+                    - Preise und Anfrage
 
-                Zeige Räume und Umgebung mit Fotos. Gäste fragen per E-Mail oder Telefon an, ein Buchungssystem ist nicht nötig. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+                    Zeige Räume und Umgebung mit Fotos. Gäste fragen per E-Mail oder Telefon an, ein Buchungssystem ist nicht nötig. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
-                ```
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
 
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Die Website soll für „Dünenruh“ entstehen, ein fiktives Ferienhaus an der Nordsee für bis zu sechs Personen.
+
+                    Der Slogan lautet: „Ankommen. Durchatmen.“
+
+                    Gestalte eine helle, ruhige, responsive Website mit passenden Bildern und folgenden Seiten:
+
+                    - Startseite
+                    - Haus und Ausstattung
+                    - Umgebung
+                    - Preise und Anfrage
+
+                    Zeige Räume und Umgebung mit Fotos. Gäste fragen per E-Mail oder Telefon an, ein Buchungssystem ist nicht nötig. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                    Erzeuge die Bilder mit deinem Bildwerkzeug: je ein Bild für den Hero der Startseite und für jede Unterseite, realistisch, ohne Text und Logos im Bild und ohne erkennbare echte Personen. Speichere jedes Bild im `_assets`-Ordner seiner Seite und gib ihm einen aussagekräftigen Alternativtext. Lade keine Bilder aus dem Internet. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
             </SelectPanel>
             <SelectPanel value="lichtkorn" label="Fotostudio" icon="Camera" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
 
-                ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
 
-                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
-                Die Website soll für „Lichtkorn“ entstehen, ein fiktives Fotostudio für Porträts, Hochzeiten und Businessfotos.
+                    Die Website soll für „Lichtkorn“ entstehen, ein fiktives Fotostudio für Porträts, Hochzeiten und Businessfotos.
 
-                Der Slogan lautet: „Bilder, die bleiben.“
+                    Der Slogan lautet: „Bilder, die bleiben.“
 
-                Gestalte eine zurückhaltende, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+                    Gestalte eine zurückhaltende, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
 
-                - Startseite
-                - Portfolio
-                - Leistungen und Preise
-                - Über mich
-                - Kontakt
+                    - Startseite
+                    - Portfolio
+                    - Leistungen und Preise
+                    - Über mich
+                    - Kontakt
 
-                Gliedere das Portfolio nach Porträts, Hochzeiten und Business und erkläre den Ablauf eines Shootings. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+                    Gliedere das Portfolio nach Porträts, Hochzeiten und Business und erkläre den Ablauf eines Shootings. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
-                ```
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
 
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Die Website soll für „Lichtkorn“ entstehen, ein fiktives Fotostudio für Porträts, Hochzeiten und Businessfotos.
+
+                    Der Slogan lautet: „Bilder, die bleiben.“
+
+                    Gestalte eine zurückhaltende, responsive Website mit passenden Bildern und folgenden Seiten:
+
+                    - Startseite
+                    - Portfolio
+                    - Leistungen und Preise
+                    - Über mich
+                    - Kontakt
+
+                    Gliedere das Portfolio nach Porträts, Hochzeiten und Business und erkläre den Ablauf eines Shootings. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                    Erzeuge die Bilder mit deinem Bildwerkzeug: je ein Bild für den Hero der Startseite und für jede Unterseite, realistisch, ohne Text und Logos im Bild und ohne erkennbare echte Personen. Speichere jedes Bild im `_assets`-Ordner seiner Seite und gib ihm einen aussagekräftigen Alternativtext. Lade keine Bilder aus dem Internet. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
             </SelectPanel>
             <SelectPanel value="wurzelwerk" label="Pflanzen&shy;manufaktur" icon="Sprout" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
 
-                ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
 
-                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
-                Die Website soll für „Wurzelwerk“ entstehen, eine fiktive Manufaktur für Zimmerpflanzen, Raumbegrünung und Urban Gardening.
+                    Die Website soll für „Wurzelwerk“ entstehen, eine fiktive Manufaktur für Zimmerpflanzen, Raumbegrünung und Urban Gardening.
 
-                Der Slogan lautet: „Mehr Grün. Mehr Leben.“
+                    Der Slogan lautet: „Mehr Grün. Mehr Leben.“
 
-                Gestalte eine moderne, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+                    Gestalte eine moderne, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
 
-                - Startseite
-                - Über uns
-                - Pflanzen
-                - Workshops
-                - Ratgeber
-                - Kontakt
+                    - Startseite
+                    - Über uns
+                    - Pflanzen
+                    - Workshops
+                    - Ratgeber
+                    - Kontakt
 
-                Lege den Ratgeber als Blog mit drei ersten Artikeln zur Pflanzenpflege an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+                    Lege den Ratgeber als Blog mit drei ersten Artikeln zur Pflanzenpflege an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
-                ```
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
 
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Die Website soll für „Wurzelwerk“ entstehen, eine fiktive Manufaktur für Zimmerpflanzen, Raumbegrünung und Urban Gardening.
+
+                    Der Slogan lautet: „Mehr Grün. Mehr Leben.“
+
+                    Gestalte eine moderne, responsive Website mit passenden Bildern und folgenden Seiten:
+
+                    - Startseite
+                    - Über uns
+                    - Pflanzen
+                    - Workshops
+                    - Ratgeber
+                    - Kontakt
+
+                    Lege den Ratgeber als Blog mit drei ersten Artikeln zur Pflanzenpflege an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                    Erzeuge die Bilder mit deinem Bildwerkzeug: je ein Bild für den Hero der Startseite und für jede Unterseite, realistisch, ohne Text und Logos im Bild und ohne erkennbare echte Personen. Speichere jedes Bild im `_assets`-Ordner seiner Seite und gib ihm einen aussagekräftigen Alternativtext. Lade keine Bilder aus dem Internet. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
             </SelectPanel>
             <SelectPanel value="raumfuge" label="Architektur&shy;büro" icon="DraftingCompass" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
 
-                ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
 
-                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
-                Die Website soll für „Raumfuge“ entstehen, ein fiktives Architekturbüro für Wohnhäuser, Umbauten und Sanierungen.
+                    Die Website soll für „Raumfuge“ entstehen, ein fiktives Architekturbüro für Wohnhäuser, Umbauten und Sanierungen.
 
-                Der Slogan lautet: „Räume mit Haltung.“
+                    Der Slogan lautet: „Räume mit Haltung.“
 
-                Gestalte eine klare, sachliche, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+                    Gestalte eine klare, sachliche, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
 
-                - Startseite
-                - Projekte
-                - Leistungen
-                - Team
-                - Kontakt
+                    - Startseite
+                    - Projekte
+                    - Leistungen
+                    - Team
+                    - Kontakt
 
-                Lege drei Beispielprojekte als eigene Unterseiten unter „Projekte“ an, jeweils mit Aufgabe, Lösung, Fläche und Bauzeit. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+                    Lege drei Beispielprojekte als eigene Unterseiten unter „Projekte“ an, jeweils mit Aufgabe, Lösung, Fläche und Bauzeit. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
-                ```
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
 
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Die Website soll für „Raumfuge“ entstehen, ein fiktives Architekturbüro für Wohnhäuser, Umbauten und Sanierungen.
+
+                    Der Slogan lautet: „Räume mit Haltung.“
+
+                    Gestalte eine klare, sachliche, responsive Website mit passenden Bildern und folgenden Seiten:
+
+                    - Startseite
+                    - Projekte
+                    - Leistungen
+                    - Team
+                    - Kontakt
+
+                    Lege drei Beispielprojekte als eigene Unterseiten unter „Projekte“ an, jeweils mit Aufgabe, Lösung, Fläche und Bauzeit. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                    Erzeuge die Bilder mit deinem Bildwerkzeug: je ein Bild für den Hero der Startseite und für jede Unterseite, realistisch, ohne Text und Logos im Bild und ohne erkennbare echte Personen. Speichere jedes Bild im `_assets`-Ordner seiner Seite und gib ihm einen aussagekräftigen Alternativtext. Lade keine Bilder aus dem Internet. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
             </SelectPanel>
-            <SelectPanel value="zeilenhof" label="Software&shy;unter&shy;nehmen" icon="CodeXml" frameless>
+            <SelectPanel value="zeilenhof" label="Software&shy;unternehmen" icon="CodeXml" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
 
-                ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
 
-                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
-                Die Website soll für „Zeilenhof“ entstehen, ein fiktives Softwareunternehmen, das eine Zeiterfassung für kleine Teams entwickelt.
+                    Die Website soll für „Zeilenhof“ entstehen, ein fiktives Softwareunternehmen, das eine Zeiterfassung für kleine Teams entwickelt.
 
-                Der Slogan lautet: „Zeit erfassen, ohne nachzudenken.“
+                    Der Slogan lautet: „Zeit erfassen, ohne nachzudenken.“
 
-                Gestalte eine moderne, technische, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
+                    Gestalte eine moderne, technische, responsive Website mit Platzhaltern für eigene Fotos und folgenden Seiten:
 
-                - Startseite
-                - Produkt
-                - Preise
-                - Dokumentation
-                - Blog
-                - Roadmap
-                - Kontakt
+                    - Startseite
+                    - Produkt
+                    - Preise
+                    - Dokumentation
+                    - Blog
+                    - Roadmap
+                    - Kontakt
 
-                Veröffentliche die Website auf Deutsch und Englisch. Gliedere die Dokumentation in Einstieg, Funktionen und häufige Fragen, und lege im Blog zwei erste Artikel an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+                    Veröffentliche die Website auf Deutsch und Englisch. Gliedere die Dokumentation in Einstieg, Funktionen und häufige Fragen, und lege im Blog zwei erste Artikel an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
-                ```
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
 
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Die Website soll für „Zeilenhof“ entstehen, ein fiktives Softwareunternehmen, das eine Zeiterfassung für kleine Teams entwickelt.
+
+                    Der Slogan lautet: „Zeit erfassen, ohne nachzudenken.“
+
+                    Gestalte eine moderne, technische, responsive Website mit passenden Bildern und folgenden Seiten:
+
+                    - Startseite
+                    - Produkt
+                    - Preise
+                    - Dokumentation
+                    - Blog
+                    - Roadmap
+                    - Kontakt
+
+                    Veröffentliche die Website auf Deutsch und Englisch. Gliedere die Dokumentation in Einstieg, Funktionen und häufige Fragen, und lege im Blog zwei erste Artikel an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
+
+                    Erzeuge die Bilder mit deinem Bildwerkzeug: je ein Bild für den Hero der Startseite und für jede Unterseite, realistisch, ohne Text und Logos im Bild und ohne erkennbare echte Personen. Speichere jedes Bild im `_assets`-Ordner seiner Seite und gib ihm einen aussagekräftigen Alternativtext. Lade keine Bilder aus dem Internet. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
             </SelectPanel>
         </SelectPanels>
     </Column>

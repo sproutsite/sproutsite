@@ -25,6 +25,8 @@ interface Props {
     copy?: string;
     /** Short note shown next to the copy button. */
     copyHint?: string;
+    /** Label of a switch below the control. Every panel then holds two SelectPanelVariant children: off shows the first, on the second. */
+    toggle?: string;
 }
 
 const {
@@ -37,15 +39,16 @@ const {
     panelTitleIcon,
     copy,
     copyHint,
+    toggle,
 } = Astro.props;
-const optionalText = [panelTitle, copy, copyHint];
+const optionalText = [panelTitle, copy, copyHint, toggle];
 if (
     !label?.trim() ||
     (initial !== undefined && !initial.trim()) ||
     optionalText.some((value) => value !== undefined && !value.trim())
 )
     throw new Error(
-        'SelectPanels requires a label; initial, panelTitle, copy and copyHint must be non-empty when provided.',
+        'SelectPanels requires a label; initial, panelTitle, copy, copyHint and toggle must be non-empty when provided.',
     );
 if (control !== 'select' && control !== 'buttons')
     throw new Error('SelectPanels control must be select or buttons.');
@@ -96,6 +99,16 @@ const copyFailedText = german
                 {label.trim()}
             </span>
             <select class="ss-select-panels__select select" />
+        </label>
+    )}
+    {toggle && (
+        <label class="ss-select-panels__toggle" hidden>
+            <input
+                type="checkbox"
+                class="toggle toggle-primary"
+                role="switch"
+            />
+            <span>{toggle.trim()}</span>
         </label>
     )}
     {panelTitle && (

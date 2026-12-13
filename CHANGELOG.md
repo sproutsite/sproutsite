@@ -11,6 +11,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - `SelectPanels` accepts `control="buttons"` to show one button per panel instead of the select field, for a few short options. `SelectPanel` accepts an optional Lucide `icon` shown in its button. The selected button is filled, marked with a check, and announced as pressed. Without `control`, groups keep the select field.
 - `SelectPanels` accepts `framed` for a card frame around the group, `labelIcon` to show its label as a heading with an icon, `panelTitle` and `panelTitleIcon` for a shared heading above the selected panel, and `copy` with an optional `copyHint` for a button that copies the selected panel's code block.
+- `SelectPanels` accepts `toggle`, the label of a switch below the control. Every panel then holds two `SelectPanelVariant` children; the switch shows the first or the second version in all panels and keeps its position when visitors choose another option. The copy button copies the version that is shown.
 - `Icon` accepts hex colors such as `#b4234a` for `color` and `background`, in addition to the theme colors.
 - A bulleted list item that starts with an `Icon` shows the icon instead of the bullet. Wrapped lines stay aligned, and items without an icon in the same list keep a bullet.
 

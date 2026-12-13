@@ -1,5 +1,10 @@
 /** Text of the visible panel's code block, or of the whole panel without one. */
 function panelText(panel: HTMLElement): string {
+    // With a toggle, copy only the version that is currently shown.
+    const variant = panel.querySelector<HTMLElement>(
+        '.ss-select-panel-variant:not([hidden])',
+    );
+    if (variant) panel = variant;
     // Expressive Code keeps the exact source on its copy button, with U+007F for line breaks.
     const source =
         panel.querySelector<HTMLElement>('button[data-code]')?.dataset.code;
@@ -33,6 +38,32 @@ function setUpCopy(group: HTMLElement, panels: HTMLElement[]): void {
         reset = window.setTimeout(() => (status.textContent = ''), 4000);
     });
     copy.hidden = false;
+}
+
+/** Switches every panel between its first (off) and second (on) version. */
+function setUpToggle(group: HTMLElement, panels: HTMLElement[]): void {
+    const label = group.querySelector<HTMLLabelElement>(
+        ':scope > .ss-select-panels__toggle',
+    );
+    const input = label?.querySelector('input');
+    if (!label || !input) return;
+    const versions = panels.map((panel) =>
+        Array.from(
+            panel.querySelectorAll<HTMLElement>(
+                ':scope > .ss-select-panel__content > .ss-select-panel-variant',
+            ),
+        ),
+    );
+    if (versions.some((items) => items.length !== 2)) return;
+    function show(on: boolean): void {
+        for (const [off, onVersion] of versions) {
+            off.hidden = on;
+            onVersion.hidden = !on;
+        }
+    }
+    input.addEventListener('change', () => show(input.checked));
+    show(input.checked);
+    label.hidden = false;
 }
 
 export function initializeSelectPanels(root: ParentNode = document): void {
@@ -122,6 +153,7 @@ export function initializeSelectPanels(root: ParentNode = document): void {
             showSelectedPanel(initial);
             control.hidden = false;
         } else continue;
+        setUpToggle(group, panels);
         setUpCopy(group, panels);
         group.dataset.enhanced = 'true';
     }

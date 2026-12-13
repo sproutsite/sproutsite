@@ -47,6 +47,9 @@ export interface ThemeComponentProps {
     SelectPanel: ComponentProps<
         typeof import('../themes/base/components/atoms/SelectPanel/SelectPanel.astro').default
     >;
+    SelectPanelVariant: ComponentProps<
+        typeof import('../themes/base/components/atoms/SelectPanelVariant/SelectPanelVariant.astro').default
+    >;
     Card: ComponentProps<
         typeof import('../themes/base/components/molecules/Card/Card.astro').default
     >;

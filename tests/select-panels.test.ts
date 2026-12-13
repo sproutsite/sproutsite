@@ -14,7 +14,7 @@ function validate(body: string): void {
         );
         writeFileSync(
             join(directory, '01-examples.mdx'),
-            `import { SelectPanels, SelectPanel } from 'sproutsite/components';\n\n## Examples\n\n${body}\n`,
+            `import { SelectPanels, SelectPanel, SelectPanelVariant } from 'sproutsite/components';\n\n## Examples\n\n${body}\n`,
         );
         validateSproutsiteContent(directory);
     } finally {
@@ -113,5 +113,47 @@ test('accepts a framed group with headings and a copy button', () => {
                 ),
             /SelectPanels requires/,
         );
+    }
+});
+
+const variants =
+    '<SelectPanel value="plan" label="Plan">\n<SelectPanelVariant label="Net">\n\nNet\n\n</SelectPanelVariant>\n<SelectPanelVariant label="Gross">\n\nGross\n\n</SelectPanelVariant>\n</SelectPanel>';
+
+test('accepts a toggle when every panel has exactly two variants', () => {
+    assert.doesNotThrow(() =>
+        validate(
+            `<SelectPanels label="Group" toggle="Show gross prices">\n${variants}\n${variants.replace('value="plan"', 'value="other"')}\n</SelectPanels>`,
+        ),
+    );
+});
+
+test('rejects variants without toggle, a missing second variant, and stray variants', () => {
+    for (const [body, message] of [
+        [
+            `<SelectPanels label="Group">\n${variants}\n</SelectPanels>`,
+            /SelectPanels requires/,
+        ],
+        [
+            `<SelectPanels label="Group" toggle="Switch">\n${overview}\n</SelectPanels>`,
+            /SelectPanels requires/,
+        ],
+        [
+            `<SelectPanels label="Group" toggle="Switch">\n${variants.replace(/<SelectPanelVariant label="Gross">[\s\S]*?<\/SelectPanelVariant>\n/, '')}\n</SelectPanels>`,
+            /SelectPanels requires/,
+        ],
+        [
+            `<SelectPanels label="Group" toggle="">\n${variants}\n</SelectPanels>`,
+            /SelectPanels requires/,
+        ],
+        [
+            '<SelectPanelVariant label="Alone">\n\nText\n\n</SelectPanelVariant>',
+            /SelectPanelVariant must be/,
+        ],
+        [
+            `<SelectPanels label="Group" toggle="Switch">\n${variants.replace('label="Net"', 'label=""')}\n</SelectPanels>`,
+            /SelectPanelVariant must be/,
+        ],
+    ] as const) {
+        assert.throws(() => validate(body), message);
     }
 });
