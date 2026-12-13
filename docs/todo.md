@@ -85,6 +85,17 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 - **Theme architecture follow-ups.** Sproutsite 0.7.0 ships Default, Minimal and Immersive on an internal base (`src/themes/base/`). Next steps:
     - **Editorial and Tech themes.** Editorial (magazine- and text-oriented) and Tech (modern, technical, high contrast) as further official themes once Minimal and Immersive have shown which parts of the base hold.
     - **Export the base for own themes.** Keep `baseTheme` internal while it still changes often; export it later as a documented starting point for independent themes (a compatible addition).
+- **More content components for the Showcase.** Proposed 2026-12-13, ranked by benefit for typical business, project and documentation websites; each is a new optional MDX component (patch release) with Storybook story, tests, Showcase page with implementation part and MCP mapping:
+    1. **Steps** (DaisyUI `steps`): numbered process, for example “How we work together”.
+    2. **Stats** (DaisyUI `stat`): a few key figures with labels; only real numbers.
+    3. **Timeline** (DaisyUI `timeline`): company history, milestones, roadmap.
+    4. **Quote / testimonial** (card with DaisyUI `avatar`): quote with name, role and optional photo.
+    5. **Person / team card** (DaisyUI `avatar`): photo or initials, name, role, short text, contact link.
+    6. **Breadcrumbs** (DaisyUI `breadcrumbs`): generated from the page tree in the layout, not an MDX component; combine with the `BreadcrumbList` idea below.
+    7. **Pricing example**: a Showcase example built from Card, Badge and lists, without a new component.
+    8. **Screenshot frames** (DaisyUI `mockup-browser`, `mockup-phone`): frame product screenshots.
+    9. **Image gallery / carousel** (DaisyUI `carousel`): only with keyboard operation and visible controls; a grid with Columns covers most cases today.
+       Deliberately left out: modal, drawer, dock, toast, dropdown, countdown, rating, progress, loading, skeleton, swap, indicator, chat bubble and diff; they need scripts, invite invented data or suit applications rather than content pages.
 - **Combined component imports in MDX.** The MDX validation in `src/lib/sproutsite/validation.ts` matches one regular expression per component group, so `import { Card, CardActions, Column, Columns } from 'sproutsite/components';` fails with a generic error while two separate imports pass. Found while writing the theme demos. Accept any combination of documented components in one import (ideally from the import's AST specifiers), or name the allowed groupings in the error message.
 - **`noindex` per page.** An optional `page.yaml` field that renders `<meta name="robots" content="noindex, follow">`, drops the canonical link and leaves the page out of the sitemap, for example for thank-you or campaign pages. Today only error pages are `noindex`.
 - **Sharing image per page.** An optional `page.yaml` image that overrides `branding.sharingImage` for Open Graph and Twitter Cards; blog articles could fall back to their card image. Today only the website-wide image exists.
