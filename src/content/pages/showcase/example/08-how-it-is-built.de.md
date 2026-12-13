@@ -18,6 +18,7 @@ Acme IT ist eine fiktive Firma. Diese Seite nutzt nur Bausteine aus dem Sproutsi
 | `04-quote.de.md`      | [Zitat](/showcase/typografie/) in einfachem Markdown                                   |
 | `05-faq.de.mdx`       | [Akkordeon](/showcase/accordions/)                                                     |
 | `06-contact.de.mdx`   | [Abschnitt in Markenfarbe](/showcase/sections/) mit einem [Button](/showcase/buttons/) |
+| `07-themes.de.mdx`    | [Cards](/showcase/cards/) mit je einem Bild und einem externen Link zur Live-Demo      |
 
 Weiter: die [Leistungsseite dieses Beispiels](/showcase/beispiel/leistungen/) oder [alle Bausteine](/showcase/).
 

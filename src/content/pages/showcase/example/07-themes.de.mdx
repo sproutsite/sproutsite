@@ -1,0 +1,57 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import defaultImage from './_assets/theme-default.de.jpg';
+import minimalImage from './_assets/theme-minimal.de.jpg';
+import immersiveImage from './_assets/theme-immersive.de.jpg';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Themes</Eyebrow>
+
+## Dieselbe Website in drei Themes
+
+Sproutsite bringt drei Themes mit. Jede Live-Demo ist die vollständige Website der fiktiven IT-Firma Ferncastle IT, auf Deutsch und Englisch. Seiten, Texte und Einstellungen sind in allen dreien gleich; nur das Theme wechselt.
+
+<Columns>
+    <Column span={4}>
+        <Card image={defaultImage} imageAlt="Startseite der Ferncastle-IT-Demo im Theme Default: ein dunkelblauer Hero mit Serifen-Überschriften und transparentem Header.">
+            ### Default
+
+            Transparenter Header über einem dunklen Hero, Serifen-Überschriften, Navy und Blau.
+
+            <CardActions>
+                [Default-Demo öffnen](https://demo-default.sproutsite.dev/de/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card image={minimalImage} imageAlt="Startseite der Ferncastle-IT-Demo im Theme Minimal: ein weißer Header über einem salbeigrünen Hero mit fetten serifenlosen Überschriften.">
+            ### Minimal
+
+            Weißer Header über dem Inhalt, Systemschriften und flache Cards. Salbeigrün auf warmem Off-White.
+
+            <CardActions>
+                [Minimal-Demo öffnen](https://demo-minimal.sproutsite.dev/de/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card image={immersiveImage} imageAlt="Startseite der Ferncastle-IT-Demo im Theme Immersive: ein hoher petrolfarbener Hero mit großen, runden Überschriften und pillenförmigen Buttons.">
+            ### Immersive
+
+            Hohe Bild-Heros, kräftige runde Überschriften, Tiefsee-Petrol mit Korallen-Akzenten.
+
+            <CardActions>
+                [Immersive-Demo öffnen](https://demo-immersive.sproutsite.dev/de/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>
+
+Das Theme wählst du beim Anlegen deiner Website und kannst es später wechseln, ohne Inhalte zu ändern. [Theme wählen oder bauen](/dokumentation/einstieg/deine-website/eigenes-theme/) zeigt, wie.

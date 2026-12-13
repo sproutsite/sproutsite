@@ -18,6 +18,7 @@ Acme IT is a fictional company. This page uses only building blocks from the Spr
 | `04-quote.md`      | [Quote](/showcase/typography/) in plain Markdown                                     |
 | `05-faq.mdx`       | [Accordion](/showcase/accordions/)                                                   |
 | `06-contact.mdx`   | [Brand-colored section](/showcase/sections/) with a [button](/showcase/buttons/)     |
+| `07-themes.mdx`    | [Cards](/showcase/cards/) with an image each, linking to the live demos              |
 
 Next: the [services page of this example](/showcase/example/services/) or [all building blocks](/showcase/).
 

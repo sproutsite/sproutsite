@@ -1,0 +1,57 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import defaultImage from './_assets/theme-default.jpg';
+import minimalImage from './_assets/theme-minimal.jpg';
+import immersiveImage from './_assets/theme-immersive.jpg';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Themes</Eyebrow>
+
+## The same website in three themes
+
+Sproutsite includes three themes. Each live demo is the complete website of the fictional IT company Ferncastle IT, in English and German. Pages, texts and settings are the same in all three; only the theme changes.
+
+<Columns>
+    <Column span={4}>
+        <Card image={defaultImage} imageAlt="Homepage of the Ferncastle IT demo in the Default theme: a dark navy hero with serif headings and a transparent header.">
+            ### Default
+
+            A transparent header over a dark hero, serif headings, navy and blue.
+
+            <CardActions>
+                [Open the Default demo](https://demo-default.sproutsite.dev/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card image={minimalImage} imageAlt="Homepage of the Ferncastle IT demo in the Minimal theme: a white header above a sage green hero with bold sans-serif headings.">
+            ### Minimal
+
+            A white header above the content, system fonts and flat cards. Sage green on warm off-white.
+
+            <CardActions>
+                [Open the Minimal demo](https://demo-minimal.sproutsite.dev/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card image={immersiveImage} imageAlt="Homepage of the Ferncastle IT demo in the Immersive theme: a tall petrol hero with large rounded headings and pill-shaped buttons.">
+            ### Immersive
+
+            Tall image heroes, bold rounded headings, deep-sea petrol with coral accents.
+
+            <CardActions>
+                [Open the Immersive demo](https://demo-immersive.sproutsite.dev/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>
+
+You choose the theme when you create your website and can switch later without changing your content. [Choose or build a theme](/documentation/getting-started/your-website/custom-theme/) shows how.
