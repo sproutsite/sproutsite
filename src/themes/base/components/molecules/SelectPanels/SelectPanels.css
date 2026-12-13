@@ -33,6 +33,30 @@
                 outline: 3px solid var(--color-primary);
                 outline-offset: 3px;
             }
+
+            /* DaisyUI also rings the select on mouse focus; keep the ring for
+               keyboard focus only. */
+            &:focus:not(:focus-visible) {
+                outline: none !important;
+            }
+
+            /* The open list can cover the hero and other white surfaces; a
+               visible border and shadow keep it apart from the page. DaisyUI
+               styles the picker in a later layer, hence !important. */
+            &::picker(select) {
+                border: 1px solid
+                    color-mix(
+                        in oklab,
+                        var(--color-base-content) 25%,
+                        transparent
+                    ) !important;
+                box-shadow: 0 12px 28px -8px
+                    color-mix(
+                        in oklab,
+                        var(--color-base-content) 35%,
+                        transparent
+                    ) !important;
+            }
         }
 
         &[data-enhanced] > .ss-select-panel > .ss-select-panel__label {
