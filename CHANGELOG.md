@@ -9,7 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
-- Minimal centers its heroes: eyebrow, title, claim, introduction and buttons sit in the middle, with the same text widths as before. This includes the blog overview, blog articles and error pages; the compact title of pages without `hero.md` stays left-aligned with the sections below. Default and Immersive are unchanged.
+- Minimal centers its heroes: eyebrow, title, claim, introduction and buttons sit in the middle, with the same text widths as before. This includes the blog overview, blog articles and error pages; the compact title of pages without `hero.md` stays left-aligned with the sections below. Default and Immersive keep left-aligned heroes.
+- Immersive uses a slightly smaller hero title (at most 6.25rem instead of 7.5rem) and starts eyebrows with a double slash `//` instead of a short rule. Screen readers skip the slashes.
 
 ## [0.7.0] - 2026-12-12
 

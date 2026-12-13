@@ -73,7 +73,7 @@
         .ss-hero__inner {
             .ss-hero__title {
                 max-width: 18ch;
-                font-size: clamp(3.25rem, 8vw, 7.5rem);
+                font-size: clamp(3rem, 6.5vw, 6.25rem);
                 line-height: 0.95;
                 letter-spacing: -0.035em;
             }
@@ -171,12 +171,19 @@
         letter-spacing: -0.025em;
     }
 
+    /* A double slash instead of the leading rule. Screen readers skip it. */
     .ss-eyebrow {
+        gap: 0.5rem;
         letter-spacing: 0.14em;
 
         &::before {
-            flex-basis: 2rem;
-            height: 3px;
+            content: '//';
+            content: '//' / '';
+            flex: none;
+            height: auto;
+            border-radius: 0;
+            background: none;
+            letter-spacing: 0;
         }
     }
 
