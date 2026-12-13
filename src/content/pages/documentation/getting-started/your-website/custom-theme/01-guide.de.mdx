@@ -31,7 +31,7 @@ Bei einer neuen Website wählst du das Theme gleich beim Anlegen, zum Beispiel m
 theme: minimal
 ```
 
-Das funktioniert, weil `src/themes/website/theme.ts` von `siteTheme` erbt, dem Platzhalter für das in `site.yaml` genannte Theme. Nennt deine Datei noch direkt ein offizielles Theme, zum Beispiel `extends: defaultTheme`, ändere sie einmalig:
+Die beiden Dateien teilen sich die Arbeit: `site.yaml` wählt das offizielle Theme, auf dem deine Website aufbaut, und `theme.ts` beschreibt deine Änderungen daran, etwa eigene Komponenten und CSS-Dateien. Das funktioniert, weil `src/themes/website/theme.ts` von `siteTheme` erbt, dem Platzhalter für das in `site.yaml` genannte Theme. Nennt deine Datei noch direkt ein offizielles Theme, zum Beispiel `extends: defaultTheme`, ändere sie einmalig:
 
 ```ts
 import { siteTheme, type SproutsiteTheme } from 'sproutsite/themes';

@@ -31,7 +31,7 @@ For a new website, choose the theme when you create it, for example `npm create 
 theme: minimal
 ```
 
-This works because `src/themes/website/theme.ts` extends `siteTheme`, the placeholder for the theme named in `site.yaml`. If your file still names an official theme directly, for example `extends: defaultTheme`, change it once:
+The two files split the work: `site.yaml` chooses the official theme your website builds on, and `theme.ts` describes your changes to it, such as your own components and CSS files. This works because `src/themes/website/theme.ts` extends `siteTheme`, the placeholder for the theme named in `site.yaml`. If your file still names an official theme directly, for example `extends: defaultTheme`, change it once:
 
 ```ts
 import { siteTheme, type SproutsiteTheme } from 'sproutsite/themes';
