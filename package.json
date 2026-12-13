@@ -104,6 +104,7 @@
         "branding:generate": "node --import tsx scripts/generate-branding.ts && npm run starter-assets:generate",
         "starter-assets:generate": "node --import tsx scripts/generate-starter-assets.ts",
         "dev": "astro dev --force",
+        "dev:themes": "node --import tsx scripts/dev-themes.ts",
         "dev:starter": "node --import tsx scripts/starter.ts dev",
         "build:starter": "node --import tsx scripts/starter.ts build",
         "test:starter": "node --import tsx scripts/starter.ts test",
