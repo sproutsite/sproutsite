@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Fixed
+
+- Minimal: a filled primary button on a brand surface (hero or brand section) is now light with text in the primary color. Before, it had the same color as the surface and was hard to tell apart from the secondary button. Its edge now has at least 3:1 contrast against the surface.
+
 ## [0.7.1] - 2026-12-13
 
 ### Changed

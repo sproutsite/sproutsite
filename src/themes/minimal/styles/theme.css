@@ -205,6 +205,20 @@
         }
     }
 
+    /*
+     * Minimal's brand surfaces (heroes and brand sections) use the primary
+     * color, so a filled primary button would disappear into them. There it
+     * becomes a light button with primary text instead. DaisyUI's button
+     * variables live in a later layer, hence !important, as in links.css.
+     */
+    .tone-brand
+        .btn.btn-primary:not(.btn-outline, .btn-soft, .btn-dash, .btn-ghost) {
+        --btn-color: var(--color-base-100) !important;
+        --btn-fg: var(--color-primary) !important;
+        --ss-btn-hover-bg: var(--color-base-200);
+        --ss-btn-hover-content: var(--color-primary);
+    }
+
     /* Flat eyebrow without the leading rule. */
     .ss-eyebrow {
         letter-spacing: 0.08em;
