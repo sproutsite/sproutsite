@@ -3,10 +3,10 @@
  *
  * Loads after the shared base (src/themes/base/styles/base.css). Minimal keeps
  * every surface light: a solid header above the content instead of a header
- * over a dark hero, a light footer, system fonts, flat cards and more white
- * space. Decorative hero and footer background images from site.yaml or
- * hero.md are not shown; content images are. Website styles load after this
- * file and take precedence.
+ * over a dark hero, centered heroes, a light footer, system fonts, flat cards
+ * and more white space. Decorative hero and footer background images from
+ * site.yaml or hero.md are not shown; content images are. Website styles load
+ * after this file and take precedence.
  */
 
 /* Typography and spacing. site.yaml typography still overrides the fonts. */
@@ -175,6 +175,32 @@
 
             .ss-hero__claim {
                 font-size: clamp(1.375rem, 2vw, 1.75rem);
+            }
+        }
+    }
+
+    /*
+     * Heroes are centered. Their width-limited parts keep their measure and
+     * sit in the middle. The compact H1 fallback of pages without a hero
+     * stays left-aligned with the sections below it.
+     */
+    .ss-hero:not(.ss-page-title--compact) {
+        text-align: center;
+
+        .ss-hero__inner {
+            .ss-eyebrow {
+                justify-content: center;
+            }
+
+            .ss-hero__title,
+            .ss-hero__claim,
+            .ss-hero__content,
+            .ss-page-title__description {
+                margin-inline: auto;
+            }
+
+            .ss-hero__actions {
+                justify-content: center;
             }
         }
     }
