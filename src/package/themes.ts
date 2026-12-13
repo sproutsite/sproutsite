@@ -235,8 +235,18 @@ export function resolveTheme(
  * The theme is resolved once at startup. Tell the person to restart the dev
  * server when `theme` in site.yaml changes; other site.yaml edits reload as usual.
  */
-export function siteThemeWatchPlugin(selected: OfficialThemeName | undefined) {
+export function siteThemeWatchPlugin() {
     const path = resolve('src/content/site.yaml');
+    const read = (): unknown => {
+        try {
+            return (
+                parse(readFileSync(path, 'utf8')) as { theme?: unknown } | null
+            )?.theme;
+        } catch {
+            return undefined; // The content validation reports invalid YAML.
+        }
+    };
+    const initial = read();
     return {
         name: 'sproutsite/site-theme-watch',
         configureServer(server: {
@@ -247,17 +257,8 @@ export function siteThemeWatchPlugin(selected: OfficialThemeName | undefined) {
         }) {
             server.watcher.on('change', (file) => {
                 if (resolve(file) !== path) return;
-                let current: unknown;
-                try {
-                    current = (
-                        parse(readFileSync(path, 'utf8')) as {
-                            theme?: unknown;
-                        } | null
-                    )?.theme;
-                } catch {
-                    return; // The content validation reports invalid YAML.
-                }
-                if (current !== selected)
+                const current = read();
+                if (current !== initial)
                     server.config.logger.warn(
                         `theme in src/content/site.yaml changed to ${String(current ?? 'default')}. Restart npm run dev to apply it.`,
                     );

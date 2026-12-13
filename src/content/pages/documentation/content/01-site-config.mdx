@@ -48,7 +48,7 @@ The starter includes optional Pagefind search as of `create-sproutsite@0.4.0`. S
 
 ### Theme
 
-`theme` selects the official look: `default`, `minimal` or `immersive`. Without the field, the website uses Default. The value applies to all languages; setting it in `site.<locale>.yaml` is an error. Restart `npm run dev` after a change; the dev server prints a reminder.
+`theme` selects the official look: `default`, `minimal` or `immersive`. Without the field, the website uses Default. The value applies to all languages; setting it in `site.<locale>.yaml` is an error. Restart `npm run dev` after a change; the dev server prints a reminder. For a single build or preview, the environment variable `SPROUTSITE_THEME` overrides the value, for example `SPROUTSITE_THEME=minimal npm run build`.
 
 ```yaml
 theme: minimal

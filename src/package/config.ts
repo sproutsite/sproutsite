@@ -241,9 +241,7 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
             plugins: [
                 stylesPlugin,
                 themeDataPlugin(theme.colors),
-                ...(theme.usesSiteTheme
-                    ? [siteThemeWatchPlugin(site.theme)]
-                    : []),
+                ...(theme.usesSiteTheme ? [siteThemeWatchPlugin()] : []),
                 tailwindcss(),
             ],
             resolve: { alias: componentAliases },

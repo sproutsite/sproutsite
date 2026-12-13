@@ -63,3 +63,34 @@ test('site.yaml validates theme and keeps it shared by all languages', () => {
         rmSync(root, { recursive: true, force: true });
     }
 });
+
+test('SPROUTSITE_THEME overrides theme in site.yaml', () => {
+    const root = mkdtempSync(join(tmpdir(), 'sproutsite-site-theme-env-'));
+    mkdirSync(join(root, 'src/content'), { recursive: true });
+    writeFileSync(
+        join(root, 'src/content/site.yaml'),
+        stringify({
+            name: 'Website',
+            url: 'https://example.com',
+            base: '/',
+            theme: 'default',
+            i18n: { locale: 'en', defaultLocale: 'en', locales: ['en'] },
+            header: { links: [{ label: 'Home', href: '/' }] },
+            footer: { text: 'Footer', links: [] },
+        }),
+    );
+    const previous = process.env.SPROUTSITE_THEME;
+    try {
+        process.env.SPROUTSITE_THEME = 'immersive';
+        assert.equal(loadSiteConfig(undefined, root).theme, 'immersive');
+        process.env.SPROUTSITE_THEME = 'dark';
+        assert.throws(
+            () => loadSiteConfig(undefined, root),
+            /Invalid SPROUTSITE_THEME/,
+        );
+    } finally {
+        if (previous === undefined) delete process.env.SPROUTSITE_THEME;
+        else process.env.SPROUTSITE_THEME = previous;
+        rmSync(root, { recursive: true, force: true });
+    }
+});

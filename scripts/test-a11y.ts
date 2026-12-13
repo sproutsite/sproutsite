@@ -79,7 +79,7 @@ const routes = (await readdir(distDirectory, { recursive: true }))
 const requestedRoutes = process.env.SPROUTSITE_A11Y_ROUTES?.split(',');
 // Default and Immersive lay a transparent header over the hero that turns into
 // a fixed glass bar on scroll; Minimal keeps a solid sticky header instead.
-// SPROUTSITE_THEME selects the demo theme, as in src/themes/website/theme.ts.
+// SPROUTSITE_THEME overrides theme in src/content/site.yaml for the demo build.
 const overlayHeader = process.env.SPROUTSITE_THEME !== 'minimal';
 if (requestedRoutes) {
     for (const route of requestedRoutes)

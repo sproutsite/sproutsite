@@ -3,6 +3,7 @@ name: Sproutsite
 url: https://sproutsite.dev
 
 base: /
+theme: default
 
 i18n:
     directoryUrls:

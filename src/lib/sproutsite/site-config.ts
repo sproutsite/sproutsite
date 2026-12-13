@@ -426,6 +426,17 @@ export function loadSiteConfig(
                 `Invalid src/content/${filename}: url and base must match site.yaml`,
             );
     }
+    // Build-time overrides, for example for previews under a subpath or in
+    // another official theme.
+    const environmentTheme = process.env.SPROUTSITE_THEME;
+    if (environmentTheme !== undefined) {
+        const theme = siteSchema.shape.theme.safeParse(environmentTheme);
+        if (!theme.success || theme.data === undefined)
+            throw new Error(
+                `Invalid SPROUTSITE_THEME: must be one of ${officialThemeNames.join(', ')}; received ${environmentTheme}`,
+            );
+        config = { ...config, theme: theme.data };
+    }
     const environmentBase = process.env.SPROUTSITE_BASE;
     if (environmentBase === undefined) return config;
     const base = siteSchema.shape.base.safeParse(environmentBase);
