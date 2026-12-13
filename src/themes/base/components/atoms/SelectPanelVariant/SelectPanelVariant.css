@@ -6,7 +6,9 @@
             display: none;
         }
 
-        & + .ss-select-panel-variant {
+        /* Only stacked versions (without JavaScript) need a gap; the switch
+           hides one of them. */
+        &:not([hidden]) + .ss-select-panel-variant:not([hidden]) {
             @apply mt-6;
         }
 
