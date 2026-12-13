@@ -1,9 +1,12 @@
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Generated output and dependencies; `artifacts/` holds ignored build output
+// such as `npm run preview:themes` and starter previews.
 const ignored = new Set([
     'node_modules',
     'dist',
+    'artifacts',
     'storybook-static',
     '.astro',
     '.git',
