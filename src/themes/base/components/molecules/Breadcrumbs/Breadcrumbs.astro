@@ -1,0 +1,34 @@
+---
+import {
+    breadcrumbNavigationLabels,
+    type BreadcrumbItem,
+} from '../../../../../lib/sproutsite/breadcrumbs.js';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
+import { contentHref } from '../../../../../lib/sproutsite/urls.js';
+
+interface Props {
+    /** Parent pages from the homepage to the direct parent; the current page is not included. */
+    items: BreadcrumbItem[];
+    site: SiteConfig;
+}
+
+const { items, site } = Astro.props;
+---
+
+{items.length > 0 && (
+    <nav
+        class="ss-breadcrumbs breadcrumbs"
+        aria-label={
+            breadcrumbNavigationLabels[supportedLocale(site.i18n.locale)]
+        }
+    >
+        <ol>
+            {items.map((item) => (
+                <li>
+                    <a href={contentHref(item.route, site)}>{item.label}</a>
+                </li>
+            ))}
+        </ol>
+    </nav>
+)}

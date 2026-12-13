@@ -1,0 +1,27 @@
+@layer components {
+    /* Parent pages above the H1 in heroes and page titles. The links use the
+     * surrounding text color, so they keep the contrast of every hero tone. */
+    .ss-breadcrumbs {
+        @apply text-sm;
+        margin-block: -0.5rem 0.75rem;
+        overflow-x: visible;
+
+        > ol {
+            flex-wrap: wrap;
+            row-gap: 0.25rem;
+            white-space: normal;
+
+            > li > a {
+                min-block-size: 1.5rem;
+                color: inherit;
+                font-weight: 500;
+                text-decoration: none;
+                text-underline-offset: 0.2em;
+
+                &:hover {
+                    text-decoration-line: underline;
+                }
+            }
+        }
+    }
+}

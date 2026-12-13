@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Breadcrumbs: set `breadcrumbs.enabled: true` in `site.yaml` to show the parent pages above the title of every page from the second level on, for example “Home › Services”. They are off by default. The optional `page.yaml` field `breadcrumb` sets a short label for long page titles. `Hero`, `PageTitle` and `BlogPost` accept the trail as the optional `breadcrumbs` prop, and `sproutsite/default-components` exports the `Breadcrumbs` component for custom themes.
+
 ## [0.7.2] - 2026-12-13
 
 ### Fixed

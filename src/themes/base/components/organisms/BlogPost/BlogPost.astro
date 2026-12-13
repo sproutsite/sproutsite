@@ -4,6 +4,7 @@ import type { AssembledPage } from '../../../../../lib/sproutsite/pages.js';
 import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
 import Hero from '#sproutsite/hero';
 import Section from '#sproutsite/section';
+import type { BreadcrumbItem } from '../../../../../lib/sproutsite/breadcrumbs.js';
 import { externalLinkAttributes } from '../../../../../lib/sproutsite/urls.js';
 
 type BlogPage = CollectionEntry<'blogPages'>;
@@ -17,9 +18,11 @@ interface Props {
     site: SiteConfig;
     HeroContent: RenderedContent;
     sections: { section: BlogDocument; Content: RenderedContent }[];
+    /** Parent pages shown above the article title. */
+    breadcrumbs?: BreadcrumbItem[];
 }
 
-const { post, site, HeroContent, sections } = Astro.props;
+const { post, site, HeroContent, sections, breadcrumbs } = Astro.props;
 const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
     day: '2-digit',
     month: 'long',
@@ -29,7 +32,12 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
 ---
 
 <div class="ss-blog-post">
-    <Hero hero={post.hero!} site={site} Content={HeroContent}>
+    <Hero
+        hero={post.hero!}
+        site={site}
+        Content={HeroContent}
+        breadcrumbs={breadcrumbs}
+    >
         <span slot="meta" class="ss-hero__meta">
             <time datetime={post.entry.data.pubDate.toISOString()}>
                 {dateFormatter.format(post.entry.data.pubDate)}

@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import previewImage from './_assets/two-levels.de.png';
+import { ContentImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Die Seiten darüber zeigen
+
+Breadcrumbs zeigen Besuchern, wo eine Seite auf deiner Website liegt. Jeder Eintrag führt zu einer Seite über der aktuellen, die Übersicht ist also einen Klick entfernt. Du siehst sie über dem Titel dieser Seite.
+
+**Wann nutzen:** Wenn deine Website Seiten unter anderen Seiten hat, zum Beispiel einzelne Leistungen unter „Leistungen“ oder Artikel unter „Blog“. Bei einer Website mit nur wenigen Seiten auf der obersten Ebene reicht das Menü.
+
+**So sagst du es deinem Agenten:** „Schalte die Breadcrumbs für die ganze Website ein.“
+
+<Tabs label="Die Seiten darüber zeigen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <ContentImage
+            src={previewImage}
+            alt="Dunkler Hero der Seite Cards mit den Breadcrumbs Startseite und Showcase über der Eyebrow und dem Titel Cards."
+            shape="rounded"
+        />
+    </Tab>
+    <Tab title="Code">
+        ```yaml
+        # src/content/site.yaml
+        breadcrumbs:
+            enabled: true
+        ```
+    </Tab>
+
+</Tabs>
+
+Breadcrumbs erscheinen auf jeder Seite ab der zweiten Ebene. Die aktuelle Seite wird nicht wiederholt, weil ihr Titel direkt darunter folgt. Seiten auf der obersten Ebene wie „Kontakt“ zeigen keine, weil das Logo schon zur Startseite führt.

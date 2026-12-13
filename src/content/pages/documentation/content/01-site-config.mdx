@@ -46,6 +46,15 @@ Restart `npm run dev` after changing enabled languages, the default locale, prod
 
 The starter includes optional Pagefind search as of `create-sproutsite@0.4.0`. Set `search.enabled: true` in the shared `site.yaml` and run `npm run build`. The [search guide](/documentation/getting-started/your-website/search/) covers previewing, indexing, and publishing.
 
+### Breadcrumbs
+
+Set `breadcrumbs.enabled: true` in the shared `site.yaml` to show the parent pages above the title of every page from the second level on, for example “Home › Services”. The default is `false`. Short labels for long page titles go into the optional `breadcrumb` field of `page.yaml`. The [breadcrumbs example](/showcase/breadcrumbs/) shows the rules for the homepage, grouping folders, blog articles and landing pages.
+
+```yaml
+breadcrumbs:
+    enabled: true
+```
+
 ### Heading and eyebrow fonts
 
 Choose heading and eyebrow fonts independently in `site.yaml`; override individual fields in `site.de.yaml` when needed:

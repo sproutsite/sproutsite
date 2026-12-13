@@ -1,6 +1,8 @@
 ---
 import Eyebrow from '#sproutsite/eyebrow';
 import HeroBackground from '#sproutsite/herobackground';
+import Breadcrumbs from '../../molecules/Breadcrumbs/Breadcrumbs.astro';
+import type { BreadcrumbItem } from '../../../../../lib/sproutsite/breadcrumbs.js';
 import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
 import { isSvgHeroImage } from '../../../../../lib/sproutsite/hero-background.js';
 
@@ -11,6 +13,8 @@ interface Props {
     eyebrow?: string;
     description?: string;
     variant?: 'compact' | 'hero';
+    /** Parent pages shown above the title; empty or omitted renders none. */
+    breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
@@ -20,6 +24,7 @@ const {
     eyebrow,
     description,
     variant = 'compact',
+    breadcrumbs = [],
 } = Astro.props;
 ---
 
@@ -51,6 +56,7 @@ const {
         />
     )}
     <div class="ss-hero__inner ss-page-title__inner site-shell">
+        <Breadcrumbs items={breadcrumbs} site={site} />
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h1 id="page-title" class="ss-hero__title ss-page-title__title">
             {title}

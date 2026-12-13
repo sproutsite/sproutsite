@@ -155,17 +155,19 @@ Erforderliche Einträge:
 
 Verwende `ThemeProps<'Hero'>`, `ThemeProps<'Section'>` und die jeweiligen Namen für typisierte Props. `ThemeComponentProps` stellt die vollständige Zuordnung bereit. Halte die dokumentierten Eigenschaften und Slots ein; ein Dateipfad allein kann nicht nachweisen, dass die Komponente sie korrekt rendert.
 
-| Bereich            | Vertrag                                                                                                                       |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| Layout             | Erhält site, logische Route und Layoutmodus; gibt seinen Standardslot genau einmal aus.                                       |
-| Header / Footer    | Erhalten site und die logische Route ohne Sprach- oder Deployment-Präfix.                                                     |
-| Hero               | Erhält Hero-Daten, site und optional gerenderten Content; unterstützt Standardslot und meta-Slot für das Beitragsdatum.       |
-| PageTitle          | Rendert die H1-Ersatzansicht oder Blogeinleitung anhand der übergebenen Props.                                                |
-| Section            | Erhält Abschnittsdaten und optional gerenderten Content; unterstützt für Fehlerseiten auch Inhalt im Standardslot.            |
-| BlogIndex          | Erhält site und posts; rendert den Inhalt der Blogübersicht.                                                                  |
-| BlogPost           | Erhält site, den zusammengestellten Beitrag, HeroContent und gerenderte Sections; rendert den Beitragsinhalt.                 |
-| ErrorPage          | Erhält status, site und übersetzte copy-Daten mit introduction, title, eyebrow, description, detail, action und sectionTitle. |
-| Inhaltskomponenten | Behalten die im Showcase dokumentierten Props und Slots bei, einschließlich Columns/Column und Accordion/AccordionItem.       |
+| Bereich            | Vertrag                                                                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layout             | Erhält site, logische Route und Layoutmodus; gibt seinen Standardslot genau einmal aus.                                                         |
+| Header / Footer    | Erhalten site und die logische Route ohne Sprach- oder Deployment-Präfix.                                                                       |
+| Hero               | Erhält Hero-Daten, site, optional gerenderten Content und optional `breadcrumbs`; unterstützt Standardslot und meta-Slot für das Beitragsdatum. |
+| PageTitle          | Rendert die H1-Ersatzansicht oder Blogeinleitung anhand der übergebenen Props, einschließlich optionaler `breadcrumbs`.                         |
+| Section            | Erhält Abschnittsdaten und optional gerenderten Content; unterstützt für Fehlerseiten auch Inhalt im Standardslot.                              |
+| BlogIndex          | Erhält site und posts; rendert den Inhalt der Blogübersicht.                                                                                    |
+| BlogPost           | Erhält site, den zusammengestellten Beitrag, HeroContent, gerenderte Sections und optional `breadcrumbs`; rendert den Beitragsinhalt.           |
+| ErrorPage          | Erhält status, site und übersetzte copy-Daten mit introduction, title, eyebrow, description, detail, action und sectionTitle.                   |
+| Inhaltskomponenten | Behalten die im Showcase dokumentierten Props und Slots bei, einschließlich Columns/Column und Accordion/AccordionItem.                         |
+
+`breadcrumbs` ist eine Liste von `{ label, route }` für die übergeordneten Seiten und bleibt leer, solange `breadcrumbs.enabled` in `site.yaml` nicht gesetzt ist. Ein eigener `Hero` oder `PageTitle` kann sie mit `Breadcrumbs` aus `sproutsite/default-components` anzeigen: `<Breadcrumbs items={breadcrumbs} site={site} />`.
 
 Ein minimales Layout:
 

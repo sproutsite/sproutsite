@@ -155,17 +155,19 @@ Required entries:
 
 Use `ThemeProps<'Hero'>`, `ThemeProps<'Section'>` and the corresponding names for typed props. `ThemeComponentProps` exposes the full map. Match the documented properties and slots; a file path alone cannot prove that a component renders them correctly.
 
-| Area               | Contract                                                                                                                                 |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Layout             | Receives site, logical route and layout mode; renders its default slot once.                                                             |
-| Header / Footer    | Receive site and the logical route without locale or deployment prefix.                                                                  |
-| Hero               | Receives hero data, site and optional rendered Content; supports default content and the meta slot for article dates.                    |
-| PageTitle          | Renders the H1 fallback or blog introduction from its supplied props.                                                                    |
-| Section            | Receives section data and optional rendered Content; also supports default-slot content on error pages.                                  |
-| BlogIndex          | Receives site and posts; renders the blog overview body.                                                                                 |
-| BlogPost           | Receives site, assembled post, HeroContent and rendered sections; renders the article body.                                              |
-| ErrorPage          | Receives status, site and localized copy, including introduction, title, eyebrow, description, detail, action and sectionTitle.          |
-| Content components | Preserve the props and slots documented in the showcase, including child composition such as Columns/Column and Accordion/AccordionItem. |
+| Area               | Contract                                                                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layout             | Receives site, logical route and layout mode; renders its default slot once.                                                                  |
+| Header / Footer    | Receive site and the logical route without locale or deployment prefix.                                                                       |
+| Hero               | Receives hero data, site, optional rendered Content and optional `breadcrumbs`; supports default content and the meta slot for article dates. |
+| PageTitle          | Renders the H1 fallback or blog introduction from its supplied props, including optional `breadcrumbs`.                                       |
+| Section            | Receives section data and optional rendered Content; also supports default-slot content on error pages.                                       |
+| BlogIndex          | Receives site and posts; renders the blog overview body.                                                                                      |
+| BlogPost           | Receives site, assembled post, HeroContent, rendered sections and optional `breadcrumbs`; renders the article body.                           |
+| ErrorPage          | Receives status, site and localized copy, including introduction, title, eyebrow, description, detail, action and sectionTitle.               |
+| Content components | Preserve the props and slots documented in the showcase, including child composition such as Columns/Column and Accordion/AccordionItem.      |
+
+`breadcrumbs` is a list of `{ label, route }` items for the parent pages and stays empty unless `breadcrumbs.enabled` is set in `site.yaml`. A custom `Hero` or `PageTitle` can show it with `Breadcrumbs` from `sproutsite/default-components`: `<Breadcrumbs items={breadcrumbs} site={site} />`.
 
 A minimal Layout:
 

@@ -46,6 +46,15 @@ Nach Änderungen an Sprachliste, Standardsprache, Produktionsadresse, Basispfad 
 
 Der Starter enthält ab `create-sproutsite@0.4.0` die Pagefind-Suche zum Einschalten. Setze `search.enabled: true` in der gemeinsamen `site.yaml` und führe `npm run build` aus. Der [Leitfaden zur Suche](/dokumentation/einstieg/deine-website/suche/) erklärt Vorschau, Index und Veröffentlichung.
 
+### Breadcrumbs
+
+Setze `breadcrumbs.enabled: true` in der gemeinsamen `site.yaml`, um ab der zweiten Ebene über dem Titel jeder Seite die übergeordneten Seiten anzuzeigen, zum Beispiel „Startseite › Leistungen“. Der Standard ist `false`. Kurze Bezeichnungen für lange Seitentitel gehören in das optionale Feld `breadcrumb` der `page.yaml`. Das [Breadcrumbs-Beispiel](/showcase/breadcrumbs/) zeigt die Regeln für Startseite, Gruppierungsordner, Blogartikel und Landingpages.
+
+```yaml
+breadcrumbs:
+    enabled: true
+```
+
 ### Schrift für Titel und Eyebrows
 
 Titel- und Eyebrow-Schrift wählst du getrennt in `site.yaml`. Bei Bedarf überschreibt `site.de.yaml` einzelne Werte:

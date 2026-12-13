@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import previewImage from './_assets/short-label.png';
+import { ContentImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Short labels for long titles
+
+Each entry uses the title of its page. When a title is long, for example “Sproutsite Documentation”, give the page a short label for the breadcrumbs. The page title in the browser tab and in search results stays the same.
+
+**When to use:** When page titles are written for search results and would make the breadcrumbs long.
+
+**Ask your agent:** “Use ‘Documentation’ as the breadcrumb label of the documentation overview.”
+
+<Tabs label="Short labels for long titles: Preview and code" variant="border">
+    <Tab title="Preview">
+        <ContentImage
+            src={previewImage}
+            alt="Dark hero of the guide Choose or build a theme with the breadcrumbs Home, Documentation and Create your own website."
+            shape="rounded"
+        />
+    </Tab>
+    <Tab title="Code">
+        ```yaml
+        # src/content/pages/documentation/page.yaml
+        title: Sproutsite Documentation
+        breadcrumb: Documentation
+        description: Create, update, or publish your own Sproutsite website. Find contributor guides for working on the framework.
+        ```
+    </Tab>
+
+</Tabs>

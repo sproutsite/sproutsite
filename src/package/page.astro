@@ -3,6 +3,10 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { assemblePages, type AssembledPage } from '../lib/sproutsite/pages.js';
 import { loadSiteConfig } from '../lib/sproutsite/site-config.js';
 import { blogRouteFromId } from '../lib/sproutsite/urls.js';
+import {
+    breadcrumbTrail,
+    type BreadcrumbItem,
+} from '../lib/sproutsite/breadcrumbs.js';
 import { localeOf, logicalId } from '../lib/sproutsite/language-links.js';
 import PageLayout from '#sproutsite/document';
 import BlogIndex from '#sproutsite/blogindex';
@@ -27,6 +31,7 @@ export async function getSproutsiteStaticPaths(
 ) {
     const { i18n } = loadSiteConfig();
     if (!i18n.locales.includes(locale)) return [];
+    const site = loadSiteConfig(locale);
     const pages = assemblePages(
         (await getCollection('pages')).filter(
             (entry) => localeOf(entry.id) === locale,
@@ -38,13 +43,30 @@ export async function getSproutsiteStaticPaths(
         (entry) => logicalId(entry.id),
         i18n.directoryUrls?.[locale],
     );
+    const posts = await getBlogPosts(locale);
+    // Breadcrumb labels of every published page; the trail skips the rest.
+    const breadcrumbLabels = new Map(
+        pages.flatMap((page) => {
+            // The homepage title is usually long; without its own breadcrumb
+            // label the trail uses the localized default "Home".
+            const label =
+                page.route === '/'
+                    ? page.entry.data.breadcrumb
+                    : (page.entry.data.breadcrumb ?? page.entry.data.title);
+            return label === undefined ? [] : [[page.route, label] as const];
+        }),
+    );
+    if (posts.length > 0) breadcrumbLabels.set('/blog/', blogTitle(site));
+    const breadcrumbsFor = (route: string) =>
+        site.breadcrumbs?.enabled
+            ? breadcrumbTrail(route, breadcrumbLabels, locale)
+            : [];
     const pagePaths = pages.map((page) => ({
         params: {
             slug: page.route === '/' ? undefined : page.route.slice(1, -1),
         },
-        props: { page, locale },
+        props: { page, locale, breadcrumbs: breadcrumbsFor(page.route) },
     }));
-    const posts = await getBlogPosts(locale);
     const assembledPosts = assemblePages(
         posts,
         (await getBlogCollection('blogDocuments')).filter(
@@ -60,7 +82,7 @@ export async function getSproutsiteStaticPaths(
         },
         ...assembledPosts.map((post) => ({
             params: { slug: post.route.slice(1, -1) },
-            props: { post, locale },
+            props: { post, locale, breadcrumbs: breadcrumbsFor(post.route) },
         })),
     ];
     return [...pagePaths, ...blogPaths];
@@ -75,8 +97,9 @@ interface Props {
         CollectionEntry<'blogPages'>,
         CollectionEntry<'blogDocuments'>
     >;
+    breadcrumbs?: BreadcrumbItem[];
 }
-const { page, blogIndex, posts, post, locale } = Astro.props;
+const { page, blogIndex, posts, post, locale, breadcrumbs = [] } = Astro.props;
 const site = loadSiteConfig(locale);
 const hero = page?.hero ? await render(page.hero) : undefined;
 const sections = page
@@ -114,12 +137,18 @@ const postSections = post
         layout={page.entry.data.layout}
     >
         {hero ? (
-            <Hero hero={page.hero!} site={site} Content={hero.Content} />
+            <Hero
+                hero={page.hero!}
+                site={site}
+                Content={hero.Content}
+                breadcrumbs={breadcrumbs}
+            />
         ) : page.entry.data.layout !== 'landing' ? (
             <PageTitle
                 site={site}
                 title={page.entry.data.title}
                 classes={site.hero.classes}
+                breadcrumbs={breadcrumbs}
             />
         ) : null}
         {sections.map(({ section, rendered }) => (
@@ -153,6 +182,7 @@ const postSections = post
             site={site}
             HeroContent={postHero.Content}
             sections={postSections}
+            breadcrumbs={breadcrumbs}
         />
     </PageLayout>
 ) : null}

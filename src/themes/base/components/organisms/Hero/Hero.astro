@@ -9,6 +9,8 @@ import { toneOf } from '../../../../../lib/sproutsite/pages.js';
 import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
 import Button from '#sproutsite/button';
 import Eyebrow from '#sproutsite/eyebrow';
+import Breadcrumbs from '../../molecules/Breadcrumbs/Breadcrumbs.astro';
+import type { BreadcrumbItem } from '../../../../../lib/sproutsite/breadcrumbs.js';
 
 interface Props {
     hero: Pick<CollectionEntry<'documents' | 'blogDocuments'>, 'id' | 'data'>;
@@ -16,8 +18,10 @@ interface Props {
     Content?: Awaited<
         ReturnType<typeof import('astro:content').render>
     >['Content'];
+    /** Parent pages shown above the title; empty or omitted renders none. */
+    breadcrumbs?: BreadcrumbItem[];
 }
-const { hero, site, Content } = Astro.props;
+const { hero, site, Content, breadcrumbs = [] } = Astro.props;
 const toneClass = {
     default: 'tone-default',
     muted: 'tone-muted',
@@ -74,6 +78,7 @@ const titleLines = heroTitle.split('\n').map((line) => {
         />
     )}
     <div class="ss-hero__inner site-shell">
+        <Breadcrumbs items={breadcrumbs} site={site} />
         {hero.data.eyebrow && <Eyebrow>{hero.data.eyebrow}</Eyebrow>}
         <h1 id="page-title" class="ss-hero__title">
             {titleLines.map((line) => (

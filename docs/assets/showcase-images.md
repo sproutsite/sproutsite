@@ -209,3 +209,24 @@ Screenshots, not generated illustrations. Taken on 2026-12-13 with Playwright (C
 Outputs: `src/content/pages/showcase/example/_assets/theme-default.jpg`, `theme-minimal.jpg`, `theme-immersive.jpg` and their `.de.jpg` counterparts.
 
 `src/content/pages/showcase/_assets/themes.jpg` and `themes.de.jpg` combine the three screenshots of each language on a 1600 × 900 canvas with a pale `#d9e3eb` to `#eef3f7` gradient, with rounded corners and a soft shadow, rendered in Chromium. From back to front: Minimal at the top right, Default on the left and Immersive at the bottom center, so that the centered Minimal hero and the left-aligned Default and Immersive heroes all stay readable. Retake all of them when a theme or the demo homepage changes visibly.
+
+## Breadcrumbs previews
+
+Screenshots, not generated illustrations. Taken on 2026-12-13 with Playwright (Chromium, viewport 1280 × 800, device scale factor 2, PNG) from a local Default-theme build of this repository with `breadcrumbs.enabled: true`, before the Sproutsite release that introduces breadcrumbs. Each image is cropped to the hero from 28 px above the breadcrumbs to 28 px below the H1, starting 64 px from the left edge, 880 px wide (1760 px at scale 2).
+
+| File                                              | Page                                                        |
+| ------------------------------------------------- | ----------------------------------------------------------- |
+| `showcase/breadcrumbs/_assets/two-levels.png`     | `/showcase/cards/`                                          |
+| `showcase/breadcrumbs/_assets/two-levels.de.png`  | `/de/showcase/cards/`                                       |
+| `showcase/breadcrumbs/_assets/short-label.png`    | `/documentation/getting-started/your-website/custom-theme/` |
+| `showcase/breadcrumbs/_assets/short-label.de.png` | `/de/dokumentation/einstieg/deine-website/eigenes-theme/`   |
+
+Paths are relative to `src/content/pages/`. Retake them when the hero or the breadcrumbs change visibly, or when the page titles or breadcrumb labels shown in them change.
+
+## Breadcrumbs overview card
+
+Generated on 2026-12-13 with OpenAI's built-in ImageGen tool using the first-party `src/content/pages/showcase/_assets/buttons.png` illustration as the reference. Both languages share the output at `src/content/pages/showcase/_assets/breadcrumbs.png`.
+
+```text
+Edit the first-party Sproutsite Buttons showcase card into a new 16:9 Breadcrumbs showcase card. Treat its outdoor-shaped studio background as a locked photograph: preserve the entire existing wave exactly, its dark navy left and muted petrol teal right, the precise single crest profile and position, and its slow soft fade into the light studio floor, plus the same pale cool gray-blue upper wall around #d9e3eb, including both upper corners. Keep the same close camera, soft upper-left lighting, shadows, white oval plinth, little sage leaves, and the large rounded matte white ceramic board. Change only the face of that board. Remove the four buttons and cursor. Show a clearly readable breadcrumb path across the middle of the board: a small dark navy house icon, a narrow navy right-pointing chevron, a medium dark navy horizontal placeholder bar, another narrow navy right-pointing chevron, and a distinct petrol-teal placeholder bar indicating the current page. No capsules around the individual steps. A single subtle pale blue-gray line below may suggest the page beneath. The path is the main subject, large and centered, with all three stops and both chevrons within the central 65% of canvas width to remain legible on a narrow portrait card crop. The foreground group keeps the same close scale as the reference, about 80% of width and 70% of height, with matte clay edges and gentle depth. Match the reference color and wave geometry with no additional waves, dark wall, hard floor horizon, neon, chrome, text, letters, labels, numbers or branding.
+```

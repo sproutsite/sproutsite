@@ -30,5 +30,6 @@ export { default as BlogPost } from '../themes/base/components/organisms/BlogPos
 export { default as ErrorPage } from '../themes/base/layouts/ErrorPage/ErrorPage.astro';
 export { default as BrandLogo } from '../themes/base/components/atoms/BrandLogo/BrandLogo.astro';
 export { default as HeroBackground } from '../themes/base/components/atoms/HeroBackground/HeroBackground.astro';
+export { default as Breadcrumbs } from '../themes/base/components/molecules/Breadcrumbs/Breadcrumbs.astro';
 export { default as LanguageSwitcher } from '../themes/base/components/molecules/LanguageSwitcher/LanguageSwitcher.astro';
 export { default as Form } from '../themes/base/components/molecules/Form/Form.astro';

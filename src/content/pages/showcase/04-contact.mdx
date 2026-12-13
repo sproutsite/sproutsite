@@ -8,6 +8,7 @@ fullWidth: true
 import formsImage from './_assets/forms.png';
 import buttonsImage from './_assets/buttons.png';
 import navigationImage from './_assets/navigation.png';
+import breadcrumbsImage from './_assets/breadcrumbs.png';
 import { Card, CardActions } from 'sproutsite/components';
 import { Column, Columns } from 'sproutsite/components';
 import { Eyebrow } from 'sproutsite/components';
@@ -19,7 +20,7 @@ import { Eyebrow } from 'sproutsite/components';
 Lead visitors to the next step.
 
 <Columns>
-    <Column span={4}>
+    <Column span={3}>
         <Card image={formsImage} imageAlt="White form panel with a teal submit button and an upload icon.">
             ### Forms
 
@@ -31,7 +32,7 @@ Lead visitors to the next step.
         </Card>
     </Column>
 
-    <Column span={4}>
+    <Column span={3}>
         <Card image={buttonsImage} imageAlt="Three-dimensional buttons with solid, outlined and soft fills beside a cursor pointer.">
             ### Buttons
 
@@ -43,7 +44,7 @@ Lead visitors to the next step.
         </Card>
     </Column>
 
-    <Column span={4}>
+    <Column span={3}>
         <Card image={navigationImage} imageAlt="Three-dimensional website navigation with an active menu item, globe and dropdown.">
             ### Navigation
 
@@ -51,6 +52,18 @@ Lead visitors to the next step.
 
             <CardActions>
                 [View navigation](/showcase/navigation/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={breadcrumbsImage} imageAlt="A home icon followed by two page markers, separated by chevrons.">
+            ### Breadcrumbs
+
+            Show where a page sits and lead back to the overview.
+
+            <CardActions>
+                [View breadcrumbs](/showcase/breadcrumbs/)
             </CardActions>
         </Card>
     </Column>

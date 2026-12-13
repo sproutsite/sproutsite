@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import previewImage from './_assets/short-label.de.png';
+import { ContentImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Kurze Bezeichnungen für lange Titel
+
+Jeder Eintrag nutzt den Titel seiner Seite. Ist ein Titel lang, zum Beispiel „Sproutsite-Dokumentation“, gib der Seite eine kurze Bezeichnung für die Breadcrumbs. Der Seitentitel im Browser-Tab und in den Suchergebnissen bleibt gleich.
+
+**Wann nutzen:** Wenn Seitentitel für Suchergebnisse geschrieben sind und die Breadcrumbs lang machen würden.
+
+**So sagst du es deinem Agenten:** „Nutze ‚Dokumentation‘ als Breadcrumb-Bezeichnung der Dokumentationsübersicht.“
+
+<Tabs label="Kurze Bezeichnungen für lange Titel: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <ContentImage
+            src={previewImage}
+            alt="Dunkler Hero des Leitfadens Theme wählen oder bauen mit den Breadcrumbs Startseite, Dokumentation und Deine eigene Website starten."
+            shape="rounded"
+        />
+    </Tab>
+    <Tab title="Code">
+        ```yaml
+        # src/content/pages/documentation/page.de.yaml
+        title: Sproutsite-Dokumentation
+        breadcrumb: Dokumentation
+        description: Starte, aktualisiere oder veröffentliche deine Sproutsite-Website. Finde Anleitungen zur Mitarbeit am Framework.
+        url: dokumentation
+        ```
+    </Tab>
+
+</Tabs>

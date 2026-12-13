@@ -83,6 +83,7 @@ export interface SiteConfig {
     };
     header: { links: HeaderItem[] };
     search?: { enabled: boolean };
+    breadcrumbs?: { enabled: boolean };
     forms?: Partial<Record<FormVariant, string>>;
     footer: BackgroundPositionSettings & {
         text: string;

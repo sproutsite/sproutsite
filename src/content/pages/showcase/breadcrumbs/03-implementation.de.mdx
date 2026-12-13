@@ -1,0 +1,47 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details für die Umsetzung
+
+Breadcrumbs sind standardmäßig ausgeschaltet. Schalte sie in `site.yaml` ein; Sprachdateien wie `site.de.yaml` übernehmen die Einstellung:
+
+```yaml
+breadcrumbs:
+    enabled: true
+```
+
+Der Pfad entsteht aus deinen Seitenordnern. Jede übergeordnete Seite erscheint mit ihrem `title` aus `page.yaml`. Lange Titel bekommen mit dem optionalen Feld `breadcrumb` eine kurze Bezeichnung (1 bis 40 Zeichen):
+
+```yaml
+# services/page.de.yaml
+title: IT-Betreuung für kleine Büros
+breadcrumb: Leistungen
+description: Managed IT, Datensicherung und Support für Büros mit 5 bis 50 Personen.
+url: leistungen
+```
+
+Die Startseite erscheint als „Startseite“ (Englisch: „Home“), außer ihre eigene `page.yaml` setzt `breadcrumb`. Ordner ohne `page.yaml`, die nur Seiten gruppieren, werden übersprungen, weil es keine Seite gibt, auf die sie verlinken könnten. Blogartikel zeigen „Startseite › Blog“ mit dem Blogtitel aus `site.yaml`. Seiten mit `layout: landing` zeigen keine Breadcrumbs.
+
+**Regeln:**
+
+| Seite                                    | Breadcrumbs                              |
+| ---------------------------------------- | ---------------------------------------- |
+| Startseite und Seiten der obersten Ebene | keine                                    |
+| `/leistungen/sicherung/`                 | Startseite › Leistungen                  |
+| `/leistungen/sicherung/test/`            | Startseite › Leistungen › Datensicherung |
+| Blogartikel                              | Startseite › Blog                        |
+| Landingpage (`layout: landing`)          | keine                                    |
+
+**Barrierefreiheit:** Der Pfad ist ein `nav`-Element mit dem Namen „Brotkrümelnavigation“ (Englisch: „Breadcrumb“) und einer geordneten Liste von Links. Die Trennzeichen zeichnet CSS; sie werden nicht vorgelesen. Die Links nutzen die Textfarbe des Heros und behalten so dessen Kontrast in jedem Theme.
+
+**Atomic Design:** Molekül `Breadcrumbs`.
+
+Komponentenpfad innerhalb von `src/themes/base/components/`: `molecules/Breadcrumbs/`. Sie nutzt die DaisyUI-Klasse `breadcrumbs` und die Theme-Klasse `ss-breadcrumbs`. Die gemeinsamen Komponenten `Hero`, `PageTitle` und `BlogPost` zeigen sie über der Eyebrow an und erhalten den Pfad über die optionale Prop `breadcrumbs`. Ein Theme, das `Hero` oder `PageTitle` ersetzt, kann `Breadcrumbs` aus `sproutsite/default-components` importieren und `items` und `site` weitergeben.

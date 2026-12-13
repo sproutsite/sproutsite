@@ -96,6 +96,9 @@ links:
 search:
     enabled: true
 
+breadcrumbs:
+    enabled: true
+
 header:
     links:
         - label: Home

@@ -188,6 +188,7 @@
         text-align: center;
 
         .ss-hero__inner {
+            .ss-breadcrumbs > ol,
             .ss-eyebrow {
                 justify-content: center;
             }

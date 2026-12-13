@@ -47,6 +47,7 @@
 @import '../components/molecules/Accordion/Accordion.css';
 @import '../components/molecules/AccordionItem/AccordionItem.css';
 @import '../components/molecules/CardActions/CardActions.css';
+@import '../components/molecules/Breadcrumbs/Breadcrumbs.css';
 @import '../components/organisms/Header/Header.css';
 @import '../components/organisms/Footer/Footer.css';
 @import '../components/organisms/Hero/Hero.css';

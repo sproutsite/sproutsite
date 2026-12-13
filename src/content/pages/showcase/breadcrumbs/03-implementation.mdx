@@ -1,0 +1,46 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+Breadcrumbs are off by default. Switch them on in `site.yaml`; language files such as `site.de.yaml` inherit the setting:
+
+```yaml
+breadcrumbs:
+    enabled: true
+```
+
+The trail is built from your page folders. Each parent page appears with its `title` from `page.yaml`. Long titles get a short label with the optional field `breadcrumb` (1 to 40 characters):
+
+```yaml
+# services/page.yaml
+title: IT services for small offices
+breadcrumb: Services
+description: Managed IT, backups and support for offices with 5 to 50 people.
+```
+
+The homepage appears as “Home” (German: “Startseite”), unless its own `page.yaml` sets `breadcrumb`. Folders without `page.yaml` that only group pages are skipped, because they have no page to link to. Blog articles show “Home › Blog”, using the blog title from `site.yaml`. Pages with `layout: landing` show no breadcrumbs.
+
+**Rules:**
+
+| Page                             | Breadcrumbs              |
+| -------------------------------- | ------------------------ |
+| Homepage and top-level pages     | none                     |
+| `/services/backup/`              | Home › Services          |
+| `/services/backup/test/`         | Home › Services › Backup |
+| Blog article                     | Home › Blog              |
+| Landing page (`layout: landing`) | none                     |
+
+**Accessibility:** The trail is a `nav` element named “Breadcrumb” (German: “Brotkrümelnavigation”) with an ordered list of links. The separators are drawn with CSS and are not read aloud. The links use the text color of the hero, so they keep its contrast in every theme.
+
+**Atomic Design:** Molecule `Breadcrumbs`.
+
+Component path within `src/themes/base/components/`: `molecules/Breadcrumbs/`. It uses the DaisyUI class `breadcrumbs` and the theme class `ss-breadcrumbs`. The shared `Hero`, `PageTitle` and `BlogPost` components render it above the eyebrow and receive the trail as the optional `breadcrumbs` prop. A theme that replaces `Hero` or `PageTitle` can import `Breadcrumbs` from `sproutsite/default-components` and pass on `items` and `site`.

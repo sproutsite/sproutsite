@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import previewImage from './_assets/two-levels.png';
+import { ContentImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Show the pages above
+
+Breadcrumbs show visitors where a page sits on your website. Each entry links to a page above the current one, so the overview is one click away. You see them above the title of this page.
+
+**When to use:** When your website has pages below other pages, for example single services below “Services” or articles below “Blog”. On a website with only a handful of top-level pages, the menu is enough.
+
+**Ask your agent:** “Switch on breadcrumbs for the whole website.”
+
+<Tabs label="Show the pages above: Preview and code" variant="border">
+    <Tab title="Preview">
+        <ContentImage
+            src={previewImage}
+            alt="Dark hero of the Cards page with the breadcrumbs Home and Showcase above the eyebrow and the title Cards."
+            shape="rounded"
+        />
+    </Tab>
+    <Tab title="Code">
+        ```yaml
+        # src/content/site.yaml
+        breadcrumbs:
+            enabled: true
+        ```
+    </Tab>
+
+</Tabs>
+
+Breadcrumbs appear on every page from the second level on. The current page is not repeated, because its title follows directly below. Top-level pages such as “Contact” show none, because the logo already leads to the homepage.
