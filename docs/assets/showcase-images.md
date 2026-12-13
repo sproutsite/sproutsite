@@ -204,8 +204,8 @@ Create a new 16:9 Sproutsite Showcase card illustration for a content selector. 
 
 ## Theme demo screenshots
 
-Screenshots, not generated illustrations. Taken on 2026-12-13 with Playwright (Chromium, viewport 1440 × 810, device scale factor 1, JPEG quality 85) from the homepages of the first-party theme demos at `https://demo-<theme>.sproutsite.dev/` (English) and `/de/` (German), built from `github.com/sproutsite/demos` 0.1.0 with Sproutsite 0.7.0. The demo backgrounds come from the Sproutsite starter; see `site/public/NOTICE.txt` in that repository.
+Screenshots, not generated illustrations. Taken on 2026-12-13 with Playwright (Chromium, viewport 1440 × 810, device scale factor 1, JPEG quality 85) from the homepages of the first-party theme demos at `https://demo-<theme>.sproutsite.dev/` (English) and `/de/` (German), built from `github.com/sproutsite/demos` 0.1.3 with Sproutsite 0.7.1. Retaken after Sproutsite 0.7.1 changed the Minimal and Immersive heroes. The demo backgrounds come from the Sproutsite starter; see `site/public/NOTICE.txt` in that repository.
 
 Outputs: `src/content/pages/showcase/example/_assets/theme-default.jpg`, `theme-minimal.jpg`, `theme-immersive.jpg` and their `.de.jpg` counterparts.
 
-`src/content/pages/showcase/_assets/themes.jpg` and `themes.de.jpg` combine the three screenshots of each language on a 1600 × 900 canvas with a pale `#d9e3eb` to `#eef3f7` gradient, offset diagonally with rounded corners and a soft shadow, rendered in Chromium. Retake all of them when a theme or the demo homepage changes visibly.
+`src/content/pages/showcase/_assets/themes.jpg` and `themes.de.jpg` combine the three screenshots of each language on a 1600 × 900 canvas with a pale `#d9e3eb` to `#eef3f7` gradient, with rounded corners and a soft shadow, rendered in Chromium. From back to front: Minimal at the top right, Default on the left and Immersive at the bottom center, so that the centered Minimal hero and the left-aligned Default and Immersive heroes all stay readable. Retake all of them when a theme or the demo homepage changes visibly.
