@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-14
+
 ### Added
 
 - `createSproutsiteConfig({ legalPlaceholders: 'warn' })` lets builds complete while `.env` lacks `LegalIdentity` or `PrivacyInfrastructure` details. Pages then show marked example data with a visible note, and the build ends with a warning that lists them. The default `'error'` keeps stopping the build.
