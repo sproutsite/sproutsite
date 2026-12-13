@@ -2,7 +2,7 @@
 title: Sproutsite
 type: big
 titleHighlight: site
-eyebrow: Open-source static CMS
+eyebrow: Open-source CMS with guardrails for coding agents
 tone: brand
 claim: Your agent. Your files. Your website.
 actions:
