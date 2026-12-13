@@ -11,7 +11,7 @@ import {
     symlinkSync,
     writeFileSync,
 } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parseDocument } from 'yaml';
@@ -124,10 +124,10 @@ function prepareStarter(language: 'en' | 'de', bilingual: boolean) {
         );
         cpSync(secondaryPages, pages, {
             recursive: true,
-            // The German-only starter's unsuffixed page.yaml duplicates its German metadata.
+            // The German-only starter's unsuffixed page.yaml files duplicate its
+            // German metadata; keep the English ones of the primary language.
             filter: (source) =>
-                secondary !== 'de' ||
-                source !== join(secondaryPages, 'page.yaml'),
+                secondary !== 'de' || basename(source) !== 'page.yaml',
         });
         if (language === 'en')
             cpSync(

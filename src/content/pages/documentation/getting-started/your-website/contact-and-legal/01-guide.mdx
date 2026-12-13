@@ -22,6 +22,18 @@ Tell me briefly what you have in mind.
 
 Replace the example address. This opens the visitor's email application; it is not a contact form and does not store submissions in Sproutsite.
 
+### Legal notice and privacy policy in new websites
+
+Websites created with `create-sproutsite` 0.5.2 or later include a legal notice and a privacy policy, both linked in the footer. English pages are at `/legal-notice/` and `/privacy-policy/`, German pages at `/impressum/` and `/datenschutz/`. They use the components described below and read your details from `.env`:
+
+```sh
+cp .env.dist .env
+```
+
+Enter your name, address and email, plus your hosting provider and server location, then restart `npm run dev`. Until `.env` is complete, both pages show marked example data and `npm run build` ends with a warning that lists them, because the starter sets `legalPlaceholders: 'warn'`. Publish only when the warning no longer appears.
+
+The texts describe a static website without cookies or analytics that visitors contact by email. Update them when you add a contact form, visitor statistics, embedded videos or maps, and add details such as a company register entry or VAT ID if they apply to you. The templates are not legal advice. Websites created with an earlier version can add these pages by following this guide.
+
 ### Reuse the operator component
 
 If you want the supplied postal-address and contact cards, use `LegalIdentity` in an `.mdx` section:
@@ -34,7 +46,7 @@ import { LegalIdentity } from 'sproutsite/components';
 <LegalIdentity part="contact" />
 ```
 
-Create your own local `.env` in the website root; the starter does not generate one automatically. Put these keys in it with your actual details:
+Create a local `.env` in the website root, or copy `.env.dist` if your website has one. Sproutsite never generates `.env` itself. Put these keys in it with your actual details:
 
 ```dotenv
 LEGAL_NAME="Your real name"

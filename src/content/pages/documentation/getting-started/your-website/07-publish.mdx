@@ -12,6 +12,8 @@ import { Eyebrow } from 'sproutsite/components';
 
 Set your real domain in `src/content/site.yaml`, for example `url: https://www.example.com`, and run `npm run build` again. Canonical links and the sitemap use this address.
 
+If your website has a legal notice and privacy policy, enter your details in `.env` first; `npm run build` warns while example data is still shown. See [contact and legal details](/documentation/getting-started/your-website/contact-and-legal/).
+
 Then upload the complete contents of the `dist/` folder to your web host, for example by SFTP or with your host's file manager. The server does not need Node.js: your website consists of finished files.
 
 From now on, every change follows the same steps: change, check the preview, build, upload.

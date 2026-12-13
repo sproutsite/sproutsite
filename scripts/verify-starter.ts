@@ -31,9 +31,26 @@ export function verifyStarter(
     const base = process.env.SPROUTSITE_BASE ?? '/';
     const secondary = language === 'de' ? 'en' : 'de';
     const about = { de: 'ueber-uns', en: 'about' };
+    const legal = {
+        de: ['impressum', 'datenschutz'],
+        en: ['legal-notice', 'privacy-policy'],
+    } as const;
     const pages = [
         { route: '/', locale: language, alternate: `/${secondary}/` },
     ];
+    for (const index of [0, 1]) {
+        pages.push({
+            route: `/${legal[language][index]}/`,
+            locale: language,
+            alternate: `/${secondary}/${legal[secondary][index]}/`,
+        });
+        if (bilingual)
+            pages.push({
+                route: `/${secondary}/${legal[secondary][index]}/`,
+                locale: secondary,
+                alternate: `/${legal[language][index]}/`,
+            });
+    }
     if (bilingual) {
         pages.push(
             { route: `/${secondary}/`, locale: secondary, alternate: '/' },
@@ -65,7 +82,7 @@ export function verifyStarter(
             (bilingual ? [language, secondary] : [language]).sort(),
         );
         for (const { page_count: count } of Object.values(manifest.languages))
-            assert.equal(count, bilingual ? 3 : 2);
+            assert.equal(count, bilingual ? 5 : 4);
         assert.ok(existsSync(join(index, 'pagefind.js')));
         assert.ok(existsSync(join(index, 'licenses')));
     }
@@ -100,6 +117,33 @@ export function verifyStarter(
                 searchDialogs[0]?.properties.dataModule,
                 withBase('/pagefind/pagefind.js', base),
                 url,
+            );
+
+        // Legal pages ship with marked example data until .env is complete.
+        const footerLinks = elements(
+            tree,
+            (node) =>
+                node.tagName === 'a' &&
+                elements(tree, (footer) => footer.tagName === 'footer').some(
+                    (footer) =>
+                        elements(footer, (link) => link === node).length,
+                ),
+        ).map((node) => node.properties.href);
+        const localized = (route: string) =>
+            locale === language ? route : `/${locale}${route}`;
+        for (const page of legal[locale])
+            assert.ok(
+                footerLinks.includes(withBase(localized(`/${page}/`), base)),
+                `${url}: footer link to /${page}/ is missing.`,
+            );
+        if (legal[locale].some((page) => route.endsWith(`/${page}/`)))
+            assert.ok(
+                elements(
+                    tree,
+                    (node) =>
+                        node.properties.dataSproutsitePlaceholder !== undefined,
+                ).length,
+                `${url}: legal page without .env must show marked example data.`,
             );
 
         const logo = '/branding/logo.svg';

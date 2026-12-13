@@ -97,7 +97,7 @@ Upload the complete `dist/` directory to your web server.
 
 ## Versions and updates
 
-New websites depend on Sproutsite with a tilde range such as `~0.6.0`. `npm update` then installs new patch versions (`0.6.x`) with fixes and optional features. Before version 1.0, a new minor version (`0.7.0`) may require changes in your project; the [changelog](https://github.com/sproutsite/sproutsite/blob/main/CHANGELOG.md) lists what to do for each breaking change.
+New websites depend on Sproutsite with a tilde range such as `~0.7.5`. `npm update` then installs new patch versions (`0.7.x`) with fixes and optional features. Before version 1.0, a new minor version (`0.8.0`) may require changes in your project; the [changelog](https://github.com/sproutsite/sproutsite/blob/main/CHANGELOG.md) lists what to do for each breaking change.
 
 ## Contributing
 

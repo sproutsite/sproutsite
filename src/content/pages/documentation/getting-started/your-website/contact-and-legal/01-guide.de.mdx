@@ -22,6 +22,18 @@ Schreibe mir kurz, was du vorhast.
 
 Ersetze die Beispieladresse. Der Link öffnet das E-Mail-Programm des Besuchers; er ist kein Kontaktformular und speichert keine Nachrichten in Sproutsite.
 
+### Impressum und Datenschutz in neuen Websites
+
+Websites, die mit `create-sproutsite` 0.5.2 oder neuer erstellt wurden, enthalten ein Impressum und eine Datenschutzerklärung, beide im Footer verlinkt. Die deutschen Seiten liegen unter `/impressum/` und `/datenschutz/`, die englischen unter `/legal-notice/` und `/privacy-policy/`. Sie nutzen die unten beschriebenen Komponenten und lesen deine Angaben aus `.env`:
+
+```sh
+cp .env.dist .env
+```
+
+Trage Name, Anschrift und E-Mail sowie Hosting-Anbieter und Serverstandort ein und starte `npm run dev` neu. Solange `.env` unvollständig ist, zeigen beide Seiten markierte Beispieldaten, und `npm run build` endet mit einer Warnung, die sie nennt, weil der Starter `legalPlaceholders: 'warn'` setzt. Veröffentliche erst, wenn die Warnung nicht mehr erscheint.
+
+Die Texte beschreiben eine statische Website ohne Cookies und Statistik, die per E-Mail erreichbar ist. Passe sie an, wenn du ein Kontaktformular, Besucherstatistik, eingebettete Videos oder Karten ergänzt, und ergänze Angaben wie Handelsregister oder Umsatzsteuer-ID, wenn sie für dich gelten. Die Vorlagen ersetzen keine Rechtsberatung. Mit einer früheren Version erstellte Websites können die Seiten nach dieser Anleitung ergänzen.
+
 ### Die Betreiberkomponente nutzen
 
 Für die vorhandenen Karten mit Postanschrift und Kontakt verwendest du `LegalIdentity` in einer `.mdx`-Section:
@@ -34,7 +46,7 @@ import { LegalIdentity } from 'sproutsite/components';
 <LegalIdentity part="contact" />
 ```
 
-Lege im Hauptverzeichnis deiner Website eine eigene lokale `.env` an; der Starter erzeugt diese Datei nicht automatisch. Trage dort die folgenden Schlüssel mit deinen tatsächlichen Angaben ein:
+Lege im Hauptverzeichnis deiner Website eine lokale `.env` an oder kopiere `.env.dist`, falls deine Website eine hat. Sproutsite erzeugt `.env` nie selbst. Trage dort die folgenden Schlüssel mit deinen tatsächlichen Angaben ein:
 
 ```dotenv
 LEGAL_NAME="Dein vollständiger Name"
