@@ -14,4 +14,6 @@ actions:
       variant: secondary
 ---
 
-Tell Claude Code, Codex or another coding agent what to change on your website. The agent edits text files and uses your existing building blocks, so the design stays intact. Before anything goes online, the build checks links, required fields and color contrast.
+Sproutsite lets you build and maintain websites with a **coding agent such as Claude Code or Codex**. You describe what you want in a prompt – from creating your new website to the next change.
+
+Your agent uses the existing building blocks of the design you chose. Before anything is published, **the build checks the result automatically**. What you get is a fast static website with no CMS server to maintain.

@@ -14,4 +14,6 @@ actions:
       variant: secondary
 ---
 
-Sag Claude Code, Codex oder einem anderen Coding-Agenten, was sich auf deiner Website ändern soll. Der Agent bearbeitet Textdateien und nutzt deine vorhandenen Bausteine, so bleibt das Design intakt. Bevor etwas online geht, prüft der Build Links, Pflichtfelder und Farbkontraste.
+Mit Sproutsite erstellst und pflegst du Websites mit einem **Coding-Agenten wie Claude Code oder Codex**. Du beschreibst in einem Prompt, was du möchtest – von der Erstellung deiner neuen Website bis zur nächsten Änderung.
+
+Dein Agent nutzt die vorhandenen Bausteine des gewählten Designs. Vor der Veröffentlichung **prüft der Build das Ergebnis automatisch**. So entsteht eine schnelle statische Website, ganz ohne CMS-Server.
