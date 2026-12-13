@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { assertStructuredData } from './check-structured-data.js';
@@ -291,7 +292,21 @@ export default {name:'complete', styles:[new URL('./theme.css',import.meta.url)]
     const siteFile = join(consumer, 'src/content/site.yaml');
     const siteSource = readFileSync(siteFile, 'utf8');
     writeFileSync(siteFile, siteSource + '\ntheme: minimal\n');
-    assert.throws(build, 'theme in site.yaml must not be ignored silently.');
+    // Expected failure: run quietly and check the message instead of printing it.
+    const conflict = spawnSync(
+        process.execPath,
+        [join(consumer, 'node_modules/astro/bin/astro.mjs'), 'check'],
+        { cwd: consumer, encoding: 'utf8' },
+    );
+    assert.notEqual(
+        conflict.status,
+        0,
+        'theme in site.yaml must not be ignored silently.',
+    );
+    assert.match(
+        `${conflict.stdout}${conflict.stderr}`,
+        /does not use siteTheme/,
+    );
     write(
         'theme.ts',
         `import {siteTheme, type SproutsiteTheme} from 'sproutsite/themes';
