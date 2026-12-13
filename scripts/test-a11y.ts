@@ -1249,10 +1249,29 @@ try {
                     'python',
                 );
                 assert.equal(await first.inputValue(), 'hours');
-                await groups
-                    .nth(2)
-                    .getByRole('combobox')
-                    .selectOption('kraftspur');
+                const prompts = groups.nth(2);
+                assert.equal(
+                    await prompts.getByRole('heading', { level: 3 }).count(),
+                    2,
+                );
+                await prompts
+                    .getByRole('button', { name: /Kraftspur/ })
+                    .click();
+                const copyButton = prompts.getByRole('button', {
+                    name: german ? 'Prompt kopieren' : 'Copy prompt',
+                });
+                await page
+                    .context()
+                    .grantPermissions(['clipboard-read', 'clipboard-write']);
+                await copyButton.click();
+                assert.match(
+                    await page.evaluate(() => navigator.clipboard.readText()),
+                    /Kraftspur/,
+                );
+                assert.notEqual(
+                    (await prompts.getByRole('status').innerText()).trim(),
+                    '',
+                );
                 assert.match(
                     await groups
                         .nth(2)

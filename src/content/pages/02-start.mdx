@@ -7,6 +7,8 @@ fullWidth: true
 
 import { Column, Columns, Eyebrow } from 'sproutsite/components';
 import { SelectPanels, SelectPanel } from 'sproutsite/components';
+import { CheckList } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
 
 <Eyebrow>Get started</Eyebrow>
 
@@ -15,17 +17,35 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
         ## A new website from one prompt
 
-        Choose an idea and copy the prompt into Claude Code, Codex, or another coding agent. First adjust the name, offer, and pages to fit your website.
+        Choose an idea, adjust the name, offer, and pages, and copy the prompt. The agent sets up the project and writes first content. You review the text and add your own photos.
 
-        The agent sets up the project, writes first content, and starts the preview. You review the text and add your own photos.
+        <CheckList>
 
-        Codex may block downloads in its sandbox at first. [Tips for Claude Code and Codex](/documentation/getting-started/your-website/coding-agents/#one-prompt-create-a-website-with-one-prompt)
+            - Quick start with example prompts
+            - For Claude Code, Codex, and other agents
+            - Local preview right in your browser
 
-        Prefer to set it up yourself? [Create your own website](/documentation/getting-started/your-website/)
+        </CheckList>
+
+        ---
+
+        <Feature icon="WandSparkles" title="Tips for Claude Code and Codex" layout="horizontal" iconSize="sm" variant="soft">
+
+            [Connect the MCP server and allow downloads in Codex](/documentation/getting-started/your-website/coding-agents/#one-prompt-create-a-website-with-one-prompt)
+
+        </Feature>
+
+        ---
+
+        <Feature icon="CodeXml" title="Prefer to set it up yourself?" layout="horizontal" iconSize="sm" variant="soft">
+
+            [Create your own website](/documentation/getting-started/your-website/)
+
+        </Feature>
 
     </Column>
     <Column span={8}>
-        <SelectPanels label="Choose a website idea" control="buttons">
+        <SelectPanels label="Choose a website idea" control="buttons" labelIcon="Layers" framed panelTitle="Your prompt" panelTitleIcon="SquareTerminal" copy="Copy prompt" copyHint="Paste the copied prompt into Claude Code, Codex, or another coding agent.">
             <SelectPanel value="speichenwerk" label="Bicycle repair shop" icon="Bike" frameless>
 
                 ```text wrap

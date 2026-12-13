@@ -1,0 +1,44 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+import { CheckList } from 'sproutsite/components';
+
+<Eyebrow>Vorteile zeigen</Eyebrow>
+
+## Liste mit Haken
+
+`CheckList` setzt vor jeden Punkt einer Aufzählung einen Haken statt eines Punkts. Nutze sie für kurze Vorteile oder Leistungen, die enthalten sind, etwa neben einer Handlungsaufforderung. Für Screenreader bleibt sie eine normale Liste.
+
+**So sagst du es deinem Agenten:** „Zeig die drei Vorteile als Liste mit Haken.“
+
+<Tabs label="Liste mit Haken: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <CheckList>
+
+            - Schneller Start mit Beispiel-Prompts
+            - Für Claude Code, Codex und weitere Agenten
+            - Lokale Vorschau direkt im Browser
+
+        </CheckList>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { CheckList } from 'sproutsite/components';
+
+        <CheckList>
+
+            - Schneller Start mit Beispiel-Prompts
+            - Für Claude Code, Codex und weitere Agenten
+            - Lokale Vorschau direkt im Browser
+
+        </CheckList>
+        ````
+    </Tab>
+
+</Tabs>

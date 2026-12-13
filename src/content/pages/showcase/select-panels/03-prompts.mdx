@@ -12,12 +12,12 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
 **When to use it:** When visitors want a complete example for their line of work that they can copy into a coding agent.
 
-**How to ask your agent:** “Add a content selector with starter prompts visitors can copy for Wurzelwerk, Speichenwerk, and Kraftspur.”
+**How to ask your agent:** “Add a framed content selector with buttons and starter prompts for Wurzelwerk, Speichenwerk, and Kraftspur. Add a heading above the prompt and a button that copies it.”
 
 <Tabs label="Prompts for three website ideas: Preview and Code" variant="border">
     <Tab title="Preview">
-        <SelectPanels label="Choose a website idea">
-            <SelectPanel value="wurzelwerk" label="Wurzelwerk – plant studio" frameless>
+        <SelectPanels label="Choose a website idea" control="buttons" labelIcon="Layers" framed panelTitle="Your prompt" panelTitleIcon="SquareTerminal" copy="Copy prompt" copyHint="Paste the copied prompt into your coding agent.">
+            <SelectPanel value="wurzelwerk" label="Wurzelwerk – plant studio" icon="Sprout" frameless>
 
                 ```text wrap
                 Create a website with Sproutsite:
@@ -42,7 +42,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="speichenwerk" label="Speichenwerk – bicycle repair shop" frameless>
+            <SelectPanel value="speichenwerk" label="Speichenwerk – bicycle repair shop" icon="Bike" frameless>
 
                 ```text wrap
                 Create a website with Sproutsite:
@@ -67,7 +67,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="kraftspur" label="Kraftspur – personal training" frameless>
+            <SelectPanel value="kraftspur" label="Kraftspur – personal training" icon="Dumbbell" frameless>
 
                 ```text wrap
                 Create a website with Sproutsite:
@@ -98,8 +98,8 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
         ````mdx
         import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
-        <SelectPanels label="Choose a website idea">
-            <SelectPanel value="wurzelwerk" label="Wurzelwerk – plant studio" frameless>
+        <SelectPanels label="Choose a website idea" control="buttons" labelIcon="Layers" framed panelTitle="Your prompt" panelTitleIcon="SquareTerminal" copy="Copy prompt" copyHint="Paste the copied prompt into your coding agent.">
+            <SelectPanel value="wurzelwerk" label="Wurzelwerk – plant studio" icon="Sprout" frameless>
 
                 ```text wrap
                 Create a website with Sproutsite:
@@ -124,7 +124,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="speichenwerk" label="Speichenwerk – bicycle repair shop" frameless>
+            <SelectPanel value="speichenwerk" label="Speichenwerk – bicycle repair shop" icon="Bike" frameless>
 
                 ```text wrap
                 Create a website with Sproutsite:
@@ -149,7 +149,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="kraftspur" label="Kraftspur – personal training" frameless>
+            <SelectPanel value="kraftspur" label="Kraftspur – personal training" icon="Dumbbell" frameless>
 
                 ```text wrap
                 Create a website with Sproutsite:

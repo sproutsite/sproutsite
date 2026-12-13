@@ -6,6 +6,7 @@ fullWidth: true
 ---
 
 import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
 
 <Eyebrow>Für die Umsetzung</Eyebrow>
 
@@ -13,15 +14,25 @@ import { Eyebrow } from 'sproutsite/components';
 
 Importiere `SelectPanels` und `SelectPanel` aus `sproutsite/components`. Jeder Eintrag im Auswahlfeld entspricht einem direkten `SelectPanel`-Kind. Die vollständigen MDX-Beispiele mit Import findest du im Reiter „Code“.
 
-| Baustein       | Prop        | Bedeutung                                                                                                                                                                                                    |
-| -------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `SelectPanels` | `label`     | Pflicht. Sichtbare Beschriftung des Auswahlfelds, etwa „Programmiersprache auswählen“.                                                                                                                       |
-| `SelectPanels` | `initial`   | Optional. Die `value` des Bereichs, der zuerst erscheint. Ohne Angabe ist es der erste Bereich.                                                                                                              |
-| `SelectPanels` | `control`   | Optional. `select` (Standard) zeigt ein Auswahlfeld, `buttons` einen Button je Bereich. Buttons eignen sich für wenige, kurze Optionen.                                                                      |
-| `SelectPanel`  | `value`     | Pflicht. Eindeutiger Textwert innerhalb der Gruppe, etwa `typescript`.                                                                                                                                       |
-| `SelectPanel`  | `label`     | Pflicht. Text des Eintrags im Auswahlfeld.                                                                                                                                                                   |
-| `SelectPanel`  | `icon`      | Optional. Name eines Lucide-Icons wie `Wrench`, das bei `control="buttons"` vor der Beschriftung erscheint. Das Auswahlfeld zeigt keine Icons. Namen findest du auf [lucide.dev](https://lucide.dev/icons/). |
-| `SelectPanel`  | `frameless` | Optionaler Schalter. Entfernt Rahmen, Hintergrund und Innenabstand des Bereichs. Sinnvoll, wenn der Bereich nur einen Codeblock oder ein anderes Element mit eigenem Rahmen enthält.                         |
+<ContentTable caption="Props von SelectPanels und SelectPanel" density="compact">
+
+| Baustein       | Prop             | Bedeutung                                                                                                                                                                                                    |
+| -------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SelectPanels` | `label`          | Pflicht. Sichtbare Beschriftung des Auswahlfelds, etwa „Programmiersprache auswählen“.                                                                                                                       |
+| `SelectPanels` | `initial`        | Optional. Die `value` des Bereichs, der zuerst erscheint. Ohne Angabe ist es der erste Bereich.                                                                                                              |
+| `SelectPanels` | `control`        | Optional. `select` (Standard) zeigt ein Auswahlfeld, `buttons` einen Button je Bereich. Buttons eignen sich für wenige, kurze Optionen.                                                                      |
+| `SelectPanels` | `labelIcon`      | Optional. Name eines Lucide-Icons. Zeigt `label` als sichtbare h3-Überschrift mit diesem Icon über dem Auswahlfeld oder den Buttons.                                                                         |
+| `SelectPanels` | `framed`         | Optionaler Schalter. Zeichnet einen Card-Rahmen mit Hintergrund und Innenabstand um die ganze Gruppe.                                                                                                        |
+| `SelectPanels` | `panelTitle`     | Optional. Eine h3-Überschrift über dem gewählten Bereich, gemeinsam für alle Bereiche, etwa „Dein Prompt“.                                                                                                   |
+| `SelectPanels` | `panelTitleIcon` | Optional. Name eines Lucide-Icons vor `panelTitle`; setzt `panelTitle` voraus.                                                                                                                               |
+| `SelectPanels` | `copy`           | Optional. Beschriftung eines Buttons unter den Bereichen, der den Codeblock des gewählten Bereichs kopiert, ohne Codeblock dessen Text. Eine kurze Statusmeldung bestätigt das Kopieren.                     |
+| `SelectPanels` | `copyHint`       | Optional. Kurzer Hinweis neben dem Kopier-Button; setzt `copy` voraus.                                                                                                                                       |
+| `SelectPanel`  | `value`          | Pflicht. Eindeutiger Textwert innerhalb der Gruppe, etwa `typescript`.                                                                                                                                       |
+| `SelectPanel`  | `label`          | Pflicht. Text des Eintrags im Auswahlfeld.                                                                                                                                                                   |
+| `SelectPanel`  | `icon`           | Optional. Name eines Lucide-Icons wie `Wrench`, das bei `control="buttons"` vor der Beschriftung erscheint. Das Auswahlfeld zeigt keine Icons. Namen findest du auf [lucide.dev](https://lucide.dev/icons/). |
+| `SelectPanel`  | `frameless`      | Optionaler Schalter. Entfernt Rahmen, Hintergrund und Innenabstand des Bereichs. Sinnvoll, wenn der Bereich nur einen Codeblock oder ein anderes Element mit eigenem Rahmen enthält.                         |
+
+</ContentTable>
 
 Die Inhaltsbereiche nehmen Markdown und unterstützte MDX-Bausteine auf. Beim Wechsel bleibt der Fokus auf dem Auswahlfeld oder dem Button. Bei Buttons ist der gewählte gefüllt und mit einem Haken markiert; Screenreader geben ihn als gedrückt aus. Mehrere Gruppen auf einer Seite arbeiten unabhängig. Ohne JavaScript sind alle Bereiche mit ihren Beschriftungen sichtbar.
 

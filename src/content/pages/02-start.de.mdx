@@ -7,6 +7,8 @@ fullWidth: true
 
 import { Column, Columns, Eyebrow } from 'sproutsite/components';
 import { SelectPanels, SelectPanel } from 'sproutsite/components';
+import { CheckList } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
 
 <Eyebrow>Loslegen</Eyebrow>
 
@@ -15,17 +17,35 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
         ## Eine neue Website mit einem Prompt
 
-        Wähle eine Idee und kopiere den Prompt in Claude Code, Codex oder einen anderen Coding-Agenten. Passe vorher Name, Angebot und Seiten an deine Website an.
+        Wähle eine Idee, passe Name, Angebot und Seiten an und kopiere den Prompt. Der Agent richtet das Projekt ein und schreibt erste Inhalte. Die Texte prüfst du, Fotos setzt du selbst ein.
 
-        Der Agent richtet das Projekt ein, schreibt erste Inhalte und startet die Vorschau. Die Texte prüfst du, Fotos setzt du selbst ein.
+        <CheckList>
 
-        Codex blockiert Downloads in seiner Sandbox anfangs eventuell. [Tipps für Claude Code und Codex](/dokumentation/einstieg/deine-website/coding-agenten/#one-prompt-eine-website-mit-einem-prompt-erstellen)
+            - Schneller Start mit Beispiel-Prompts
+            - Für Claude Code, Codex und weitere Agenten
+            - Lokale Vorschau direkt im Browser
 
-        Lieber selbst einrichten? [Deine eigene Website starten](/dokumentation/einstieg/deine-website/)
+        </CheckList>
+
+        ---
+
+        <Feature icon="WandSparkles" title="Tipps für Claude Code und Codex" layout="horizontal" iconSize="sm" variant="soft">
+
+            [MCP-Server verbinden und Downloads in Codex freigeben](/dokumentation/einstieg/deine-website/coding-agenten/#one-prompt-eine-website-mit-einem-prompt-erstellen)
+
+        </Feature>
+
+        ---
+
+        <Feature icon="CodeXml" title="Lieber selbst einrichten?" layout="horizontal" iconSize="sm" variant="soft">
+
+            [Deine eigene Website starten](/dokumentation/einstieg/deine-website/)
+
+        </Feature>
 
     </Column>
     <Column span={8}>
-        <SelectPanels label="Website-Idee auswählen" control="buttons">
+        <SelectPanels label="Website-Idee auswählen" control="buttons" labelIcon="Layers" framed panelTitle="Dein Prompt" panelTitleIcon="SquareTerminal" copy="Prompt kopieren" copyHint="Füge den kopierten Prompt in Claude Code, Codex oder einen anderen Coding-Agenten ein.">
             <SelectPanel value="speichenwerk" label="Fahrrad&shy;werkstatt" icon="Bike" frameless>
 
                 ```text wrap
@@ -75,7 +95,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="glutbohne" label="Kaffeerösterei" icon="Coffee" frameless>
+            <SelectPanel value="glutbohne" label="Kaffee&shy;rösterei" icon="Coffee" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
@@ -175,7 +195,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="raumfuge" label="Architekturbüro" icon="DraftingCompass" frameless>
+            <SelectPanel value="raumfuge" label="Architektur&shy;büro" icon="DraftingCompass" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
@@ -200,7 +220,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="zeilenhof" label="Software&shy;unternehmen" icon="CodeXml" frameless>
+            <SelectPanel value="zeilenhof" label="Software&shy;unter&shy;nehmen" icon="CodeXml" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.

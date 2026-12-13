@@ -6,6 +6,7 @@ fullWidth: true
 ---
 
 import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
 
 <Eyebrow>Implementation</Eyebrow>
 
@@ -13,15 +14,25 @@ import { Eyebrow } from 'sproutsite/components';
 
 Import `SelectPanels` and `SelectPanel` from `sproutsite/components`. Each option in the selector corresponds to a direct `SelectPanel` child. The Code tab in each example includes the full MDX and its import.
 
-| Component      | Prop        | Purpose                                                                                                                                                                                                |
-| -------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `SelectPanels` | `label`     | Required. Visible label for the selector, such as “Choose a programming language”.                                                                                                                     |
-| `SelectPanels` | `initial`   | Optional. The `value` of the panel to show first. Defaults to the first panel.                                                                                                                         |
-| `SelectPanels` | `control`   | Optional. `select` (default) shows a select field; `buttons` shows one button per panel. Buttons suit a few short options.                                                                             |
-| `SelectPanel`  | `value`     | Required. A unique text value within the group, such as `typescript`.                                                                                                                                  |
-| `SelectPanel`  | `label`     | Required. The option text shown in the selector.                                                                                                                                                       |
-| `SelectPanel`  | `icon`      | Optional. A Lucide icon name such as `Wrench`, shown before the label when the group uses `control="buttons"`. The select field shows no icons. Find names at [lucide.dev](https://lucide.dev/icons/). |
-| `SelectPanel`  | `frameless` | Optional flag. Removes the panel's border, background, and padding. Use it when the panel holds only a code block or another element with its own frame.                                               |
+<ContentTable caption="Props of SelectPanels and SelectPanel" density="compact">
+
+| Component      | Prop             | Purpose                                                                                                                                                                                                |
+| -------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SelectPanels` | `label`          | Required. Visible label for the selector, such as “Choose a programming language”.                                                                                                                     |
+| `SelectPanels` | `initial`        | Optional. The `value` of the panel to show first. Defaults to the first panel.                                                                                                                         |
+| `SelectPanels` | `control`        | Optional. `select` (default) shows a select field; `buttons` shows one button per panel. Buttons suit a few short options.                                                                             |
+| `SelectPanels` | `labelIcon`      | Optional. A Lucide icon name. Shows `label` as a visible h3 heading with this icon above the select field or buttons.                                                                                  |
+| `SelectPanels` | `framed`         | Optional flag. Draws a card frame with background and padding around the whole group.                                                                                                                  |
+| `SelectPanels` | `panelTitle`     | Optional. An h3 heading above the selected panel, shared by all panels, such as “Your prompt”.                                                                                                         |
+| `SelectPanels` | `panelTitleIcon` | Optional. A Lucide icon name shown before `panelTitle`; requires `panelTitle`.                                                                                                                         |
+| `SelectPanels` | `copy`           | Optional. Label of a button below the panels that copies the selected panel's code block, or its text when it has none. A short status confirms the copy.                                              |
+| `SelectPanels` | `copyHint`       | Optional. A short note next to the copy button; requires `copy`.                                                                                                                                       |
+| `SelectPanel`  | `value`          | Required. A unique text value within the group, such as `typescript`.                                                                                                                                  |
+| `SelectPanel`  | `label`          | Required. The option text shown in the selector.                                                                                                                                                       |
+| `SelectPanel`  | `icon`           | Optional. A Lucide icon name such as `Wrench`, shown before the label when the group uses `control="buttons"`. The select field shows no icons. Find names at [lucide.dev](https://lucide.dev/icons/). |
+| `SelectPanel`  | `frameless`      | Optional flag. Removes the panel's border, background, and padding. Use it when the panel holds only a code block or another element with its own frame.                                               |
+
+</ContentTable>
 
 Panels accept Markdown and supported MDX components. Focus stays on the select field or the button when the choice changes. With buttons, the selected one is filled and marked with a check, and screen readers announce it as pressed. Multiple groups on the same page work independently. Without JavaScript, all panels and their labels are visible.
 

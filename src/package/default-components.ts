@@ -6,6 +6,7 @@ export { default as Tabs } from '../themes/base/components/molecules/Tabs/Tabs.a
 export { default as Tab } from '../themes/base/components/atoms/Tab/Tab.astro';
 export { default as SelectPanels } from '../themes/base/components/molecules/SelectPanels/SelectPanels.astro';
 export { default as SelectPanel } from '../themes/base/components/atoms/SelectPanel/SelectPanel.astro';
+export { default as CheckList } from '../themes/base/components/atoms/CheckList/CheckList.astro';
 export { default as Card } from '../themes/base/components/molecules/Card/Card.astro';
 export { default as CardActions } from '../themes/base/components/molecules/CardActions/CardActions.astro';
 export { default as ContentImage } from '../themes/base/components/atoms/ContentImage/ContentImage.astro';

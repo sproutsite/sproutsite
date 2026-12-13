@@ -1,0 +1,44 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+import { CheckList } from 'sproutsite/components';
+
+<Eyebrow>Show benefits</Eyebrow>
+
+## Check list
+
+`CheckList` marks each item of a bulleted list with a check instead of a bullet. Use it for short benefits or things that are included, such as next to a call to action. It stays a normal list for screen readers.
+
+**How to ask your agent:** “Show the three benefits as a check list.”
+
+<Tabs label="Check list: Preview and code" variant="border">
+    <Tab title="Preview">
+        <CheckList>
+
+            - Quick start with example prompts
+            - For Claude Code, Codex, and other agents
+            - Local preview right in your browser
+
+        </CheckList>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { CheckList } from 'sproutsite/components';
+
+        <CheckList>
+
+            - Quick start with example prompts
+            - For Claude Code, Codex, and other agents
+            - Local preview right in your browser
+
+        </CheckList>
+        ````
+    </Tab>
+
+</Tabs>

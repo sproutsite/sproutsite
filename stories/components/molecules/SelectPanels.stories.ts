@@ -63,3 +63,14 @@ export const Buttons = { args: { control: 'buttons' } };
 export const ButtonsWithInitial = {
     args: { control: 'buttons', initial: 'inspection' },
 };
+export const FramedWithCopy = {
+    args: {
+        control: 'buttons',
+        labelIcon: 'Layers',
+        framed: true,
+        panelTitle: 'Details',
+        panelTitleIcon: 'Info',
+        copy: 'Copy text',
+        copyHint: 'Paste it wherever you need it.',
+    },
+};

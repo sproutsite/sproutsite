@@ -12,12 +12,12 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
 **Wann nutzen:** Wenn Besucher ein vollständiges Beispiel für ihre Branche auswählen und in einen Coding-Agenten kopieren sollen.
 
-**So sagst du es deinem Agenten:** „Füge eine Inhaltsauswahl mit kopierbaren Startprompts für Wurzelwerk, Speichenwerk und Kraftspur hinzu.“
+**So sagst du es deinem Agenten:** „Füge eine umrahmte Inhaltsauswahl mit Buttons und Startprompts für Wurzelwerk, Speichenwerk und Kraftspur hinzu. Setz eine Überschrift über den Prompt und einen Button, der ihn kopiert.“
 
 <Tabs label="Prompts für drei Website-Ideen: Vorschau und Code" variant="border">
     <Tab title="Vorschau">
-        <SelectPanels label="Website-Idee auswählen">
-            <SelectPanel value="wurzelwerk" label="Wurzelwerk – Pflanzenmanufaktur" frameless>
+        <SelectPanels label="Website-Idee auswählen" control="buttons" labelIcon="Layers" framed panelTitle="Dein Prompt" panelTitleIcon="SquareTerminal" copy="Prompt kopieren" copyHint="Füge den kopierten Prompt in deinen Coding-Agenten ein.">
+            <SelectPanel value="wurzelwerk" label="Wurzelwerk – Pflanzenmanufaktur" icon="Sprout" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite:
@@ -42,7 +42,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="speichenwerk" label="Speichenwerk – Fahrradwerkstatt" frameless>
+            <SelectPanel value="speichenwerk" label="Speichenwerk – Fahrradwerkstatt" icon="Bike" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite:
@@ -67,7 +67,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="kraftspur" label="Kraftspur – Personal Training" frameless>
+            <SelectPanel value="kraftspur" label="Kraftspur – Personal Training" icon="Dumbbell" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite:
@@ -98,8 +98,8 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
         ````mdx
         import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
-        <SelectPanels label="Website-Idee auswählen">
-            <SelectPanel value="wurzelwerk" label="Wurzelwerk – Pflanzenmanufaktur" frameless>
+        <SelectPanels label="Website-Idee auswählen" control="buttons" labelIcon="Layers" framed panelTitle="Dein Prompt" panelTitleIcon="SquareTerminal" copy="Prompt kopieren" copyHint="Füge den kopierten Prompt in deinen Coding-Agenten ein.">
+            <SelectPanel value="wurzelwerk" label="Wurzelwerk – Pflanzenmanufaktur" icon="Sprout" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite:
@@ -124,7 +124,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="speichenwerk" label="Speichenwerk – Fahrradwerkstatt" frameless>
+            <SelectPanel value="speichenwerk" label="Speichenwerk – Fahrradwerkstatt" icon="Bike" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite:
@@ -149,7 +149,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
                 ```
 
             </SelectPanel>
-            <SelectPanel value="kraftspur" label="Kraftspur – Personal Training" frameless>
+            <SelectPanel value="kraftspur" label="Kraftspur – Personal Training" icon="Dumbbell" frameless>
 
                 ```text wrap
                 Erstelle eine Website mit Sproutsite:

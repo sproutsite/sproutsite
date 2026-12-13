@@ -5,6 +5,7 @@ export { default as Tabs } from '#sproutsite/tabs';
 export { default as Tab } from '#sproutsite/tab';
 export { default as SelectPanels } from '#sproutsite/selectpanels';
 export { default as SelectPanel } from '#sproutsite/selectpanel';
+export { default as CheckList } from '#sproutsite/checklist';
 export { default as Card } from '#sproutsite/card';
 export type { CardBadge } from '../lib/sproutsite/badges.js';
 export { default as CardActions } from '#sproutsite/cardactions';

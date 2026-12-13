@@ -124,6 +124,8 @@ const tabsComponentImport =
     /^import\s*\{\s*Tabs\s*,\s*Tab\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const selectPanelsComponentImport =
     /^import\s*\{\s*SelectPanels\s*,\s*SelectPanel\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const checkListComponentImport =
+    /^import\s*\{\s*CheckList\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const contentTableImport =
     /^import\s*\{\s*ContentTable\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const foundationSampleImport =
@@ -321,6 +323,7 @@ function validateMdxLayout(
                     !cardComponentImport.test(importValue) &&
                     !tabsComponentImport.test(importValue) &&
                     !selectPanelsComponentImport.test(importValue) &&
+                    !checkListComponentImport.test(importValue) &&
                     !foundationSampleImport.test(importValue) &&
                     !contentTableImport.test(importValue) &&
                     !buttonComponentImport.test(importValue) &&
@@ -866,6 +869,23 @@ function validateMdxLayout(
                 const control = attributes.find(
                     ({ name }) => name === 'control',
                 );
+                const attribute = (name: string) =>
+                    attributes.find((item) => item.name === name);
+                const isIcon = (name: string) => {
+                    const value = attribute(name)?.value;
+                    return (
+                        value === undefined ||
+                        (typeof value === 'string' &&
+                            /^[A-Z][A-Za-z0-9]*$/.test(value))
+                    );
+                };
+                const isText = (name: string) => {
+                    const value = attribute(name)?.value;
+                    return (
+                        value === undefined ||
+                        (typeof value === 'string' && value.trim() !== '')
+                    );
+                };
                 const children = (mdxNode.children ?? []).filter(
                     (child) => child.type !== 'text' || child.value?.trim(),
                 );
@@ -880,10 +900,29 @@ function validateMdxLayout(
                     attributes.some(
                         ({ name, type }) =>
                             type !== 'mdxJsxAttribute' ||
-                            (name !== 'label' &&
-                                name !== 'initial' &&
-                                name !== 'control'),
+                            ![
+                                'label',
+                                'initial',
+                                'control',
+                                'labelIcon',
+                                'framed',
+                                'panelTitle',
+                                'panelTitleIcon',
+                                'copy',
+                                'copyHint',
+                            ].includes(name ?? ''),
                     ) ||
+                    (attribute('framed') !== undefined &&
+                        attribute('framed')?.value !== null) ||
+                    !isIcon('labelIcon') ||
+                    !isIcon('panelTitleIcon') ||
+                    !isText('panelTitle') ||
+                    !isText('copy') ||
+                    !isText('copyHint') ||
+                    (attribute('panelTitleIcon') !== undefined &&
+                        attribute('panelTitle') === undefined) ||
+                    (attribute('copyHint') !== undefined &&
+                        attribute('copy') === undefined) ||
                     (control !== undefined &&
                         control.value !== 'select' &&
                         control.value !== 'buttons') ||
@@ -906,9 +945,26 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, an optional initial value matching one panel, and an optional control of select or buttons',
+                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, an optional initial value matching one panel, an optional control of select or buttons, optional PascalCase labelIcon and panelTitleIcon, a framed flag, and non-empty panelTitle, copy and copyHint text (panelTitleIcon needs panelTitle, copyHint needs copy)',
                     );
                 children.forEach((child) => validatedSelectPanels.add(child));
+            } else if (mdxNode.name === 'CheckList') {
+                usedComponents.add('CheckList');
+                const children = (mdxNode.children ?? []).filter(
+                    (child) => child.type !== 'text' || child.value?.trim(),
+                );
+                if (
+                    mdxNode.type !== 'mdxJsxFlowElement' ||
+                    (mdxNode.attributes?.length ?? 0) !== 0 ||
+                    children.length !== 1 ||
+                    children[0].type !== 'list' ||
+                    (children[0] as { ordered?: boolean }).ordered
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'CheckList accepts no props and must contain exactly one unordered Markdown list',
+                    );
             } else if (mdxNode.name === 'SelectPanel') {
                 const attributes = mdxNode.attributes ?? [];
                 const textAttributes = attributes.filter(

@@ -1,3 +1,40 @@
+/** Text of the visible panel's code block, or of the whole panel without one. */
+function panelText(panel: HTMLElement): string {
+    // Expressive Code keeps the exact source on its copy button, with U+007F for line breaks.
+    const source =
+        panel.querySelector<HTMLElement>('button[data-code]')?.dataset.code;
+    if (source) return source.replace(/\u007f/g, '\n');
+    const content =
+        panel.querySelector<HTMLElement>('pre') ??
+        panel.querySelector<HTMLElement>('.ss-select-panel__content');
+    return content?.innerText.trim() ?? '';
+}
+
+function setUpCopy(group: HTMLElement, panels: HTMLElement[]): void {
+    const copy = group.querySelector<HTMLElement>(
+        ':scope > .ss-select-panels__copy',
+    );
+    const button = copy?.querySelector('button');
+    const status = copy?.querySelector<HTMLElement>(
+        '.ss-select-panels__copy-status',
+    );
+    if (!copy || !button || !status || !navigator.clipboard) return;
+    let reset: number | undefined;
+    button.addEventListener('click', async () => {
+        const panel = panels.find((item) => !item.hidden);
+        if (!panel) return;
+        try {
+            await navigator.clipboard.writeText(panelText(panel));
+            status.textContent = copy.dataset.copied ?? '';
+        } catch {
+            status.textContent = copy.dataset.failed ?? '';
+        }
+        window.clearTimeout(reset);
+        reset = window.setTimeout(() => (status.textContent = ''), 4000);
+    });
+    copy.hidden = false;
+}
+
 export function initializeSelectPanels(root: ParentNode = document): void {
     for (const group of root.querySelectorAll<HTMLElement>(
         '.ss-select-panels',
@@ -85,6 +122,7 @@ export function initializeSelectPanels(root: ParentNode = document): void {
             showSelectedPanel(initial);
             control.hidden = false;
         } else continue;
+        setUpCopy(group, panels);
         group.dataset.enhanced = 'true';
     }
 }

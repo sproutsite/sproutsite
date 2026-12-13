@@ -10,10 +10,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Added
 
 - `SelectPanels` accepts `control="buttons"` to show one button per panel instead of the select field, for a few short options. `SelectPanel` accepts an optional Lucide `icon` shown in its button. The selected button is filled, marked with a check, and announced as pressed. Without `control`, groups keep the select field.
+- `SelectPanels` accepts `framed` for a card frame around the group, `labelIcon` to show its label as a heading with an icon, `panelTitle` and `panelTitleIcon` for a shared heading above the selected panel, and `copy` with an optional `copyHint` for a button that copies the selected panel's code block.
+- New `CheckList` component marks the items of one bulleted Markdown list with checks. Independent themes do not need to provide it.
 
 ### Fixed
 
 - The open list of the `SelectPanels` select field has a border and shadow, so it stands out from content behind it. The focus ring of the select field appears for keyboard focus only.
+- Links in `Feature` descriptions use the semibold weight of links in running text in every layout, not only in `card`.
 
 ## [0.7.4] - 2026-12-13
 

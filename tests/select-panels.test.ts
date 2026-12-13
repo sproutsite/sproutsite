@@ -91,3 +91,27 @@ test('accepts button controls with Lucide icons and rejects invalid values', () 
         );
     }
 });
+
+test('accepts a framed group with headings and a copy button', () => {
+    assert.doesNotThrow(() =>
+        validate(
+            `<SelectPanels label="Group" control="buttons" labelIcon="Layers" framed panelTitle="Your prompt" panelTitleIcon="SquareTerminal" copy="Copy prompt" copyHint="Paste it into your agent.">\n${overview}\n</SelectPanels>`,
+        ),
+    );
+    for (const props of [
+        'labelIcon="layers"',
+        'framed="yes"',
+        'panelTitle=""',
+        'panelTitleIcon="SquareTerminal"',
+        'copyHint="Paste it."',
+        'copy=""',
+    ]) {
+        assert.throws(
+            () =>
+                validate(
+                    `<SelectPanels label="Group" ${props}>\n${overview}\n</SelectPanels>`,
+                ),
+            /SelectPanels requires/,
+        );
+    }
+});

@@ -129,6 +129,53 @@
             }
         }
 
+        /* Headings for the control and the selected panel, each with an icon. */
+        .ss-select-panels__title {
+            @apply mt-0 mb-4 flex items-center gap-3 text-lg;
+
+            .ss-icon {
+                @apply flex-none text-primary;
+            }
+        }
+
+        .ss-select-panels__panel-title {
+            @apply mt-6;
+        }
+
+        .ss-select-panels__copy {
+            @apply mt-5 flex flex-wrap items-center gap-x-6 gap-y-3;
+
+            &[hidden] {
+                display: none;
+            }
+
+            .ss-button {
+                @apply gap-2;
+            }
+
+            .ss-select-panels__copy-hint {
+                @apply m-0 flex min-w-0 flex-1 basis-64 items-start gap-2 text-sm;
+
+                .ss-icon {
+                    @apply mt-0.5 flex-none text-primary;
+                }
+            }
+
+            .ss-select-panels__copy-status {
+                @apply m-0 basis-full text-sm font-semibold empty:hidden;
+            }
+        }
+
+        /* A card frame around the whole group, with the border of cards and panels. */
+        &.ss-select-panels--framed {
+            @apply rounded-box border bg-base-100 p-4 shadow-sm sm:p-7;
+            border-color: color-mix(
+                in oklab,
+                var(--color-base-content) 20%,
+                transparent
+            );
+        }
+
         &[data-enhanced] > .ss-select-panel > .ss-select-panel__label {
             display: none;
         }

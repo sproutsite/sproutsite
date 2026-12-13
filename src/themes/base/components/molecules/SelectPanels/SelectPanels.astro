@@ -1,5 +1,10 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import Button from '#sproutsite/button';
 import Icon from '#sproutsite/icon';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+
+type IconName = ComponentProps<typeof Icon>['name'];
 
 interface Props {
     /** Accessible name of the selector; visible above the select. */
@@ -8,21 +13,67 @@ interface Props {
     initial?: string;
     /** `select` (default) shows a dropdown; `buttons` shows one button per panel, with the panel's optional icon. */
     control?: 'select' | 'buttons';
+    /** Shows the label as an h3 heading with this Lucide icon above the control. */
+    labelIcon?: IconName;
+    /** Draws a card frame with background and padding around the whole group. */
+    framed?: boolean;
+    /** An h3 heading above the selected panel, shared by all panels. */
+    panelTitle?: string;
+    /** Lucide icon shown before `panelTitle`. */
+    panelTitleIcon?: IconName;
+    /** Label of a button below the panels that copies the selected panel's code block. */
+    copy?: string;
+    /** Short note shown next to the copy button. */
+    copyHint?: string;
 }
 
-const { label, initial, control = 'select' } = Astro.props;
-if (!label?.trim() || (initial !== undefined && !initial.trim()))
+const {
+    label,
+    initial,
+    control = 'select',
+    labelIcon,
+    framed = false,
+    panelTitle,
+    panelTitleIcon,
+    copy,
+    copyHint,
+} = Astro.props;
+const optionalText = [panelTitle, copy, copyHint];
+if (
+    !label?.trim() ||
+    (initial !== undefined && !initial.trim()) ||
+    optionalText.some((value) => value !== undefined && !value.trim())
+)
     throw new Error(
-        'SelectPanels requires a label and an optional non-empty initial value.',
+        'SelectPanels requires a label; initial, panelTitle, copy and copyHint must be non-empty when provided.',
     );
 if (control !== 'select' && control !== 'buttons')
     throw new Error('SelectPanels control must be select or buttons.');
+if (panelTitleIcon && !panelTitle)
+    throw new Error('SelectPanels panelTitleIcon requires panelTitle.');
+if (copyHint && !copy) throw new Error('SelectPanels copyHint requires copy.');
+
+const german = supportedLocale(Astro.currentLocale) === 'de';
+const copiedText = german ? 'Kopiert.' : 'Copied.';
+const copyFailedText = german
+    ? 'Kopieren nicht möglich. Bitte den Text markieren und kopieren.'
+    : 'Copying is not available. Please select and copy the text.';
 ---
 
 <div
-    class:list={['ss-select-panels', `ss-select-panels--${control}`]}
+    class:list={[
+        'ss-select-panels',
+        `ss-select-panels--${control}`,
+        { 'ss-select-panels--framed': framed },
+    ]}
     data-initial={initial?.trim()}
 >
+    {labelIcon && (
+        <h3 class="ss-select-panels__title">
+            <Icon name={labelIcon} />
+            <span>{label.trim()}</span>
+        </h3>
+    )}
     {control === 'buttons' ? (
         <div
             class="ss-select-panels__buttons"
@@ -36,11 +87,44 @@ if (control !== 'select' && control !== 'buttons')
         </div>
     ) : (
         <label class="ss-select-panels__control" hidden>
-            <span class="ss-select-panels__label">{label.trim()}</span>
+            <span
+                class:list={[
+                    'ss-select-panels__label',
+                    { 'sr-only': labelIcon },
+                ]}
+            >
+                {label.trim()}
+            </span>
             <select class="ss-select-panels__select select" />
         </label>
     )}
+    {panelTitle && (
+        <h3 class="ss-select-panels__title ss-select-panels__panel-title">
+            {panelTitleIcon && <Icon name={panelTitleIcon} />}
+            <span>{panelTitle.trim()}</span>
+        </h3>
+    )}
     <slot />
+    {copy && (
+        <div
+            class="ss-select-panels__copy"
+            data-copied={copiedText}
+            data-failed={copyFailedText}
+            hidden
+        >
+            <Button>
+                <Icon name="Copy" size={20} />
+                <span>{copy.trim()}</span>
+            </Button>
+            {copyHint && (
+                <p class="ss-select-panels__copy-hint">
+                    <Icon name="Info" size={20} />
+                    <span>{copyHint.trim()}</span>
+                </p>
+            )}
+            <p class="ss-select-panels__copy-status" role="status" />
+        </div>
+    )}
 </div>
 
 <script>
