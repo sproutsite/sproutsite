@@ -14,4 +14,4 @@ actions:
       variant: secondary
 ---
 
-Sag Claude Code, Codex oder einem anderen Coding-Agenten, was sich auf deiner Website ändern soll. Sproutsite liefert ein anpassbares Design und Bausteine, und Astro macht aus deinen Inhalten eine schnelle statische Website.
+Sag Claude Code, Codex oder einem anderen Coding-Agenten, was sich auf deiner Website ändern soll. Der Agent bearbeitet Textdateien und nutzt deine vorhandenen Bausteine, so bleibt das Design intakt. Bevor etwas online geht, prüft der Build Links, Pflichtfelder und Farbkontraste.

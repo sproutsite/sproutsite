@@ -15,6 +15,11 @@ import { Accordion, AccordionItem } from 'sproutsite/components';
     <AccordionItem title="Does Sproutsite include an AI?" icon="Bot" color="#134b70" open>
         No. Sproutsite contains no AI and no agent. You use an external coding agent or edit the files yourself; an agent is optional.
     </AccordionItem>
+    <AccordionItem title="Can a coding agent break my website?" icon="ShieldCheck" color="#527442">
+        An agent can make mistakes. Sproutsite reduces the risk in two ways. The agent edits text files and uses your existing building blocks: content files cannot contain HTML, inline styles or their own CSS classes. Before publishing, broken links, missing fields and weak color contrast stop the build, and the message names the file and the field.
+
+        These are rules and checks, not a lock: an agent with access to all files could still change the theme. Git records every change, so you can review it and undo it.
+    </AccordionItem>
     <AccordionItem title="Which coding agent can I use?" icon="BotMessageSquare" color="#456e70">
         Any coding agent that can read and edit files in a project, for example Claude Code or Codex. New websites include an `AGENTS.md` file with the rules for your website. Give it to your agent as context before the first change.
 

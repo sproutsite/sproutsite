@@ -1,0 +1,56 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+
+<Eyebrow>Guardrails</Eyebrow>
+
+## Why your agent keeps your design intact
+
+Three things keep an agent’s changes inside your design.
+
+<Columns>
+    <Column span={4}>
+        <Feature
+            icon="Layers"
+            title="Content and design are separate"
+            layout="card"
+            iconSize="lg"
+            color="#527442"
+        >
+            The agent writes text in Markdown files. Layout, colors and fonts live in the theme.
+        </Feature>
+    </Column>
+
+    <Column span={4}>
+        <Feature
+            icon="LayoutTemplate"
+            title="Only your building blocks"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Content files cannot contain HTML, inline styles or their own CSS classes. Pages use the documented building blocks.
+        </Feature>
+    </Column>
+
+    <Column span={4}>
+        <Feature
+            icon="ListChecks"
+            title="Checked before publishing"
+            layout="card"
+            iconSize="lg"
+            color="#527B37"
+        >
+            Broken links, missing fields and weak contrast stop the build. The message names the file and the field.
+        </Feature>
+    </Column>
+
+</Columns>
+
+These are rules and checks, not a lock: an agent with access to all files could still change the theme. Git shows every change, so you can review and undo it.

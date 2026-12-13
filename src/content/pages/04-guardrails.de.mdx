@@ -1,0 +1,56 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Column, Columns, Eyebrow } from 'sproutsite/components';
+import { Feature } from 'sproutsite/components';
+
+<Eyebrow>Leitplanken</Eyebrow>
+
+## Warum dein Design intakt bleibt
+
+Drei Dinge halten die Änderungen eines Agenten innerhalb deines Designs.
+
+<Columns>
+    <Column span={4}>
+        <Feature
+            icon="Layers"
+            title="Inhalt und Design sind getrennt"
+            layout="card"
+            iconSize="lg"
+            color="#527442"
+        >
+            Der Agent schreibt Text in Markdown-Dateien. Layout, Farben und Schriften liegen im Theme.
+        </Feature>
+    </Column>
+
+    <Column span={4}>
+        <Feature
+            icon="LayoutTemplate"
+            title="Nur deine Bausteine"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Inhaltsdateien dürfen kein HTML, keine Inline-Styles und keine eigenen CSS-Klassen enthalten. Seiten nutzen die dokumentierten Bausteine.
+        </Feature>
+    </Column>
+
+    <Column span={4}>
+        <Feature
+            icon="ListChecks"
+            title="Vor dem Veröffentlichen geprüft"
+            layout="card"
+            iconSize="lg"
+            color="#527B37"
+        >
+            Kaputte Links, fehlende Felder und zu schwacher Kontrast stoppen den Build. Die Meldung nennt Datei und Feld.
+        </Feature>
+    </Column>
+
+</Columns>
+
+Das sind Regeln und Prüfungen, keine Sperre: Ein Agent mit Zugriff auf alle Dateien könnte trotzdem das Theme ändern. Git zeigt jede Änderung, du kannst sie also prüfen und rückgängig machen.
