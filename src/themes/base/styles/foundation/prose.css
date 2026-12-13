@@ -60,6 +60,11 @@
             }
         }
 
+        /* Dividers separate blocks with a clear but not oversized gap. */
+        hr {
+            @apply my-8;
+        }
+
         /* Typography quotes blockquotes with English marks; German uses „…“. */
         blockquote:lang(de) {
             quotes: '\201E' '\201C' '\201A' '\2018';

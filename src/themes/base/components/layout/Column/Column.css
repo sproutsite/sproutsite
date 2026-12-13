@@ -2,8 +2,19 @@
     .ss-column {
         @apply flex min-w-0 flex-col;
 
-        /* Flex items do not collapse paragraph margins. Keep one prose gap. */
-        > p + p {
+        /* Flex items do not collapse margins. Consecutive text blocks keep
+           one prose gap, as in running text. */
+        > :is(p, ul, ol, dl, blockquote, pre, table)
+            + :is(p, ul, ol, dl, blockquote, pre, table) {
+            margin-top: 0;
+        }
+
+        /* A divider sets the space on both of its sides alone. */
+        > :has(+ hr) {
+            margin-bottom: 0;
+        }
+
+        > hr + * {
             margin-top: 0;
         }
 

@@ -18,6 +18,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Fixed
 
 - The open list of the `SelectPanels` select field has a border and shadow, so it stands out from content behind it. The focus ring of the select field appears for keyboard focus only.
+- Inside a `Column`, consecutive text blocks such as a paragraph and a list keep one gap instead of two, and a divider (`---`) sets the space on both sides alone. Dividers in running text use a 2rem gap instead of 3em.
 - Links in `Feature` descriptions use the semibold weight of links in running text in every layout, not only in `card`.
 
 ## [0.7.4] - 2026-12-13
