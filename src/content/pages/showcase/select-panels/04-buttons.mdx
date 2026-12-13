@@ -1,0 +1,71 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+## Choose a service with buttons
+
+**When to use it:** When there are only a few options and visitors should see all of them at once. Each option gets its own button, optionally with an icon.
+
+**How to ask your agent:** “Add a content selector with buttons and icons for repair, inspection, e-bike check, and pickup service.”
+
+<Tabs label="Choose a service with buttons: Preview and Code" variant="border">
+    <Tab title="Preview">
+        <SelectPanels label="Choose a service" control="buttons">
+            <SelectPanel value="repair" label="Repair" icon="Wrench">
+
+                Flat tire, worn brakes, or a skipping chain: bring your bike in, and we’ll fix most repairs within two working days.
+
+            </SelectPanel>
+            <SelectPanel value="inspection" label="Inspection" icon="ClipboardCheck">
+
+                We check brakes, gears, lights, and tires, adjust what needs it, and tell you what should be replaced soon.
+
+            </SelectPanel>
+            <SelectPanel value="e-bike" label="E-bike check" icon="BatteryCharging">
+
+                We read the motor’s error log, test the battery capacity, and install software updates from the manufacturer.
+
+            </SelectPanel>
+            <SelectPanel value="pickup" label="Pickup service" icon="Truck">
+
+                Within the city, we pick up your bike and bring it back after the repair. Book a time slot by phone.
+
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+        <SelectPanels label="Choose a service" control="buttons">
+            <SelectPanel value="repair" label="Repair" icon="Wrench">
+
+                Flat tire, worn brakes, or a skipping chain: bring your bike in, and we’ll fix most repairs within two working days.
+
+            </SelectPanel>
+            <SelectPanel value="inspection" label="Inspection" icon="ClipboardCheck">
+
+                We check brakes, gears, lights, and tires, adjust what needs it, and tell you what should be replaced soon.
+
+            </SelectPanel>
+            <SelectPanel value="e-bike" label="E-bike check" icon="BatteryCharging">
+
+                We read the motor’s error log, test the battery capacity, and install software updates from the manufacturer.
+
+            </SelectPanel>
+            <SelectPanel value="pickup" label="Pickup service" icon="Truck">
+
+                Within the city, we pick up your bike and bring it back after the repair. Book a time slot by phone.
+
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>

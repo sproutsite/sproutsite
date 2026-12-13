@@ -1,12 +1,17 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import Icon from '#sproutsite/icon';
+
 interface Props {
     value: string;
     label: string;
+    /** Optional Lucide icon shown in the button when SelectPanels uses `control="buttons"`. */
+    icon?: ComponentProps<typeof Icon>['name'];
     /** Removes the border, background and padding, for panels that hold one framed block such as code. */
     frameless?: boolean;
 }
 
-const { value, label, frameless = false } = Astro.props;
+const { value, label, icon, frameless = false } = Astro.props;
 if (!value?.trim() || !label?.trim())
     throw new Error('SelectPanel requires a non-empty value and label.');
 ---
@@ -19,6 +24,11 @@ if (!value?.trim() || !label?.trim())
     data-value={value.trim()}
     data-label={label.trim()}
 >
+    {icon && (
+        <template class="ss-select-panel__icon">
+            <Icon name={icon} size={24} />
+        </template>
+    )}
     <p class="ss-select-panel__label">
         <strong>{label.trim()}</strong>
     </p>

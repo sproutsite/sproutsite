@@ -863,6 +863,9 @@ function validateMdxLayout(
                 const initial = attributes.find(
                     ({ name }) => name === 'initial',
                 );
+                const control = attributes.find(
+                    ({ name }) => name === 'control',
+                );
                 const children = (mdxNode.children ?? []).filter(
                     (child) => child.type !== 'text' || child.value?.trim(),
                 );
@@ -877,8 +880,13 @@ function validateMdxLayout(
                     attributes.some(
                         ({ name, type }) =>
                             type !== 'mdxJsxAttribute' ||
-                            (name !== 'label' && name !== 'initial'),
+                            (name !== 'label' &&
+                                name !== 'initial' &&
+                                name !== 'control'),
                     ) ||
+                    (control !== undefined &&
+                        control.value !== 'select' &&
+                        control.value !== 'buttons') ||
                     new Set(attributes.map(({ name }) => name)).size !==
                         attributes.length ||
                     typeof label?.value !== 'string' ||
@@ -898,14 +906,15 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, and an optional initial value matching one panel',
+                        'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, an optional initial value matching one panel, and an optional control of select or buttons',
                     );
                 children.forEach((child) => validatedSelectPanels.add(child));
             } else if (mdxNode.name === 'SelectPanel') {
                 const attributes = mdxNode.attributes ?? [];
                 const textAttributes = attributes.filter(
-                    ({ name }) => name !== 'frameless',
+                    ({ name }) => name !== 'frameless' && name !== 'icon',
                 );
+                const icon = attributes.filter(({ name }) => name === 'icon');
                 const frameless = attributes.filter(
                     ({ name }) => name === 'frameless',
                 );
@@ -920,6 +929,13 @@ function validateMdxLayout(
                             typeof value !== 'string' ||
                             !value.trim(),
                     ) ||
+                    icon.length > 1 ||
+                    icon.some(
+                        ({ type, value }) =>
+                            type !== 'mdxJsxAttribute' ||
+                            typeof value !== 'string' ||
+                            !/^[A-Z][A-Za-z0-9]*$/.test(value),
+                    ) ||
                     frameless.length > 1 ||
                     frameless.some(
                         ({ type, value }) =>
@@ -929,7 +945,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'SelectPanel must be a direct child of SelectPanels and accepts exactly one non-empty value and label, and an optional frameless flag',
+                        'SelectPanel must be a direct child of SelectPanels and accepts exactly one non-empty value and label, an optional PascalCase Lucide icon, and an optional frameless flag',
                     );
             } else if (mdxNode.name === 'Columns') {
                 usedComponents.add('Columns');

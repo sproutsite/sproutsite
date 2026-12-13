@@ -1,21 +1,45 @@
 ---
+import Icon from '#sproutsite/icon';
+
 interface Props {
+    /** Accessible name of the selector; visible above the select. */
     label: string;
+    /** Value of the panel shown first; defaults to the first panel. */
     initial?: string;
+    /** `select` (default) shows a dropdown; `buttons` shows one button per panel, with the panel's optional icon. */
+    control?: 'select' | 'buttons';
 }
 
-const { label, initial } = Astro.props;
+const { label, initial, control = 'select' } = Astro.props;
 if (!label?.trim() || (initial !== undefined && !initial.trim()))
     throw new Error(
         'SelectPanels requires a label and an optional non-empty initial value.',
     );
+if (control !== 'select' && control !== 'buttons')
+    throw new Error('SelectPanels control must be select or buttons.');
 ---
 
-<div class="ss-select-panels" data-initial={initial?.trim()}>
-    <label class="ss-select-panels__control" hidden>
-        <span class="ss-select-panels__label">{label.trim()}</span>
-        <select class="ss-select-panels__select select"></select>
-    </label>
+<div
+    class:list={['ss-select-panels', `ss-select-panels--${control}`]}
+    data-initial={initial?.trim()}
+>
+    {control === 'buttons' ? (
+        <div
+            class="ss-select-panels__buttons"
+            role="group"
+            aria-label={label.trim()}
+            hidden
+        >
+            <template class="ss-select-panels__check">
+                <Icon name="CircleCheck" size={20} />
+            </template>
+        </div>
+    ) : (
+        <label class="ss-select-panels__control" hidden>
+            <span class="ss-select-panels__label">{label.trim()}</span>
+            <select class="ss-select-panels__select select" />
+        </label>
+    )}
     <slot />
 </div>
 

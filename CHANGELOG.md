@@ -7,6 +7,14 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- `SelectPanels` accepts `control="buttons"` to show one button per panel instead of the select field, for a few short options. `SelectPanel` accepts an optional Lucide `icon` shown in its button. The selected button is filled, marked with a check, and announced as pressed. Without `control`, groups keep the select field.
+
+### Fixed
+
+- The open list of the `SelectPanels` select field has a border and shadow, so it stands out from content behind it. The focus ring of the select field appears for keyboard focus only.
+
 ## [0.7.4] - 2026-12-13
 
 ### Added

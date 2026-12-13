@@ -1,0 +1,71 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+## Eine Leistung per Button auswählen
+
+**Wann nutzen:** Wenn es nur wenige Optionen gibt und Besucher alle auf einen Blick sehen sollen. Jede Option bekommt einen eigenen Button, auf Wunsch mit Icon.
+
+**So sagst du es deinem Agenten:** „Füge eine Inhaltsauswahl mit Buttons und Icons für Reparatur, Inspektion, E-Bike-Check und Hol- und Bringservice hinzu.“
+
+<Tabs label="Eine Leistung per Button auswählen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <SelectPanels label="Leistung auswählen" control="buttons">
+            <SelectPanel value="repair" label="Reparatur" icon="Wrench">
+
+                Platten, abgefahrene Bremsen oder eine springende Kette: Bring dein Rad vorbei, die meisten Reparaturen erledigen wir innerhalb von zwei Werktagen.
+
+            </SelectPanel>
+            <SelectPanel value="inspection" label="Inspektion" icon="ClipboardCheck">
+
+                Wir prüfen Bremsen, Schaltung, Licht und Reifen, stellen nach, was nötig ist, und sagen dir, was bald ersetzt werden sollte.
+
+            </SelectPanel>
+            <SelectPanel value="e-bike" label="E-Bike-Check" icon="BatteryCharging">
+
+                Wir lesen den Fehlerspeicher des Motors aus, testen die Akkukapazität und spielen Software-Updates des Herstellers auf.
+
+            </SelectPanel>
+            <SelectPanel value="pickup" label="Hol- und Bringservice" icon="Truck">
+
+                Innerhalb der Stadt holen wir dein Rad ab und bringen es nach der Reparatur zurück. Einen Termin vereinbarst du telefonisch.
+
+            </SelectPanel>
+        </SelectPanels>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { SelectPanels, SelectPanel } from 'sproutsite/components';
+
+        <SelectPanels label="Leistung auswählen" control="buttons">
+            <SelectPanel value="repair" label="Reparatur" icon="Wrench">
+
+                Platten, abgefahrene Bremsen oder eine springende Kette: Bring dein Rad vorbei, die meisten Reparaturen erledigen wir innerhalb von zwei Werktagen.
+
+            </SelectPanel>
+            <SelectPanel value="inspection" label="Inspektion" icon="ClipboardCheck">
+
+                Wir prüfen Bremsen, Schaltung, Licht und Reifen, stellen nach, was nötig ist, und sagen dir, was bald ersetzt werden sollte.
+
+            </SelectPanel>
+            <SelectPanel value="e-bike" label="E-Bike-Check" icon="BatteryCharging">
+
+                Wir lesen den Fehlerspeicher des Motors aus, testen die Akkukapazität und spielen Software-Updates des Herstellers auf.
+
+            </SelectPanel>
+            <SelectPanel value="pickup" label="Hol- und Bringservice" icon="Truck">
+
+                Innerhalb der Stadt holen wir dein Rad ab und bringen es nach der Reparatur zurück. Einen Termin vereinbarst du telefonisch.
+
+            </SelectPanel>
+        </SelectPanels>
+        ````
+    </Tab>
+
+</Tabs>

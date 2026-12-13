@@ -1181,7 +1181,46 @@ try {
                 ].includes(route)
             ) {
                 const groups = page.locator('.ss-select-panels');
-                assert.equal(await groups.count(), 3);
+                assert.equal(await groups.count(), 4);
+                // Button control: a labeled group of toggle buttons, operable by keyboard.
+                const buttonGroup = groups.nth(3).getByRole('group', {
+                    name: german ? 'Leistung auswählen' : 'Choose a service',
+                });
+                const serviceButtons = buttonGroup.getByRole('button');
+                assert.equal(await serviceButtons.count(), 4);
+                assert.equal(
+                    await serviceButtons.nth(0).getAttribute('aria-pressed'),
+                    'true',
+                );
+                assert.equal(
+                    await serviceButtons.nth(0).locator(':scope > svg').count(),
+                    1,
+                );
+                await serviceButtons.nth(2).focus();
+                await page.keyboard.press('Enter');
+                assert.equal(
+                    await serviceButtons.nth(2).getAttribute('aria-pressed'),
+                    'true',
+                );
+                assert.equal(
+                    await serviceButtons.nth(0).getAttribute('aria-pressed'),
+                    'false',
+                );
+                assert.equal(
+                    await serviceButtons
+                        .nth(2)
+                        .evaluate(
+                            (button) => button === document.activeElement,
+                        ),
+                    true,
+                );
+                assert.equal(
+                    await groups
+                        .nth(3)
+                        .locator(':scope > .ss-select-panel:visible')
+                        .getAttribute('data-value'),
+                    'e-bike',
+                );
                 const first = groups.nth(0).getByRole('combobox', {
                     name: german
                         ? 'Information auswählen'
@@ -1902,7 +1941,11 @@ try {
     await staticPage.goto(`${baseUrl}/showcase/select-panels/`);
     assert.equal(
         await staticPage.locator('.ss-select-panel__label:visible').count(),
-        9,
+        13,
+    );
+    assert.equal(
+        await staticPage.locator('.ss-select-panels__buttons:visible').count(),
+        0,
     );
     assert.equal(await staticPage.getByRole('combobox').count(), 0);
     await staticPage.goto(`${baseUrl}/showcase/foundations/`);
