@@ -1,0 +1,19 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Schritt 7</Eyebrow>
+
+## Die Website online stellen
+
+Trag deine echte Domain in `src/content/site.yaml` ein, zum Beispiel `url: https://www.example.com`, und führe `npm run build` noch einmal aus. Kanonische Links und die Sitemap verwenden diese Adresse.
+
+Lade dann den vollständigen Inhalt des Ordners `dist/` auf dein Webhosting hoch, zum Beispiel per SFTP oder mit dem Dateimanager deines Hosters. Der Server braucht kein Node.js: Deine Website besteht aus fertigen Dateien.
+
+Ab jetzt folgt jede Änderung denselben Schritten: ändern, Vorschau prüfen, bauen, hochladen.
+
+Mehr zum [Veröffentlichen deiner Website](/dokumentation/einstieg/deine-website/veroeffentlichen/), zur [Einrichtung von Apache und Nginx](/dokumentation/veroeffentlichen/) und zu [Updates und Sicherungen](/dokumentation/einstieg/deine-website/updates-und-sicherung/).

@@ -5,21 +5,37 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
 
 <Eyebrow>Schritt 2</Eyebrow>
 
-## Deine Website anlegen und öffnen
+## Deine Website anlegen
 
-Führe diese Befehle aus und bestätige die Installation der Abhängigkeiten, wenn der Assistent danach fragt:
+Wähle einen Weg. Beide legen dasselbe Projekt im neuen Ordner `meine-website` an.
 
-```sh
-npm create sproutsite@latest meine-website -- --language de
-cd meine-website
-npm run dev
-```
+<Tabs label="Website anlegen: mit einem Coding-Agenten oder selbst" variant="border">
+    <Tab title="Mit einem Coding-Agenten">
+        Öffne Claude Code, Codex oder einen anderen Coding-Agenten in dem Ordner, in dem deine neue Website liegen soll. Ersetze die Beschreibung in eckigen Klammern und gib dem Agenten dann diesen Prompt:
 
-Öffne die lokale Adresse aus dem Terminal. Deine Website läuft jetzt. Lass dieses Terminal während der Arbeit geöffnet; mit Strg+C beendest du die Vorschau. Öffne den erzeugten Ordner `meine-website` in deinem Editor.
+        ```text wrap
+        Erstelle eine Website mit Sproutsite. Führe `npm create sproutsite@latest meine-website -- --language de --name "Meine Website" --yes` aus und folge der Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+        Die Website ist für [dein Unternehmen, Projekt oder Verein in ein bis zwei Sätzen].
+        Lies AGENTS.md im neuen Projekt, bevor du etwas änderst. Behalte das vorhandene Design und die Komponenten bei und frag mich nach fehlenden Fakten, statt sie zu erfinden.
+        Starte zum Schluss die Vorschau mit `npm run dev` und nenn mir die lokale Adresse.
+        ```
 
-Hast du die Installation übersprungen, führe im neuen Ordner zuerst `npm install` aus. Weitere [Generatoroptionen und Einrichtungshilfe](/dokumentation/einstieg/deine-website/pruefen-und-fehler-beheben/) findest du bei Bedarf auf der Unterseite.
+        Wie du den Agenten selbst einrichtest, steht unter [Mit Coding-Agenten arbeiten](/dokumentation/einstieg/deine-website/coding-agenten/).
+    </Tab>
+    <Tab title="Selbst">
+        Führe diesen Befehl im Terminal aus:
 
-Wenn deine Website von Anfang an Deutsch und Englisch anbieten soll, nutze die [Anleitung für den zweisprachigen Starter](/dokumentation/einstieg/deine-website/sprachen/).
+        ```sh
+        npm create sproutsite@latest meine-website -- --language de
+        ```
+
+        Der Generator fragt nach dem Namen deiner Website, dem Theme und ob er die Abhängigkeiten installieren soll. Bestätige die Installation.
+    </Tab>
+
+</Tabs>
+
+Der neue Ordner enthält deine Inhalte in `src/content/`, deine Einstellungen in `src/content/site.yaml` und eine `AGENTS.md` mit den Regeln für Coding-Agenten. Weitere [Generatoroptionen](/dokumentation/einstieg/deine-website/pruefen-und-fehler-beheben/) findest du bei Bedarf auf der Unterseite. Soll deine Website von Anfang an Deutsch und Englisch anbieten, nutze die [Anleitung für den zweisprachigen Starter](/dokumentation/einstieg/deine-website/sprachen/).

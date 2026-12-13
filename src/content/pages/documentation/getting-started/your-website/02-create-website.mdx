@@ -5,21 +5,37 @@ tone:
 ---
 
 import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
 
 <Eyebrow>Step 2</Eyebrow>
 
-## Create and open your website
+## Create your website
 
-Run these commands and accept the dependency installation when the assistant asks:
+Choose one way. Both create the same project in a new folder `my-website`.
 
-```sh
-npm create sproutsite@latest my-website -- --language en
-cd my-website
-npm run dev
-```
+<Tabs label="Create your website: with a coding agent or yourself" variant="border">
+    <Tab title="With a coding agent">
+        Open Claude Code, Codex or another coding agent in the folder where your new website should go. Replace the description in square brackets, then give the agent this prompt:
 
-Open the local address printed in the terminal. Your website is now running. Keep this terminal open while you edit; stop the preview with Ctrl+C. Open the generated `my-website` folder in your editor.
+        ```text wrap
+        Create a website with Sproutsite. Run `npm create sproutsite@latest my-website -- --language en --name "My website" --yes` and follow the documentation at https://sproutsite.dev/documentation/.
+        The website is for [your business, project or club in one or two sentences].
+        Read AGENTS.md in the new project before changing anything. Keep the existing design and components, and ask me about missing facts instead of inventing them.
+        Finally, start the preview with `npm run dev` and tell me the local address.
+        ```
 
-If you skipped dependency installation, run `npm install` in that folder before `npm run dev`. More [generator options and setup help](/documentation/getting-started/your-website/checks-and-troubleshooting/) are available when you need them.
+        Setting up the agent itself is explained in [working with coding agents](/documentation/getting-started/your-website/coding-agents/).
+    </Tab>
+    <Tab title="Yourself">
+        Run this command in your terminal:
 
-If your website needs German and English from the start, follow the [bilingual starter guide](/documentation/getting-started/your-website/languages/).
+        ```sh
+        npm create sproutsite@latest my-website -- --language en
+        ```
+
+        The generator asks for your website name, the theme and whether to install the dependencies. Accept the installation.
+    </Tab>
+
+</Tabs>
+
+The new folder contains your content in `src/content/`, your settings in `src/content/site.yaml` and an `AGENTS.md` with the rules for coding agents. More [generator options](/documentation/getting-started/your-website/checks-and-troubleshooting/) are available when you need them. If your website needs German and English from the start, follow the [bilingual starter guide](/documentation/getting-started/your-website/languages/).

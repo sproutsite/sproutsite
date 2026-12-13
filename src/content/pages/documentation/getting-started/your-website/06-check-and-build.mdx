@@ -1,0 +1,27 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Step 6</Eyebrow>
+
+## Check and build
+
+Look through the preview in a narrow and a wide browser window: text, links, images and navigation. Then run:
+
+```sh
+npm run check
+npm run build
+npm run preview
+```
+
+`npm run check` checks the code. `npm run build` checks your content and writes the finished website to the `dist/` folder. `npm run preview` shows this finished version in the browser. If a link is broken or a required field is missing, the build stops and names the file.
+
+Your agent can do this step too:
+
+> Run npm run check and npm run build, fix what they report and tell me what I should still check in the browser. Do not publish anything.
+
+The checks do not replace reading your pages yourself. More in [checks and troubleshooting](/documentation/getting-started/your-website/checks-and-troubleshooting/).

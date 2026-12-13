@@ -1,0 +1,19 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Step 7</Eyebrow>
+
+## Put your website online
+
+Set your real domain in `src/content/site.yaml`, for example `url: https://www.example.com`, and run `npm run build` again. Canonical links and the sitemap use this address.
+
+Then upload the complete contents of the `dist/` folder to your web host, for example by SFTP or with your host's file manager. The server does not need Node.js: your website consists of finished files.
+
+From now on, every change follows the same steps: change, check the preview, build, upload.
+
+More about [publishing your website](/documentation/getting-started/your-website/deployment/), the [Apache and Nginx setup](/documentation/deployment/) and [updates and backups](/documentation/getting-started/your-website/updates-and-backups/).

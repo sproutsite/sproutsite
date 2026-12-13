@@ -1,0 +1,27 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Schritt 6</Eyebrow>
+
+## Prüfen und bauen
+
+Sieh dir die Vorschau in einem schmalen und einem breiten Browserfenster an: Text, Links, Bilder und Navigation. Führe dann aus:
+
+```sh
+npm run check
+npm run build
+npm run preview
+```
+
+`npm run check` prüft den Code. `npm run build` prüft deine Inhalte und schreibt die fertige Website in den Ordner `dist/`. `npm run preview` zeigt diese fertige Fassung im Browser. Ist ein Link kaputt oder fehlt ein Pflichtfeld, stoppt der Build und nennt die Datei.
+
+Diesen Schritt kann auch dein Agent übernehmen:
+
+> Führe npm run check und npm run build aus, behebe, was sie melden, und sag mir, was ich noch im Browser prüfen sollte. Veröffentliche nichts.
+
+Die Prüfungen ersetzen nicht, dass du deine Seiten selbst liest. Mehr unter [Prüfen und Fehler beheben](/dokumentation/einstieg/deine-website/pruefen-und-fehler-beheben/).

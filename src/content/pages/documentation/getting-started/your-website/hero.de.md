@@ -5,4 +5,4 @@ type: small
 tone: brand
 ---
 
-Nutze das mitgelieferte Design und sieh deine ersten Änderungen direkt im Browser. Bearbeite die Inhalte selbst oder lass dir von deinem Coding-Agenten helfen.
+Von der Idee bis zur veröffentlichten Website in sieben Schritten. Jeden Schritt erledigst du mit einem Coding-Agenten oder selbst; jeder verweist auf eine ausführliche Anleitung, wenn du mehr wissen willst.

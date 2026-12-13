@@ -5,4 +5,4 @@ type: small
 tone: brand
 ---
 
-Start with the supplied design and see your first changes in the browser. Edit the content yourself or ask your coding agent to help.
+From the idea to your published website in seven steps. Do each step with a coding agent or yourself; every step links to a detailed guide when you want to know more.

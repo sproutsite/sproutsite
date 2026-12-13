@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Step 5</Eyebrow>
+
+## Choose the look
+
+Sproutsite includes three themes: [Default](https://demo-default.sproutsite.dev/), [Minimal](https://demo-minimal.sproutsite.dev/) and [Immersive](https://demo-immersive.sproutsite.dev/). Each link opens the same demo website in that theme. All three use the same content, so you can switch at any time without editing pages.
+
+**Theme:** choose it when you create the website, for example with `--theme minimal`, or ask your agent later:
+
+> Switch my website to the Minimal theme as described in the Sproutsite documentation.
+
+**Colors:** set them in `src/content/site.yaml`. List only the colors you want to change; the rest comes from the theme. `primary` colors buttons, links and eyebrows:
+
+```yaml
+colors:
+    primary:
+        color: '#2f6b5a'
+        content: '#ffffff'
+```
+
+If text would become hard to read on a color, the build stops with a message.
+
+More about [themes](/documentation/getting-started/your-website/custom-theme/), [colors](/documentation/getting-started/your-website/colors/), [fonts](/documentation/getting-started/your-website/typography/) and [logo and icons](/documentation/getting-started/your-website/branding/).
