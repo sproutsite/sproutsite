@@ -13,7 +13,7 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Icons mit Hintergrund
 
-Mit `background` wählst du eine semantische Theme-Farbe. Das Icon erhält eine quadratische Fläche mit Innenabstand und leicht abgerundeten Ecken. Die Kontur übernimmt automatisch die passende Kontrastfarbe. `size` bestimmt weiterhin die Größe des Symbols; der Innenabstand vergrößert die äußere Box. Ein explizites `color` überschreibt die automatische Konturfarbe. Prüfe dann den Kontrast.
+Mit `background` wählst du eine semantische Theme-Farbe. Das Icon erhält eine quadratische Fläche mit Innenabstand und leicht abgerundeten Ecken. Die Kontur übernimmt automatisch die passende Kontrastfarbe. `size` bestimmt weiterhin die Größe des Symbols; der Innenabstand vergrößert die äußere Box. Ein explizites `color` überschreibt die automatische Konturfarbe. Prüfe dann den Kontrast. Beide Props nehmen auch Hex-Farben wie `#1f5f3a` an; diese behalten ihren Wert in jedem Theme, und der Build prüft ihren Kontrast nicht.
 
 <Tabs label="Hintergründe: Vorschau und Code" variant="border">
     <Tab title="Vorschau">
@@ -80,11 +80,11 @@ Mit `background` wählst du eine semantische Theme-Farbe. Das Icon erhält eine 
     </Tab>
 </Tabs>
 
-| Eigenschaft   | Standard      | Verwendung                                                                                                    |
-| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------- |
-| `name`        | Pflichtfeld   | Offizieller Lucide-Komponentenname, etwa `Sprout` oder `ArrowRight`                                           |
-| `size`        | `24`          | Positive Zahl in Pixeln, etwa `size={32}`                                                                     |
-| `strokeWidth` | `2`           | Positive Zahl, etwa `strokeWidth={1.5}`                                                                       |
-| `color`       | `inherit`     | `inherit`, `primary`, `secondary`, `accent`, `info`, `success`, `warning`, `error`                            |
-| `label`       | Nicht gesetzt | Zugängliche Beschriftung für ein alleinstehendes, inhaltlich relevantes Icon                                  |
-| `background`  | Nicht gesetzt | Quadratischer Hintergrund: `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error` |
+| Eigenschaft   | Standard      | Verwendung                                                                                                                                      |
+| ------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | Pflichtfeld   | Offizieller Lucide-Komponentenname, etwa `Sprout` oder `ArrowRight`                                                                             |
+| `size`        | `24`          | Positive Zahl in Pixeln, etwa `size={32}`                                                                                                       |
+| `strokeWidth` | `2`           | Positive Zahl, etwa `strokeWidth={1.5}`                                                                                                         |
+| `color`       | `inherit`     | `inherit`, `primary`, `secondary`, `accent`, `info`, `success`, `warning`, `error` oder eine Hex-Farbe wie `#b4234a`                            |
+| `label`       | Nicht gesetzt | Zugängliche Beschriftung für ein alleinstehendes, inhaltlich relevantes Icon                                                                    |
+| `background`  | Nicht gesetzt | Quadratischer Hintergrund: `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error` oder eine Hex-Farbe wie `#f0f0f0` |

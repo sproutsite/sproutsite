@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Highlight single items</Eyebrow>
+
+## Icons for single items
+
+Only items that start with an icon replace their bullet. Other items in the same list keep a bullet in the same column, so the text stays aligned.
+
+**How to ask your agent:** “Highlight the first item of the list with a star.”
+
+<Tabs label="Icons for single items: Preview and code" variant="border">
+    <Tab title="Preview">
+        - <Icon name="Star" color="accent" /> New: the prompt section on the homepage.
+        - Updated pages for themes and colors.
+        - Smaller fixes in the documentation, including several longer explanations that wrap onto a second line.
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Icon } from 'sproutsite/components';
+
+        - <Icon name="Star" color="accent" /> New: the prompt section on the homepage.
+        - Updated pages for themes and colors.
+        - Smaller fixes in the documentation, including several longer explanations that wrap onto a second line.
+        ````
+    </Tab>
+
+</Tabs>

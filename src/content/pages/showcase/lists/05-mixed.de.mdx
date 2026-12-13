@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Einzelne Punkte hervorheben</Eyebrow>
+
+## Icons für einzelne Punkte
+
+Nur Punkte, die mit einem Icon beginnen, ersetzen ihren Anstrich. Andere Punkte derselben Liste behalten einen Anstrich in derselben Spalte, sodass der Text bündig bleibt.
+
+**So sagst du es deinem Agenten:** „Heb den ersten Punkt der Liste mit einem Stern hervor.“
+
+<Tabs label="Icons für einzelne Punkte: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        - <Icon name="Star" color="accent" /> Neu: der Prompt-Bereich auf der Startseite.
+        - Überarbeitete Seiten zu Themes und Farben.
+        - Kleinere Korrekturen in der Dokumentation, darunter mehrere längere Erklärungen, die in eine zweite Zeile umbrechen.
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Icon } from 'sproutsite/components';
+
+        - <Icon name="Star" color="accent" /> Neu: der Prompt-Bereich auf der Startseite.
+        - Überarbeitete Seiten zu Themes und Farben.
+        - Kleinere Korrekturen in der Dokumentation, darunter mehrere längere Erklärungen, die in eine zweite Zeile umbrechen.
+        ````
+    </Tab>
+
+</Tabs>

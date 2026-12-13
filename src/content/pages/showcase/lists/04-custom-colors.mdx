@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Set your own colors</Eyebrow>
+
+## Icons in your own colors
+
+`color` and `background` also accept hex colors such as `#b4234a`. Use them when a list needs a color outside the theme, for example for a product line. Your own colors do not change with the theme, and the build does not check their contrast, so choose a dark icon color on a light background.
+
+**How to ask your agent:** “Show the three product lines with icons in their brand colors.”
+
+<Tabs label="Icons in your own colors: Preview and code" variant="border">
+    <Tab title="Preview">
+        - <Icon name="Heart" color="#b4234a" /> Care: a dark red icon without background.
+        - <Icon name="Leaf" size={16} color="#1f5f3a" background="#dcefe3" /> Garden: dark green on light green.
+        - <Icon name="Sun" size={16} color="#7a4b00" background="#fdecc8" /> Summer: dark brown on light yellow.
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Icon } from 'sproutsite/components';
+
+        - <Icon name="Heart" color="#b4234a" /> Care: a dark red icon without background.
+        - <Icon name="Leaf" size={16} color="#1f5f3a" background="#dcefe3" /> Garden: dark green on light green.
+        - <Icon name="Sun" size={16} color="#7a4b00" background="#fdecc8" /> Summer: dark brown on light yellow.
+        ````
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Point to the content</Eyebrow>
+
+## Lists with icons
+
+Start a list item with an `Icon`, and the icon takes the place of the bullet. Each item can use any of the Lucide icons. Longer items wrap with the same indent.
+
+**How to ask your agent:** “Show the four steps as a list with a matching icon in front of each item.”
+
+<Tabs label="Lists with icons: Preview and code" variant="border">
+    <Tab title="Preview">
+        - <Icon name="FileText" /> Write your text in Markdown files.
+        - <Icon name="Settings" /> Keep navigation, footer and colors in `site.yaml`.
+        - <Icon name="Eye" /> Check the result in the local preview before anything goes live.
+        - <Icon name="Rocket" /> Publish the static build on any web host.
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Icon } from 'sproutsite/components';
+
+        - <Icon name="FileText" /> Write your text in Markdown files.
+        - <Icon name="Settings" /> Keep navigation, footer and colors in `site.yaml`.
+        - <Icon name="Eye" /> Check the result in the local preview before anything goes live.
+        - <Icon name="Rocket" /> Publish the static build on any web host.
+        ````
+    </Tab>
+
+</Tabs>

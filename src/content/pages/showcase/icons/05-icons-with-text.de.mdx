@@ -18,9 +18,6 @@ Ohne `label` bleibt das SVG für Screenreader verborgen. So wird dieselbe Inform
 
 <Tabs label="Icons mit Text: Vorschau und Code" variant="border">
     <Tab title="Vorschau">
-        - <Icon name="Check" size={20} /> Bereit zur Prüfung
-        - <Icon name="Calendar" size={20} /> Veröffentlichungsdatum
-
         <Button href="/showcase/buttons/">
             <Icon name="ArrowRight" size={20} /> Buttons ansehen
         </Button>
@@ -30,9 +27,6 @@ Ohne `label` bleibt das SVG für Screenreader verborgen. So wird dieselbe Inform
         import { Icon } from 'sproutsite/components';
         import { Button } from 'sproutsite/components';
 
-        - <Icon name="Check" size={20} /> Bereit zur Prüfung
-        - <Icon name="Calendar" size={20} /> Veröffentlichungsdatum
-
         <Button href="/showcase/buttons/">
             <Icon name="ArrowRight" size={20} /> Buttons ansehen
         </Button>
@@ -40,6 +34,8 @@ Ohne `label` bleibt das SVG für Screenreader verborgen. So wird dieselbe Inform
     </Tab>
 
 </Tabs>
+
+Icons am Anfang von Listenpunkten ersetzen den Anstrich; Beispiele findest du unter [Listen](/showcase/listen/).
 
 Wenn ein alleinstehendes Symbol eine Information vermittelt, vergib ein aussagekräftiges `label`, zum Beispiel `<Icon name="CircleCheck" label="Veröffentlicht" />`. Die Beschriftung ersetzt bei Bedienelementen weder Tastaturbedienung noch sichtbaren Text. Vermittle einen Status nicht allein durch die Farbe.
 

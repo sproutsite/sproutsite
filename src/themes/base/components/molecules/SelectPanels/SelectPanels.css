@@ -131,7 +131,7 @@
 
         /* Headings for the control and the selected panel, each with an icon. */
         .ss-select-panels__title {
-            @apply mt-0 mb-4 flex items-center gap-3 text-lg;
+            @apply mt-0 mb-4 flex items-center gap-3 text-xl;
 
             .ss-icon {
                 @apply flex-none text-primary;
@@ -154,10 +154,10 @@
             }
 
             .ss-select-panels__copy-hint {
-                @apply m-0 flex min-w-0 flex-1 basis-64 items-start gap-2 text-sm;
+                @apply m-0 flex min-w-0 flex-1 basis-64 items-center gap-2 text-sm;
 
                 .ss-icon {
-                    @apply mt-0.5 flex-none text-primary;
+                    @apply flex-none text-primary;
                 }
             }
 

@@ -18,9 +18,6 @@ Without `label`, the SVG is hidden from assistive technology. This avoids readin
 
 <Tabs label="Icons beside text: preview and code" variant="border">
     <Tab title="Preview">
-        - <Icon name="Check" size={20} /> Ready for review
-        - <Icon name="Calendar" size={20} /> Publication date
-
         <Button href="/showcase/buttons/">
             <Icon name="ArrowRight" size={20} /> Explore buttons
         </Button>
@@ -30,9 +27,6 @@ Without `label`, the SVG is hidden from assistive technology. This avoids readin
         import { Icon } from 'sproutsite/components';
         import { Button } from 'sproutsite/components';
 
-        - <Icon name="Check" size={20} /> Ready for review
-        - <Icon name="Calendar" size={20} /> Publication date
-
         <Button href="/showcase/buttons/">
             <Icon name="ArrowRight" size={20} /> Explore buttons
         </Button>
@@ -40,6 +34,8 @@ Without `label`, the SVG is hidden from assistive technology. This avoids readin
     </Tab>
 
 </Tabs>
+
+Icons at the start of list items replace the bullet; see [Lists](/showcase/lists/) for examples.
 
 For a standalone symbol that conveys information, supply a meaningful `label`, for example `<Icon name="CircleCheck" label="Published" />`. A label does not replace keyboard support or visible text for an interactive control. Do not use color alone to communicate status.
 

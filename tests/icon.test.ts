@@ -25,6 +25,9 @@ test('validates Icon content and rejects executable or unsupported props', () =>
             '<Icon name="Layers" background="neutral" />',
             '<Icon name="CircleCheck" size={32} strokeWidth={1.5} color="success" label="Published" />',
             '<Button href="/contact/"><Icon name="ArrowRight" size={20} /> Contact</Button>',
+            '<Icon name="Heart" color="#b4234a" />',
+            '<Icon name="Leaf" size={16} color="#1f5f3a" background="#dcefe3" />',
+            '- <Icon name="Check" size={16} background="primary" /> Included\n- Without icon',
         ])
             assert.doesNotThrow(() => validate(component));
         for (const component of [
@@ -41,6 +44,8 @@ test('validates Icon content and rejects executable or unsupported props', () =>
             '<Icon name="Sprout" background="pink" />',
             '<Icon name="Sprout" background={"primary"} />',
             '<Icon name="Sprout" background="inherit" />',
+            '<Icon name="Sprout" color="#12345" />',
+            '<Icon name="Sprout" background="#ggg" />',
             '<Icon name="Sprout" class="custom" />',
             '<Icon name="Sprout" name="Check" />',
             '<Icon name="Sprout">Unexpected content</Icon>',

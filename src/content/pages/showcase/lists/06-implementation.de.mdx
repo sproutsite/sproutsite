@@ -1,0 +1,24 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details zur Umsetzung
+
+Listen sind normales Markdown. Icons in Listenpunkten nutzen die dokumentierte Komponente `Icon` aus `sproutsite/components`; eine eigene Listen-Komponente gibt es nicht. Den Import zeigt der Reiter „Code“ jedes Beispiels.
+
+- **Position:** Setz das `Icon` an den Anfang des Punkts, direkt nach `- `. Nur dann ersetzt das Theme den Anstrich.
+- **Größe:** Die Icon-Spalte ist 2,5 rem breit. Sie passt für Icons bis `size={32}`, mit `background` bis etwa `size={24}`.
+- **Listen:** Icons ersetzen Anstriche in Aufzählungen. Nummerierte Listen behalten ihre Zahlen.
+- **Barrierefreiheit:** Lass `label` bei Icons neben Text weg. Ohne Label überspringen Screenreader das Icon und lesen den Text einmal. Die Liste bleibt eine normale Liste.
+- **Farben:** `color` und `background` nehmen Theme-Farben oder Hex-Farben an. Die Props von `Icon` stehen auf der [Icon-Seite](/showcase/icons/).
+
+**Atomic Design:** Übergreifende Theme-Grundlage in `prose.css` für das Listen-Layout, mit dem Atom `Icon` für die Symbole.
+
+Pfade unter `src/themes/base/`: `styles/foundation/prose.css` und `components/atoms/Icon/`.

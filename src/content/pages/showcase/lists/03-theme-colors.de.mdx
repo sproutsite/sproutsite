@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Theme-Farben nutzen</Eyebrow>
+
+## Icons in Theme-Farben
+
+`color` färbt das Icon in einer Theme-Farbe. `background` setzt es in ein kleines Quadrat; das Icon nutzt dann die passende Kontrastfarbe. Theme-Farben folgen dem gewählten Design und deinen Farben in `site.yaml`. Mit Hintergrund passen Größen von 16 bis 20 am besten in die Liste.
+
+**So sagst du es deinem Agenten:** „Markiere die enthaltenen Leistungen mit Haken auf Primärfarbe.“
+
+<Tabs label="Icons in Theme-Farben: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        - <Icon name="Sprout" color="primary" /> Primärfarbe für die wichtigsten Punkte.
+        - <Icon name="Layers" color="secondary" /> Sekundärfarbe für verwandte Punkte.
+        - <Icon name="Check" size={16} strokeWidth={3} background="primary" /> Haken auf Primärfarbe für das, was enthalten ist.
+        - <Icon name="Star" size={16} background="accent" /> Akzent-Hintergrund für ein Highlight.
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Icon } from 'sproutsite/components';
+
+        - <Icon name="Sprout" color="primary" /> Primärfarbe für die wichtigsten Punkte.
+        - <Icon name="Layers" color="secondary" /> Sekundärfarbe für verwandte Punkte.
+        - <Icon name="Check" size={16} strokeWidth={3} background="primary" /> Haken auf Primärfarbe für das, was enthalten ist.
+        - <Icon name="Star" size={16} background="accent" /> Akzent-Hintergrund für ein Highlight.
+        ````
+    </Tab>
+
+</Tabs>

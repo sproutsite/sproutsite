@@ -13,7 +13,7 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Icons with a background
 
-Set `background` to a semantic theme color. The icon sits in a square with padding and slightly rounded corners. Its stroke automatically uses the matching contrast color. `size` still controls the symbol; the padding makes the outer square larger. An explicit `color` overrides the automatic stroke color, so check the resulting contrast.
+Set `background` to a semantic theme color. The icon sits in a square with padding and slightly rounded corners. Its stroke automatically uses the matching contrast color. `size` still controls the symbol; the padding makes the outer square larger. An explicit `color` overrides the automatic stroke color, so check the resulting contrast. Both props also accept hex colors such as `#1f5f3a`; these keep their value in every theme, and the build does not check their contrast.
 
 <Tabs label="Backgrounds: preview and code" variant="border">
     <Tab title="Preview">
@@ -60,11 +60,11 @@ Set `background` to a semantic theme color. The icon sits in a square with paddi
     </Tab>
 </Tabs>
 
-| Prop          | Default   | Usage                                                                                                 |
-| ------------- | --------- | ----------------------------------------------------------------------------------------------------- |
-| `name`        | Required  | Canonical Lucide component name, such as `Sprout` or `ArrowRight`                                     |
-| `size`        | `24`      | Positive number in pixels, such as `size={32}`                                                        |
-| `strokeWidth` | `2`       | Positive number, such as `strokeWidth={1.5}`                                                          |
-| `color`       | `inherit` | `inherit`, `primary`, `secondary`, `accent`, `info`, `success`, `warning`, `error`                    |
-| `label`       | Omitted   | Accessible name for a meaningful standalone icon                                                      |
-| `background`  | Omitted   | Square background: `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error` |
+| Prop          | Default   | Usage                                                                                                                                   |
+| ------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | Required  | Canonical Lucide component name, such as `Sprout` or `ArrowRight`                                                                       |
+| `size`        | `24`      | Positive number in pixels, such as `size={32}`                                                                                          |
+| `strokeWidth` | `2`       | Positive number, such as `strokeWidth={1.5}`                                                                                            |
+| `color`       | `inherit` | `inherit`, `primary`, `secondary`, `accent`, `info`, `success`, `warning`, `error`, or a hex color such as `#b4234a`                    |
+| `label`       | Omitted   | Accessible name for a meaningful standalone icon                                                                                        |
+| `background`  | Omitted   | Square background: `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`, or a hex color such as `#f0f0f0` |

@@ -14,6 +14,8 @@
             --ss-tone-content,
             var(--color-primary-content)
         );
+        /* Links outside Markdown prose, such as in Feature descriptions. */
+        --ss-link-color: var(--ss-tone-content, var(--color-primary-content));
 
         .content-prose {
             &,

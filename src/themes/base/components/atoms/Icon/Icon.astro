@@ -1,5 +1,6 @@
 ---
 import { icons } from '@lucide/astro';
+import { isHexColor } from '../../../../../lib/sproutsite/colors.js';
 
 /** A locally rendered Lucide SVG; decorative unless a label is provided. */
 interface Props {
@@ -9,8 +10,9 @@ interface Props {
     size?: number;
     /** Stroke width in the icon's 24 × 24 coordinate system. */
     strokeWidth?: number;
-    /** Inherit the surrounding text color or use a semantic theme color. */
+    /** Inherit the surrounding text color, use a semantic theme color, or a hex color such as #b4234a. */
     color?:
+        | `#${string}`
         | 'inherit'
         | 'primary'
         | 'secondary'
@@ -19,8 +21,9 @@ interface Props {
         | 'success'
         | 'warning'
         | 'error';
-    /** Optional semantic background for a padded square with rounded corners. */
+    /** Optional background for a padded square with rounded corners: a semantic theme color or a hex color. */
     background?:
+        | `#${string}`
         | 'primary'
         | 'secondary'
         | 'accent'
@@ -56,6 +59,16 @@ if (
         'Sproutsite Icon: size and strokeWidth must be positive finite numbers.',
     );
 }
+const semanticColor = !color.startsWith('#');
+const semanticBackground = background && !background.startsWith('#');
+if (
+    (!semanticColor && !isHexColor(color)) ||
+    (background && !semanticBackground && !isHexColor(background))
+) {
+    throw new Error(
+        'Sproutsite Icon: color and background must be semantic theme colors or hex colors such as #b4234a.',
+    );
+}
 if (label !== undefined && !label.trim()) {
     throw new Error('Sproutsite Icon: label must be non-empty when provided.');
 }
@@ -65,12 +78,22 @@ const LucideIcon = icons[name];
 <LucideIcon
     class:list={[
         'ss-icon',
-        `ss-icon--${color}`,
+        semanticColor && `ss-icon--${color}`,
         background && [
             'ss-icon--background',
-            `ss-icon--background-${background}`,
+            semanticBackground && `ss-icon--background-${background}`,
         ],
     ]}
+    style={
+        [
+            !semanticColor && `color: ${color}`,
+            background &&
+                !semanticBackground &&
+                `background-color: ${background}`,
+        ]
+            .filter(Boolean)
+            .join('; ') || undefined
+    }
     size={size}
     stroke-width={strokeWidth}
     focusable="false"

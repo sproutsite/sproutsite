@@ -26,7 +26,6 @@ const componentPages: Record<string, string> = {
     Tab: 'showcase/tabs',
     SelectPanels: 'showcase/select-panels',
     SelectPanel: 'showcase/select-panels',
-    CheckList: 'showcase/typography',
     Card: 'showcase/cards',
     CardActions: 'showcase/cards',
     ContentImage: 'showcase/images',

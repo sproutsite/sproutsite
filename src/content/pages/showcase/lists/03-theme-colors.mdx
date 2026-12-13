@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Use theme colors</Eyebrow>
+
+## Icons in theme colors
+
+`color` tints the icon with a theme color. `background` places it in a small square; the icon then uses the matching contrast color. Theme colors follow the design you chose and your colors in `site.yaml`. With a background, sizes from 16 to 20 fit the list best.
+
+**How to ask your agent:** “Mark the included features with checks on a primary background.”
+
+<Tabs label="Icons in theme colors: Preview and code" variant="border">
+    <Tab title="Preview">
+        - <Icon name="Sprout" color="primary" /> Primary color for the main points.
+        - <Icon name="Layers" color="secondary" /> Secondary color for related points.
+        - <Icon name="Check" size={16} strokeWidth={3} background="primary" /> Checks on a primary background for what is included.
+        - <Icon name="Star" size={16} background="accent" /> Accent background for a highlight.
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Icon } from 'sproutsite/components';
+
+        - <Icon name="Sprout" color="primary" /> Primary color for the main points.
+        - <Icon name="Layers" color="secondary" /> Secondary color for related points.
+        - <Icon name="Check" size={16} strokeWidth={3} background="primary" /> Checks on a primary background for what is included.
+        - <Icon name="Star" size={16} background="accent" /> Accent background for a highlight.
+        ````
+    </Tab>
+
+</Tabs>

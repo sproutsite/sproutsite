@@ -68,7 +68,6 @@
         "#sproutsite/tab": "./src/themes/base/components/atoms/Tab/Tab.astro",
         "#sproutsite/selectpanels": "./src/themes/base/components/molecules/SelectPanels/SelectPanels.astro",
         "#sproutsite/selectpanel": "./src/themes/base/components/atoms/SelectPanel/SelectPanel.astro",
-        "#sproutsite/checklist": "./src/themes/base/components/atoms/CheckList/CheckList.astro",
         "#sproutsite/card": "./src/themes/base/components/molecules/Card/Card.astro",
         "#sproutsite/cardactions": "./src/themes/base/components/molecules/CardActions/CardActions.astro",
         "#sproutsite/contentimage": "./src/themes/base/components/atoms/ContentImage/ContentImage.astro",

@@ -1,0 +1,24 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+Lists are standard Markdown. Icons in list items use the documented `Icon` component from `sproutsite/components`; there is no separate list component. The Code tab of each example includes the import.
+
+- **Position:** Put the `Icon` first in the item, directly after `- `. The theme replaces the bullet only in that case.
+- **Size:** The icon column is 2.5rem wide. It fits icons up to `size={32}`, or up to about `size={24}` with a `background`.
+- **Lists:** Icons replace bullets in bulleted lists. Numbered lists keep their numbers.
+- **Accessibility:** Leave out `label` for icons beside text. Without a label, screen readers skip the icon and read the text once. The list remains an ordinary list.
+- **Colors:** `color` and `background` accept the theme colors or hex colors. See the props of `Icon` on the [Icons page](/showcase/icons/).
+
+**Atomic Design:** A shared theme foundation in `prose.css` for the list layout, with the atom `Icon` for the symbols.
+
+Paths within `src/themes/base/`: `styles/foundation/prose.css` and `components/atoms/Icon/`.

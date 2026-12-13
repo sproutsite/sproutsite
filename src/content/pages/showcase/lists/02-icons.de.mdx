@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Auf den Inhalt zeigen</Eyebrow>
+
+## Listen mit Icons
+
+Beginnt ein Listenpunkt mit einem `Icon`, steht das Icon an der Stelle des Anstrichs. Jeder Punkt kann ein beliebiges Lucide-Icon nutzen. Längere Punkte brechen mit derselben Einrückung um.
+
+**So sagst du es deinem Agenten:** „Zeig die vier Schritte als Liste mit einem passenden Icon vor jedem Punkt.“
+
+<Tabs label="Listen mit Icons: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        - <Icon name="FileText" /> Schreib deine Texte in Markdown-Dateien.
+        - <Icon name="Settings" /> Pflege Navigation, Footer und Farben in `site.yaml`.
+        - <Icon name="Eye" /> Prüf das Ergebnis in der lokalen Vorschau, bevor etwas online geht.
+        - <Icon name="Rocket" /> Veröffentliche den statischen Build bei einem beliebigen Webhoster.
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Icon } from 'sproutsite/components';
+
+        - <Icon name="FileText" /> Schreib deine Texte in Markdown-Dateien.
+        - <Icon name="Settings" /> Pflege Navigation, Footer und Farben in `site.yaml`.
+        - <Icon name="Eye" /> Prüf das Ergebnis in der lokalen Vorschau, bevor etwas online geht.
+        - <Icon name="Rocket" /> Veröffentliche den statischen Build bei einem beliebigen Webhoster.
+        ````
+    </Tab>
+
+</Tabs>

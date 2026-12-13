@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { Icon } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Eigene Farben setzen</Eyebrow>
+
+## Icons in eigenen Farben
+
+`color` und `background` nehmen auch Hex-Farben wie `#b4234a` an. Nutze sie, wenn eine Liste eine Farbe außerhalb des Themes braucht, etwa für eine Produktlinie. Eigene Farben ändern sich nicht mit dem Theme, und der Build prüft ihren Kontrast nicht. Wähle deshalb eine dunkle Icon-Farbe auf hellem Hintergrund.
+
+**So sagst du es deinem Agenten:** „Zeig die drei Produktlinien mit Icons in ihren Markenfarben.“
+
+<Tabs label="Icons in eigenen Farben: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        - <Icon name="Heart" color="#b4234a" /> Pflege: ein dunkelrotes Icon ohne Hintergrund.
+        - <Icon name="Leaf" size={16} color="#1f5f3a" background="#dcefe3" /> Garten: Dunkelgrün auf Hellgrün.
+        - <Icon name="Sun" size={16} color="#7a4b00" background="#fdecc8" /> Sommer: Dunkelbraun auf Hellgelb.
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Icon } from 'sproutsite/components';
+
+        - <Icon name="Heart" color="#b4234a" /> Pflege: ein dunkelrotes Icon ohne Hintergrund.
+        - <Icon name="Leaf" size={16} color="#1f5f3a" background="#dcefe3" /> Garten: Dunkelgrün auf Hellgrün.
+        - <Icon name="Sun" size={16} color="#7a4b00" background="#fdecc8" /> Sommer: Dunkelbraun auf Hellgelb.
+        ````
+    </Tab>
+
+</Tabs>

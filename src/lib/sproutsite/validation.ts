@@ -124,8 +124,6 @@ const tabsComponentImport =
     /^import\s*\{\s*Tabs\s*,\s*Tab\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const selectPanelsComponentImport =
     /^import\s*\{\s*SelectPanels\s*,\s*SelectPanel\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
-const checkListComponentImport =
-    /^import\s*\{\s*CheckList\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const contentTableImport =
     /^import\s*\{\s*ContentTable\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const foundationSampleImport =
@@ -323,7 +321,6 @@ function validateMdxLayout(
                     !cardComponentImport.test(importValue) &&
                     !tabsComponentImport.test(importValue) &&
                     !selectPanelsComponentImport.test(importValue) &&
-                    !checkListComponentImport.test(importValue) &&
                     !foundationSampleImport.test(importValue) &&
                     !contentTableImport.test(importValue) &&
                     !buttonComponentImport.test(importValue) &&
@@ -661,6 +658,7 @@ function validateMdxLayout(
                         (typeof label.value !== 'string' ||
                             !label.value.trim())) ||
                     (color &&
+                        !isHexColor(color.value) &&
                         ![
                             'inherit',
                             'primary',
@@ -672,6 +670,7 @@ function validateMdxLayout(
                             'error',
                         ].includes(String(color.value))) ||
                     (background &&
+                        !isHexColor(background.value) &&
                         ![
                             'primary',
                             'secondary',
@@ -690,7 +689,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'Icon requires a canonical PascalCase name; optional size and strokeWidth are positive numeric literals, color is inherit or a semantic theme color, background is a semantic theme color, label is non-empty, and children are not allowed',
+                        'Icon requires a canonical PascalCase name; optional size and strokeWidth are positive numeric literals, color is inherit, a semantic theme color or a hex color, background is a semantic theme color or a hex color, label is non-empty, and children are not allowed',
                     );
             } else if (mdxNode.name === 'ContentTable') {
                 usedComponents.add('ContentTable');
@@ -948,23 +947,6 @@ function validateMdxLayout(
                         'SelectPanels requires a non-empty label, direct SelectPanel children with unique values, an optional initial value matching one panel, an optional control of select or buttons, optional PascalCase labelIcon and panelTitleIcon, a framed flag, and non-empty panelTitle, copy and copyHint text (panelTitleIcon needs panelTitle, copyHint needs copy)',
                     );
                 children.forEach((child) => validatedSelectPanels.add(child));
-            } else if (mdxNode.name === 'CheckList') {
-                usedComponents.add('CheckList');
-                const children = (mdxNode.children ?? []).filter(
-                    (child) => child.type !== 'text' || child.value?.trim(),
-                );
-                if (
-                    mdxNode.type !== 'mdxJsxFlowElement' ||
-                    (mdxNode.attributes?.length ?? 0) !== 0 ||
-                    children.length !== 1 ||
-                    children[0].type !== 'list' ||
-                    (children[0] as { ordered?: boolean }).ordered
-                )
-                    fail(
-                        contentRoot,
-                        path,
-                        'CheckList accepts no props and must contain exactly one unordered Markdown list',
-                    );
             } else if (mdxNode.name === 'SelectPanel') {
                 const attributes = mdxNode.attributes ?? [];
                 const textAttributes = attributes.filter(
