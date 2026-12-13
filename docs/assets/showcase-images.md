@@ -208,7 +208,11 @@ Screenshots, not generated illustrations. Taken on 2026-12-13 with Playwright (C
 
 Outputs: `src/content/pages/showcase/example/_assets/theme-default.jpg`, `theme-minimal.jpg`, `theme-immersive.jpg` and their `.de.jpg` counterparts.
 
-`src/content/pages/showcase/_assets/themes.jpg` and `themes.de.jpg` combine the three screenshots of each language on a 1600 × 900 canvas with a pale `#d9e3eb` to `#eef3f7` gradient, with rounded corners and a soft shadow, rendered in Chromium. From back to front: Minimal at the top right, Default on the left and Immersive at the bottom center, so that the centered Minimal hero and the left-aligned Default and Immersive heroes all stay readable. Retake all of them when a theme or the demo homepage changes visibly.
+`src/content/pages/showcase/_assets/themes.jpg` and `themes.de.jpg` combine the three existing screenshots for each language on a 1672 × 941 studio background. OpenAI's built-in ImageGen tool generated the background on 2026-12-13 from `src/content/pages/documentation/getting-started/your-website/_assets/hero.png`. The real screenshots were scaled proportionally and composited into matte white browser frames with Sharp, from back to front: Minimal at the top right, Default on the left, and Immersive at the bottom center. Retake the screenshots and recompose the overview cards when a theme or the demo homepage changes visibly.
+
+```text
+Edit the first-party Sproutsite hero guide illustration into a clean 16:9 studio background plate for a showcase card. Remove the entire white browser window and its teal display, exposing the continuation of the existing background wave behind it. Keep the same composition and camera. Preserve exactly the existing pale cool gray-blue wall including both top corners, the broad single navy-to-petrol-teal wave with its original crest profile and position and soft lower fade into the pale studio floor, the original low white rounded plinth and the small sage leaves at its left. Preserve the direction of the soft light and soft contact shadows beneath the plinth. The plinth should retain its original large scale and position, across roughly 76 percent of the canvas width and near the lower edge. Its surface is completely empty so three ceramic browser windows can be placed on it later. No other objects, panels, frames, shadows of a removed object, text, letters, logos, extra waves, hard horizon, orange or gloss.
+```
 
 ## Breadcrumbs previews
 
