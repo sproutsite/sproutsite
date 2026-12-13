@@ -19,6 +19,8 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
         Der Agent richtet das Projekt ein, schreibt erste Inhalte und startet die Vorschau. Die Texte prüfst du, Fotos setzt du selbst ein.
 
+        Codex blockiert Downloads in seiner Sandbox anfangs eventuell. [Tipps für Claude Code und Codex](/dokumentation/einstieg/deine-website/coding-agenten/#one-prompt-eine-website-mit-einem-prompt-erstellen)
+
         Lieber selbst einrichten? [Deine eigene Website starten](/dokumentation/einstieg/deine-website/)
 
     </Column>
@@ -27,7 +29,9 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
             <SelectPanel value="speichenwerk" label="Fahrradwerkstatt" frameless>
 
                 ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
                 Die Website soll für „Speichenwerk“ entstehen, eine fiktive Fahrradwerkstatt für Alltagsräder, Lastenräder und E-Bikes.
 
@@ -42,14 +46,16 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
                 Beschreibe typische Reparaturen und erkläre, wie Kunden ihr Rad zur Werkstatt bringen und wieder abholen. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
                 ```
 
             </SelectPanel>
             <SelectPanel value="kraftspur" label="Personal Training" frameless>
 
                 ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
                 Die Website soll für „Kraftspur“ entstehen, ein fiktives Angebot für Personal Training mit Schwerpunkt Kraftaufbau und Wiedereinstieg.
 
@@ -65,14 +71,16 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
                 Erkläre den Ablauf vom Erstgespräch bis zur ersten Einheit und verlinke von den Trainingsangeboten auf die Kontaktseite. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
                 ```
 
             </SelectPanel>
             <SelectPanel value="glutbohne" label="Kaffeerösterei" frameless>
 
                 ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
                 Die Website soll für „Glutbohne“ entstehen, eine fiktive kleine Kaffeerösterei mit Ladencafé.
 
@@ -88,14 +96,16 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
                 Stelle die Kaffeesorten mit Herkunft und Geschmack in Karten vor und erkläre, wie die Bohnen geröstet werden. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
                 ```
 
             </SelectPanel>
             <SelectPanel value="duenenruh" label="Ferienhaus" frameless>
 
                 ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
                 Die Website soll für „Dünenruh“ entstehen, ein fiktives Ferienhaus an der Nordsee für bis zu sechs Personen.
 
@@ -110,14 +120,16 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
                 Zeige Räume und Umgebung mit Fotos. Gäste fragen per E-Mail oder Telefon an, ein Buchungssystem ist nicht nötig. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
                 ```
 
             </SelectPanel>
             <SelectPanel value="lichtkorn" label="Fotostudio" frameless>
 
                 ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
                 Die Website soll für „Lichtkorn“ entstehen, ein fiktives Fotostudio für Porträts, Hochzeiten und Businessfotos.
 
@@ -133,14 +145,16 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
                 Gliedere das Portfolio nach Porträts, Hochzeiten und Business und erkläre den Ablauf eines Shootings. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
                 ```
 
             </SelectPanel>
             <SelectPanel value="wurzelwerk" label="Pflanzenmanufaktur" frameless>
 
                 ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
                 Die Website soll für „Wurzelwerk“ entstehen, eine fiktive Manufaktur für Zimmerpflanzen, Raumbegrünung und Urban Gardening.
 
@@ -157,14 +171,16 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
                 Lege den Ratgeber als Blog mit drei ersten Artikeln zur Pflanzenpflege an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
                 ```
 
             </SelectPanel>
             <SelectPanel value="raumfuge" label="Architekturbüro" frameless>
 
                 ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
                 Die Website soll für „Raumfuge“ entstehen, ein fiktives Architekturbüro für Wohnhäuser, Umbauten und Sanierungen.
 
@@ -180,14 +196,16 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
                 Lege drei Beispielprojekte als eigene Unterseiten unter „Projekte“ an, jeweils mit Aufgabe, Lösung, Fläche und Bauzeit. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
                 ```
 
             </SelectPanel>
             <SelectPanel value="zeilenhof" label="Softwareunternehmen" frameless>
 
                 ```text wrap
-                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/.
+                Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
 
                 Die Website soll für „Zeilenhof“ entstehen, ein fiktives Softwareunternehmen, das eine Zeiterfassung für kleine Teams entwickelt.
 
@@ -205,7 +223,7 @@ import { SelectPanels, SelectPanel } from 'sproutsite/components';
 
                 Veröffentliche die Website auf Deutsch und Englisch. Gliedere die Dokumentation in Einstieg, Funktionen und häufige Fragen, und lege im Blog zwei erste Artikel an. Erstelle passende Inhalte und richte das Projekt vollständig ein.
 
-                Starte abschließend die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
                 ```
 
             </SelectPanel>
