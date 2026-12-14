@@ -63,10 +63,6 @@ Start small, learn from the first reactions, then go broader. Follow each commun
 - **Release candidate.** Publish `1.0.0-rc` versions, ask beta users to test them on their websites, then release 1.0. Remind the `create-sproutsite` starters to raise their range.
 - **1.0 launch.** Launch article, a second Show HN only if the changes are substantial, and Product Hunt. Consider paid promotion only after evaluating the organic reach.
 
-## create-sproutsite
-
-- **Ship the legal pages in create-sproutsite 0.5.2.** The starter templates in `starters/website/` now include a legal notice and privacy policy, footer links, `.env.dist` and `legalPlaceholders: 'warn'`. In create-sproutsite: raise the import commit, set `sproutsite` to `~0.7.5`, and extend `src/project.ts` so bilingual websites keep the primary language's unsuffixed `page.yaml` in every page directory, not only the root (`scripts/starter.ts` does this already); otherwise `de` + `en` and `en` + `de` stop with “Duplicate template file”. Check that `.env.dist` is copied, update tests, README and CHANGELOG. The documentation already names 0.5.2. _Blocked by:_ the maintainer's approval to edit that repository.
-
 ## Website content
 
 - **Overview image for the Lists Showcase.** The card “Lists” on `/showcase/` and `/de/showcase/` has no image yet. Generate `src/content/pages/showcase/_assets/lists.png` following `docs/assets/README.md` (for example a three-dimensional board with bulleted lines and a few icons in front of them), add it to the card in `01-introduce.mdx` and `01-introduce.de.mdx` with a suitable `imageAlt`, and record prompt and provenance. _Blocked by:_ the maintainer generates the image with Codex.
@@ -114,6 +110,8 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 - **Image sitemap and IndexNow.** Low priority; evaluate the benefit for small websites first.
 
 ## Code quality
+
+- **Footer bottom row with many links.** When the footer links or the version and “Built with Sproutsite” credits wrap, the `·` separators start the new line and the credits column breaks into two centered lines. Seen in all three themes on the theme demos: on desktop with seven bottom links (before 0.1.7 grouped them), and still on mobile at 390 px, where “Demo version” starts with a lone `·`. Fix in `Footer.css` (base theme), for example by drawing separators only between items on the same line or using a gap without separators; check sproutsite.dev and the starters afterwards. Needs a Sproutsite patch release.
 
 - **Guard component docs in the MCP export.** Extend `scripts/verify-mcp-export.ts` so every page mapped in `tools/mcp-export/snapshot.ts` must contain at least one code example with the component import; today the check only ensures that pages are exported.
 - **Split `validateMdxLayout`.** Step 1 (counters → set) is done. Next: generate the 16 import patterns from a table, then one validator per component.
