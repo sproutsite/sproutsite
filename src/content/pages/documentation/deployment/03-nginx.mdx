@@ -34,7 +34,7 @@ location /de/ {
 
 Existing files and directories are served directly. Unknown URLs return 404; do not replace `=404` with `/index.html`. Run `nginx -t` before reloading the configuration.
 
-A URL without its trailing slash, such as `/faq`, is redirected to `/faq/`. With `absolute_redirect off`, Nginx sends this redirect as a relative path, so the browser stays on HTTPS. Without it, Nginx builds an absolute URL from the scheme it receives; behind a proxy or load balancer that terminates TLS, that is `http://`, and visitors and search engines take a detour through an unencrypted address. The directive requires Nginx 1.11.8 or later.
+A URL without its trailing slash, such as `/faq`, is redirected to `/faq/`. With `absolute_redirect off`, Nginx sends this redirect as a relative path, so the browser stays on HTTPS. Without it, Nginx builds an absolute URL from the scheme it receives; behind a proxy or load balancer that terminates TLS, that is `http://`, and visitors and search engines take a detour through an unencrypted address. Behind such a proxy, add the line to the `server` block that serves the files, usually the one listening on port 80, not to a block that only handles HTTPS. The directive requires Nginx 1.11.8 or later.
 
 Reference: [Nginx core module: error_page and try_files](https://nginx.org/en/docs/http/ngx_http_core_module.html#error_page), [absolute_redirect](https://nginx.org/en/docs/http/ngx_http_core_module.html#absolute_redirect).
 

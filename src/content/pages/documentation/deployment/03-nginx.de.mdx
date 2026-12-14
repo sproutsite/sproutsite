@@ -34,7 +34,7 @@ location /de/ {
 
 Vorhandene Dateien und Verzeichnisse werden direkt ausgeliefert. Unbekannte URLs liefern 404; ersetze `=404` nicht durch `/index.html`. Prüfe die Konfiguration mit `nginx -t`, bevor du sie neu lädst.
 
-Eine URL ohne abschließenden Schrägstrich, etwa `/faq`, wird auf `/faq/` weitergeleitet. Mit `absolute_redirect off` sendet Nginx diese Weiterleitung als relativen Pfad, sodass der Browser bei HTTPS bleibt. Ohne die Einstellung baut Nginx eine absolute URL aus dem Schema, das bei ihm ankommt; hinter einem Proxy oder Load Balancer, der TLS beendet, ist das `http://`, und Besucher sowie Suchmaschinen nehmen einen Umweg über eine unverschlüsselte Adresse. Die Direktive setzt Nginx 1.11.8 oder neuer voraus.
+Eine URL ohne abschließenden Schrägstrich, etwa `/faq`, wird auf `/faq/` weitergeleitet. Mit `absolute_redirect off` sendet Nginx diese Weiterleitung als relativen Pfad, sodass der Browser bei HTTPS bleibt. Ohne die Einstellung baut Nginx eine absolute URL aus dem Schema, das bei ihm ankommt; hinter einem Proxy oder Load Balancer, der TLS beendet, ist das `http://`, und Besucher sowie Suchmaschinen nehmen einen Umweg über eine unverschlüsselte Adresse. Hinter einem solchen Proxy gehört die Zeile in den `server`-Block, der die Dateien ausliefert, meist den auf Port 80, nicht in einen Block, der nur HTTPS behandelt. Die Direktive setzt Nginx 1.11.8 oder neuer voraus.
 
 Referenz: [Nginx Core Module: error_page und try_files](https://nginx.org/en/docs/http/ngx_http_core_module.html#error_page), [absolute_redirect](https://nginx.org/en/docs/http/ngx_http_core_module.html#absolute_redirect).
 

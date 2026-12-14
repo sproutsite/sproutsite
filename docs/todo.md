@@ -71,6 +71,7 @@ The maintainer received an analysis brief from another agent (check site identit
 
 Already correct, no change recommended (checked 2026-12-14, local build and live identical, 198 sitemap URLs):
 
+- Trailing-slash redirects are relative (`/faq` → `/faq/`) since `absolute_redirect off;` was added to the serving Nginx block behind Traefik on 2026-12-14; the deployment guide documents it.
 - `WebSite` JSON-LD on the homepage only, with `@id` `https://sproutsite.dev/#website`, `name: Sproutsite`, `url`, `description`, `inLanguage: [en, de]`; subpages carry `WebPage` with `isPartOf` that `@id`. `og:site_name` is “Sproutsite”, titles carry the brand.
 - hreflang lives in `sitemap.xml` (`en`, `de`, `x-default`, reciprocal and self-referencing). Google accepts sitemap hreflang as equivalent; adding HTML `<link rel="alternate">` tags would duplicate it.
 - Canonicals, `robots.txt` (`Allow: /` plus sitemap), 404 for unknown URLs, visible breadcrumbs (`breadcrumbs.enabled: true` in `src/content/site.yaml`).
@@ -78,10 +79,9 @@ Already correct, no change recommended (checked 2026-12-14, local build and live
 Open steps, in priority order:
 
 1. **Search Console and Bing (maintainer, external).** Verify the domain, submit `sitemap.xml`, then read: indexing status, Google-selected canonicals for `/` and `/de/`, the URL inspection of the homepage (does it see the `WebSite` data?). Without this data every other step is guesswork. Same as the Block 1 item “Search engines”.
-2. **Trailing-slash redirect downgrades to HTTP (confirmed live 2026-12-14).** `https://sproutsite.dev/faq` and `/de/dokumentation` answer `301` with an `http://` location. The deployment guide (`deployment/03-nginx.mdx` and `.de.mdx`) now adds `absolute_redirect off;` to the server block (verified in the nginx core module documentation, available since 1.11.8; the generated redirect rules already set it per location). Remaining: the maintainer adds the line to the sproutsite.dev server, runs `nginx -t`, reloads, then checks `curl -sI https://sproutsite.dev/faq` for `location: /faq/`. _Blocked by:_ server access.
-3. **`BreadcrumbList` JSON-LD from the visible breadcrumbs.** Missing today. Generate it in the core from the same data as the visible breadcrumbs (only when `breadcrumbs.enabled`), so it is derived, not fabricated (see `AGENTS.md`: no fabricated JSON-LD). Check the current Google breadcrumb documentation first: as far as remembered, Google stopped showing breadcrumbs in mobile results in early 2025, so the benefit is moderate. Package change → patch release.
-4. **Header links (sproutsite.dev content decision).** The header links Showcase, Documentation, Blog and Contact; FAQ, Features (`/features/`) and Info (`/info/`) are linked from the homepage body and footer only. Decide together with “Communicate the public beta status” (FAQ or About in the header) and “Features page in the navigation” below.
-5. **Optional, low value:** `/index.html` answers `200` (duplicate of `/`, covered by the canonical; a redirect is optional). `www.sproutsite.dev` does not resolve (no duplicate; DNS plus redirect optional).
+2. **`BreadcrumbList` JSON-LD from the visible breadcrumbs.** Missing today. Generate it in the core from the same data as the visible breadcrumbs (only when `breadcrumbs.enabled`), so it is derived, not fabricated (see `AGENTS.md`: no fabricated JSON-LD). Check the current Google breadcrumb documentation first: as far as remembered, Google stopped showing breadcrumbs in mobile results in early 2025, so the benefit is moderate. Package change → patch release.
+3. **Header links (sproutsite.dev content decision).** The header links Showcase, Documentation, Blog and Contact; FAQ, Features (`/features/`) and Info (`/info/`) are linked from the homepage body and footer only. Decide together with “Communicate the public beta status” (FAQ or About in the header) and “Features page in the navigation” below.
+4. **Optional, low value:** `/index.html` answers `200` (duplicate of `/`, covered by the canonical; a redirect is optional). `www.sproutsite.dev` does not resolve (no duplicate; DNS plus redirect optional).
 
 Not recommended: hreflang tags in HTML (duplicate of the sitemap), `SoftwareApplication` JSON-LD (Google shows it only with ratings or offers, which would be fabricated), new pages or a restructured navigation just for sitelinks.
 
