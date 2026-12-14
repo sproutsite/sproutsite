@@ -1,3 +1,4 @@
+import type { BreadcrumbItem } from './breadcrumbs.js';
 import { canonicalUrl, withBase } from './urls.js';
 import type { SiteConfig } from './types.js';
 
@@ -15,6 +16,8 @@ interface StructuredDataInput {
     route: string;
     noindex?: boolean;
     article?: ArticleMetadata;
+    /** Visible breadcrumb trail of parent pages; empty when the page shows none. */
+    breadcrumbs?: readonly BreadcrumbItem[];
 }
 
 /** Describe existing content only; URLs share the canonical/base-path helpers. */
@@ -25,6 +28,7 @@ export function createStructuredData({
     route,
     noindex,
     article,
+    breadcrumbs = [],
 }: StructuredDataInput) {
     if (noindex) return undefined;
     const url = canonicalUrl(route, site);
@@ -32,6 +36,7 @@ export function createStructuredData({
     const websiteId = `${websiteUrl}#website`;
     const pageId = `${url}#webpage`;
     const articleId = `${url}#article`;
+    const breadcrumbId = `${url}#breadcrumb`;
     return {
         '@context': 'https://schema.org',
         '@graph': [
@@ -55,8 +60,34 @@ export function createStructuredData({
                 description,
                 inLanguage: site.i18n.locale,
                 isPartOf: { '@id': websiteId },
+                ...(breadcrumbs.length > 0
+                    ? { breadcrumb: { '@id': breadcrumbId } }
+                    : {}),
                 ...(article ? { mainEntity: { '@id': articleId } } : {}),
             },
+            // Mirrors the visible trail and ends with the current page, whose
+            // URL Google takes from the containing page.
+            ...(breadcrumbs.length > 0
+                ? [
+                      {
+                          '@type': 'BreadcrumbList',
+                          '@id': breadcrumbId,
+                          itemListElement: [
+                              ...breadcrumbs.map((crumb, index) => ({
+                                  '@type': 'ListItem',
+                                  position: index + 1,
+                                  name: crumb.label,
+                                  item: canonicalUrl(crumb.route, site),
+                              })),
+                              {
+                                  '@type': 'ListItem',
+                                  position: breadcrumbs.length + 1,
+                                  name: title,
+                              },
+                          ],
+                      },
+                  ]
+                : []),
             ...(article
                 ? [
                       {

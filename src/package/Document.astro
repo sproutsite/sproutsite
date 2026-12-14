@@ -28,6 +28,7 @@ const {
     layout = 'default',
     noindex = false,
     article,
+    breadcrumbs = [],
 } = Astro.props;
 const structuredData = createStructuredData({
     site,
@@ -36,6 +37,7 @@ const structuredData = createStructuredData({
     route,
     noindex,
     article,
+    breadcrumbs,
 });
 const documentTitle = title.toLowerCase().includes(site.name.toLowerCase())
     ? title

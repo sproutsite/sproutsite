@@ -260,6 +260,12 @@ for (const [file, html] of htmlByFile) {
         home: file === 'dist/index.html',
         article: /\/blog\/[^/]+\/$/.test(new URL(canonical).pathname),
         noindex: html.includes('name="robots" content="noindex, follow"'),
+        breadcrumbs: [
+            ...(
+                html.match(/<nav class="ss-breadcrumbs[\s\S]*?<\/nav>/)?.[0] ??
+                ''
+            ).matchAll(/<a href="([^"]+)"/g),
+        ].map((match) => new URL(match[1]!, canonical).href),
     });
     for (const node of graph) {
         if (node['@type'] === 'BlogPosting') emittedFile(String(node.image));

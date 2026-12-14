@@ -58,7 +58,7 @@ Das Feld wirkt, wenn das an `createSproutsiteConfig()` übergebene Theme von `si
 
 ### Breadcrumbs
 
-Setze `breadcrumbs.enabled: true` in der gemeinsamen `site.yaml`, um ab der zweiten Ebene über dem Titel jeder Seite die übergeordneten Seiten anzuzeigen, zum Beispiel „Startseite › Leistungen“. Der Standard ist `false`. Kurze Bezeichnungen für lange Seitentitel gehören in das optionale Feld `breadcrumb` der `page.yaml`. Das [Breadcrumbs-Beispiel](/showcase/breadcrumbs/) zeigt die Regeln für Startseite, Gruppierungsordner, Blogartikel und Landingpages.
+Setze `breadcrumbs.enabled: true` in der gemeinsamen `site.yaml`, um ab der zweiten Ebene über dem Titel jeder Seite die übergeordneten Seiten anzuzeigen, zum Beispiel „Startseite › Leistungen“. Der Standard ist `false`. Kurze Bezeichnungen für lange Seitentitel gehören in das optionale Feld `breadcrumb` der `page.yaml`. Das [Breadcrumbs-Beispiel](/showcase/breadcrumbs/) zeigt die Regeln für Startseite, Gruppierungsordner, Blogartikel und Landingpages. Seiten mit sichtbarem Pfad beschreiben ihn zusätzlich als strukturierte `BreadcrumbList`-Daten für Suchmaschinen.
 
 ```yaml
 breadcrumbs:

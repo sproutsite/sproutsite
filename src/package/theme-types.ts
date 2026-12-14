@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'astro/types';
 import type { SiteConfig } from '../lib/sproutsite/types.js';
+import type { BreadcrumbItem } from '../lib/sproutsite/breadcrumbs.js';
 import type { ArticleMetadata } from '../lib/sproutsite/structured-data.js';
 
 export interface ThemeLayoutProps {
@@ -15,6 +16,8 @@ export interface DocumentProps {
     layout?: 'default' | 'landing';
     noindex?: boolean;
     article?: ArticleMetadata;
+    /** Visible breadcrumb trail of parent pages, described as `BreadcrumbList` JSON-LD. */
+    breadcrumbs?: BreadcrumbItem[];
 }
 export interface ErrorPageProps {
     status: 404 | 500;

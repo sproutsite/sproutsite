@@ -135,6 +135,7 @@ const postSections = post
         description={page.entry.data.description}
         route={page.route}
         layout={page.entry.data.layout}
+        breadcrumbs={breadcrumbs}
     >
         {hero ? (
             <Hero
@@ -170,6 +171,7 @@ const postSections = post
         title={post.entry.data.title}
         description={post.entry.data.description}
         route={post.route}
+        breadcrumbs={breadcrumbs}
         article={{
             headline: post.hero?.data.title ?? post.entry.data.title,
             datePublished: post.entry.data.pubDate,

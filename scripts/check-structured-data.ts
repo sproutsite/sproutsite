@@ -14,6 +14,8 @@ export function assertStructuredData(
         home: boolean;
         article: boolean;
         noindex?: boolean;
+        /** Absolute URLs of the visible breadcrumb links, in order; omit to check only the shape. */
+        breadcrumbs?: string[];
     },
 ) {
     const scripts = [
@@ -37,9 +39,15 @@ export function assertStructuredData(
             return node;
         },
     );
+    const breadcrumbs = graph.find(
+        (node) => node['@type'] === 'BreadcrumbList',
+    );
     assert.equal(
         graph.length,
-        1 + Number(expected.home) + Number(expected.article),
+        1 +
+            Number(expected.home) +
+            Number(expected.article) +
+            Number(Boolean(breadcrumbs)),
     );
     const page = graph.find((node) => node['@type'] === 'WebPage');
     assert.ok(page);
@@ -76,6 +84,38 @@ export function assertStructuredData(
             '@id': `${expected.canonical}#article`,
         });
         assert.equal(article.dateModified, undefined);
+    }
+    const visible = expected.breadcrumbs;
+    if (visible)
+        assert.equal(
+            Boolean(breadcrumbs),
+            visible.length > 0,
+            `BreadcrumbList must match the visible trail: ${expected.canonical}`,
+        );
+    if (breadcrumbs) {
+        assert.equal(breadcrumbs['@id'], `${expected.canonical}#breadcrumb`);
+        assert.deepEqual(page.breadcrumb, {
+            '@id': `${expected.canonical}#breadcrumb`,
+        });
+        const items = breadcrumbs.itemListElement;
+        assert.ok(Array.isArray(items));
+        assert.ok(items.length >= 2);
+        if (visible) assert.equal(items.length, visible.length + 1);
+        items.forEach((item: unknown, index: number) => {
+            assert.ok(isObject(item));
+            assert.equal(item['@type'], 'ListItem');
+            assert.equal(item.position, index + 1);
+            assert.ok(typeof item.name === 'string' && item.name.length > 0);
+            if (index === items.length - 1) assert.equal(item.item, undefined);
+            else if (visible) assert.equal(item.item, visible[index]);
+            else
+                assert.ok(
+                    typeof item.item === 'string' &&
+                        /^https?:\/\//.test(item.item),
+                );
+        });
+    } else {
+        assert.equal(page.breadcrumb, undefined);
     }
     return graph;
 }

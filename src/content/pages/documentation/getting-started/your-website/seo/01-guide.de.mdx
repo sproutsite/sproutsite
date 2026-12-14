@@ -61,7 +61,7 @@ Für die Verknüpfung im gemeinsamen HTML-Dokument von Sproutsite deklarierst du
 
 ### Seiten mit strukturierten Daten beschreiben
 
-Sproutsite ergänzt beim Build automatisch JSON-LD im HTML-Kopf. Normale Seiten beschreiben Titel, Beschreibung, kanonische Adresse und Sprache als `WebPage`. Die Startseite in der Standardsprache beschreibt zusätzlich die Website als `WebSite`; Übersetzungen verweisen auf dieselbe Website. Die Werte stammen aus deinen vorhandenen Seitenmetadaten und Website-Einstellungen. Du musst dafür keine zweite Liste pflegen.
+Sproutsite ergänzt beim Build automatisch JSON-LD im HTML-Kopf. Normale Seiten beschreiben Titel, Beschreibung, kanonische Adresse und Sprache als `WebPage`. Die Startseite in der Standardsprache beschreibt zusätzlich die Website als `WebSite`; Übersetzungen verweisen auf dieselbe Website. Mit `breadcrumbs.enabled: true` beschreibt jede Seite mit sichtbaren Breadcrumbs diesen Pfad zusätzlich als `BreadcrumbList`, die mit der Seite selbst endet. Google zeigt solche Breadcrumbs in den Desktop-Suchergebnissen statt der URL; mobil zeigt Google seit Januar 2025 nur die Domain. Die Werte stammen aus deinen vorhandenen Seitenmetadaten und Website-Einstellungen. Du musst dafür keine zweite Liste pflegen.
 
 Blogbeiträge erhalten zusätzlich `BlogPosting` mit der sichtbaren Hero-Überschrift, dem Veröffentlichungsdatum und dem optimierten Beitragsbild. Wenn du die Autorin oder den Autor öffentlich nennen möchtest, ergänze dieses optionale Objekt in der `page.yaml` des Beitrags und seinen übersetzten Metadaten:
 

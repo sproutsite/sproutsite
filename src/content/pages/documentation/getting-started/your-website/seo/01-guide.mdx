@@ -61,7 +61,7 @@ To announce it in Sproutsite's shared HTML document, declare an optional `llmsUr
 
 ### Describe your pages with structured data
 
-Sproutsite automatically adds JSON-LD to the HTML head at build time. Regular pages describe their title, description, canonical URL and language as `WebPage`. The homepage in the default language also describes the website as `WebSite`; translations reference that same website. Your existing page metadata and website settings supply these values, so there is no separate list to maintain.
+Sproutsite automatically adds JSON-LD to the HTML head at build time. Regular pages describe their title, description, canonical URL and language as `WebPage`. The homepage in the default language also describes the website as `WebSite`; translations reference that same website. With `breadcrumbs.enabled: true`, every page that shows breadcrumbs also describes this trail as `BreadcrumbList`, ending with the page itself. Google shows such breadcrumbs instead of the URL in desktop search results; on mobile it has shown only the domain since January 2025. Your existing page metadata and website settings supply these values, so there is no separate list to maintain.
 
 Blog articles additionally provide `BlogPosting` with their visible hero headline, publication date and optimized article image. If you want to identify the author publicly, add this optional object to the article's `page.yaml` and its translated metadata:
 

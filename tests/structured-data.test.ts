@@ -109,6 +109,68 @@ test('blog markup uses actual article data and omits inferred authors, modificat
     );
 });
 
+test('breadcrumb markup mirrors the visible trail and ends with the current page', () => {
+    const data = createStructuredData({
+        ...input,
+        site: { ...site, i18n: { ...site.i18n, locale: 'de' } },
+        title: 'Nginx',
+        route: '/dokumentation/veroeffentlichen/nginx/',
+        breadcrumbs: [
+            { label: 'Startseite', route: '/' },
+            { label: 'Dokumentation', route: '/dokumentation/' },
+            {
+                label: 'Veröffentlichen',
+                route: '/dokumentation/veroeffentlichen/',
+            },
+        ],
+    })!;
+    const pageUrl =
+        'https://example.com/demo/de/dokumentation/veroeffentlichen/nginx/';
+    const page = data['@graph'].find((node) => node['@type'] === 'WebPage');
+    assert.ok(page && 'breadcrumb' in page);
+    assert.deepEqual(page.breadcrumb, { '@id': `${pageUrl}#breadcrumb` });
+    assert.deepEqual(
+        data['@graph'].find((node) => node['@type'] === 'BreadcrumbList'),
+        {
+            '@type': 'BreadcrumbList',
+            '@id': `${pageUrl}#breadcrumb`,
+            itemListElement: [
+                {
+                    '@type': 'ListItem',
+                    position: 1,
+                    name: 'Startseite',
+                    item: 'https://example.com/demo/de/',
+                },
+                {
+                    '@type': 'ListItem',
+                    position: 2,
+                    name: 'Dokumentation',
+                    item: 'https://example.com/demo/de/dokumentation/',
+                },
+                {
+                    '@type': 'ListItem',
+                    position: 3,
+                    name: 'Veröffentlichen',
+                    item: 'https://example.com/demo/de/dokumentation/veroeffentlichen/',
+                },
+                { '@type': 'ListItem', position: 4, name: 'Nginx' },
+            ],
+        },
+    );
+    const withoutTrail = createStructuredData({
+        ...input,
+        route: '/faq/',
+        breadcrumbs: [],
+    })!;
+    assert.equal(
+        withoutTrail['@graph'].some(
+            (node) => node['@type'] === 'BreadcrumbList',
+        ),
+        false,
+    );
+    assert.equal('breadcrumb' in withoutTrail['@graph'][0]!, false);
+});
+
 test('JSON-LD cannot break out of its inert script element through content strings', () => {
     const title =
         '</script><script>alert("unsafe")</script><img src=x onerror=alert(1)>';

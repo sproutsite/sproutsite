@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- With `breadcrumbs.enabled: true`, every page that shows breadcrumbs also describes the trail as `BreadcrumbList` JSON-LD, linked from its `WebPage`. The list holds the same parent pages and labels as the visible trail and ends with the current page. Pages without a visible trail get no breadcrumb markup. Google shows such breadcrumbs in desktop search results.
+
 ## [0.7.5] - 2026-12-14
 
 ### Added
