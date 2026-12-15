@@ -76,7 +76,7 @@ Already correct, no change recommended (checked 2026-12-14, local build and live
 - Trailing-slash redirects are relative (`/faq` → `/faq/`) since `absolute_redirect off;` was added to the serving Nginx block behind Traefik on 2026-12-14; the deployment guide documents it.
 - `WebSite` JSON-LD on the homepage only, with `@id` `https://sproutsite.dev/#website`, `name: Sproutsite`, `url`, `description`, `inLanguage: [en, de]`; subpages carry `WebPage` with `isPartOf` that `@id`. `og:site_name` is “Sproutsite”, titles carry the brand.
 - hreflang lives in `sitemap.xml` (`en`, `de`, `x-default`, reciprocal and self-referencing). Google accepts sitemap hreflang as equivalent; adding HTML `<link rel="alternate">` tags would duplicate it.
-- `/index.html` URLs: the Nginx guide documents an optional 301 rule (2026-12-15); apply it on the sproutsite.dev server and recheck with `curl`.
+- `/index.html` and `/<dir>/index.html` redirect permanently (301, relative) to `/` and `/<dir>/` on sproutsite.dev since 2026-12-15; the Nginx guide documents the rule as optional. Addresses starting with `//` or `/\` are not redirected, so the target cannot point to another domain.
 - Canonicals, `robots.txt` (`Allow: /` plus sitemap), 404 for unknown URLs, visible breadcrumbs (`breadcrumbs.enabled: true` in `src/content/site.yaml`).
 
 Open steps, in priority order:

@@ -53,9 +53,9 @@ Run `nginx -t` before reloading.
 Every page is a file named `index.html`, so `/index.html` and `/faq/index.html` also open the pages `/` and `/faq/`. The canonical URL already tells search engines which address counts. To send visitors to the short address as well, add this rule to the same `server` block:
 
 ```nginx
-if ($request_uri ~ ^([^?]*/)index\.html(\?.*)?$) {
+if ($request_uri ~ "^(/(?:[^/\x5c?][^?]*/)?)index\.html(\?.*)?$") {
     return 301 $1$2;
 }
 ```
 
-The rule checks `$request_uri`, the address the visitor requested, and keeps a query string. Do not use a `location` block matching `index.html` instead: Nginx internally serves `/faq/` as `/faq/index.html`, so such a block would redirect `/faq/` to itself in a loop. The rule also works with a base path such as `/demo/`. Run `nginx -t` before reloading.
+The rule checks `$request_uri`, the address the visitor requested, and keeps a query string. Do not use a `location` block matching `index.html` instead: Nginx internally serves `/faq/` as `/faq/index.html`, so such a block would redirect `/faq/` to itself in a loop. The rule ignores addresses that start with `//` or `/\`; browsers would read the redirect target as another domain. It also works with a base path such as `/demo/`. Run `nginx -t` before reloading.
