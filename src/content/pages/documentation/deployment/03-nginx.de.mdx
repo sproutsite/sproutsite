@@ -47,3 +47,15 @@ include /etc/nginx/sproutsite/redirects.conf;
 ```
 
 Prüfe die Konfiguration mit `nginx -t`, bevor du sie neu lädst.
+
+### Optional: `index.html`-Adressen weiterleiten
+
+Jede Seite ist eine Datei namens `index.html`, deshalb öffnen auch `/index.html` und `/faq/index.html` die Seiten `/` und `/faq/`. Die kanonische URL teilt Suchmaschinen bereits mit, welche Adresse gilt. Um auch Besucher auf die kurze Adresse zu leiten, ergänze diese Regel im selben `server`-Block:
+
+```nginx
+if ($request_uri ~ ^([^?]*/)index\.html(\?.*)?$) {
+    return 301 $1$2;
+}
+```
+
+Die Regel prüft `$request_uri`, also die Adresse, die der Besucher aufgerufen hat, und behält einen Query-String bei. Verwende stattdessen keinen `location`-Block für `index.html`: Nginx liefert `/faq/` intern als `/faq/index.html` aus, ein solcher Block würde `/faq/` also endlos auf sich selbst weiterleiten. Die Regel funktioniert auch mit einem Basispfad wie `/demo/`. Prüfe die Konfiguration mit `nginx -t`, bevor du sie neu lädst.

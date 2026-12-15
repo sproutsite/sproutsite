@@ -76,13 +76,13 @@ Already correct, no change recommended (checked 2026-12-14, local build and live
 - Trailing-slash redirects are relative (`/faq` → `/faq/`) since `absolute_redirect off;` was added to the serving Nginx block behind Traefik on 2026-12-14; the deployment guide documents it.
 - `WebSite` JSON-LD on the homepage only, with `@id` `https://sproutsite.dev/#website`, `name: Sproutsite`, `url`, `description`, `inLanguage: [en, de]`; subpages carry `WebPage` with `isPartOf` that `@id`. `og:site_name` is “Sproutsite”, titles carry the brand.
 - hreflang lives in `sitemap.xml` (`en`, `de`, `x-default`, reciprocal and self-referencing). Google accepts sitemap hreflang as equivalent; adding HTML `<link rel="alternate">` tags would duplicate it.
+- `/index.html` URLs: the Nginx guide documents an optional 301 rule (2026-12-15); apply it on the sproutsite.dev server and recheck with `curl`.
 - Canonicals, `robots.txt` (`Allow: /` plus sitemap), 404 for unknown URLs, visible breadcrumbs (`breadcrumbs.enabled: true` in `src/content/site.yaml`).
 
 Open steps, in priority order:
 
 1. **Recheck search consoles (maintainer, external, around 2026-12-28).** Bing Webmaster Tools is set up (verified by DNS CNAME, sitemap submitted 2026-12-14): check that the sitemap status is no longer “Processing” and about 198 URLs were discovered. In Google Search Console, recheck the Search Console in one to two weeks: the `www.` 404 validation, the canonical of `/showcase/heroes/big/` and `/showcase/heroes/fullscreen/` (indexing requested 2026-12-14; Google still chose the old `/showcase/hero/…` URLs from its 2026-12-05 crawl, which now redirect), and the 21 “Discovered – currently not indexed” pages. After the release with `BreadcrumbList` JSON-LD is deployed, check the new “Breadcrumbs” report under “Enhancements” and run one documentation page through the Rich Results Test.
 2. **Header links (sproutsite.dev content decision).** The header links Showcase, Documentation, Blog and Contact; FAQ, Features (`/features/`) and Info (`/info/`) are linked from the homepage body and footer only. Decide together with “Communicate the public beta status” (FAQ or About in the header) and “Features page in the navigation” below.
-3. **Optional, low value:** `/index.html` answers `200` (duplicate of `/`, covered by the canonical; a redirect is optional).
 
 Not recommended: hreflang tags in HTML (duplicate of the sitemap), `SoftwareApplication` JSON-LD (Google shows it only with ratings or offers, which would be fabricated), new pages or a restructured navigation just for sitelinks.
 
