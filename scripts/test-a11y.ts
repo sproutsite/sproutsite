@@ -161,7 +161,8 @@ async function checkFullscreenHero(page: Page) {
         for (let index = 0; index < 5; index += 1)
             element.append(paragraph.cloneNode(true));
     });
-    const action = hero.getByRole('link');
+    // The hero action, not the breadcrumb links above the title.
+    const action = hero.locator('a.ss-button').first();
     const expanded = (await hero.boundingBox())!;
     assert.ok(expanded.height > 360, 'Long content must expand the hero.');
     const actionBounds = (await action.boundingBox())!;

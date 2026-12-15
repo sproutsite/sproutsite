@@ -11,6 +11,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - With `breadcrumbs.enabled: true`, every page that shows breadcrumbs also describes the trail as `BreadcrumbList` JSON-LD, linked from its `WebPage`. The list holds the same parent pages and labels as the visible trail and ends with the current page. Pages without a visible trail get no breadcrumb markup. Google shows such breadcrumbs in desktop search results.
 
+### Fixed
+
+- Footer links and credits that wrap onto a second line no longer start or end a line with a `·` separator. On desktop, the credits keep their own line beside the links; on narrow screens, links are spaced without separators. The footer language switcher no longer has its own separator.
+- Long inline code in page content, such as a file path, wraps on narrow screens instead of widening the page.
+
 ## [0.7.5] - 2026-12-14
 
 ### Added

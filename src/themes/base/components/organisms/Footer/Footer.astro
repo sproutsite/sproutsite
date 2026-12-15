@@ -179,16 +179,11 @@ const linkAttributes = (href: string) => ({
                     </nav>
                 )}
                 {site.footer.languageSwitcher && (
-                    <>
-                        {site.footer.links.length > 0 && (
-                            <span aria-hidden="true">·</span>
-                        )}
-                        <LanguageSwitcher
-                            site={site}
-                            route={route}
-                            placement="footer"
-                        />
-                    </>
+                    <LanguageSwitcher
+                        site={site}
+                        route={route}
+                        placement="footer"
+                    />
                 )}
             </div>
         </div>

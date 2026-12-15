@@ -12,6 +12,12 @@
             font-weight: 600;
         }
 
+        /* Long inline code such as file paths may wrap anywhere instead of
+           widening the page on narrow screens. Code blocks keep scrolling. */
+        :not(pre) > code {
+            overflow-wrap: anywhere;
+        }
+
         /* A bulleted list item that starts with an Icon shows the icon instead
            of the bullet. The icon floats into a fixed column, so wrapped lines
            stay aligned; other items of the same list keep a bullet there. */

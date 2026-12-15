@@ -207,14 +207,26 @@
                         display: inline-flex;
                         align-items: center;
                     }
-                    > span + span::before {
-                        content: '·' / '';
-                        margin-inline-end: 1rem;
-                    }
                     @media (width < 64rem) {
                         flex-direction: column;
-                        > span + span::before {
-                            content: none;
+                    }
+                    /* Left-aligned lines: a separator precedes every item. For
+                       an item that starts a line it lies outside the footer
+                       edge, where .ss-footer__bottom clips it, so no line
+                       begins with a dot. */
+                    @media (width >= 64rem) {
+                        justify-content: flex-start;
+                        column-gap: 0;
+                        margin-inline-start: -2rem;
+                        > span {
+                            position: relative;
+                            padding-inline-start: 2rem;
+                            &::before {
+                                content: '·' / '';
+                                position: absolute;
+                                inset-inline-start: 1rem;
+                                translate: -50% 0;
+                            }
                         }
                     }
                     .ss-footer__built-with a {
@@ -244,21 +256,36 @@
                     cursor: pointer;
                 }
                 .ss-footer__links {
+                    column-gap: 1.5rem;
                     li {
                         display: flex;
                         align-items: center;
-                        gap: 1rem;
                         &:has(> [data-statistics-open][hidden]) {
                             display: none;
-                        }
-                        + li::before {
-                            content: '·';
                         }
                     }
                     a {
                         display: inline-flex;
                         align-items: center;
                         min-height: 2.75rem;
+                    }
+                    /* Right-aligned lines: a separator follows every item. For
+                       an item that ends a line it lies outside the navigation,
+                       which clips it, so no line begins or ends with a dot. */
+                    @media (width >= 64rem) {
+                        justify-content: flex-end;
+                        column-gap: 0;
+                        margin-inline-end: -2rem;
+                        li {
+                            position: relative;
+                            padding-inline-end: 2rem;
+                            &::after {
+                                content: '·' / '';
+                                position: absolute;
+                                inset-inline-end: 1rem;
+                                translate: 50% 0;
+                            }
+                        }
                     }
                 }
             }
@@ -313,6 +340,22 @@
                     justify-content: space-between;
                     margin-top: 3rem;
                     padding-top: 0.5rem;
+                    column-gap: 3rem;
+                    /* Clip only the separators beyond the outer edges; keep
+                       0.5rem for focus outlines and leave the other sides
+                       open for the language menu. */
+                    clip-path: inset(-100vh -100vw -100vh -0.5rem);
+                    .ss-footer__credits {
+                        flex: 0 1 auto;
+                    }
+                    .ss-footer__utilities {
+                        flex: 1 1 0;
+                        justify-content: flex-end;
+                        column-gap: 2rem;
+                        nav {
+                            clip-path: inset(-100vh -0.5rem -100vh -100vw);
+                        }
+                    }
                 }
             }
         }
