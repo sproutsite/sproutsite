@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.7.7] - 2026-12-15
+
 ### Added
 
 - `header.links` accepts `type: menu` with a `label`, an optional `icon` and one to ten `links`. The entry opens a dropdown list styled like the language selection; in the mobile menu, the list opens in place. Its label is marked as active while a page from the list is open. Use it to group related pages when the header has more links than fit on one line.
