@@ -94,6 +94,12 @@ for (const document of snapshot.documents) {
             sha256(readFileSync(source.path, 'utf8')),
             source.path,
         );
+    const sectionIds = document.sections.map(({ id }) => id);
+    assert.equal(
+        new Set(sectionIds).size,
+        sectionIds.length,
+        `${document.id}: duplicate section IDs ${sectionIds.join(', ')}`,
+    );
     for (const section of document.sections) {
         for (const example of section.examples)
             assert.equal(

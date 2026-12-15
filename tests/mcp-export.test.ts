@@ -170,20 +170,27 @@ test('MCP snapshot scopes content, follows localized parent URLs, pairs translat
                     },
                 });
             }
-            const id = `showcase/features/01-content${suffix}`;
-            const body = '## Properties\n\nUse `layout`.\n';
-            documents.push({
-                id,
-                collection: 'documents',
-                filePath: write(`src/content/pages/${id}.md`, body),
-                body,
-                data: {
-                    tone: 'default',
-                    type: 'small',
-                    spacing: 'default',
-                    fullWidth: false,
-                },
-            });
+            for (const [name, body] of [
+                ['hero', 'Look up the fields.\n'],
+                ['01-content', '## Properties\n\nUse `layout`.\n'],
+                // A numbered section named like the page hero.
+                ['02-hero', '## Introduce a page\n\nUse `hero.md`.\n'],
+            ] as const) {
+                const id = `showcase/features/${name}${suffix}`;
+                documents.push({
+                    id,
+                    collection: 'documents',
+                    filePath: write(`src/content/pages/${id}.md`, body),
+                    body,
+                    data: {
+                        title: 'Features',
+                        tone: 'default',
+                        type: 'small',
+                        spacing: 'default',
+                        fullWidth: false,
+                    },
+                });
+            }
         }
         write('.env', 'PRIVATE_SECRET=never-export-this\n');
         const snapshot = createSnapshot(pages, documents, root, {
@@ -204,6 +211,12 @@ test('MCP snapshot scopes content, follows localized parent URLs, pairs translat
         )!;
         assert.equal(german.url, 'https://example.com/demo/de/dokumentation/');
         assert.equal(german.translations[0]?.id, 'documentation:en');
+        assert.deepEqual(
+            snapshot.documents
+                .find(({ id }) => id === 'showcase/features:en')
+                ?.sections.map(({ id }) => id),
+            ['page-hero', 'content', 'hero'],
+        );
         assert.equal(snapshot.components[0]?.name, 'Feature');
         assert.equal(snapshot.components[0]?.documents.length, 2);
         assert.deepEqual(

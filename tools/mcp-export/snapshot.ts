@@ -207,6 +207,14 @@ export function createSnapshot(
                     ...content,
                 };
             });
+            // hero.md and a numbered section named `hero` (such as
+            // `03-hero.mdx`) would share the ID `hero`. The numbered section
+            // keeps it, matching its heading anchors on the website.
+            if (
+                page.hero &&
+                sections.slice(1).some(({ id }) => id === sections[0]!.id)
+            )
+                sections[0] = { ...sections[0]!, id: 'page-hero' };
             const heading = page.hero?.data.title ?? page.entry.data.title;
             const markdown = [
                 `# ${heading}`,
