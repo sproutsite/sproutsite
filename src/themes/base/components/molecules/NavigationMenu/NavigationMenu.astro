@@ -1,0 +1,92 @@
+---
+import Icon from '#sproutsite/icon';
+import type { ComponentProps } from 'astro/types';
+import type {
+    HeaderMenu,
+    SiteConfig,
+} from '../../../../../lib/sproutsite/types.js';
+import {
+    contentHref,
+    externalLinkAttributes,
+} from '../../../../../lib/sproutsite/urls.js';
+import { navigationCurrent } from '../../organisms/Header/navigation.js';
+
+interface Props {
+    site: SiteConfig;
+    route: string;
+    menu: HeaderMenu;
+}
+const { site, route, menu } = Astro.props;
+type IconName = ComponentProps<typeof Icon>['name'];
+// Icon validates configured names against Lucide at render time.
+const menuIcon = menu.icon as IconName | undefined;
+const links = menu.links.map((link) => ({
+    ...link,
+    icon: link.icon as IconName | undefined,
+    current: navigationCurrent(link.href, route),
+    attributes: externalLinkAttributes(link.href, site),
+}));
+const current = links.some((link) => link.current);
+---
+
+<details class:list={['ss-nav-menu', { 'ss-nav-menu--current': current }]}>
+    <summary class="ss-nav-menu__toggle ss-header__link btn btn-ghost btn-sm">
+        {menuIcon && <Icon name={menuIcon} size={20} />}
+        <span>{menu.label}</span>
+        <Icon name="ChevronDown" size={16} />
+    </summary>
+    <ul class="ss-nav-menu__options">
+        {links.map((link) => (
+            <li>
+                <a
+                    href={contentHref(link.href, site)}
+                    {...link.attributes}
+                    aria-current={link.current}
+                >
+                    {link.icon && <Icon name={link.icon} size={20} />}
+                    <span>{link.label}</span>
+                </a>
+            </li>
+        ))}
+    </ul>
+</details>
+
+<script>
+    document
+        .querySelectorAll<HTMLDetailsElement>('.ss-nav-menu')
+        .forEach((menu) => {
+            const positionOptions = () => {
+                if (!menu.open) return;
+                const options = menu.querySelector<HTMLElement>(
+                    '.ss-nav-menu__options',
+                );
+                if (!options) return;
+                options.style.removeProperty('--ss-nav-menu-shift');
+                if (menu.closest('.ss-header__dialog')) return;
+                // Keep the open list inside the viewport near screen edges.
+                const bounds = options.getBoundingClientRect();
+                const shift = Math.max(
+                    16 - bounds.left,
+                    Math.min(0, window.innerWidth - 16 - bounds.right),
+                );
+                options.style.setProperty('--ss-nav-menu-shift', `${shift}px`);
+            };
+            menu.addEventListener('toggle', positionOptions);
+            window.addEventListener('resize', positionOptions);
+            document.addEventListener('click', (event) => {
+                if (
+                    event.target instanceof Node &&
+                    !menu.contains(event.target)
+                )
+                    menu.open = false;
+            });
+            menu.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && menu.open) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    menu.open = false;
+                    menu.querySelector('summary')?.focus();
+                }
+            });
+        });
+</script>

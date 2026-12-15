@@ -43,6 +43,28 @@ header:
 
 Replace the email address. `separator` draws the dividing line; `cta` renders a button. Ordinary entries remain links. Icon names use Lucide PascalCase. Do not add the deployment base or language prefix to internal content links; Sproutsite handles those.
 
+#### Group links in a menu
+
+When the header has more links than fit on one line, group related pages in a menu. It opens a list below its label, like the language selection; in the mobile menu, the list opens in place.
+
+```yaml
+header:
+    links:
+        - type: menu
+          label: Company
+          links:
+              - label: About us
+                href: /about/
+                icon: Users
+              - label: Jobs
+                href: /jobs/
+                icon: Briefcase
+        - label: Blog
+          href: /blog/
+```
+
+A menu needs a `label` and one to ten `links`; each link accepts an optional `icon`. A menu can't contain another menu, a separator or a button. The label is marked as active while a page from the menu is open. Check on a wide screen that all entries still fit on one line.
+
 ### Footer and external links
 
 Edit the existing `footer.text` and `footer.links`. Optional `footer.groups` adds titled columns; `footer.builtWith: false` hides the “Built with Sproutsite” link, `footer.showVersion: true` shows the library version, and `footer.copyright` adds a copyright notice. Supported social platforms are GitHub, Instagram and Facebook. The [configuration reference](/documentation/content/) shows the full fields and language-switcher setup.

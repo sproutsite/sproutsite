@@ -177,6 +177,17 @@ const siteSchema = z.object({
                 z.union([
                     z.object({ type: z.literal('separator') }).strict(),
                     z.object({ type: z.literal('language-switcher') }).strict(),
+                    z
+                        .object({
+                            type: z.literal('menu'),
+                            label: headerLinkSchema.shape.label,
+                            icon: headerLinkSchema.shape.icon,
+                            links: z
+                                .array(headerLinkSchema.strict())
+                                .min(1)
+                                .max(10),
+                        })
+                        .strict(),
                     headerLinkSchema
                         .extend({
                             type: z.literal('cta'),
@@ -200,9 +211,13 @@ const siteSchema = z.object({
                 ]),
             )
             .min(1)
-            .refine((items) => items.some((item) => 'href' in item), {
-                message: 'must contain at least one navigation link',
-            }),
+            .refine(
+                (items) =>
+                    items.some((item) => 'href' in item || 'links' in item),
+                {
+                    message: 'must contain at least one navigation link',
+                },
+            ),
     }),
     search: z.object({ enabled: z.boolean() }).strict().optional(),
     breadcrumbs: z.object({ enabled: z.boolean() }).strict().optional(),

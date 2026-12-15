@@ -6,14 +6,17 @@ tone:
 
 import { Eyebrow } from 'sproutsite/components';
 
-<Eyebrow>Roles and responsibilities</Eyebrow>
+<Eyebrow>The idea</Eyebrow>
 
-## A framework for Astro components
+## A fixed frame for coding agents
 
-Developers provide the theme and reusable components. Editors maintain Markdown, page metadata, and global configuration. This makes it possible to present DaisyUI or Tailwind building blocks consistently.
+Coding agents such as Claude Code or Codex can write and change web pages quickly. Without a frame, every change can turn out differently: a new layout here, a broken link there, a page without a description.
 
-The result remains a static website without additional runtime services.
+Sproutsite gives the agent that frame. Your content lives in text files in your project. Pages are built from a supplied design and tested building blocks. Before anything is published, broken links, missing fields and weak color contrast stop the build. The result is a static website: finished pages without a database or CMS server.
 
-Sproutsite is an npm-based, agent-first Static CMS powered by Astro and TypeScript. Content and page structures remain versionable files. The published website requires no CMS server runtime.
+- **Your files:** Text, page structure and settings are plain files that you can read, version and take with you.
+- **Proven technology:** Sproutsite is built on Astro, a widely used web framework, and adds only the rules for content pages.
+- **No built-in AI:** You choose the coding agent. Sproutsite itself sends nothing to an AI service.
+- **Your decision:** The agent suggests and edits; you review the result and decide what goes live.
 
-Sproutsite contains no AI agent itself. External coding agents such as Codex or Claude Code support the creation and editing of content, components, and pages. Responsibility and approval remain with the project team.
+[How files become pages](/documentation/getting-started/your-website/pages-and-sections/)

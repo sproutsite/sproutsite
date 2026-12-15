@@ -1,7 +1,7 @@
 ---
-title: Eine klare Grundlage für Astro-Projekte
-eyebrow: Das Konzept
+title: Über Sproutsite
+eyebrow: Idee, Stand und Menschen
 tone: brand
 ---
 
-Sproutsite nutzt die erprobten Mechanismen von Astro und ergänzt nur die Regeln, die für konsistente Inhaltsseiten und wiederverwendbare Komponenten nötig sind.
+Sproutsite ist ein Open-Source-CMS für Websites, die du mit einem Coding-Agenten erstellst und pflegst. Hier erfährst du, welche Idee dahintersteht, wie ausgereift Sproutsite heute ist und wer es entwickelt.

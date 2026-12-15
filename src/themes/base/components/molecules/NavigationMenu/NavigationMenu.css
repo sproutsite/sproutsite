@@ -1,0 +1,116 @@
+@layer components {
+    /* A header entry that opens a list of links. The toggle shares the
+       header link look; the list mirrors the language selection. */
+    .ss-nav-menu {
+        position: relative;
+
+        > summary {
+            list-style: none;
+            cursor: pointer;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+        }
+
+        .ss-nav-menu__options {
+            position: absolute;
+            inset-block-start: calc(100% + 1.5rem);
+            inset-inline-start: 50%;
+            translate: calc(-50% + var(--ss-nav-menu-shift, 0px)) 0;
+            z-index: 50;
+            min-width: 13rem;
+            max-width: calc(100vw - 2rem);
+            margin: 0;
+            padding: 0.5rem;
+            list-style: none;
+            font-size: 1rem;
+            line-height: 1.6;
+            border: 1px solid
+                var(--ss-header-dropdown-border, var(--color-base-300));
+            border-radius: 0.75rem;
+            background: var(--ss-header-dropdown-bg, var(--color-base-100));
+            @apply shadow-lg;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset-block-start: 0;
+                inset-inline-start: calc(50% - var(--ss-nav-menu-shift, 0px));
+                width: 0.875rem;
+                height: 0.875rem;
+                background: inherit;
+                border-top: inherit;
+                border-left: inherit;
+                translate: -50% -50%;
+                rotate: 45deg;
+            }
+
+            a {
+                display: flex;
+                align-items: center;
+                gap: 0.625rem;
+                min-height: 2.75rem;
+                padding: 0.5rem 0.75rem;
+                border-radius: 0.25rem;
+                color: inherit;
+                text-decoration: none;
+                white-space: nowrap;
+
+                &:hover {
+                    color: var(--ss-language-hover, var(--color-hero-cyan));
+                    text-decoration: underline;
+                    text-underline-offset: 0.25em;
+                    background: color-mix(
+                        in srgb,
+                        currentColor 10%,
+                        transparent
+                    );
+                }
+
+                &:focus-visible {
+                    outline-color: var(
+                        --ss-language-focus,
+                        var(--color-hero-green)
+                    );
+                }
+
+                &[aria-current] {
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .ss-header__dialog & {
+            width: 100%;
+
+            .ss-nav-menu__options {
+                position: static;
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+                margin-top: 0.5rem;
+                translate: none;
+                font-size: 1.125rem;
+                box-shadow: none;
+
+                &::before {
+                    display: none;
+                }
+
+                a {
+                    white-space: normal;
+
+                    &[aria-current] {
+                        color: var(--color-hero-cyan);
+                        background: color-mix(
+                            in srgb,
+                            var(--color-brand-content) 10%,
+                            transparent
+                        );
+                    }
+                }
+            }
+        }
+    }
+}

@@ -92,6 +92,7 @@
         "#sproutsite/brandlogo": "./src/themes/base/components/atoms/BrandLogo/BrandLogo.astro",
         "#sproutsite/herobackground": "./src/themes/base/components/atoms/HeroBackground/HeroBackground.astro",
         "#sproutsite/languageswitcher": "./src/themes/base/components/molecules/LanguageSwitcher/LanguageSwitcher.astro",
+        "#sproutsite/navigationmenu": "./src/themes/base/components/molecules/NavigationMenu/NavigationMenu.astro",
         "#sproutsite/document": "./src/package/Document.astro"
     },
     "engines": {

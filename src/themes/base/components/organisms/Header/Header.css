@@ -85,7 +85,11 @@
                 ) !important;
             }
 
-            &:is([aria-current='page'], [aria-current='location']) {
+            &:is(
+                [aria-current='page'],
+                [aria-current='location'],
+                .ss-nav-menu--current > *
+            ) {
                 --btn-bg: transparent !important;
                 --btn-border: transparent !important;
                 @apply font-bold;
@@ -227,7 +231,11 @@
                 text-align: start;
                 white-space: normal;
 
-                &:is([aria-current='page'], [aria-current='location']) {
+                &:is(
+                    [aria-current='page'],
+                    [aria-current='location'],
+                    .ss-nav-menu--current > *
+                ) {
                     font-weight: 700 !important;
 
                     &::after {

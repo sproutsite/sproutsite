@@ -6,7 +6,7 @@ import test from 'node:test';
 import { stringify } from 'yaml';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
 
-test('validates header links, separators, and CTA variants', () => {
+test('validates header links, separators, menus, and CTA variants', () => {
     const directory = mkdtempSync(join(tmpdir(), 'sproutsite-header-'));
     const previousDirectory = process.cwd();
     mkdirSync(join(directory, 'src/content'), { recursive: true });
@@ -50,6 +50,19 @@ test('validates header links, separators, and CTA variants', () => {
                 { ...cta, icon: 'Mail', variant: 'primary' },
             ],
         );
+        const menu = {
+            type: 'menu',
+            label: 'Project',
+            icon: 'Sprout',
+            links: [
+                { label: 'About', href: '/about/', icon: 'Info' },
+                { label: 'GitHub', href: 'https://github.com/example' },
+            ],
+        };
+        assert.deepEqual(configure([menu, cta]), [
+            menu,
+            { ...cta, variant: 'primary' },
+        ]);
         for (const variant of [
             'primary',
             'secondary',
@@ -76,6 +89,13 @@ test('validates header links, separators, and CTA variants', () => {
             [{ ...cta, icon: 123 }],
             [link, { type: 'separator', icon: 'Mail' }],
             [link, { type: 'language-switcher', href: '/' }],
+            [{ ...menu, links: [] }],
+            [{ ...menu, label: '' }],
+            [{ ...menu, href: '/' }],
+            [{ ...menu, links: [menu] }],
+            [{ ...menu, links: [cta] }],
+            [{ type: 'menu', label: 'Missing links' }],
+            [{ ...menu, links: Array.from({ length: 11 }, () => link) }],
         ]) {
             assert.throws(() => configure(invalid), /header.links/);
         }

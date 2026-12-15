@@ -4,6 +4,7 @@ import BrandLogo from '#sproutsite/brandlogo';
 import Button from '#sproutsite/button';
 import Icon from '#sproutsite/icon';
 import LanguageSwitcher from '#sproutsite/languageswitcher';
+import NavigationMenu from '#sproutsite/navigationmenu';
 import type { ComponentProps } from 'astro/types';
 import { t } from '../../../i18n/index.js';
 import type { HeaderProps } from '../../../../../lib/sproutsite/types.js';
@@ -60,6 +61,17 @@ const firstSeparator = site.header.links.findIndex(
                         return (
                             <li>
                                 <LanguageSwitcher site={site} route={route} />
+                            </li>
+                        );
+                    }
+                    if (link.type === 'menu') {
+                        return (
+                            <li>
+                                <NavigationMenu
+                                    site={site}
+                                    route={route}
+                                    menu={link}
+                                />
                             </li>
                         );
                     }
@@ -173,7 +185,7 @@ const firstSeparator = site.header.links.findIndex(
             const closeLanguageMenus = () =>
                 header
                     .querySelectorAll<HTMLDetailsElement>(
-                        '.ss-language-switcher',
+                        '.ss-language-switcher, .ss-nav-menu',
                     )
                     .forEach((menu) => {
                         menu.open = false;

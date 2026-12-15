@@ -41,7 +41,16 @@ export type HeaderItem =
               | 'error';
       })
     | { type: 'separator' }
-    | { type: 'language-switcher' };
+    | { type: 'language-switcher' }
+    | HeaderMenu;
+
+/** A header entry that opens a dropdown list of links. */
+export interface HeaderMenu {
+    type: 'menu';
+    label: string;
+    icon?: string;
+    links: (Link & { icon?: string })[];
+}
 
 /** Shared layout data. route has translated segments but no locale/base prefix. */
 export interface LayoutComponentProps {

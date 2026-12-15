@@ -43,6 +43,28 @@ header:
 
 Ersetze die E-Mail-Adresse. `separator` zeichnet die Trennlinie, `cta` erzeugt einen Button. Normale Einträge bleiben Links. Icons verwenden den Lucide-Namen in PascalCase. Ergänze bei internen Inhaltslinks weder den Basispfad noch ein Sprachpräfix; Sproutsite übernimmt das.
 
+#### Links in einem Menü zusammenfassen
+
+Passen nicht mehr alle Links in eine Zeile, fasse zusammengehörige Seiten in einem Menü zusammen. Es öffnet unter seiner Bezeichnung eine Liste, wie die Sprachauswahl; im mobilen Menü klappt die Liste an Ort und Stelle auf.
+
+```yaml
+header:
+    links:
+        - type: menu
+          label: Unternehmen
+          links:
+              - label: Über uns
+                href: /ueber-uns/
+                icon: Users
+              - label: Jobs
+                href: /jobs/
+                icon: Briefcase
+        - label: Blog
+          href: /blog/
+```
+
+Ein Menü braucht ein `label` und ein bis zehn `links`; jeder Link kann ein `icon` haben. Ein Menü kann kein weiteres Menü, keine Trennlinie und keinen Button enthalten. Die Bezeichnung wird als aktiv markiert, solange eine Seite aus dem Menü geöffnet ist. Prüfe auf einem breiten Bildschirm, ob alle Einträge weiterhin in eine Zeile passen.
+
 ### Footer und externe Links
 
 Bearbeite `footer.text` und `footer.links`. Optional ergänzt `footer.groups` Spalten mit eigenen Überschriften; `footer.builtWith: false` blendet den Link „Built with Sproutsite“ aus, `footer.showVersion: true` zeigt die Bibliotheksversion, und `footer.copyright` ergänzt einen Copyright-Hinweis. Unterstützte Social-Plattformen sind GitHub, Instagram und Facebook. Die [Konfigurationsreferenz](/dokumentation/inhalte/) zeigt sämtliche Felder und den Sprachumschalter.

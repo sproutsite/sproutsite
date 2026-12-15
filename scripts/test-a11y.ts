@@ -176,6 +176,43 @@ async function checkFullscreenHero(page: Page) {
     await page.setViewportSize(viewport);
 }
 
+async function checkHeaderMenus(page: Page) {
+    const menus = page.locator('.ss-header__inner .ss-nav-menu');
+    const count = await menus.count();
+    for (let index = 0; index < count; index += 1) {
+        const menu = menus.nth(index);
+        const summary = menu.locator('summary');
+        const options = menu.locator('.ss-nav-menu__options');
+        await summary.focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await menu.getAttribute('open'), '');
+        const bounds = (await options.boundingBox())!;
+        assert.ok(bounds.x >= 0);
+        assert.ok(bounds.x + bounds.width <= page.viewportSize()!.width);
+        const results = await new AxeBuilder({ page }).analyze();
+        assert.deepEqual(
+            results.violations.map((violation) => violation.id),
+            [],
+        );
+        await page.keyboard.press('Tab');
+        assert.ok(
+            await options.evaluate((element) =>
+                element.contains(document.activeElement),
+            ),
+        );
+        await page.keyboard.press('Escape');
+        assert.equal(await menu.getAttribute('open'), null);
+        assert.ok(
+            await summary.evaluate(
+                (element) => element === document.activeElement,
+            ),
+        );
+        await summary.click();
+        await page.mouse.click(5, 600);
+        assert.equal(await menu.getAttribute('open'), null);
+    }
+}
+
 async function checkMobileNavigation(page: Page, german: boolean) {
     const originalUrl = page.url();
     const trigger = page.getByRole('button', {
@@ -243,6 +280,22 @@ async function checkMobileNavigation(page: Page, german: boolean) {
     await page.keyboard.press('Escape');
     assert.equal(await languages.getAttribute('open'), null);
     assert.ok(await dialog.isVisible());
+    // Header menus open in place inside the mobile dialog.
+    const menu = dialog.locator('.ss-nav-menu').first();
+    if (await menu.count()) {
+        await menu.locator('summary').click();
+        const options = menu.locator('.ss-nav-menu__options');
+        assert.equal(
+            await options.evaluate(
+                (element) => getComputedStyle(element).position,
+            ),
+            'static',
+        );
+        assert.ok(await options.getByRole('link').first().isVisible());
+        await page.keyboard.press('Escape');
+        assert.equal(await menu.getAttribute('open'), null);
+        assert.ok(await dialog.isVisible());
+    }
     for (let step = 0; step < 12; step += 1) {
         await page.keyboard.press('Tab');
         assert.ok(
@@ -303,7 +356,7 @@ async function checkMobileNavigation(page: Page, german: boolean) {
     assert.equal(await page.evaluate(() => window.scrollY), scrollPosition);
     await trigger.click();
     const destination = dialog
-        .locator('.ss-header__link:not([aria-current])')
+        .locator('a.ss-header__link:not([aria-current])')
         .first();
     const href = await destination.getAttribute('href');
     assert.ok(href);
@@ -819,6 +872,12 @@ try {
                 ['/', '/de/', '/blog/', '/de/blog/'].includes(route)
             ) {
                 await checkMobileNavigation(page, german);
+            }
+            if (
+                viewport.name === 'desktop' &&
+                ['/', '/de/', '/features/'].includes(route)
+            ) {
+                await checkHeaderMenus(page);
             }
             if (route === '/blog/' || route === '/de/blog/') {
                 const settings = loadSiteConfig(german ? 'de' : 'en').blog;

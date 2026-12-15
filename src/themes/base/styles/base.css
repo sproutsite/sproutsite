@@ -38,6 +38,7 @@
 @import '../components/molecules/Tabs/Tabs.css';
 @import '../components/molecules/SelectPanels/SelectPanels.css';
 @import '../components/molecules/LanguageSwitcher/LanguageSwitcher.css';
+@import '../components/molecules/NavigationMenu/NavigationMenu.css';
 @import '../components/molecules/Alert/Alert.css';
 @import '../components/molecules/ContentTable/ContentTable.css';
 @import '../components/molecules/Card/Card.css';

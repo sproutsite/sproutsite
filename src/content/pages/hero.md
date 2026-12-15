@@ -12,6 +12,7 @@ actions:
     - label: Common questions
       href: /faq/
       variant: secondary
+tagline: Public beta – ready to use, with changes possible before version 1.0.
 ---
 
 Sproutsite lets you build and maintain websites with a **coding agent such as Claude Code or Codex**. You describe what you want in a prompt – from creating your new website to the next change.

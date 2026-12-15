@@ -3,14 +3,34 @@ i18n:
 
 header:
     links:
-        - label: Startseite
-          href: /
+        - type: menu
+          label: Produkt
+          links:
+              - label: Funktionen
+                href: /funktionen/
+                icon: ListChecks
+              - label: Showcase
+                href: /showcase/
+                icon: LayoutTemplate
+              - label: FAQ
+                href: /faq/
+                icon: CircleQuestionMark
         - label: Dokumentation
           href: /dokumentation/
-        - label: Showcase
-          href: /showcase/
         - label: Blog
           href: /blog/
+        - type: menu
+          label: Projekt
+          links:
+              - label: Über Sproutsite
+                href: /info/
+                icon: Sprout
+              - label: GitHub
+                href: https://github.com/sproutsite/sproutsite
+                icon: CodeXml
+              - label: Changelog
+                href: https://github.com/sproutsite/sproutsite/blob/main/CHANGELOG.md
+                icon: Layers
         - type: separator
         - type: language-switcher
         - type: cta
