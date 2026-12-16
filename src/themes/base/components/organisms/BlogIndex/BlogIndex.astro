@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import {
     blogFeedRoute,
     blogRouteFromId,
+    canonicalUrl,
     contentHref,
 } from '../../../../../lib/sproutsite/urls.js';
 import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
@@ -28,6 +29,9 @@ const blog = site.blog ?? {
     },
     articles: { heading: t(locale, 'blogHeading') },
 };
+const feedUrl = canonicalUrl(blogFeedRoute, site);
+// Narrow screens may break the address only after a slash.
+const feedUrlParts = feedUrl.split(/(?<=\/)/);
 const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
     day: '2-digit',
     month: 'long',
@@ -77,13 +81,72 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
                 ))}
             </div>
             {posts.length > 0 && (
-                <p class="ss-blog-index__feed">
-                    <a href={contentHref(blogFeedRoute, site)}>
-                        <Icon name="Rss" size={16} />
+                <div
+                    class="ss-blog-index__feed"
+                    data-address={feedUrl}
+                    data-copied={t(locale, 'blogFeedCopied')}
+                    data-failed={t(locale, 'blogFeedCopyFailed')}
+                >
+                    <h3 id="blog-feed">
+                        <Icon name="Rss" size={20} />
                         {t(locale, 'blogFeed')}
-                    </a>
-                </p>
+                    </h3>
+                    <p>{t(locale, 'blogFeedHint')}</p>
+                    <p class="ss-blog-index__feed-address">
+                        <code>
+                            {feedUrlParts.map((part) => (
+                                <>
+                                    {part}
+                                    <wbr />
+                                </>
+                            ))}
+                        </code>
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-primary"
+                            hidden
+                        >
+                            <Icon name="Copy" size={16} />
+                            {t(locale, 'blogFeedCopy')}
+                        </button>
+                    </p>
+                    <p class="ss-blog-index__feed-status" role="status" />
+                    <p class="ss-blog-index__feed-link">
+                        <a href={contentHref(blogFeedRoute, site)}>
+                            {t(locale, 'blogFeedOpen')}
+                        </a>
+                    </p>
+                </div>
             )}
         </div>
     </div>
 </section>
+
+<script>
+    // The copy button appears only where the browser offers the clipboard.
+    document
+        .querySelectorAll<HTMLElement>('.ss-blog-index__feed')
+        .forEach((feed) => {
+            const button = feed.querySelector('button');
+            const address = feed.dataset.address;
+            const status = feed.querySelector<HTMLElement>(
+                '.ss-blog-index__feed-status',
+            );
+            if (!button || !address || !status || !navigator.clipboard) return;
+            let reset: number | undefined;
+            button.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(address);
+                    status.textContent = feed.dataset.copied ?? '';
+                } catch {
+                    status.textContent = feed.dataset.failed ?? '';
+                }
+                window.clearTimeout(reset);
+                reset = window.setTimeout(
+                    () => (status.textContent = ''),
+                    4000,
+                );
+            });
+            button.hidden = false;
+        });
+</script>

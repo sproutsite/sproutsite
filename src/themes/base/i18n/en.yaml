@@ -10,6 +10,11 @@ blogDescription: Updates, decisions, and milestones.
 blogHeading: Latest articles
 readMore: Learn more
 blogFeed: Subscribe via RSS
+blogFeedHint: 'A feed reader shows new articles as soon as they are published, without visiting this website. Add this address to your reader:'
+blogFeedCopy: Copy address
+blogFeedCopied: Address copied.
+blogFeedCopyFailed: Copying is not available. Please select and copy the address.
+blogFeedOpen: Open feed
 foundationDefault: Default surface
 foundationMuted: Muted surface
 foundationBorder: Border color

@@ -188,7 +188,7 @@ for (const locale of site.i18n.locales) {
         throw new Error(`Missing blog feed discovery link for ${locale}`);
     if (
         !overview.includes(
-            `<p class="ss-blog-index__feed"><a href="${feedHref}"`,
+            `<p class="ss-blog-index__feed-link"><a href="${feedHref}"`,
         )
     )
         throw new Error(`Missing visible blog feed link for ${locale}`);

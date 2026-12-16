@@ -9,15 +9,42 @@
                 }
             }
 
+            /* Subscribe box: explains the feed and offers its address. */
             .ss-blog-index__feed {
-                @apply mt-10 mb-0 text-sm text-base-content/70;
+                @apply mt-12 rounded-box border border-base-300 bg-base-200 p-6;
+                max-width: 48rem;
 
-                a {
-                    @apply inline-flex min-h-6 items-center gap-2 font-normal text-inherit no-underline;
+                h3 {
+                    @apply mt-0 flex items-center gap-2;
+                }
 
-                    &:hover {
-                        @apply text-base-content underline;
+                p {
+                    @apply my-3;
+                }
+
+                .ss-blog-index__feed-address {
+                    @apply flex flex-wrap items-center gap-3;
+
+                    code {
+                        @apply rounded-field bg-base-100 px-3 py-2;
+                        overflow-wrap: anywhere;
                     }
+
+                    .btn {
+                        @apply min-h-11;
+                    }
+                }
+
+                .ss-blog-index__feed-status {
+                    @apply my-0 text-sm;
+
+                    &:empty {
+                        display: none;
+                    }
+                }
+
+                .ss-blog-index__feed-link {
+                    @apply mb-0;
                 }
             }
 
