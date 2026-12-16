@@ -9,8 +9,8 @@
  * Further files can be listed in astro.config.ts or imported here, before rules.
  */
 
-/* sproutsite.dev: the homepage hero writes “Sproutsite” like the logo, in
- * Figtree Bold with “site” in the logo's aqua. Figtree is stored locally;
+/* sproutsite.dev: hero titles use Figtree Bold like the logo; the homepage
+ * adds the symbol and writes “site” in the logo's aqua. Figtree is stored locally;
  * its SIL Open Font License is in ./fonts/figtree-OFL.txt. */
 @font-face {
     font-family: 'Figtree';
@@ -24,15 +24,19 @@
         U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Every hero title on sproutsite.dev uses the logo typeface. */
+.ss-hero__title {
+    font-family: 'Figtree', var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.012em;
+}
+
 .ss-hero--wordmark {
     .ss-hero__inner .ss-hero__title {
         display: flex;
         align-items: center;
         /* Same proportions as the logo: the symbol is twice the cap height. */
         gap: 0.24em;
-        font-family: 'Figtree', var(--font-heading);
-        font-weight: 700;
-        letter-spacing: -0.012em;
 
         /* Decorative symbol; the heading text stays “Sproutsite”. */
         &::before {
