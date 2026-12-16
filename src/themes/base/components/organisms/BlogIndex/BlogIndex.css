@@ -9,8 +9,21 @@
                 }
             }
 
-            /* Subscribe box: explains the feed and offers its address. */
-            .ss-blog-index__feed {
+            /* Plain subscribe link (blog.subscribe: simple). */
+            .ss-blog-index__feed--simple {
+                @apply mt-10 mb-0 text-sm text-base-content/70;
+
+                a {
+                    @apply inline-flex min-h-6 items-center gap-2 font-normal text-inherit no-underline;
+
+                    &:hover {
+                        @apply text-base-content underline;
+                    }
+                }
+            }
+
+            /* Subscribe box (blog.subscribe: full): explains the feed and offers its address. */
+            .ss-blog-index__feed--full {
                 @apply mt-12 rounded-box border border-base-300 bg-base-200 p-6;
                 max-width: 48rem;
 

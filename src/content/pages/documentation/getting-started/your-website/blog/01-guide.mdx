@@ -58,6 +58,19 @@ Add `/blog/` to navigation when you want it visible there. Review the overview i
 
 ### RSS feed
 
-Sproutsite publishes an RSS feed for each language that has articles: `/blog/rss.xml` for the default language and, for example, `/de/blog/rss.xml` for German. It lists each article's title, description, publication date and link, newest first; the feed title and description come from the `blog` settings above. Below the article list, the blog overview explains in one sentence what a feed reader does and shows the feed address with a button that copies it, plus a link to the feed. Every page announces it in its HTML head, so feed readers find it from your homepage address. Without articles, no feed is generated.
+Sproutsite publishes an RSS feed for each language that has articles: `/blog/rss.xml` for the default language and, for example, `/de/blog/rss.xml` for German. It lists each article's title, description, publication date and link, newest first; the feed title and description come from the `blog` settings above. Every page announces it in its HTML head, so feed readers find it from your homepage address. Without articles, no feed is generated.
+
+Whether the blog overview also shows the feed below the article list is set with `blog.subscribe`:
+
+- `off`: nothing is shown. This is the default when the field is missing.
+- `simple`: a small “Subscribe via RSS” link.
+- `full`: a box that explains in one sentence what a feed reader does, shows the feed address with a button that copies it, and links to the feed.
+
+```yaml
+blog:
+    subscribe: full
+```
+
+The setting changes only the visible area; the feed and its announcement in the HTML head stay in place. Locale files inherit it and can override it.
 
 [Back to the quick start and more topics](/documentation/getting-started/your-website/)

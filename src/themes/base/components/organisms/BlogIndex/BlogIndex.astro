@@ -21,14 +21,15 @@ interface Props {
 
 const { posts, site } = Astro.props;
 const locale = supportedLocale(site.i18n.locale);
-const blog = site.blog ?? {
-    hero: {
-        title: 'Blog',
-        description: t(locale, 'blogDescription'),
-        eyebrow: t(locale, 'blogEyebrow'),
-    },
-    articles: { heading: t(locale, 'blogHeading') },
+const hero = site.blog?.hero ?? {
+    title: 'Blog',
+    description: t(locale, 'blogDescription'),
+    eyebrow: t(locale, 'blogEyebrow'),
 };
+const heading = site.blog?.articles?.heading ?? t(locale, 'blogHeading');
+// The feed and its HTML head link exist regardless; this only controls the visible area.
+const subscribe = posts.length > 0 ? (site.blog?.subscribe ?? 'off') : 'off';
+const feedHref = contentHref(blogFeedRoute, site);
 const feedUrl = canonicalUrl(blogFeedRoute, site);
 // Narrow screens may break the address only after a slash.
 const feedUrlParts = feedUrl.split(/(?<=\/)/);
@@ -42,9 +43,9 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
 
 <PageTitle
     site={site}
-    title={blog.hero.title}
-    eyebrow={blog.hero.eyebrow}
-    description={blog.hero.description}
+    title={hero.title}
+    eyebrow={hero.eyebrow}
+    description={hero.description}
     classes={site.hero.classes}
     variant="hero"
 />
@@ -54,7 +55,7 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
 >
     <div class="ss-section__inner site-shell">
         <div class="content-prose ss-blog-index__content">
-            <h2 id="blog-overview">{blog.articles.heading}</h2>
+            <h2 id="blog-overview">{heading}</h2>
             <div class="ss-blog-index__grid">
                 {posts.map((post) => (
                     <Card image={post.data.image} imageAlt={post.data.imageAlt}>
@@ -80,9 +81,17 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
                     </Card>
                 ))}
             </div>
-            {posts.length > 0 && (
+            {subscribe === 'simple' && (
+                <p class="ss-blog-index__feed ss-blog-index__feed--simple">
+                    <a href={feedHref}>
+                        <Icon name="Rss" size={16} />
+                        {t(locale, 'blogFeed')}
+                    </a>
+                </p>
+            )}
+            {subscribe === 'full' && (
                 <div
-                    class="ss-blog-index__feed"
+                    class="ss-blog-index__feed ss-blog-index__feed--full"
                     data-address={feedUrl}
                     data-copied={t(locale, 'blogFeedCopied')}
                     data-failed={t(locale, 'blogFeedCopyFailed')}
@@ -112,9 +121,7 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
                     </p>
                     <p class="ss-blog-index__feed-status" role="status" />
                     <p class="ss-blog-index__feed-link">
-                        <a href={contentHref(blogFeedRoute, site)}>
-                            {t(locale, 'blogFeedOpen')}
-                        </a>
+                        <a href={feedHref}>{t(locale, 'blogFeedOpen')}</a>
                     </p>
                 </div>
             )}
@@ -125,7 +132,7 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
 <script>
     // The copy button appears only where the browser offers the clipboard.
     document
-        .querySelectorAll<HTMLElement>('.ss-blog-index__feed')
+        .querySelectorAll<HTMLElement>('.ss-blog-index__feed--full')
         .forEach((feed) => {
             const button = feed.querySelector('button');
             const address = feed.dataset.address;

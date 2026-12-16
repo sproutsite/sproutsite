@@ -881,7 +881,7 @@ try {
             }
             if (route === '/blog/' || route === '/de/blog/') {
                 const settings = loadSiteConfig(german ? 'de' : 'en').blog;
-                assert.ok(settings);
+                assert.ok(settings?.hero && settings.articles);
                 assert.equal(
                     await page.locator('h1').innerText(),
                     settings.hero.title,

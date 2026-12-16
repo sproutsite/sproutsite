@@ -59,6 +59,19 @@ Ergänze `/blog/` im Menü, wenn der Bereich dort erscheinen soll. Prüfe Übers
 
 ### RSS-Feed
 
-Sproutsite veröffentlicht für jede Sprache mit Beiträgen einen RSS-Feed: `/blog/rss.xml` für die Standardsprache und zum Beispiel `/de/blog/rss.xml` für Deutsch. Er enthält Titel, Beschreibung, Veröffentlichungsdatum und Link jedes Beitrags, die neuesten zuerst; Titel und Beschreibung des Feeds stammen aus den `blog`-Einstellungen oben. Unter der Beitragsliste erklärt die Blog-Übersicht in einem Satz, was ein Feed-Reader tut, und zeigt die Feed-Adresse mit einem Button zum Kopieren sowie einen Link zum Feed. Jede Seite kündigt den Feed im HTML-Kopf an, sodass Feedreader ihn schon über die Adresse deiner Startseite finden. Ohne Beiträge entsteht kein Feed.
+Sproutsite veröffentlicht für jede Sprache mit Beiträgen einen RSS-Feed: `/blog/rss.xml` für die Standardsprache und zum Beispiel `/de/blog/rss.xml` für Deutsch. Er enthält Titel, Beschreibung, Veröffentlichungsdatum und Link jedes Beitrags, die neuesten zuerst; Titel und Beschreibung des Feeds stammen aus den `blog`-Einstellungen oben. Jede Seite kündigt den Feed im HTML-Kopf an, sodass Feedreader ihn schon über die Adresse deiner Startseite finden. Ohne Beiträge entsteht kein Feed.
+
+Ob die Blog-Übersicht den Feed zusätzlich unter der Beitragsliste zeigt, legst du mit `blog.subscribe` fest:
+
+- `off`: Es wird nichts angezeigt. Das gilt, wenn das Feld fehlt.
+- `simple`: ein kleiner Link „Per RSS abonnieren“.
+- `full`: ein Kasten, der in einem Satz erklärt, was ein Feed-Reader tut, die Feed-Adresse mit einem Button zum Kopieren zeigt und auf den Feed verlinkt.
+
+```yaml
+blog:
+    subscribe: full
+```
+
+Die Einstellung betrifft nur den sichtbaren Bereich; der Feed und seine Ankündigung im HTML-Kopf bleiben bestehen. Sprachdateien erben sie und können sie überschreiben.
 
 [Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/deine-website/)

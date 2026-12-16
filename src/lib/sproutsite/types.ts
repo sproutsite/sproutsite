@@ -87,8 +87,10 @@ export interface SiteConfig {
         external?: { newTab?: boolean; icon?: boolean };
     };
     blog?: {
-        hero: { title: string; description: string; eyebrow: string };
-        articles: { heading: string };
+        hero?: { title: string; description: string; eyebrow: string };
+        articles?: { heading: string };
+        /** Feed area below the article list; `off` when omitted. */
+        subscribe?: 'off' | 'simple' | 'full';
     };
     header: { links: HeaderItem[] };
     search?: { enabled: boolean };

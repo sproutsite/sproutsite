@@ -166,8 +166,13 @@ const siteSchema = z.object({
                     description: z.string().trim().min(1),
                     eyebrow: z.string().trim().min(1),
                 })
-                .strict(),
-            articles: z.object({ heading: z.string().trim().min(1) }).strict(),
+                .strict()
+                .optional(),
+            articles: z
+                .object({ heading: z.string().trim().min(1) })
+                .strict()
+                .optional(),
+            subscribe: z.enum(['off', 'simple', 'full']).optional(),
         })
         .strict()
         .optional(),

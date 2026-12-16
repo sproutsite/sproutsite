@@ -76,7 +76,17 @@
                 align-self: center;
             }
 
-            &:hover {
+            /* daisyUI fills focused buttons with base-200 and outlines them
+               in base-content, which hides both on the dark header. Keyboard
+               focus keeps the hover tint and the language selection's ring. */
+            &:focus-visible {
+                outline-color: var(
+                    --ss-language-focus,
+                    var(--color-hero-green)
+                ) !important;
+            }
+
+            &:is(:hover, :focus-visible) {
                 text-decoration: none;
                 --btn-bg: color-mix(
                     in srgb,

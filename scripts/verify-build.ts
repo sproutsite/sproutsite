@@ -186,12 +186,21 @@ for (const locale of site.i18n.locales) {
     const heads = [overview, ...(locale === site.i18n.locale ? [home] : [])];
     if (heads.some((html) => !discovery.test(html.split('</head>', 1)[0]!)))
         throw new Error(`Missing blog feed discovery link for ${locale}`);
+    // The visible feed area follows blog.subscribe; the head link above does not.
+    const subscribe = localeSite.blog?.subscribe ?? 'off';
+    const visible = {
+        off: '',
+        simple: `<p class="ss-blog-index__feed ss-blog-index__feed--simple"><a href="${feedHref}"`,
+        full: `<p class="ss-blog-index__feed-link"><a href="${feedHref}"`,
+    }[subscribe];
+    const feedAreas = overview.match(/class="ss-blog-index__feed /g) ?? [];
     if (
-        !overview.includes(
-            `<p class="ss-blog-index__feed-link"><a href="${feedHref}"`,
-        )
+        (visible && !overview.includes(visible)) ||
+        feedAreas.length !== (subscribe === 'off' ? 0 : 1)
     )
-        throw new Error(`Missing visible blog feed link for ${locale}`);
+        throw new Error(
+            `Visible blog feed area does not match blog.subscribe: ${subscribe} for ${locale}`,
+        );
 }
 
 if (!home.includes(`href="${withBase('/faq/', site.base)}"`))

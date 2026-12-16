@@ -260,7 +260,7 @@ Eine kurze Einführung in die Inhalte dieser Seite.
 
 ### Blog: `src/content/blog/YYYY-MM-DD.article-slug/`
 
-The optional `blog` object in `site.yaml` configures the overview's `title`, `eyebrow`, `description`, and article-list `heading`; when provided, all four must be non-empty strings. Consumer projects use these settings instead of changing the shared BlogIndex component.
+The optional `blog` object in `site.yaml` configures the overview's `hero` (`title`, `eyebrow`, `description`) and `articles.heading`; each provided group needs all of its fields as non-empty strings. `blog.subscribe` (`off`, `simple` or `full`; default `off`) controls only the visible feed area below the article list; the feed and its HTML head link are always generated. Consumer projects use these settings instead of changing the shared BlogIndex component.
 
 Each direct article directory in `src/content/blog/` is named `YYYY-MM-DD.article-slug`. The date prefix keeps the source tree chronologically ordered; only the lowercase hyphenated `article-slug` becomes the final URL segment below `/blog/`. Every article uses the same `page.yaml`, `hero.md`, and numbered Section structure as a normal content page. The overview at `/blog/` is generated automatically and orders articles by descending `pubDate`.
 

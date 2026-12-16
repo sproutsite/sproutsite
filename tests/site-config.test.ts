@@ -25,6 +25,7 @@ test('grouped configuration inherits object fields, replaces lists and keeps def
                 description: 'Project news.',
             },
             articles: { heading: 'Articles' },
+            subscribe: 'simple',
         },
         header: {
             links: [
@@ -68,9 +69,10 @@ test('grouped configuration inherits object fields, replaces lists and keeps def
         });
         assert.deepEqual(german.hero.classes, []);
         assert.equal(german.header.links.length, 1);
-        assert.equal(german.blog?.hero.title, 'Blog');
-        assert.equal(german.blog?.hero.eyebrow, 'Projektjournal');
-        assert.equal(german.blog?.articles.heading, 'Articles');
+        assert.equal(german.blog?.hero?.title, 'Blog');
+        assert.equal(german.blog?.hero?.eyebrow, 'Projektjournal');
+        assert.equal(german.blog?.articles?.heading, 'Articles');
+        assert.equal(german.blog?.subscribe, 'simple');
         assert.equal(german.footer.showVersion, true);
         assert.deepEqual(
             loadSiteConfig(undefined, root),
@@ -102,6 +104,12 @@ test('grouped configuration inherits object fields, replaces lists and keeps def
         assert.throws(() => loadSiteConfig(undefined, root), /mixing/);
         configure({ ...base, links: { external: {}, externalIcon: true } });
         assert.throws(() => loadSiteConfig(undefined, root), /mix legacy/);
+        configure({ ...base, blog: { subscribe: 'full' } });
+        assert.deepEqual(loadSiteConfig(undefined, root).blog, {
+            subscribe: 'full',
+        });
+        configure({ ...base, blog: { subscribe: 'box' } });
+        assert.throws(() => loadSiteConfig(undefined, root), /subscribe/);
         configure({ ...base, blog: { ...base.blog, title: 'Old title' } });
         assert.throws(() => loadSiteConfig(undefined, root), /mix flat blog/);
         configure({
@@ -145,8 +153,8 @@ test('legacy generated configuration remains readable through explicit grouped n
             locales: ['en'],
         });
         assert.deepEqual(config.links?.external, { newTab: false, icon: true });
-        assert.equal(config.blog?.hero.title, 'Blog');
-        assert.equal(config.blog?.articles.heading, 'Articles');
+        assert.equal(config.blog?.hero?.title, 'Blog');
+        assert.equal(config.blog?.articles?.heading, 'Articles');
         writeFileSync(
             join(root, 'src/content/site.yaml'),
             stringify({

@@ -22,7 +22,7 @@ export async function getBlogPosts(locale: string) {
 }
 
 export function blogTitle(site: SiteConfig): string {
-    return site.blog?.hero.title ?? 'Blog';
+    return site.blog?.hero?.title ?? 'Blog';
 }
 
 /** Feed title as listed in feed readers, with the website name for context. */
@@ -35,7 +35,7 @@ export function blogFeedTitle(site: SiteConfig): string {
 
 export function blogDescription(site: SiteConfig): string {
     return (
-        site.blog?.hero.description ??
+        site.blog?.hero?.description ??
         (site.i18n.locale === 'de'
             ? 'Neuigkeiten, Entscheidungen und Meilensteine.'
             : 'Updates, decisions, and milestones.')

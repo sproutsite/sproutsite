@@ -86,7 +86,9 @@ test('showcase, documentation, and blog keep distinct English and German content
 test('blog overview copy is configured separately for English and German', () => {
     const english = loadSiteConfig().blog;
     const german = loadSiteConfig('de').blog;
-    assert.ok(english && german);
+    assert.ok(
+        english?.hero && english.articles && german?.hero && german.articles,
+    );
     for (const field of ['eyebrow', 'description'] as const) {
         assert.ok(english.hero[field].trim() && german.hero[field].trim());
         assert.notEqual(english.hero[field], german.hero[field]);

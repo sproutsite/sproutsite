@@ -198,6 +198,7 @@ blog:
         description: Project updates, decisions, and milestones in building Sproutsite, an open-source static CMS.
     articles:
         heading: Sproutsite development journal
+    subscribe: full
 
 forms:
     contact: https://api.sproutsite.dev/contact
