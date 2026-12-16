@@ -248,6 +248,7 @@ const files: Record<string, string> = {
     'logo-dark.svg': logo('horizontal', colorways.dark),
     'logo-monochrome.svg': logo('horizontal', currentColor),
     'icon.svg': logo('symbol', colorways.light),
+    'icon-dark.svg': logo('symbol', colorways.dark),
     'icon-monochrome.svg': logo('symbol', currentColor),
     'favicon.svg': small,
 };

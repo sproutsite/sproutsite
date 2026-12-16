@@ -233,9 +233,30 @@
                         display: inline-flex;
                         align-items: center;
                         gap: 0.4em;
-                        img {
-                            width: 1.25em;
-                            height: 1.25em;
+                        /* The symbol has a variant for light and dark footers. */
+                        .ss-footer__built-with-mark {
+                            display: grid;
+                            flex: none;
+
+                            img {
+                                grid-area: 1 / 1;
+                                width: 1.25em;
+                                height: 1.25em;
+                            }
+
+                            .ss-footer__built-with-light {
+                                visibility: var(
+                                    --ss-logo-light-visibility,
+                                    visible
+                                );
+                            }
+
+                            .ss-footer__built-with-dark {
+                                visibility: var(
+                                    --ss-logo-dark-visibility,
+                                    hidden
+                                );
+                            }
                         }
                         &::after {
                             /* Offset the flex gap to match inline link arrows. */

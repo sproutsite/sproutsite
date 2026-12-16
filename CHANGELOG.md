@@ -13,7 +13,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
-- New Sproutsite logo: a faceted symbol of four rounded modules (amber, a green leaf, navy and aqua) with the name in Figtree ExtraBold and “site” in aqua. The theme's logo SVGs, favicons, app icons, the “Built with Sproutsite” mark and the social card are regenerated; new `--color-brand-amber`, `--color-brand-amber-light`, `--color-brand-leaf`, `--color-brand-leaf-light`, `--color-brand-aqua` and `--color-brand-navy-light` tokens hold its colors. Existing brand tokens keep their values. Websites with their own logo and icons are not affected.
+- New Sproutsite logo: a faceted symbol of four rounded modules (amber, a green leaf, navy and aqua) with the name in Figtree ExtraBold and “site” in aqua. The theme's logo SVGs, favicons, app icons, the “Built with Sproutsite” mark and the social card are regenerated. The footer mark switches to the new `icon-dark.svg` on dark footers, so all four modules stay visible; new `--color-brand-amber`, `--color-brand-amber-light`, `--color-brand-leaf`, `--color-brand-leaf-light`, `--color-brand-aqua` and `--color-brand-navy-light` tokens hold its colors. Existing brand tokens keep their values. Websites with their own logo and icons are not affected.
 
 ### Fixed
 
