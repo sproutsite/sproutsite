@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16
+
 ### Changed
 
 - The feed area below the blog article list is now set with `blog.subscribe` in `site.yaml`: `off` shows nothing, `simple` shows the small “Subscribe via RSS” link from before 0.7.8, and `full` shows the subscribe box from 0.7.8. **Without the field, the overview shows no feed area.** To keep it, add `subscribe: simple` or `subscribe: full` under `blog`. The feed itself and its link in the HTML head are always generated. `blog.hero` and `blog.articles` may now be omitted individually, so `blog:` can hold only `subscribe`.
