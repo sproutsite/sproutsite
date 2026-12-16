@@ -1,6 +1,9 @@
 ---
 title: Sproutsite
 type: big
+classes:
+    - ss-hero--theme-1
+    - ss-hero--wordmark
 titleHighlight: site
 eyebrow: Open-source CMS with guardrails for coding agents
 tone: brand

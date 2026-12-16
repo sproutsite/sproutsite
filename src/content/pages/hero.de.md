@@ -1,6 +1,9 @@
 ---
 title: Sproutsite
 type: big
+classes:
+    - ss-hero--theme-1
+    - ss-hero--wordmark
 titleHighlight: site
 eyebrow: Open-Source-CMS mit Leitplanken für Coding-Agenten
 tone: brand

@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { openSync } from 'fontkit';
 import sharp from 'sharp';
@@ -367,7 +367,6 @@ const previews = new URL(
     '../src/content/pages/logos/_assets/',
     import.meta.url,
 );
-await rm(downloads, { recursive: true, force: true });
 await mkdir(downloads, { recursive: true });
 await mkdir(previews, { recursive: true });
 type Variant = [name: string, markup: string, background: 'light' | 'dark'];
@@ -444,6 +443,11 @@ for (const [name, markup, background] of variants) {
         .png()
         .toFile(fileURLToPath(new URL(`${name}.png`, previews)));
 }
+// The sproutsite.dev homepage hero shows the symbol before its title.
+await writeFile(
+    new URL('../src/styles/images/sproutsite-symbol-dark.svg', import.meta.url),
+    logo('symbol', colorways.dark),
+);
 console.log(
     `Generated Sproutsite logos, favicons, app icons, social cards and ${variants.length} download variants.`,
 );

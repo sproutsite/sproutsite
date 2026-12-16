@@ -8,3 +8,58 @@
  *
  * Further files can be listed in astro.config.ts or imported here, before rules.
  */
+
+/* sproutsite.dev: the homepage hero writes “Sproutsite” like the logo, in
+ * Figtree Bold with “site” in the logo's aqua. Figtree is stored locally;
+ * its SIL Open Font License is in ./fonts/figtree-OFL.txt. */
+@font-face {
+    font-family: 'Figtree';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./fonts/figtree-latin-700.woff2') format('woff2');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.ss-hero--wordmark {
+    .ss-hero__inner .ss-hero__title {
+        display: flex;
+        align-items: center;
+        /* Same proportions as the logo: the symbol is twice the cap height. */
+        gap: 0.24em;
+        font-family: 'Figtree', var(--font-heading);
+        font-weight: 700;
+        letter-spacing: -0.012em;
+
+        /* Decorative symbol; the heading text stays “Sproutsite”. */
+        &::before {
+            content: '';
+            flex: none;
+            width: 1.4em;
+            height: 1.4em;
+            background: url('./images/sproutsite-symbol-dark.svg') center /
+                contain no-repeat;
+        }
+
+        .ss-hero__title-highlight {
+            color: var(--color-brand-aqua);
+        }
+    }
+}
+
+/* sproutsite.dev: the header logo shrinks slightly once the page scrolls,
+ * together with the header's reduced padding. */
+.ss-header .ss-header__inner .ss-header__brand .ss-brand-logo__image {
+    @media (prefers-reduced-motion: no-preference) {
+        transition: width 200ms;
+    }
+}
+
+.ss-header.ss-header--scrolled .ss-header__inner .ss-header__brand {
+    .ss-brand-logo__image {
+        width: calc(var(--ss-logo-width) * 0.82);
+    }
+}
