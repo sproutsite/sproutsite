@@ -13,10 +13,21 @@ interface Props {
 }
 
 const { settings, site, fallbackLogo } = Astro.props;
-const logo = site.branding?.logo;
+// The dialog shows a small square mark. A wide logo with the name would be
+// unreadable there, so it falls back to the configured favicon.
+const configuredLogo = site.branding?.logo;
+const logo =
+    configuredLogo &&
+    configuredLogo.width <= configuredLogo.height * 1.25 &&
+    configuredLogo.height <= configuredLogo.width * 1.25
+        ? configuredLogo
+        : undefined;
+const favicon = site.branding?.icons?.favicon;
 const logoSrc = logo
     ? withBase(logo.srcOnDark ?? logo.src, site.base)
-    : fallbackLogo;
+    : favicon
+      ? withBase(favicon, site.base)
+      : fallbackLogo;
 const locale = supportedLocale(site.i18n.locale);
 const description =
     typeof settings.description === 'string'

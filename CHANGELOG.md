@@ -7,6 +7,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Internal links in Markdown and MDX content may point to an existing file in the website's `public/` directory, for example `[PNG](/brand/logo.png)` for a download. The link keeps its path in every language and receives the deployment base path; a missing file still stops the build.
+
+### Changed
+
+- New Sproutsite logo: a faceted symbol of four rounded modules (amber, a green leaf, navy and aqua) with the name in Figtree ExtraBold and “site” in aqua. The theme's logo SVGs, favicons, app icons, the “Built with Sproutsite” mark and the social card are regenerated; new `--color-brand-amber`, `--color-brand-amber-light`, `--color-brand-leaf`, `--color-brand-leaf-light`, `--color-brand-aqua` and `--color-brand-navy-light` tokens hold its colors. Existing brand tokens keep their values. Websites with their own logo and icons are not affected.
+
+### Fixed
+
+- The cookie and statistics dialog shows a small square mark. With a wide logo that includes the name, it now uses the configured favicon instead of shrinking the logo until it is unreadable.
+
 ## [0.8.0] - 2026-12-16
 
 ### Changed

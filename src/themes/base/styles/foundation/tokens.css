@@ -8,6 +8,13 @@
     --color-brand-green: #65d82f;
     --color-brand-light-green: #8bed43;
     --color-brand-white: #ffffff;
+    /* Faceted four-module logo: amber, leaf, navy and aqua modules. */
+    --color-brand-amber: #f2ad38;
+    --color-brand-amber-light: #f9d96a;
+    --color-brand-leaf: #65bd25;
+    --color-brand-leaf-light: #b9ea38;
+    --color-brand-aqua: #12c7d8;
+    --color-brand-navy-light: #24548a;
     --color-brand-content: #ffffff;
     --color-hero-navy: #071a36;
     --color-hero-midnight: #0d2b50;

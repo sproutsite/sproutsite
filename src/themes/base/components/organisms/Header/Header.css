@@ -276,9 +276,15 @@
                     flex-wrap: nowrap;
                     gap: 0.5rem;
                     padding-block: 1.25rem;
+
+                    /* A wide logo shrinks before the tools leave the screen. */
+                    .ss-header__brand {
+                        min-width: 0;
+                    }
                 }
 
                 .ss-header__mobile-tools {
+                    flex: none;
                     display: flex;
                     align-items: center;
                     gap: 0.25rem;

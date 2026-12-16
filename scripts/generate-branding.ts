@@ -1,11 +1,12 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { openSync } from 'fontkit';
 import sharp from 'sharp';
 
-// The reference is redrawn as vector geometry. Raster assets are derived from
-// these paths, never cropped from the reference. Nunito is already licensed
-// and stored in this repository; standalone SVG wordmarks contain outlines.
+// The faceted four-module symbol is maintained as vector geometry here; every
+// SVG and raster asset is derived from it. Figtree is licensed under the SIL
+// Open Font License and stored in scripts/assets/figtree/; standalone SVG
+// wordmarks contain outlines, so no font is loaded at runtime.
 const theme = new URL('../src/themes/base/', import.meta.url);
 const output = new URL('assets/branding/', theme);
 await mkdir(output, { recursive: true });
@@ -22,156 +23,239 @@ function color(name: string): string {
 }
 const navy = color('navy');
 const white = color('white');
-function layerGradient(name: 'turquoise' | 'cyan' | 'blue'): string {
-    const base = color(name);
-    const channels = [1, 3, 5].map((offset) =>
-        Number.parseInt(base.slice(offset, offset + 2), 16),
-    );
-    const darken = (amount: number) =>
-        `#${channels
-            .map((channel) =>
-                Math.round(channel * (1 - amount))
-                    .toString(16)
-                    .padStart(2, '0'),
-            )
-            .join('')}`;
-    // Start at the unchanged brand color and darken toward the bottom, with
-    // the same slight diagonal as the leaves. Never mix white into the fill.
-    return `<linearGradient id="${name}" x1="0%" y1="0%" x2="35%" y2="100%"><stop stop-color="${base}"/><stop offset="0.5" stop-color="${darken(0.12)}"/><stop offset="1" stop-color="${darken(0.3)}"/></linearGradient>`;
-}
-const definitions = `<defs>
-    ${layerGradient('turquoise')}
-    ${layerGradient('cyan')}
-    ${layerGradient('blue')}
-    <linearGradient id="stem" x1="189" y1="0" x2="173" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="${color('green')}"/><stop offset="1" stop-color="#35b919"/></linearGradient>
-    <linearGradient id="green" x2="0.35" y2="1"><stop stop-color="${color('light-green')}"/><stop offset="0.5" stop-color="${color('green')}"/><stop offset="1" stop-color="#35b919"/></linearGradient>
-</defs>`;
-const centerX = 160;
-const topLayerY = 166;
-const layerSpacing = 47;
-// Local coordinates share the same projection: every straight diagonal has
-// |dy/dx| = 0.4. Both shapes use identical outer edges and corner tangents.
-// The upper plane's rounded rear notch is symmetric around the stem at x = 0.
-const planePath =
-    'M -120 -4 L -58 -28.8 Q -48 -32.8 -38 -28.8 L -8 -16.8 Q 0 -13.6 8 -16.8 L 38 -28.8 Q 48 -32.8 58 -28.8 L 120 -4 Q 130 0 120 4 L 20 44 Q 0 52 -20 44 L -120 4 Q -130 0 -120 -4 Z';
-// A 34-unit ribbon depth leaves 13 units between stacked front contours.
-const ribbonPath =
-    'M -120 -4 L -87.5 -17 L -20 10 Q 0 18 20 10 L 87.5 -17 L 120 -4 Q 130 0 120 4 L 20 44 Q 0 52 -20 44 L -120 4 Q -130 0 -120 -4 Z';
-const layers = [
-    {
-        name: 'blue',
-        path: ribbonPath,
-        offset: layerSpacing * 2,
+const aqua = color('aqua');
+const amber = color('amber');
+const leaf = color('leaf');
+
+// Source coordinates span x 0…227 and y −21…206 once the leaf is scaled to
+// 110 % about its lower-left corner. Each module then moves `spread` units
+// away from the center, widening the inner gaps from 6 to 6 + 2 × spread.
+const spread = 4;
+const symbolSize = 227 + 2 * spread;
+const modules = {
+    amber: {
+        path: 'M 40,0 H 88 A 12,12 0 0 1 100,12 V 88 A 12,12 0 0 1 88,100 H 12 A 12,12 0 0 1 0,88 V 40 A 40,40 0 0 1 40,0 Z',
+        gradient: [0, 0, 100, 100],
+        stops: [color('amber-light'), amber],
+        direction: [-1, -1],
+        facets: [
+            ['M 0,0 H 100 L 43,56 L 0,100 Z', white, 0.12],
+            ['M 100,0 V 100 H 0 L 43,56 Z', '#b87817', 0.13],
+        ],
     },
-    {
-        name: 'cyan',
-        path: ribbonPath,
-        offset: layerSpacing,
+    leaf: {
+        path: 'M 106,88 V 56 C 106,14 159,-10 216,-10 C 216,47 192,100 150,100 H 118 A 12,12 0 0 1 106,88 Z',
+        gradient: [106, 100, 216, -10],
+        stops: [color('leaf-light'), leaf],
+        direction: [1, -1],
+        facets: [
+            ['M 106,100 L 216,-10 L 106,-10 Z', white, 0.12],
+            ['M 106,100 L 216,-10 L 216,100 Z', '#174d12', 0.1],
+        ],
+        transform: 'translate(106 100) scale(1.1) translate(-106 -100)',
     },
-    { name: 'turquoise', path: planePath, offset: 0 },
-];
-const leaves = [
-    'M 177 126 C 165 78 145 45 94 47 Q 86 47 88 56 C 94 101 119 124 160 120 Z',
-    'M 181 116 C 179 57 214 19 275 23 Q 283 23 281 32 C 275 85 238 116 195 111 Z',
-    'M 173 166 L 173 127 Q 172 115 160 107 L 166 98 Q 176 104 181 116 Q 186 103 194 97 L 201 104 Q 189 117 189 132 L 189 166 Q 181 171 173 166 Z',
-];
-// Faint, curved veins fade at both ends. Keep them out of small favicons and
-// monochrome marks so the silhouette stays clear at compact sizes.
-const leafTexture = `<defs>
-    <linearGradient id="leaf-detail-left" x1="102" y1="61" x2="166" y2="115" gradientUnits="userSpaceOnUse"><stop stop-color="${white}" stop-opacity="0"/><stop offset="0.35" stop-color="${white}" stop-opacity="0.36"/><stop offset="0.75" stop-color="${white}" stop-opacity="0.3"/><stop offset="1" stop-color="${white}" stop-opacity="0"/></linearGradient>
-    <linearGradient id="leaf-detail-right" x1="265" y1="35" x2="190" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="${white}" stop-opacity="0"/><stop offset="0.35" stop-color="${white}" stop-opacity="0.36"/><stop offset="0.75" stop-color="${white}" stop-opacity="0.3"/><stop offset="1" stop-color="${white}" stop-opacity="0"/></linearGradient>
-</defs>
-<g fill="none" stroke="url(#leaf-detail-left)" stroke-linecap="round">
-    <path d="M 102 61 C 126 76 150 96 166 115" stroke-width="1.4"/>
-    <path d="M 134 84 C 130 77 128 71 126 66 M 149 99 C 141 101 134 102 127 101" stroke-width="0.9" opacity="0.5"/>
-</g>
-<g fill="none" stroke="url(#leaf-detail-right)" stroke-linecap="round">
-    <path d="M 265 35 C 238 52 208 77 190 103" stroke-width="1.4"/>
-    <path d="M 233 59 C 235 50 239 42 244 36 M 213 78 C 222 79 229 78 237 75" stroke-width="0.9" opacity="0.5"/>
-</g>`;
-function symbol(monochrome = false, withLeafTexture = true): string {
-    const fill = (name: string) =>
-        monochrome ? 'currentColor' : `url(#${name})`;
-    // The existing organic sprout is anchored at the bottom-center of its
-    // stem (181, 168.5). Translate it as one piece onto the top plane center;
-    // preserve the leaves' deliberately different sizes and their junction.
-    return `${monochrome ? '' : definitions}${layers.map(({ name, path, offset }) => `<path fill="${fill(name)}" transform="translate(${centerX} ${topLayerY + offset})" d="${path}"/>`).join('')}<g transform="translate(${centerX - 181} ${topLayerY - 168.5})"><path fill="${fill('stem')}" d="${leaves[2]}"/>${leaves
-        .slice(0, 2)
-        .map((path) => `<path fill="${fill('green')}" d="${path}"/>`)
-        .join('')}${!monochrome && withLeafTexture ? leafTexture : ''}</g>`;
+    navy: {
+        path: 'M 40,106 H 88 A 12,12 0 0 1 100,118 V 166 A 40,40 0 0 1 60,206 H 12 A 12,12 0 0 1 0,194 V 146 A 40,40 0 0 1 40,106 Z',
+        gradient: [0, 106, 100, 206],
+        stops: [navy, navy],
+        direction: [-1, 1],
+        facets: [
+            ['M 0,106 H 100 L 43,162 L 0,206 Z', white, 0.12],
+            ['M 100,106 V 206 H 0 L 43,162 Z', '#061427', 0.13],
+        ],
+    },
+    aqua: {
+        path: 'M 118,106 H 194 A 12,12 0 0 1 206,118 V 166 A 40,40 0 0 1 166,206 H 118 A 12,12 0 0 1 106,194 V 118 A 12,12 0 0 1 118,106 Z',
+        gradient: [106, 106, 206, 206],
+        stops: [aqua, aqua],
+        direction: [1, 1],
+        facets: [
+            ['M 106,106 H 206 L 149,162 L 106,206 Z', white, 0.12],
+            ['M 206,106 V 206 H 106 L 149,162 Z', '#087f91', 0.13],
+        ],
+    },
+} as const;
+type SymbolStyle = 'color' | 'dark' | { mono: string };
+// On dark backgrounds the navy module turns blue so all four stay visible.
+const darkNavyStops = [color('navy-light'), '#16375f'];
+
+/**
+ * `facetBoost` multiplies the light and shadow facets; tab-sized favicons
+ * need stronger facets for the 3D effect to remain visible.
+ */
+function symbol(style: SymbolStyle, facetBoost = 1): string {
+    const parts = Object.entries(modules).map(([name, module]) => {
+        const transform =
+            'transform' in module ? ` transform="${module.transform}"` : '';
+        const [dx, dy] = module.direction;
+        const place = (markup: string) =>
+            `<g transform="translate(${dx * spread} ${dy * spread})">${markup}</g>`;
+        if (typeof style === 'object')
+            return place(
+                `<path${transform} fill="${style.mono}" d="${module.path}"/>`,
+            );
+        const id = `ss-${name}`;
+        const stops =
+            style === 'dark' && name === 'navy' ? darkNavyStops : module.stops;
+        const [x1, y1, x2, y2] = module.gradient;
+        return place(
+            `<g${transform}><defs><linearGradient id="${id}-fill" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${stops[0]}"/><stop offset="1" stop-color="${stops[1]}"/></linearGradient><clipPath id="${id}-clip"><path d="${module.path}"/></clipPath></defs><path fill="url(#${id}-fill)" d="${module.path}"/><g clip-path="url(#${id}-clip)">${module.facets.map(([d, fill, opacity]) => `<path d="${d}" fill="${fill}" opacity="${Math.min(1, opacity * facetBoost).toFixed(2)}"/>`).join('')}</g></g>`,
+        );
+    });
+    return `<g transform="translate(${spread} ${21 + spread})">${parts.join('')}</g>`;
 }
-function svg(
-    body: string,
-    width = 320,
-    height = 320,
-    label = 'Sproutsite',
-): string {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">${body}</svg>\n`;
-}
+
 const sourceFont = openSync(
-    fileURLToPath(new URL('./assets/nunito-variable.ttf', import.meta.url)),
+    fileURLToPath(
+        new URL('./assets/figtree/figtree-variable.ttf', import.meta.url),
+    ),
 );
 if (!('layout' in sourceFont))
-    throw new Error('Expected a single Nunito font.');
+    throw new Error('Expected a single Figtree font.');
 const font = sourceFont.getVariation({ wght: 800 });
-function lettering(
-    text: string,
+const capHeight = font.capHeight / font.unitsPerEm;
+const descent = -font.descent / font.unitsPerEm;
+
+/** Outlined “Sproutsite” with its two-color split after “Sprout”. */
+function wordmark(
     size: number,
     x: number,
-    y: number,
-    fill: string,
-    tracking = 0,
+    baseline: number,
+    sprout: string,
+    site: string,
+    text = 'Sproutsite',
+    split = 6,
+    trackingEm = -0.012,
 ): { paths: string; width: number } {
     const run = font.layout(text);
     const scale = size / font.unitsPerEm;
+    const tracking = trackingEm * size;
     let cursor = 0;
-    const paths = run.glyphs
-        .map((glyph, index) => {
-            const position = run.positions[index]!;
-            const path = `<path transform="translate(${x + cursor + position.xOffset * scale} ${y - position.yOffset * scale}) scale(${scale} ${-scale})" d="${glyph.path.toSVG()}"/>`;
-            cursor += position.xAdvance * scale + tracking;
-            return path;
-        })
-        .join('');
+    const groups: [string, string][] = [
+        [sprout, ''],
+        [site, ''],
+    ];
+    run.glyphs.forEach((glyph, index) => {
+        const position = run.positions[index]!;
+        const group = groups[index >= split ? 1 : 0]!;
+        group[1] += `<path transform="translate(${(x + cursor + position.xOffset * scale).toFixed(2)} ${(baseline - position.yOffset * scale).toFixed(2)}) scale(${scale.toFixed(5)} ${(-scale).toFixed(5)})" d="${glyph.path.toSVG()}"/>`;
+        cursor += position.xAdvance * scale + tracking;
+    });
     return {
-        paths: `<g fill="${fill}">${paths}</g>`,
+        paths: groups
+            .filter(([, paths]) => paths)
+            .map(([fill, paths]) => `<g fill="${fill}">${paths}</g>`)
+            .join(''),
         width: cursor - tracking,
     };
 }
-function lockup(ink: string, monochrome = false): string {
-    const word = lettering('Sproutsite', 184, 350, 202, ink);
-    const text = 'THE AGENT-FIRST STATIC CMS';
-    const natural = lettering(text, 31, 363, 271, ink);
-    const tracking = (word.width - 26 - natural.width) / (text.length - 1);
-    const tagline = lettering(text, 31, 363, 271, ink, tracking);
+
+function svg(
+    body: string,
+    width: number,
+    height: number,
+    label = 'Sproutsite',
+): string {
+    const w = Math.ceil(width);
+    const h = Math.ceil(height);
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>\n`;
+}
+
+interface Colorway {
+    sprout: string;
+    site: string;
+    symbol: SymbolStyle;
+}
+type Layout = 'horizontal' | 'stacked' | 'symbol' | 'wordmark';
+
+/** Lockups keep tight bounds; spacing around them is up to the placement. */
+function logo(layout: Layout, colors: Colorway): string {
+    const mark = symbol(colors.symbol);
+    if (layout === 'symbol') return svg(mark, symbolSize, symbolSize);
+    if (layout === 'horizontal') {
+        // The cap height is half the symbol and centered on it.
+        const size = (symbolSize * 0.5) / capHeight;
+        const baseline = symbolSize / 2 + (size * capHeight) / 2;
+        const gap = symbolSize * 0.17;
+        const word = wordmark(
+            size,
+            symbolSize + gap,
+            baseline,
+            colors.sprout,
+            colors.site,
+        );
+        return svg(
+            `${mark}${word.paths}`,
+            symbolSize + gap + word.width,
+            symbolSize,
+        );
+    }
+    if (layout === 'wordmark') {
+        const size = 200;
+        const top = size * capHeight;
+        const word = wordmark(size, 0, top, colors.sprout, colors.site);
+        // Room for the descender of “p”.
+        return svg(word.paths, word.width, top + size * descent * 0.85);
+    }
+    // Stacked: the wordmark is about 2.2 symbol widths wide below the symbol.
+    const probe = wordmark(100, 0, 0, colors.sprout, colors.site);
+    const size = (100 * symbolSize * 2.2) / probe.width;
+    const width = probe.width * (size / 100);
+    const gap = symbolSize * 0.16;
+    const baseline = symbolSize + gap + size * capHeight;
+    const word = wordmark(size, 0, baseline, colors.sprout, colors.site);
     return svg(
-        `${symbol(monochrome)}${word.paths}${tagline.paths}`,
-        Math.ceil(350 + word.width + 16),
-        320,
+        `<g transform="translate(${(width - symbolSize) / 2} 0)">${mark}</g>${word.paths}`,
+        width,
+        baseline + size * descent * 0.85,
     );
 }
-const icon = svg(symbol());
-// Flat fills without leaf texture stay crisp at tab sizes.
-const small = svg(symbol(false, false))
-    .replace(definitions, '')
-    .replaceAll('url(#turquoise)', color('turquoise'))
-    .replaceAll('url(#cyan)', color('cyan'))
-    .replaceAll('url(#blue)', color('blue'))
-    .replaceAll('url(#stem)', color('green'))
-    .replaceAll('url(#green)', color('green'));
+
+const colorways = {
+    light: { sprout: navy, site: aqua, symbol: 'color' },
+    dark: { sprout: white, site: aqua, symbol: 'dark' },
+    'green-light': { sprout: navy, site: leaf, symbol: 'color' },
+    'green-dark': { sprout: white, site: leaf, symbol: 'dark' },
+    'amber-light': { sprout: navy, site: amber, symbol: 'color' },
+    'amber-dark': { sprout: white, site: amber, symbol: 'dark' },
+    'single-light': { sprout: navy, site: navy, symbol: 'color' },
+    'single-dark': { sprout: white, site: white, symbol: 'dark' },
+    'mono-navy': { sprout: navy, site: navy, symbol: { mono: navy } },
+    'mono-white': { sprout: white, site: white, symbol: { mono: white } },
+} satisfies Record<string, Colorway>;
+const currentColor: Colorway = {
+    sprout: 'currentColor',
+    site: 'currentColor',
+    symbol: { mono: 'currentColor' },
+};
+
+function tile(background: string, style: SymbolStyle, radius = 0.17): string {
+    const size = 320;
+    const inner = size * 0.7;
+    const offset = (size - inner) / 2;
+    return svg(
+        `<rect width="${size}" height="${size}" rx="${size * radius}" fill="${background}"/><g transform="translate(${offset} ${offset}) scale(${inner / symbolSize})">${symbol(style)}</g>`,
+        size,
+        size,
+    );
+}
+
+// Theme assets shipped in the npm package.
+// Favicons use the same faceted symbol as the logo.
+const small = svg(symbol('color', 3), symbolSize, symbolSize);
 const files: Record<string, string> = {
-    'logo.svg': lockup(navy),
-    'logo-dark.svg': lockup(white),
-    'logo-monochrome.svg': lockup('currentColor', true),
-    'icon.svg': icon,
-    'icon-monochrome.svg': svg(symbol(true)),
+    'logo.svg': logo('horizontal', colorways.light),
+    'logo-dark.svg': logo('horizontal', colorways.dark),
+    'logo-monochrome.svg': logo('horizontal', currentColor),
+    'icon.svg': logo('symbol', colorways.light),
+    'icon-monochrome.svg': logo('symbol', currentColor),
     'favicon.svg': small,
 };
 for (const [name, content] of Object.entries(files))
     await writeFile(new URL(name, output), content);
 const faviconPngs: Buffer[] = [];
 for (const size of [16, 32, 48]) {
-    const png = await sharp(Buffer.from(small))
+    const png = await sharp(Buffer.from(small), { density: 300 })
         .resize(size, size)
         .png()
         .toBuffer();
@@ -196,11 +280,9 @@ await writeFile(
     new URL('favicon.ico', output),
     Buffer.concat([directory, ...faviconPngs]),
 );
-for (const size of [180, 192, 512]) {
-    const app = svg(
-        `<rect width="320" height="320" rx="55" fill="${navy}"/><g transform="translate(35 30) scale(0.78)">${symbol()}</g>`,
-    );
-    await sharp(Buffer.from(app))
+const appTile = tile(navy, 'dark');
+for (const size of [180, 192, 512])
+    await sharp(Buffer.from(appTile), { density: 300 })
         .resize(size, size)
         .png()
         .toFile(
@@ -213,39 +295,45 @@ for (const size of [180, 192, 512]) {
                 ),
             ),
         );
+
+/** Navy card with the dark lockup and the claim, for link previews. */
+function socialCard(width: number, height: number): string {
+    const lockupHeight = 150;
+    const scale = lockupHeight / symbolSize;
+    const size = (symbolSize * 0.5) / capHeight;
+    const gap = symbolSize * 0.17;
+    const word = wordmark(
+        size,
+        symbolSize + gap,
+        symbolSize / 2 + (size * capHeight) / 2,
+        white,
+        aqua,
+    );
+    const lockupWidth = (symbolSize + gap + word.width) * scale;
+    const claim = wordmark(
+        24,
+        0,
+        0,
+        '#c7d2e0',
+        '#c7d2e0',
+        'THE AGENT-FIRST STATIC CMS',
+        99,
+        0.16,
+    );
+    const x = (width - lockupWidth) / 2;
+    const y = (height - lockupHeight - 70) / 2;
+    return svg(
+        `<rect width="${width}" height="${height}" fill="${navy}"/><g transform="translate(${x} ${y}) scale(${scale})">${symbol('dark')}${word.paths}</g><g transform="translate(${(width - claim.width) / 2} ${y + lockupHeight + 70})">${claim.paths}</g>`,
+        width,
+        height,
+    );
 }
-const socialWord = lettering('Sproutsite', 142, 390, 329, white);
-const socialTagline = lettering(
-    'THE AGENT-FIRST STATIC CMS',
-    23,
-    400,
-    387,
-    white,
-    2.4,
-);
-await sharp(
-    Buffer.from(
-        svg(
-            `<rect width="1200" height="630" fill="${navy}"/><g transform="translate(60 145)">${symbol()}</g>${socialWord.paths}${socialTagline.paths}`,
-            1200,
-            630,
-        ),
-    ),
-)
+await sharp(Buffer.from(socialCard(1200, 630)))
     .png()
     .toFile(fileURLToPath(new URL('social-card.png', output)));
-// GitHub's social preview for the repositories uses 1280 × 640. The same card
-// is centered on the larger canvas; the file is uploaded manually and is not
-// part of the npm package.
-await sharp(
-    Buffer.from(
-        svg(
-            `<rect width="1280" height="640" fill="${navy}"/><g transform="translate(40 5)"><g transform="translate(60 145)">${symbol()}</g>${socialWord.paths}${socialTagline.paths}</g>`,
-            1280,
-            640,
-        ),
-    ),
-)
+// GitHub's social preview for the repositories uses 1280 × 640. The file is
+// uploaded manually and is not part of the npm package.
+await sharp(Buffer.from(socialCard(1280, 640)))
     .png()
     .toFile(
         fileURLToPath(
@@ -255,12 +343,13 @@ await sharp(
             ),
         ),
     );
+
 // The demo uses the same public paths and configuration as consumer websites.
 const demoOutput = new URL('../public/branding/', import.meta.url);
 await mkdir(demoOutput, { recursive: true });
 for (const [source, destination] of [
-    ['icon.svg', 'logo.svg'],
-    ['icon.svg', 'logo-light.svg'],
+    ['logo.svg', 'logo.svg'],
+    ['logo-dark.svg', 'logo-light.svg'],
     ['favicon.svg', 'favicon.svg'],
     ['favicon.ico', 'favicon.ico'],
     ['apple-touch-icon.png', 'apple-touch-icon.png'],
@@ -269,6 +358,92 @@ for (const [source, destination] of [
     ['social-card.png', 'sharing-image.png'],
 ] as const)
     await copyFile(new URL(source, output), new URL(destination, demoOutput));
+
+// Downloads for the sproutsite.dev “Logos & downloads” page. Each variant is
+// offered as SVG and as a transparent PNG; the page previews show it on the
+// background it is made for.
+const downloads = new URL('../public/brand/', import.meta.url);
+const previews = new URL(
+    '../src/content/pages/logos/_assets/',
+    import.meta.url,
+);
+await rm(downloads, { recursive: true, force: true });
+await mkdir(downloads, { recursive: true });
+await mkdir(previews, { recursive: true });
+type Variant = [name: string, markup: string, background: 'light' | 'dark'];
+const variants: Variant[] = [];
+for (const layout of ['horizontal', 'stacked'] as const)
+    for (const name of ['light', 'dark', 'mono-navy', 'mono-white'] as const)
+        variants.push([
+            `sproutsite-logo-${layout}-${name}`,
+            logo(layout, colorways[name]),
+            name.endsWith('dark') || name.endsWith('white') ? 'dark' : 'light',
+        ]);
+for (const name of [
+    'green-light',
+    'green-dark',
+    'amber-light',
+    'amber-dark',
+    'single-light',
+    'single-dark',
+] as const)
+    variants.push([
+        `sproutsite-logo-horizontal-${name}`,
+        logo('horizontal', colorways[name]),
+        name.endsWith('dark') ? 'dark' : 'light',
+    ]);
+for (const name of ['light', 'dark', 'mono-navy', 'mono-white'] as const)
+    variants.push([
+        `sproutsite-symbol-${name}`,
+        logo('symbol', colorways[name]),
+        name.endsWith('dark') || name.endsWith('white') ? 'dark' : 'light',
+    ]);
+for (const name of ['light', 'dark'] as const)
+    variants.push([
+        `sproutsite-wordmark-${name}`,
+        logo('wordmark', colorways[name]),
+        name,
+    ]);
+variants.push(
+    ['sproutsite-app-icon-light', tile(white, 'color'), 'light'],
+    ['sproutsite-app-icon-dark', tile(navy, 'dark'), 'dark'],
+);
+const backgrounds = { light: '#f5f7fa', dark: navy };
+for (const [name, markup, background] of variants) {
+    await writeFile(new URL(`${name}.svg`, downloads), markup);
+    const image = sharp(Buffer.from(markup), { density: 600 });
+    const { width = 1, height = 1 } = await image.metadata();
+    // Long side 2048 px for lockups, 1024 px for square marks.
+    const square = Math.abs(width - height) < 2;
+    const target = square ? 1024 : 2048;
+    await image
+        .resize(width >= height ? { width: target } : { height: target })
+        .png()
+        .toFile(fileURLToPath(new URL(`${name}.png`, downloads)));
+    // 16:9 previews keep every card in a row equally tall.
+    const preview = { width: 960, height: 540 };
+    const scale = Math.min(
+        (preview.width * 0.72) / width,
+        (preview.height * (square ? 0.62 : 0.5)) / height,
+    );
+    const logoPng = await sharp(Buffer.from(markup), { density: 600 })
+        .resize({
+            width: Math.round(width * scale),
+            height: Math.round(height * scale),
+        })
+        .png()
+        .toBuffer();
+    await sharp({
+        create: {
+            ...preview,
+            channels: 4,
+            background: backgrounds[background],
+        },
+    })
+        .composite([{ input: logoPng, gravity: 'center' }])
+        .png()
+        .toFile(fileURLToPath(new URL(`${name}.png`, previews)));
+}
 console.log(
-    'Generated Sproutsite SVG logos, favicons, app icons, and social card.',
+    `Generated Sproutsite logos, favicons, app icons, social cards and ${variants.length} download variants.`,
 );

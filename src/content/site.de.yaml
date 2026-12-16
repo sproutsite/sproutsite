@@ -61,6 +61,9 @@ footer:
               - label: Über Sproutsite
                 href: /info/
                 icon: Sprout
+              - label: Logos & Downloads
+                href: /logos/
+                icon: Download
               - label: GitHub
                 href: https://github.com/sproutsite/sproutsite
                 icon: CodeXml

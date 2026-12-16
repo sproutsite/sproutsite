@@ -8,16 +8,16 @@ import { Eyebrow } from 'sproutsite/components';
 
 ## Logo und Browser-Icons
 
-Das Sproutsite-Symbol verbindet zwei grüne Blätter mit drei übereinanderliegenden Ebenen in Türkis, Cyan und Blau. Die live ausgegebene BrandLogo-Wortmarke in Header und Footer folgt `typography.headings.family` und `typography.headings.weight` aus der Website-YAML der aktiven Sprache. BrandLogo übernimmt die Textfarbe von Header und Footer: Weiß auf dunklen Flächen und dunkel auf hellen Flächen. Die unten aufgeführten eigenständigen SVG-Wortmarken behalten ihre Nunito-Konturen. Name, Navigation und bestehende Seitenfarben bleiben unabhängig davon konfigurierbar.
+Das Sproutsite-Symbol besteht aus vier abgerundeten Modulen: Bernstein, ein grünes Blatt, Navy und Türkis. Im Logo folgt der Name in Figtree ExtraBold, „site“ in Türkis. Ohne konfiguriertes Logo folgt die live ausgegebene BrandLogo-Wortmarke in Header und Footer `typography.headings.family` und `typography.headings.weight` aus der Website-YAML der aktiven Sprache und übernimmt die Textfarbe von Header und Footer: Weiß auf dunklen Flächen und dunkel auf hellen Flächen. Die unten aufgeführten eigenständigen SVG-Logos enthalten den Namen als Figtree-Konturen. Name, Navigation und bestehende Seitenfarben bleiben unabhängig davon konfigurierbar.
 
 Alle Dateien liegen unter `src/themes/base/assets/branding/`:
 
 | Datei                                                         | Verwendung                                                     |
 | ------------------------------------------------------------- | -------------------------------------------------------------- |
-| `logo.svg`                                                    | Symbol und dunkle Wortmarke auf hellen Flächen                 |
-| `logo-dark.svg`                                               | Symbol und weiße Wortmarke auf dunklen Flächen                 |
+| `logo.svg`                                                    | Symbol und Name in Navy auf hellen Flächen                     |
+| `logo-dark.svg`                                               | Symbol und weißer Name auf dunklen Flächen                     |
 | `logo-monochrome.svg`                                         | Einfarbige Variante für Druck und reduzierte Darstellung       |
-| `icon.svg`, `icon-monochrome.svg`                             | Quadratisches Symbol ohne Wortmarke                            |
+| `icon.svg`, `icon-monochrome.svg`                             | Quadratisches Symbol ohne Namen                                |
 | `favicon.svg`, `favicon.ico`                                  | Browser-Tab; das ICO enthält 16, 32 und 48 Pixel               |
 | `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png` | Kleine Rastervarianten                                         |
 | `apple-touch-icon.png`                                        | Apple Touch Icon mit 180 × 180 Pixeln                          |
@@ -30,11 +30,11 @@ Die SVGs enthalten echte Vektorpfade, auch für die Schrift. Sie benötigen kein
 
 ### Markenfarben und Pflege
 
-Die Markenfarben stehen als `--color-brand-*` in `styles/foundation/tokens.css`. Sie ergänzen die semantischen UI-Farben, ersetzen diese aber nicht. Grün und Türkis sind Symbolfarben und keine automatisch geeigneten Textfarben auf Weiß.
+Die Markenfarben stehen als `--color-brand-*` in `styles/foundation/tokens.css`. Sie ergänzen die semantischen UI-Farben, ersetzen diese aber nicht. Türkis, Blattgrün und Bernstein sind Symbolfarben und für Fließtext auf Weiß nicht geeignet.
 
 ```sh
 npm run branding:generate
 npm run format
 ```
 
-Der Generator `scripts/generate-branding.ts` erzeugt alle Varianten aus denselben Formen und Farben. Die Quelldatei der Schrift und ihre SIL Open Font License liegen unter `scripts/assets/`. Ein normaler Build nutzt die bereits vorhandenen Dateien und lädt keine Schriften oder Logos herunter. Bei einem eigenen Consumer-Theme sollten neben dem Logo auch die Standard-Favicons und App-Icons ersetzt werden.
+Der Generator `scripts/generate-branding.ts` erzeugt alle Varianten aus denselben Formen und Farben. Die Quelldatei der Schrift Figtree und ihre SIL Open Font License liegen unter `scripts/assets/figtree/`. Der Generator erzeugt auch alle Varianten auf [Logos & Downloads](/logos/). Ein normaler Build nutzt die bereits vorhandenen Dateien und lädt keine Schriften oder Logos herunter. Bei einem eigenen Consumer-Theme sollten neben dem Logo auch die Standard-Favicons und App-Icons ersetzt werden.

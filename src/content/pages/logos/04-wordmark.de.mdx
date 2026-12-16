@@ -1,0 +1,36 @@
+---
+tone: muted
+fullWidth: true
+---
+
+import sproutsiteWordmarkLight from './_assets/sproutsite-wordmark-light.png';
+import sproutsiteWordmarkDark from './_assets/sproutsite-wordmark-dark.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+## Nur der Name
+
+Der Name ohne Symbol passt in textlastige Layouts, zum Beispiel in eine Autorenzeile oder eine Liste von Werkzeugen.
+
+<Columns>
+    <Column span={6}>
+        <Card image={sproutsiteWordmarkLight} imageAlt="Nur der Name: Für helle Hintergründe">
+            ### Für helle Hintergründe
+
+            <CardActions>
+                [SVG](/brand/sproutsite-wordmark-light.svg) [PNG](/brand/sproutsite-wordmark-light.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={6}>
+        <Card image={sproutsiteWordmarkDark} imageAlt="Nur der Name: Für dunkle Hintergründe">
+            ### Für dunkle Hintergründe
+
+            <CardActions>
+                [SVG](/brand/sproutsite-wordmark-dark.svg) [PNG](/brand/sproutsite-wordmark-dark.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

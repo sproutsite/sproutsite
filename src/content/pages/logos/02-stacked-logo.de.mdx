@@ -1,0 +1,36 @@
+---
+tone: muted
+fullWidth: true
+---
+
+import sproutsiteLogoStackedLight from './_assets/sproutsite-logo-stacked-light.png';
+import sproutsiteLogoStackedDark from './_assets/sproutsite-logo-stacked-dark.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+## Gestapeltes Logo
+
+Das gestapelte Logo passt in quadratische Flächen wie Profilbilder, Plakate oder Aufkleber.
+
+<Columns>
+    <Column span={6}>
+        <Card image={sproutsiteLogoStackedLight} imageAlt="Gestapeltes Logo: Für helle Hintergründe">
+            ### Für helle Hintergründe
+
+            <CardActions>
+                [SVG](/brand/sproutsite-logo-stacked-light.svg) [PNG](/brand/sproutsite-logo-stacked-light.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={6}>
+        <Card image={sproutsiteLogoStackedDark} imageAlt="Gestapeltes Logo: Für dunkle Hintergründe">
+            ### Für dunkle Hintergründe
+
+            <CardActions>
+                [SVG](/brand/sproutsite-logo-stacked-dark.svg) [PNG](/brand/sproutsite-logo-stacked-dark.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

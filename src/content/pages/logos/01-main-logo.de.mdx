@@ -1,0 +1,36 @@
+---
+tone: default
+fullWidth: true
+---
+
+import sproutsiteLogoHorizontalLight from './_assets/sproutsite-logo-horizontal-light.png';
+import sproutsiteLogoHorizontalDark from './_assets/sproutsite-logo-horizontal-dark.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+## Hauptlogo
+
+Das Logo nebeneinander passt überall, wo genug Breite ist, zum Beispiel in einen Header, auf eine Folie oder in einen Artikel über Sproutsite. Wähle die Version passend zum Hintergrund.
+
+<Columns>
+    <Column span={6}>
+        <Card image={sproutsiteLogoHorizontalLight} imageAlt="Hauptlogo: Für helle Hintergründe">
+            ### Für helle Hintergründe
+
+            <CardActions>
+                [SVG](/brand/sproutsite-logo-horizontal-light.svg) [PNG](/brand/sproutsite-logo-horizontal-light.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={6}>
+        <Card image={sproutsiteLogoHorizontalDark} imageAlt="Hauptlogo: Für dunkle Hintergründe">
+            ### Für dunkle Hintergründe
+
+            <CardActions>
+                [SVG](/brand/sproutsite-logo-horizontal-dark.svg) [PNG](/brand/sproutsite-logo-horizontal-dark.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

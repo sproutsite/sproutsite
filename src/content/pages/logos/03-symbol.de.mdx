@@ -1,0 +1,58 @@
+---
+tone: default
+fullWidth: true
+---
+
+import sproutsiteSymbolLight from './_assets/sproutsite-symbol-light.png';
+import sproutsiteSymbolDark from './_assets/sproutsite-symbol-dark.png';
+import sproutsiteAppIconLight from './_assets/sproutsite-app-icon-light.png';
+import sproutsiteAppIconDark from './_assets/sproutsite-app-icon-dark.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+## Symbol und App-Icon
+
+Das Symbol funktioniert ohne Namen, wenn wenig Platz ist oder der Zusammenhang Sproutsite schon nennt. Die App-Icons enthalten ihren Hintergrund und abgerundete Ecken.
+
+<Columns>
+    <Column span={6}>
+        <Card image={sproutsiteSymbolLight} imageAlt="Symbol und App-Icon: Symbol für helle Hintergründe">
+            ### Symbol für helle Hintergründe
+
+            <CardActions>
+                [SVG](/brand/sproutsite-symbol-light.svg) [PNG](/brand/sproutsite-symbol-light.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={6}>
+        <Card image={sproutsiteSymbolDark} imageAlt="Symbol und App-Icon: Symbol für dunkle Hintergründe">
+            ### Symbol für dunkle Hintergründe
+
+            <CardActions>
+                [SVG](/brand/sproutsite-symbol-dark.svg) [PNG](/brand/sproutsite-symbol-dark.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={6}>
+        <Card image={sproutsiteAppIconLight} imageAlt="Symbol und App-Icon: App-Icon, hell">
+            ### App-Icon, hell
+
+            <CardActions>
+                [SVG](/brand/sproutsite-app-icon-light.svg) [PNG](/brand/sproutsite-app-icon-light.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={6}>
+        <Card image={sproutsiteAppIconDark} imageAlt="Symbol und App-Icon: App-Icon, dunkel">
+            ### App-Icon, dunkel
+
+            <CardActions>
+                [SVG](/brand/sproutsite-app-icon-dark.svg) [PNG](/brand/sproutsite-app-icon-dark.png)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>

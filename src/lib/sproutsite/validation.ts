@@ -26,6 +26,7 @@ import {
     normalizeCardBadges,
 } from './badges.js';
 import { routeFromPageId } from './urls.js';
+import { isPublicFile } from './public-files.js';
 import { formVariants, isFormAction } from './forms.js';
 import {
     contentComponentPrefix,
@@ -1809,7 +1810,13 @@ export function validateSproutsiteContent(
                             : target.endsWith('/')
                               ? target
                               : `${target}/`;
-                    if (!routes.has(normalized))
+                    if (
+                        !routes.has(normalized) &&
+                        !isPublicFile(
+                            resolve(contentRoot, '../../../public'),
+                            target,
+                        )
+                    )
                         fail(
                             contentRoot,
                             path,
