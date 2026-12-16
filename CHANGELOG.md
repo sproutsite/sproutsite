@@ -7,9 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.7.8] - 2026-12-16
+
 ### Changed
 
-- Below the article list, the blog overview now shows a short box instead of the plain “Subscribe via RSS” link: one sentence on what a feed reader does, the feed address with a button that copies it, and a link to the feed. Browsers show the feed itself as raw XML, and Chrome no longer supports XSLT stylesheets for feeds, so the overview explains the next step instead. The box uses new theme messages in English and German.
+- Below the article list, the blog overview now shows a short box instead of the plain “Subscribe via RSS” link: one sentence on what a feed reader does, the feed address with a button that copies it, and a link to the feed. Browsers show the feed itself as raw XML, and Chrome no longer supports XSLT stylesheets for feeds, so the overview explains the next step instead. The box uses new theme messages in English and German. The `ss-blog-index__feed` class now marks the whole box instead of the paragraph with the link; check website CSS that targets it.
 
 ## [0.7.7] - 2026-12-15
 
