@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-17
+
 ### Added
 
 - Internal links in Markdown and MDX content may point to an existing file in the website's `public/` directory, for example `[PNG](/brand/logo.png)` for a download. The link keeps its path in every language and receives the deployment base path; a missing file still stops the build.
