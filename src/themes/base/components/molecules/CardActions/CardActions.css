@@ -8,6 +8,13 @@
 
         a {
             @apply btn btn-primary;
+            /* Long labels may wrap: grow with the text instead of overflowing
+               the fixed button height, with tight lines like a heading. */
+            height: auto;
+            min-height: var(--size);
+            padding-block: 0.5rem;
+            line-height: 1.25;
+            text-align: center;
 
             /* Same hover as filled primary buttons, including palette overrides. */
             &:hover {
