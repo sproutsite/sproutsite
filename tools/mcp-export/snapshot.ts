@@ -46,6 +46,8 @@ const componentPages: Record<string, string> = {
     Stat: 'showcase/stats',
     Timeline: 'showcase/timeline',
     TimelineItem: 'showcase/timeline',
+    Avatar: 'showcase/avatars',
+    TeamMember: 'showcase/avatars',
     Column: 'showcase/layout',
     Columns: 'showcase/layout',
     DefaultHeader:

@@ -110,6 +110,14 @@ export const baseComponents = {
         '../themes/base/components/molecules/TimelineItem/TimelineItem.astro',
         import.meta.url,
     ),
+    Avatar: new URL(
+        '../themes/base/components/atoms/Avatar/Avatar.astro',
+        import.meta.url,
+    ),
+    TeamMember: new URL(
+        '../themes/base/components/molecules/TeamMember/TeamMember.astro',
+        import.meta.url,
+    ),
     Column: new URL(
         '../themes/base/components/layout/Column/Column.astro',
         import.meta.url,

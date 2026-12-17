@@ -1,0 +1,34 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Avatar } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Without photos</Eyebrow>
+
+## Initials and colors
+
+Initials use the first letters of the first and last word of `name`; a single word shows its first two letters. `color` sets the surface behind them: a theme color such as `secondary` or a CSS hex color. The letters are white or near-black, whichever is easier to read.
+
+<Tabs label="Initials in different colors: preview and code">
+    <Tab title="Preview">
+        <Avatar name="Mira Okafor" size="lg" />
+        <Avatar name="Jonas Weber" size="lg" color="secondary" />
+        <Avatar name="Support" size="lg" color="#527b37" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Avatar } from 'sproutsite/components';
+
+        <Avatar name="Mira Okafor" size="lg" />
+        <Avatar name="Jonas Weber" size="lg" color="secondary" />
+        <Avatar name="Support" size="lg" color="#527b37" />
+        ```
+    </Tab>
+
+</Tabs>

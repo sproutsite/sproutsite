@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Avatar } from 'sproutsite/components';
+import lukasPortrait from './_assets/portrait-lukas.png';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Choose size and shape</Eyebrow>
+
+## Sizes and shapes
+
+`size` is `sm` (2.5rem), `md` (3.5rem, default), `lg` (5rem) or `xl` (7rem). `shape="rounded"` uses the rounded corners of cards instead of a circle.
+
+<Tabs label="Avatar sizes and shapes: preview and code">
+    <Tab title="Preview">
+        <Avatar name="Lukas Brandt" image={lukasPortrait} size="sm" />
+        <Avatar name="Lukas Brandt" image={lukasPortrait} />
+        <Avatar name="Lukas Brandt" image={lukasPortrait} size="lg" />
+        <Avatar name="Lukas Brandt" image={lukasPortrait} size="xl" shape="rounded" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Avatar } from 'sproutsite/components';
+        import lukasPortrait from './_assets/portrait-lukas.png';
+
+        <Avatar name="Lukas Brandt" image={lukasPortrait} size="sm" />
+        <Avatar name="Lukas Brandt" image={lukasPortrait} />
+        <Avatar name="Lukas Brandt" image={lukasPortrait} size="lg" />
+        <Avatar name="Lukas Brandt" image={lukasPortrait} size="xl" shape="rounded" />
+        ```
+    </Tab>
+
+</Tabs>

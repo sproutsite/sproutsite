@@ -1,0 +1,58 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { TeamMember } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import jonasPortrait from './_assets/portrait-jonas.png';
+import miraPortrait from './_assets/portrait-mira.png';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Eine Person vorstellen</Eyebrow>
+
+## Teammitglieder nebeneinander oder untereinander
+
+`TeamMember` verbindet einen Avatar mit dem Namen als Überschrift, der `role` und einem optionalen Text in Markdown. `layout="vertical"` (Standard) zentriert alles unter einem großen Avatar; `layout="horizontal"` setzt den Avatar neben den Text. `variant="plain"` entfernt den Rahmen. Der Avatar ist hier dekorativ, weil der Name sichtbar ist.
+
+<Tabs label="Teammitglied-Layouts: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={6}>
+                <TeamMember name="Jonas Weber" role="Techniker" image={jonasPortrait} layout="horizontal">
+                    Im Stadtgebiet innerhalb von vier Stunden vor Ort.
+                </TeamMember>
+            </Column>
+            <Column span={6}>
+                <TeamMember name="Mira Okafor" role="Büroleitung" image={miraPortrait} layout="horizontal" variant="plain">
+                    Plant Ihre Termine.
+                </TeamMember>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { TeamMember } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+        import jonasPortrait from './_assets/portrait-jonas.png';
+        import miraPortrait from './_assets/portrait-mira.png';
+
+        <Columns>
+            <Column span={6}>
+                <TeamMember name="Jonas Weber" role="Techniker" image={jonasPortrait} layout="horizontal">
+                    Im Stadtgebiet innerhalb von vier Stunden vor Ort.
+                </TeamMember>
+            </Column>
+            <Column span={6}>
+                <TeamMember name="Mira Okafor" role="Büroleitung" image={miraPortrait} layout="horizontal" variant="plain">
+                    Plant Ihre Termine.
+                </TeamMember>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

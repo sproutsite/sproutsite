@@ -147,6 +147,10 @@ const statsComponentImport =
     /^import\s*\{\s*(?:Stats\s*,\s*Stat|Stat\s*,\s*Stats)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const timelineComponentImport =
     /^import\s*\{\s*(?:Timeline\s*,\s*TimelineItem|TimelineItem\s*,\s*Timeline)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const avatarComponentImport =
+    /^import\s*\{\s*Avatar\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const teamMemberComponentImport =
+    /^import\s*\{\s*TeamMember\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
     /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
@@ -342,6 +346,8 @@ function validateMdxLayout(
                     !stepsComponentImport.test(importValue) &&
                     !statsComponentImport.test(importValue) &&
                     !timelineComponentImport.test(importValue) &&
+                    !avatarComponentImport.test(importValue) &&
+                    !teamMemberComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
                     fail(
@@ -811,6 +817,117 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'TimelineItem must be a direct child of Timeline with non-empty string date and title and an optional PascalCase icon.',
+                    );
+            } else if (
+                mdxNode.name === 'Avatar' ||
+                mdxNode.name === 'TeamMember'
+            ) {
+                const component = mdxNode.name;
+                usedComponents.add(component);
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const text = (name: string) => {
+                    const entry = value(name);
+                    return typeof entry === 'string' && entry.trim() !== '';
+                };
+                const oneOf = (name: string, values: readonly string[]) => {
+                    const entry = value(name);
+                    return (
+                        entry === undefined ||
+                        (typeof entry === 'string' && values.includes(entry))
+                    );
+                };
+                const image = value('image');
+                const color = value('color');
+                const decorative = attributes.find(
+                    (attribute) => attribute.name === 'decorative',
+                );
+                const heading = value('headingLevel');
+                const allowed =
+                    component === 'Avatar'
+                        ? [
+                              'name',
+                              'image',
+                              'size',
+                              'shape',
+                              'color',
+                              'decorative',
+                          ]
+                        : [
+                              'name',
+                              'role',
+                              'image',
+                              'layout',
+                              'variant',
+                              'color',
+                              'headingLevel',
+                          ];
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !allowed.includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    !text('name') ||
+                    (component === 'TeamMember' && !text('role')) ||
+                    (image !== undefined &&
+                        !(
+                            image !== null &&
+                            typeof image === 'object' &&
+                            localImageImports.has(image.value ?? '')
+                        )) ||
+                    !oneOf('size', ['sm', 'md', 'lg', 'xl']) ||
+                    !oneOf('shape', ['circle', 'rounded']) ||
+                    !oneOf('layout', ['vertical', 'horizontal']) ||
+                    !oneOf('variant', ['box', 'plain']) ||
+                    (color !== undefined &&
+                        (typeof color !== 'string' ||
+                            (!isHexColor(color) &&
+                                ![
+                                    'primary',
+                                    'secondary',
+                                    'accent',
+                                    'neutral',
+                                    'info',
+                                    'success',
+                                    'warning',
+                                    'error',
+                                ].includes(color)))) ||
+                    (decorative &&
+                        !(
+                            decorative.value === null ||
+                            (typeof decorative.value === 'object' &&
+                                ['true', 'false'].includes(
+                                    decorative.value?.value ?? '',
+                                ))
+                        )) ||
+                    (heading !== undefined &&
+                        !(
+                            heading !== null &&
+                            typeof heading === 'object' &&
+                            ['2', '3', '4', '5', '6'].includes(
+                                heading.value ?? '',
+                            )
+                        )) ||
+                    (component === 'Avatar' &&
+                        (mdxNode.children ?? []).some(
+                            (child) =>
+                                !(
+                                    child.type === 'text' &&
+                                    !child.value?.trim()
+                                ),
+                        ))
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        component === 'Avatar'
+                            ? 'Avatar requires a non-empty name and accepts an imported local image, size (sm, md, lg or xl), shape (circle or rounded), a semantic or hex color and boolean decorative; it takes no content.'
+                            : 'TeamMember requires non-empty name and role and accepts an imported local image, layout (vertical or horizontal), variant (box or plain), a semantic or hex color and a numeric headingLevel from 2 to 6.',
                     );
             } else if (mdxNode.name === 'Feature') {
                 usedComponents.add('Feature');

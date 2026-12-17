@@ -194,6 +194,28 @@ export function normalizeMarkdown(
                             },
                         ],
                     });
+                if (node.name === 'TeamMember') {
+                    const name = attribute(node, 'name');
+                    const role = attribute(node, 'role');
+                    const level = attribute(node, 'headingLevel');
+                    if (typeof name === 'string' && typeof role === 'string')
+                        children.unshift(
+                            {
+                                type: 'heading',
+                                depth:
+                                    typeof level === 'number' &&
+                                    level >= 2 &&
+                                    level <= 6
+                                        ? (level as 2 | 3 | 4 | 5 | 6)
+                                        : 3,
+                                children: [{ type: 'text', value: name }],
+                            },
+                            paragraph(role) as Extract<
+                                RootContent,
+                                { type: 'paragraph' }
+                            >,
+                        );
+                }
                 if (node.name === 'TimelineItem') {
                     const date = attribute(node, 'date');
                     if (typeof date === 'string' && typeof title === 'string')

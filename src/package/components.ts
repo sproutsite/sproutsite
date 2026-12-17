@@ -25,6 +25,8 @@ export { default as Stats } from '#sproutsite/stats';
 export { default as Stat } from '#sproutsite/stat';
 export { default as Timeline } from '#sproutsite/timeline';
 export { default as TimelineItem } from '#sproutsite/timelineitem';
+export { default as Avatar } from '#sproutsite/avatar';
+export { default as TeamMember } from '#sproutsite/teammember';
 export { default as Column } from '#sproutsite/column';
 export { default as Columns } from '#sproutsite/columns';
 export { default as DefaultHeader } from '../themes/base/components/organisms/Header/Header.astro';

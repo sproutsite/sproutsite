@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { TeamMember } from 'sproutsite/components';
+import lukasPortrait from './_assets/portrait-lukas.png';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Dein Ansprechpartner
+
+**Wann nutzen:** Wenn Besucher eine feste Person für ihre Anfrage bekommen sollen, auf der Kontaktseite oder unter einem Angebot.
+
+**So sagst du es deinem Agenten:** „Zeig Lukas Brandt, unseren Leiter Kundenservice, mit Foto neben einem kurzen Text und seiner E-Mail-Adresse.“
+
+<Tabs label="Dein Ansprechpartner: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <TeamMember name="Lukas Brandt" role="Kundenservice" image={lukasPortrait} layout="horizontal">
+            Fragen zu Ihrem Vertrag oder eine Störung? Schreiben Sie mir an [support@example.com](mailto:support@example.com). Ich antworte an Werktagen innerhalb von vier Stunden.
+        </TeamMember>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { TeamMember } from 'sproutsite/components';
+        import lukasPortrait from './_assets/portrait-lukas.png';
+
+        <TeamMember name="Lukas Brandt" role="Kundenservice" image={lukasPortrait} layout="horizontal">
+            Fragen zu Ihrem Vertrag oder eine Störung? Schreiben Sie mir an [support@example.com](mailto:support@example.com). Ich antworte an Werktagen innerhalb von vier Stunden.
+        </TeamMember>
+        ```
+    </Tab>
+
+</Tabs>

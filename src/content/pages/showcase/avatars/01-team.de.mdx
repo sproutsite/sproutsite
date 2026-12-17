@@ -1,0 +1,69 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { TeamMember } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import annaPortrait from './_assets/portrait-anna.png';
+import jonasPortrait from './_assets/portrait-jonas.png';
+import miraPortrait from './_assets/portrait-mira.png';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Das Team kennenlernen
+
+**Wann nutzen:** Wenn du die Menschen hinter deinem Unternehmen zeigen willst, auf der Über-uns- oder Team-Seite.
+
+**So sagst du es deinem Agenten:** „Stell unser Team in drei Spalten mit Foto, Name, Rolle und je einem Satz vor: Anna Berger, Geschäftsführerin; Jonas Weber, Techniker; Mira Okafor, Büroleitung.“
+
+<Tabs label="Das Team kennenlernen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={4}>
+                <TeamMember name="Anna Berger" role="Geschäftsführerin" image={annaPortrait}>
+                    Hat das Unternehmen 2006 gegründet und betreut unsere größeren Kunden.
+                </TeamMember>
+            </Column>
+            <Column span={4}>
+                <TeamMember name="Jonas Weber" role="Techniker" image={jonasPortrait}>
+                    Richtet Geräte und Netzwerke ein und ist vor Ort, wenn etwas ausfällt.
+                </TeamMember>
+            </Column>
+            <Column span={4}>
+                <TeamMember name="Mira Okafor" role="Büroleitung" image={miraPortrait}>
+                    Plant Termine und beantwortet Fragen zu Verträgen und Rechnungen.
+                </TeamMember>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { TeamMember } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+        import annaPortrait from './_assets/portrait-anna.png';
+        import jonasPortrait from './_assets/portrait-jonas.png';
+        import miraPortrait from './_assets/portrait-mira.png';
+
+        <Columns>
+            <Column span={4}>
+                <TeamMember name="Anna Berger" role="Geschäftsführerin" image={annaPortrait}>
+                    Hat das Unternehmen 2006 gegründet und betreut unsere größeren Kunden.
+                </TeamMember>
+            </Column>
+            <Column span={4}>
+                <TeamMember name="Jonas Weber" role="Techniker" image={jonasPortrait}>
+                    Richtet Geräte und Netzwerke ein und ist vor Ort, wenn etwas ausfällt.
+                </TeamMember>
+            </Column>
+            <Column span={4}>
+                <TeamMember name="Mira Okafor" role="Büroleitung" image={miraPortrait}>
+                    Plant Termine und beantwortet Fragen zu Verträgen und Rechnungen.
+                </TeamMember>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

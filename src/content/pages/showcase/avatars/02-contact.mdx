@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { TeamMember } from 'sproutsite/components';
+import lukasPortrait from './_assets/portrait-lukas.png';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Your contact person
+
+**When to use:** To give visitors a person to contact, on the contact page or below an offer.
+
+**Ask your agent:** “Show Lukas Brandt, our customer support lead, with his photo beside a short text and his email address.”
+
+<Tabs label="Your contact person: Preview and code" variant="border">
+    <Tab title="Preview">
+        <TeamMember name="Lukas Brandt" role="Customer support" image={lukasPortrait} layout="horizontal">
+            Questions about your contract or a fault? Write to me at [support@example.com](mailto:support@example.com). I reply on working days within four hours.
+        </TeamMember>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { TeamMember } from 'sproutsite/components';
+        import lukasPortrait from './_assets/portrait-lukas.png';
+
+        <TeamMember name="Lukas Brandt" role="Customer support" image={lukasPortrait} layout="horizontal">
+            Questions about your contract or a fault? Write to me at [support@example.com](mailto:support@example.com). I reply on working days within four hours.
+        </TeamMember>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Avatar } from 'sproutsite/components';
+import annaPortrait from './_assets/portrait-anna.png';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Show a face or initials</Eyebrow>
+
+## Avatars with photo or initials
+
+`Avatar` shows an imported local portrait, cropped to a square. Without `image`, it shows the initials of `name` on a colored surface. Screen readers announce the name in both cases. Import portraits relative to the section file, as for [images](/showcase/images/).
+
+**Atomic Design:** `Avatar` is an atom in `components/atoms/Avatar/`. It uses DaisyUI's avatar classes and Astro's image optimization; sizes, shapes and initials come from the theme.
+
+<Tabs label="Avatars with photo and initials: preview and code">
+    <Tab title="Preview">
+        <Avatar name="Anna Berger" image={annaPortrait} />
+        <Avatar name="Jonas Weber" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Avatar } from 'sproutsite/components';
+        import annaPortrait from './_assets/portrait-anna.png';
+
+        <Avatar name="Anna Berger" image={annaPortrait} />
+        <Avatar name="Jonas Weber" />
+        ```
+    </Tab>
+
+</Tabs>

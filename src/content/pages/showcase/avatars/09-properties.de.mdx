@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Gezielt konfigurieren</Eyebrow>
+
+## Parameter und Einsatzbereiche
+
+<ContentTable caption="Avatar- und TeamMember-Parameter">
+
+| Komponente | Parameter      | Standard   | Erlaubte Werte                                                                  |
+| ---------- | -------------- | ---------- | ------------------------------------------------------------------------------- |
+| Avatar     | `name`         | Pflicht    | Voller Name; Alternativtext und Initialen                                       |
+| Avatar     | `image`        | Keins      | Importiertes lokales Bild, etwa `{annaPortrait}`                                |
+| Avatar     | `size`         | `md`       | `sm`, `md`, `lg` oder `xl`                                                      |
+| Avatar     | `shape`        | `circle`   | `circle` oder `rounded`                                                         |
+| Avatar     | `color`        | `primary`  | primary, secondary, accent, neutral, info, success, warning, error oder CSS-Hex |
+| Avatar     | `decorative`   | `false`    | Boolean; blendet den Avatar für Screenreader aus                                |
+| TeamMember | `name`         | Pflicht    | Voller Name, als Überschrift                                                    |
+| TeamMember | `role`         | Pflicht    | Berufsbezeichnung oder Zuständigkeit                                            |
+| TeamMember | `image`        | Keins      | Importiertes lokales Bild                                                       |
+| TeamMember | `layout`       | `vertical` | `vertical` oder `horizontal`                                                    |
+| TeamMember | `variant`      | `box`      | `box` oder `plain`                                                              |
+| TeamMember | `color`        | `primary`  | Farbe hinter den Initialen                                                      |
+| TeamMember | `headingLevel` | `3`        | Zahl von 2 bis 6                                                                |
+| TeamMember | Inhalt         | Keiner     | Optionaler Text in Markdown                                                     |
+
+</ContentTable>
+
+Teammitglieder passen auf Über-uns-, Team- und Kontaktseiten, Avatare neben einen Namen, etwa für Autorinnen und Autoren. Nutze echte Fotos nur mit Einverständnis der abgebildeten Personen und halte Texte kurz. Setze `decorative` an einem `Avatar`, wenn der Name direkt daneben steht, damit Screenreader ihn nicht doppelt vorlesen. Mehrere Teammitglieder gehören in [Spalten](/showcase/layout/).
+
+Die Porträts auf dieser Seite sind gezeichnete Platzhalter. Storybook zeigt die Komponenten unter **Atoms/Avatar** und **Molecules/TeamMember**. Teste die Controls für Größe, Form, Farbe, Layout und Variante und vergleiche Fotos, Initialen und lange Namen.

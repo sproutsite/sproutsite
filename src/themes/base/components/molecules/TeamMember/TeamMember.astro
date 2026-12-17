@@ -1,0 +1,65 @@
+---
+import type { ComponentProps } from 'astro/types';
+import type { ImageMetadata } from 'astro';
+import Avatar from '#sproutsite/avatar';
+
+/** A person with portrait or initials, name, role and an optional short text. */
+interface Props {
+    name: string;
+    /** Job title or responsibility, shown below the name. */
+    role: string;
+    /** Imported local portrait. Without it, the avatar shows initials. */
+    image?: ImageMetadata;
+    /** `vertical` centers the person in a card; `horizontal` puts the avatar beside the text. */
+    layout?: 'vertical' | 'horizontal';
+    /** `box` shows a framed white surface; `plain` shows no frame. */
+    variant?: 'box' | 'plain';
+    /** Color behind the initials when there is no image. */
+    color?: ComponentProps<typeof Avatar>['color'];
+    headingLevel?: 2 | 3 | 4 | 5 | 6;
+}
+const {
+    name,
+    role,
+    image,
+    layout = 'vertical',
+    variant = 'box',
+    color,
+    headingLevel = 3,
+} = Astro.props;
+if (!name?.trim()) throw new Error('TeamMember requires a non-empty name.');
+if (!role?.trim()) throw new Error('TeamMember requires a non-empty role.');
+if (layout !== 'vertical' && layout !== 'horizontal')
+    throw new Error('TeamMember layout must be vertical or horizontal.');
+if (variant !== 'box' && variant !== 'plain')
+    throw new Error('TeamMember variant must be box or plain.');
+if (![2, 3, 4, 5, 6].includes(headingLevel))
+    throw new Error('TeamMember headingLevel must be 2, 3, 4, 5, or 6.');
+const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+---
+
+<div
+    class:list={[
+        'ss-team-member',
+        `ss-team-member--${layout}`,
+        `ss-team-member--${variant}`,
+        'not-prose',
+    ]}
+>
+    <Avatar
+        name={name}
+        image={image}
+        size={layout === 'vertical' ? 'xl' : 'lg'}
+        color={color}
+        decorative
+    />
+    <div class="ss-team-member__body">
+        <Heading class="ss-team-member__name">{name}</Heading>
+        <p class="ss-team-member__role">{role}</p>
+        {Astro.slots.has('default') && (
+            <div class="ss-team-member__text content-prose">
+                <slot />
+            </div>
+        )}
+    </div>
+</div>

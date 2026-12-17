@@ -1,0 +1,52 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { TeamMember } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Without photos</Eyebrow>
+
+## Team members with initials
+
+Without `image`, a team member shows initials. `color` sets their surface. `headingLevel` sets the heading of the name from 2 to 6; the default is 3, below the `h2` of the section.
+
+<Tabs label="Team members with initials: preview and code">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={4}>
+                <TeamMember name="Sara Lindqvist" role="Apprentice" color="secondary" />
+            </Column>
+            <Column span={4}>
+                <TeamMember name="Tom Becker" role="Technician" color="#527b37" />
+            </Column>
+            <Column span={4}>
+                <TeamMember name="Ella Novak" role="Accounting" />
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { TeamMember } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={4}>
+                <TeamMember name="Sara Lindqvist" role="Apprentice" color="secondary" />
+            </Column>
+            <Column span={4}>
+                <TeamMember name="Tom Becker" role="Technician" color="#527b37" />
+            </Column>
+            <Column span={4}>
+                <TeamMember name="Ella Novak" role="Accounting" />
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

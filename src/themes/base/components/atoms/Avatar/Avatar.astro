@@ -1,0 +1,99 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import {
+    contrastRatio,
+    isHexColor,
+} from '../../../../../lib/sproutsite/colors.js';
+
+const colors = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+] as const;
+const pixels = { sm: 40, md: 56, lg: 80, xl: 112 } as const;
+
+/** A round or rounded portrait, or the initials of a name without a photo. */
+interface Props {
+    /** Full name; used as the image alternative text and for the initials. */
+    name: string;
+    /** Imported local portrait. Without it, the avatar shows initials. */
+    image?: ImageMetadata;
+    size?: keyof typeof pixels;
+    shape?: 'circle' | 'rounded';
+    /** Semantic theme color or CSS hex color behind the initials. */
+    color?: (typeof colors)[number] | `#${string}`;
+    /** Hide the avatar from screen readers when the name is visible beside it. */
+    decorative?: boolean;
+}
+const {
+    name,
+    image,
+    size = 'md',
+    shape = 'circle',
+    color = 'primary',
+    decorative = false,
+} = Astro.props;
+if (!name?.trim()) throw new Error('Avatar requires a non-empty name.');
+if (!(size in pixels)) throw new Error('Avatar size must be sm, md, lg or xl.');
+if (shape !== 'circle' && shape !== 'rounded')
+    throw new Error('Avatar shape must be circle or rounded.');
+if (typeof decorative !== 'boolean')
+    throw new Error('Avatar decorative must be boolean.');
+const customColor = isHexColor(color);
+if (!customColor && !(colors as readonly string[]).includes(color))
+    throw new Error(
+        'Avatar color must be a semantic theme color or CSS hex color.',
+    );
+const words = name.trim().split(/\s+/);
+const initials = (
+    words.length > 1
+        ? `${words[0]![0]}${words.at(-1)![0]}`
+        : words[0]!.slice(0, 2)
+).toLocaleUpperCase();
+const style = customColor
+    ? `--ss-avatar-color: ${color}; --ss-avatar-content: ${
+          contrastRatio(color, '#ffffff') >= contrastRatio(color, '#111827')
+              ? '#ffffff'
+              : '#111827'
+      }`
+    : `--ss-avatar-color: var(--color-${color}); --ss-avatar-content: var(--color-${color}-content)`;
+---
+
+<span
+    class:list={[
+        'ss-avatar',
+        'avatar',
+        `ss-avatar--${size}`,
+        `ss-avatar--${shape}`,
+        { 'avatar-placeholder': !image },
+    ]}
+    style={style}
+    role={!image && !decorative ? 'img' : undefined}
+    aria-label={!image && !decorative ? name : undefined}
+    aria-hidden={decorative ? 'true' : undefined}
+>
+    <span class="ss-avatar__frame">
+        {image ? (
+            <Image
+                src={image}
+                alt={decorative ? '' : name}
+                width={pixels[size] * 2}
+                format="webp"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                class="ss-avatar__image"
+            />
+        ) : (
+            <span class="ss-avatar__initials" aria-hidden="true">
+                {initials}
+            </span>
+        )}
+    </span>
+</span>
