@@ -1,0 +1,199 @@
+/* DaisyUI timeline uses the utilities layer; keep these local overrides there.
+ * Entries stack along a line at the start edge. With layout="alternate" they
+ * sit on both sides of a center line once the content area is at least 48rem
+ * wide. The first row of every entry has the same height, so the line runs
+ * from marker center to marker center. */
+@layer utilities {
+    .ss-timeline {
+        --ss-timeline-marker: 2.5rem;
+        --ss-timeline-head: 1.5rem;
+        --ss-timeline-gap: 1rem;
+        container-type: inline-size;
+        margin-block: 1.5em;
+
+        &:has(.ss-timeline-item--icon) {
+            --ss-timeline-head: var(--ss-timeline-marker);
+        }
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .ss-timeline__list.timeline {
+            display: grid;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .ss-timeline__list > .ss-timeline-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: var(--ss-timeline-marker) minmax(0, 1fr);
+            grid-template-rows: var(--ss-timeline-head) auto;
+            column-gap: var(--ss-timeline-gap);
+            align-items: start;
+            justify-items: start;
+            margin: 0;
+            padding: 0 0 2rem;
+
+            &:last-child {
+                padding-bottom: 0;
+            }
+
+            /* Line from this marker to the next one. */
+            &::before {
+                content: '';
+                position: absolute;
+                inset-block: calc(var(--ss-timeline-head) / 2)
+                    calc(var(--ss-timeline-head) / -2);
+                inset-inline-start: calc(var(--ss-timeline-marker) / 2);
+                width: 2px;
+                background: color-mix(
+                    in oklab,
+                    var(--ss-timeline-color) 35%,
+                    transparent
+                );
+                translate: -50% 0;
+            }
+
+            &:last-child::before {
+                content: none;
+            }
+
+            > .ss-timeline-item__marker {
+                z-index: 1;
+                grid-area: 1 / 1;
+                place-self: center;
+                display: block;
+                width: 0.875rem;
+                height: 0.875rem;
+                margin: 0;
+                border: 3px solid var(--color-base-100);
+                border-radius: 999px;
+                background: var(--ss-timeline-color);
+                box-sizing: content-box;
+            }
+
+            &.ss-timeline-item--icon > .ss-timeline-item__marker {
+                display: grid;
+                place-items: center;
+                width: var(--ss-timeline-marker);
+                height: var(--ss-timeline-marker);
+                border: 0;
+                color: var(--ss-timeline-content);
+            }
+
+            > .ss-timeline-item__date {
+                grid-area: 1 / 2;
+                place-self: center start;
+                margin: 0;
+                text-align: start;
+                color: var(--ss-timeline-color);
+                font-size: 0.875rem;
+                font-weight: 600;
+                line-height: 1.5rem;
+            }
+
+            > .ss-timeline-item__body {
+                grid-area: 2 / 2;
+                place-self: start stretch;
+                width: 100%;
+                min-width: 0;
+                margin: 0.25rem 0 0;
+            }
+
+            .ss-timeline-item__title {
+                display: block;
+                color: var(--color-base-content);
+                font-weight: 600;
+                overflow-wrap: anywhere;
+            }
+
+            .ss-timeline-item__text {
+                margin-top: 0.25rem;
+
+                > :first-child {
+                    margin-top: 0;
+                }
+
+                > :last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        &.ss-timeline--box .ss-timeline__list > .ss-timeline-item {
+            > .ss-timeline-item__body {
+                margin-top: 0.5rem;
+                padding: 1rem 1.25rem;
+                border: 1px solid var(--color-base-300);
+                border-radius: var(--radius-box);
+                background: var(--color-base-100);
+                box-shadow: 0 1px 2px
+                    color-mix(
+                        in oklab,
+                        var(--color-base-content) 8%,
+                        transparent
+                    );
+            }
+        }
+
+        &.ss-timeline--alternate {
+            @container (min-width: 48rem) {
+                .ss-timeline__list > .ss-timeline-item {
+                    grid-template-columns:
+                        minmax(0, 1fr) var(--ss-timeline-marker)
+                        minmax(0, 1fr);
+                    column-gap: 1.5rem;
+
+                    &::before {
+                        inset-inline-start: 50%;
+                    }
+
+                    > .ss-timeline-item__marker {
+                        grid-area: 1 / 2;
+                    }
+
+                    > .ss-timeline-item__date {
+                        grid-area: 1 / 1;
+                        justify-self: end;
+                        text-align: end;
+                    }
+
+                    > .ss-timeline-item__body {
+                        grid-area: 1 / 3 / span 2;
+                        margin-top: 0;
+                        padding-top: calc(
+                            (var(--ss-timeline-head) - 1.5rem) / 2
+                        );
+                    }
+
+                    &:nth-child(even) {
+                        > .ss-timeline-item__date {
+                            grid-area: 1 / 3;
+                            justify-self: start;
+                            text-align: start;
+                        }
+
+                        > .ss-timeline-item__body {
+                            grid-area: 1 / 1 / span 2;
+                            text-align: end;
+                        }
+                    }
+                }
+
+                &.ss-timeline--box
+                    .ss-timeline__list
+                    > .ss-timeline-item
+                    > .ss-timeline-item__body {
+                    padding-top: 1rem;
+                }
+            }
+        }
+    }
+}

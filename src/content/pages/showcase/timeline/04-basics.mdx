@@ -1,0 +1,52 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Start with the dates</Eyebrow>
+
+## Dates, titles and text
+
+`Timeline` groups 2 to 12 direct `TimelineItem` children into an ordered list. Each item needs a `date` and a `title`. The date is text, so it may be a year, a month or a period such as `Spring 2024`. Markdown in the default slot becomes the description. A line connects the markers.
+
+**Atomic Design:** Both components are molecules in `components/molecules/Timeline/` and `components/molecules/TimelineItem/`. They use DaisyUI's timeline classes; the layout with descriptions comes from the theme.
+
+<Tabs label="Timeline with dates, titles and text: preview and code">
+    <Tab title="Preview">
+        <Timeline>
+            <TimelineItem date="2006" title="Founded">
+                Two technicians start in a shared office.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Second office">
+                A branch opens in the neighboring town.
+            </TimelineItem>
+            <TimelineItem date="2024" title="150 customers">
+                Offices and practices across the region.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline>
+            <TimelineItem date="2006" title="Founded">
+                Two technicians start in a shared office.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Second office">
+                A branch opens in the neighboring town.
+            </TimelineItem>
+            <TimelineItem date="2024" title="150 customers">
+                Offices and practices across the region.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

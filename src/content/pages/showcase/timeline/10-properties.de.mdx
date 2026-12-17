@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Gezielt konfigurieren</Eyebrow>
+
+## Parameter und Einsatzbereiche
+
+<ContentTable caption="Timeline-Parameter">
+
+| Komponente   | Parameter | Standard  | Erlaubte Werte                                                                  |
+| ------------ | --------- | --------- | ------------------------------------------------------------------------------- |
+| Timeline     | `layout`  | `compact` | `compact` oder `alternate`                                                      |
+| Timeline     | `variant` | `plain`   | `plain` oder `box`                                                              |
+| Timeline     | `color`   | `primary` | primary, secondary, accent, neutral, info, success, warning, error oder CSS-Hex |
+| TimelineItem | `date`    | Pflicht   | Nicht leerer Text, etwa `2006` oder `Frühjahr 2024`                             |
+| TimelineItem | `title`   | Pflicht   | Nicht leerer Kurzname des Ereignisses                                           |
+| TimelineItem | `icon`    | Keins     | Kanonischer PascalCase-Name eines Lucide-Icons                                  |
+| TimelineItem | Inhalt    | Keiner    | Optionale Beschreibung in Markdown                                              |
+
+</ContentTable>
+
+Eine Zeitleiste eignet sich für Ereignisse in zeitlicher Folge, etwa eine Firmengeschichte, einen Projektplan oder Meilensteine. Für Schritte, die Besucher selbst durchlaufen, etwa eine Bestellung, passen [Schritte](/showcase/schritte/) besser. Ordne die Einträge zeitlich; die Liste nennt ihre Reihenfolge. Halte Titel kurz und verwende keine Links in `date` oder `title`. Beschreibungen dürfen Markdown und Links enthalten.
+
+Storybook zeigt beide Komponenten unter **Molecules/Timeline**; `TimelineItem` funktioniert nur innerhalb von `Timeline`, daher erscheinen seine Parameter in diesen Stories. Teste die Controls für Layout, Variante und Farbe und vergleiche Icons, reine Titel und lange Texte.

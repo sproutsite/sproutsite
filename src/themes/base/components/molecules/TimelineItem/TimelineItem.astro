@@ -1,0 +1,36 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Icon from '#sproutsite/icon';
+
+interface Props {
+    /** Date or period as written, for example `2006` or `Spring 2024`. */
+    date: string;
+    /** Short name of the event. */
+    title: string;
+    /** Optional canonical PascalCase Lucide name shown in the marker. */
+    icon?: ComponentProps<typeof Icon>['name'];
+}
+const { date, title, icon } = Astro.props;
+if (!date?.trim()) throw new Error('TimelineItem requires a non-empty date.');
+if (!title?.trim()) throw new Error('TimelineItem requires a non-empty title.');
+---
+
+<li
+    class:list={[
+        'ss-timeline-item',
+        { 'ss-timeline-item--icon': Boolean(icon) },
+    ]}
+>
+    <span class="ss-timeline-item__marker timeline-middle">
+        {icon && <Icon name={icon} size={18} />}
+    </span>
+    <span class="ss-timeline-item__date timeline-start">{date}</span>
+    <div class="ss-timeline-item__body timeline-end">
+        <span class="ss-timeline-item__title">{title}</span>
+        {Astro.slots.has('default') && (
+            <div class="ss-timeline-item__text content-prose">
+                <slot />
+            </div>
+        )}
+    </div>
+</li>

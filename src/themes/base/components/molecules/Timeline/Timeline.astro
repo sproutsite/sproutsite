@@ -1,0 +1,65 @@
+---
+import {
+    contrastRatio,
+    isHexColor,
+} from '../../../../../lib/sproutsite/colors.js';
+
+const colors = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+] as const;
+
+interface Props {
+    /**
+     * `compact` keeps the line at the start edge. `alternate` places entries
+     * on both sides of a center line once the content area is at least 48rem
+     * wide and falls back to compact below.
+     */
+    layout?: 'compact' | 'alternate';
+    /** `plain` shows the text directly; `box` puts it on a framed surface. */
+    variant?: 'plain' | 'box';
+    /** Semantic theme color or CSS hex color of the markers, line and dates. */
+    color?: (typeof colors)[number] | `#${string}`;
+}
+const {
+    layout = 'compact',
+    variant = 'plain',
+    color = 'primary',
+} = Astro.props;
+if (layout !== 'compact' && layout !== 'alternate')
+    throw new Error('Timeline layout must be compact or alternate.');
+if (variant !== 'plain' && variant !== 'box')
+    throw new Error('Timeline variant must be plain or box.');
+const customColor = isHexColor(color);
+if (!customColor && !(colors as readonly string[]).includes(color))
+    throw new Error(
+        'Timeline color must be a semantic theme color or CSS hex color.',
+    );
+// A custom icon marker gets the more readable of white or near-black icons.
+const style = customColor
+    ? `--ss-timeline-color: ${color}; --ss-timeline-content: ${
+          contrastRatio(color, '#ffffff') >= contrastRatio(color, '#111827')
+              ? '#ffffff'
+              : '#111827'
+      }`
+    : `--ss-timeline-color: var(--color-${color}); --ss-timeline-content: var(--color-${color}-content)`;
+---
+
+<div
+    class:list={[
+        'ss-timeline',
+        `ss-timeline--${layout}`,
+        `ss-timeline--${variant}`,
+    ]}
+    style={style}
+>
+    <ol class="ss-timeline__list timeline timeline-vertical">
+        <slot />
+    </ol>
+</div>

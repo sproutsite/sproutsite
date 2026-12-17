@@ -1,0 +1,52 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Mit den Daten beginnen</Eyebrow>
+
+## Datum, Titel und Text
+
+`Timeline` fasst 2 bis 12 direkte `TimelineItem`-Einträge zu einer geordneten Liste zusammen. Jeder Eintrag braucht `date` und `title`. Das Datum ist Text und darf ein Jahr, ein Monat oder ein Zeitraum wie `Frühjahr 2024` sein. Markdown im Inhalt wird zur Beschreibung. Eine Linie verbindet die Markierungen.
+
+**Atomic Design:** Beide Komponenten sind Molecules in `components/molecules/Timeline/` und `components/molecules/TimelineItem/`. Sie nutzen die Timeline-Klassen von DaisyUI; das Layout mit Beschreibungen kommt aus dem Theme.
+
+<Tabs label="Zeitleiste mit Datum, Titel und Text: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Timeline>
+            <TimelineItem date="2006" title="Gründung">
+                Zwei Techniker starten in einem Gemeinschaftsbüro.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Zweiter Standort">
+                Im Nachbarort eröffnet eine Filiale.
+            </TimelineItem>
+            <TimelineItem date="2024" title="150 Kunden">
+                Büros und Praxen in der ganzen Region.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline>
+            <TimelineItem date="2006" title="Gründung">
+                Zwei Techniker starten in einem Gemeinschaftsbüro.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Zweiter Standort">
+                Im Nachbarort eröffnet eine Filiale.
+            </TimelineItem>
+            <TimelineItem date="2024" title="150 Kunden">
+                Büros und Praxen in der ganzen Region.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

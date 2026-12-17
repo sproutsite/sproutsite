@@ -194,6 +194,24 @@ export function normalizeMarkdown(
                             },
                         ],
                     });
+                if (node.name === 'TimelineItem') {
+                    const date = attribute(node, 'date');
+                    if (typeof date === 'string' && typeof title === 'string')
+                        children.unshift({
+                            type: 'paragraph',
+                            children: [
+                                {
+                                    type: 'strong',
+                                    children: [
+                                        {
+                                            type: 'text',
+                                            value: `${date}: ${title}`,
+                                        },
+                                    ],
+                                },
+                            ],
+                        });
+                }
                 if (node.name === 'Stat') {
                     const value = attribute(node, 'value');
                     const description = attribute(node, 'description');

@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Kurz halten</Eyebrow>
+
+## Nur Titel
+
+Ein `TimelineItem` ohne Inhalt zeigt nur Datum und Titel. Nutze dafür die selbstschließende Form `<TimelineItem date="…" title="…" />`.
+
+<Tabs label="Zeitleiste ohne Beschreibung: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Timeline>
+            <TimelineItem date="2006" title="Gründung" />
+            <TimelineItem date="2012" title="Erster Azubi" />
+            <TimelineItem date="2019" title="Zweiter Standort" />
+            <TimelineItem date="2024" title="150 Kunden" />
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline>
+            <TimelineItem date="2006" title="Gründung" />
+            <TimelineItem date="2012" title="Erster Azubi" />
+            <TimelineItem date="2019" title="Zweiter Standort" />
+            <TimelineItem date="2024" title="150 Kunden" />
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

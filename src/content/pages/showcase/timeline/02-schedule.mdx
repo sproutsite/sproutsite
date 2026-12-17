@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Your project schedule
+
+**When to use:** To show customers what happens when in a project, for example in an offer or on a service page.
+
+**Ask your agent:** “Show the schedule for moving an office to new computers as a timeline with icons and framed entries: kickoff in week 1, preparation in week 2, switchover in week 3 and follow-up in week 4.”
+
+<Tabs label="Your project schedule: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Timeline variant="box">
+            <TimelineItem date="Week 1" title="Kickoff" icon="Flag">
+                We record your devices, accounts and wishes.
+            </TimelineItem>
+            <TimelineItem date="Week 2" title="Preparation" icon="Wrench">
+                New computers are set up and tested in our workshop.
+            </TimelineItem>
+            <TimelineItem date="Week 3" title="Switchover" icon="Rocket">
+                Over one weekend, we install everything and move your data.
+            </TimelineItem>
+            <TimelineItem date="Week 4" title="Follow-up" icon="MessageCircle">
+                We check in with your team and fix the details.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline variant="box">
+            <TimelineItem date="Week 1" title="Kickoff" icon="Flag">
+                We record your devices, accounts and wishes.
+            </TimelineItem>
+            <TimelineItem date="Week 2" title="Preparation" icon="Wrench">
+                New computers are set up and tested in our workshop.
+            </TimelineItem>
+            <TimelineItem date="Week 3" title="Switchover" icon="Rocket">
+                Over one weekend, we install everything and move your data.
+            </TimelineItem>
+            <TimelineItem date="Week 4" title="Follow-up" icon="MessageCircle">
+                We check in with your team and fix the details.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

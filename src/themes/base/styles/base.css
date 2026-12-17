@@ -50,6 +50,7 @@
 @import '../components/molecules/AccordionItem/AccordionItem.css';
 @import '../components/molecules/Steps/Steps.css';
 @import '../components/molecules/Stats/Stats.css';
+@import '../components/molecules/Timeline/Timeline.css';
 @import '../components/molecules/CardActions/CardActions.css';
 @import '../components/molecules/Breadcrumbs/Breadcrumbs.css';
 @import '../components/organisms/Header/Header.css';

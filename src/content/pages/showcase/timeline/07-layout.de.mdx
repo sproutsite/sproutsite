@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Das Layout wählen</Eyebrow>
+
+## Linie am Rand oder in der Mitte
+
+Der Standard `layout="compact"` setzt die Linie an den Anfangsrand, das Datum steht über jedem Eintrag. `layout="alternate"` verteilt die Einträge auf beide Seiten einer Mittellinie, sobald der Inhaltsbereich mindestens 48rem breit ist; das Datum steht gegenüber seinem Eintrag. Darunter sieht es aus wie `compact`.
+
+<Tabs label="Zeitleiste mit Einträgen auf beiden Seiten: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Timeline layout="alternate">
+            <TimelineItem date="2006" title="Gründung">
+                Zwei Techniker starten in einem Gemeinschaftsbüro.
+            </TimelineItem>
+            <TimelineItem date="2012" title="Erster Azubi">
+                Wir bilden erstmals eigene Fachkräfte aus.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Zweiter Standort">
+                Im Nachbarort eröffnet eine Filiale.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline layout="alternate">
+            <TimelineItem date="2006" title="Gründung">
+                Zwei Techniker starten in einem Gemeinschaftsbüro.
+            </TimelineItem>
+            <TimelineItem date="2012" title="Erster Azubi">
+                Wir bilden erstmals eigene Fachkräfte aus.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Zweiter Standort">
+                Im Nachbarort eröffnet eine Filiale.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

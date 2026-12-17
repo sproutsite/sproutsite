@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="Timeline properties">
+
+| Component    | Property  | Default   | Accepted values                                                                |
+| ------------ | --------- | --------- | ------------------------------------------------------------------------------ |
+| Timeline     | `layout`  | `compact` | `compact` or `alternate`                                                       |
+| Timeline     | `variant` | `plain`   | `plain` or `box`                                                               |
+| Timeline     | `color`   | `primary` | primary, secondary, accent, neutral, info, success, warning, error, or CSS hex |
+| TimelineItem | `date`    | Required  | Non-empty text, such as `2006` or `Spring 2024`                                |
+| TimelineItem | `title`   | Required  | Non-empty short name of the event                                              |
+| TimelineItem | `icon`    | None      | Canonical PascalCase Lucide name                                               |
+| TimelineItem | Content   | None      | Optional Markdown description                                                  |
+
+</ContentTable>
+
+Use a timeline for events in time order, such as a company history, a project schedule or milestones. For steps visitors go through themselves, such as ordering, use [Steps](/showcase/steps/). List entries in time order; the list announces their order. Keep titles short and do not put links in `date` or `title`. Descriptions may contain Markdown and links.
+
+Storybook shows both components under **Molecules/Timeline**; TimelineItem only works inside Timeline, so its props appear in those stories. Try the controls for layout, variant and color, and compare icons, titles only and long text.

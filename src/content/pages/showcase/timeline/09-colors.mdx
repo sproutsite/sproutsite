@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Match your colors</Eyebrow>
+
+## Theme and custom colors
+
+`color` sets the markers, the line and the dates. It accepts the theme colors `primary` (default), `secondary`, `accent`, `neutral`, `info`, `success`, `warning` and `error`, or a CSS hex color. With a hex color, icons in the markers are white or near-black, whichever is easier to read. Check the contrast of a custom color against the background, because the dates are text.
+
+<Tabs label="Timeline in a custom color: preview and code">
+    <Tab title="Preview">
+        <Timeline color="#527b37">
+            <TimelineItem date="2021" title="First trees">
+                We plant a tree for every new customer.
+            </TimelineItem>
+            <TimelineItem date="2023" title="Digital invoices">
+                We stop sending paper invoices.
+            </TimelineItem>
+            <TimelineItem date="2025" title="Solar power">
+                Our office runs on solar power.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline color="#527b37">
+            <TimelineItem date="2021" title="First trees">
+                We plant a tree for every new customer.
+            </TimelineItem>
+            <TimelineItem date="2023" title="Digital invoices">
+                We stop sending paper invoices.
+            </TimelineItem>
+            <TimelineItem date="2025" title="Solar power">
+                Our office runs on solar power.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

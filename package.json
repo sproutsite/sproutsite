@@ -85,6 +85,8 @@
         "#sproutsite/step": "./src/themes/base/components/molecules/Step/Step.astro",
         "#sproutsite/stats": "./src/themes/base/components/molecules/Stats/Stats.astro",
         "#sproutsite/stat": "./src/themes/base/components/molecules/Stat/Stat.astro",
+        "#sproutsite/timeline": "./src/themes/base/components/molecules/Timeline/Timeline.astro",
+        "#sproutsite/timelineitem": "./src/themes/base/components/molecules/TimelineItem/TimelineItem.astro",
         "#sproutsite/column": "./src/themes/base/components/layout/Column/Column.astro",
         "#sproutsite/columns": "./src/themes/base/components/layout/Columns/Columns.astro",
         "#sproutsite/hero": "./src/themes/base/components/organisms/Hero/Hero.astro",

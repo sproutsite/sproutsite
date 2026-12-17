@@ -101,6 +101,12 @@ export interface ThemeComponentProps {
     Stat: ComponentProps<
         typeof import('../themes/base/components/molecules/Stat/Stat.astro').default
     >;
+    Timeline: ComponentProps<
+        typeof import('../themes/base/components/molecules/Timeline/Timeline.astro').default
+    >;
+    TimelineItem: ComponentProps<
+        typeof import('../themes/base/components/molecules/TimelineItem/TimelineItem.astro').default
+    >;
     Column: ComponentProps<
         typeof import('../themes/base/components/layout/Column/Column.astro').default
     >;

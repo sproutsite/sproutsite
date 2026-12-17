@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Unsere Geschichte
+
+**Wann nutzen:** Wenn du zeigen willst, wie sich dein Unternehmen entwickelt hat, auf der Über-uns-Seite.
+
+**So sagst du es deinem Agenten:** „Füge unsere Firmengeschichte als Zeitleiste mit Einträgen auf beiden Seiten ein: 2006 gegründet, 2012 erster Azubi, 2019 zweiter Standort und 2024 150 Kunden.“
+
+<Tabs label="Unsere Geschichte: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Timeline layout="alternate">
+            <TimelineItem date="2006" title="Gründung">
+                Zwei Techniker starten mit fünf Kunden in einem Gemeinschaftsbüro.
+            </TimelineItem>
+            <TimelineItem date="2012" title="Erster Azubi">
+                Wir bilden erstmals eigene IT-Fachkräfte aus.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Zweiter Standort">
+                Im Nachbarort eröffnet eine Filiale, näher an unseren Kunden dort.
+            </TimelineItem>
+            <TimelineItem date="2024" title="150 Kunden">
+                Büros und Praxen in der ganzen Region verlassen sich auf unseren Support.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline layout="alternate">
+            <TimelineItem date="2006" title="Gründung">
+                Zwei Techniker starten mit fünf Kunden in einem Gemeinschaftsbüro.
+            </TimelineItem>
+            <TimelineItem date="2012" title="Erster Azubi">
+                Wir bilden erstmals eigene IT-Fachkräfte aus.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Zweiter Standort">
+                Im Nachbarort eröffnet eine Filiale, näher an unseren Kunden dort.
+            </TimelineItem>
+            <TimelineItem date="2024" title="150 Kunden">
+                Büros und Praxen in der ganzen Region verlassen sich auf unseren Support.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

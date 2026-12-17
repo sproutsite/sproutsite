@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Dein Projektplan
+
+**Wann nutzen:** Wenn du Kunden zeigen willst, was in einem Projekt wann passiert, etwa in einem Angebot oder auf einer Leistungsseite.
+
+**So sagst du es deinem Agenten:** „Zeig den Ablauf für die Umstellung eines Büros auf neue Computer als Zeitleiste mit Icons und gerahmten Einträgen: Kick-off in Woche 1, Vorbereitung in Woche 2, Umstellung in Woche 3 und Nachbetreuung in Woche 4.“
+
+<Tabs label="Dein Projektplan: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Timeline variant="box">
+            <TimelineItem date="Woche 1" title="Kick-off" icon="Flag">
+                Wir erfassen Ihre Geräte, Konten und Wünsche.
+            </TimelineItem>
+            <TimelineItem date="Woche 2" title="Vorbereitung" icon="Wrench">
+                Neue Computer werden in unserer Werkstatt eingerichtet und getestet.
+            </TimelineItem>
+            <TimelineItem date="Woche 3" title="Umstellung" icon="Rocket">
+                An einem Wochenende installieren wir alles und übertragen Ihre Daten.
+            </TimelineItem>
+            <TimelineItem date="Woche 4" title="Nachbetreuung" icon="MessageCircle">
+                Wir fragen bei Ihrem Team nach und klären die Details.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline variant="box">
+            <TimelineItem date="Woche 1" title="Kick-off" icon="Flag">
+                Wir erfassen Ihre Geräte, Konten und Wünsche.
+            </TimelineItem>
+            <TimelineItem date="Woche 2" title="Vorbereitung" icon="Wrench">
+                Neue Computer werden in unserer Werkstatt eingerichtet und getestet.
+            </TimelineItem>
+            <TimelineItem date="Woche 3" title="Umstellung" icon="Rocket">
+                An einem Wochenende installieren wir alles und übertragen Ihre Daten.
+            </TimelineItem>
+            <TimelineItem date="Woche 4" title="Nachbetreuung" icon="MessageCircle">
+                Wir fragen bei Ihrem Team nach und klären die Details.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

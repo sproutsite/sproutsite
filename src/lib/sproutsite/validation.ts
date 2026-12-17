@@ -145,6 +145,8 @@ const stepsComponentImport =
     /^import\s*\{\s*(?:Steps\s*,\s*Step|Step\s*,\s*Steps)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const statsComponentImport =
     /^import\s*\{\s*(?:Stats\s*,\s*Stat|Stat\s*,\s*Stats)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const timelineComponentImport =
+    /^import\s*\{\s*(?:Timeline\s*,\s*TimelineItem|TimelineItem\s*,\s*Timeline)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
     /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
@@ -267,6 +269,7 @@ function validateMdxLayout(
     const validatedAccordionItems = new Set<MdxNode>();
     const validatedSteps = new Set<MdxNode>();
     const validatedStats = new Set<MdxNode>();
+    const validatedTimelineItems = new Set<MdxNode>();
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
     const validatedTabs = new Set<MdxNode>();
@@ -338,6 +341,7 @@ function validateMdxLayout(
                     !accordionComponentImport.test(importValue) &&
                     !stepsComponentImport.test(importValue) &&
                     !statsComponentImport.test(importValue) &&
+                    !timelineComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
                     fail(
@@ -717,6 +721,96 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'Stat must be a direct child of Stats without content, with non-empty string title and value, an optional non-empty description and an optional PascalCase icon.',
+                    );
+            } else if (mdxNode.name === 'Timeline') {
+                usedComponents.add('Timeline');
+                const attributes = mdxNode.attributes ?? [];
+                const children = mdxNode.children ?? [];
+                const items = children.filter(
+                    (child) =>
+                        child.type === 'mdxJsxFlowElement' &&
+                        child.name === 'TimelineItem',
+                );
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const layout = value('layout');
+                const variant = value('variant');
+                const color = value('color');
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['layout', 'variant', 'color'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    (layout !== undefined &&
+                        (typeof layout !== 'string' ||
+                            !['compact', 'alternate'].includes(layout))) ||
+                    (variant !== undefined &&
+                        (typeof variant !== 'string' ||
+                            !['plain', 'box'].includes(variant))) ||
+                    (color !== undefined &&
+                        (typeof color !== 'string' ||
+                            (!isHexColor(color) &&
+                                ![
+                                    'primary',
+                                    'secondary',
+                                    'accent',
+                                    'neutral',
+                                    'info',
+                                    'success',
+                                    'warning',
+                                    'error',
+                                ].includes(color)))) ||
+                    items.length < 2 ||
+                    items.length > 12 ||
+                    children.some(
+                        (child) =>
+                            !items.includes(child) &&
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Timeline accepts optional layout (compact or alternate), variant (plain or box) and a semantic or hex color, and requires 2 to 12 direct TimelineItem children.',
+                    );
+                items.forEach((item) => validatedTimelineItems.add(item));
+            } else if (mdxNode.name === 'TimelineItem') {
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const text = (name: string) => {
+                    const entry = value(name);
+                    return typeof entry === 'string' && entry.trim() !== '';
+                };
+                const icon = value('icon');
+                if (
+                    !validatedTimelineItems.has(mdxNode) ||
+                    !text('date') ||
+                    !text('title') ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['date', 'title', 'icon'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    (icon !== undefined &&
+                        (typeof icon !== 'string' ||
+                            !/^[A-Z][A-Za-z0-9]*$/.test(icon)))
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'TimelineItem must be a direct child of Timeline with non-empty string date and title and an optional PascalCase icon.',
                     );
             } else if (mdxNode.name === 'Feature') {
                 usedComponents.add('Feature');

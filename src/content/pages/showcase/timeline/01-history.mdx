@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Our story
+
+**When to use:** To show how your company developed, on the About page.
+
+**Ask your agent:** “Add our company history as a timeline with entries on both sides: founded in 2006, first apprentice in 2012, second office in 2019 and 150 customers in 2024.”
+
+<Tabs label="Our story: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Timeline layout="alternate">
+            <TimelineItem date="2006" title="Founded">
+                Two technicians start with five customers in a shared office.
+            </TimelineItem>
+            <TimelineItem date="2012" title="First apprentice">
+                We begin training our own IT specialists.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Second office">
+                A branch opens in the neighboring town, closer to our customers there.
+            </TimelineItem>
+            <TimelineItem date="2024" title="150 customers">
+                Offices and practices across the region rely on our support.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline layout="alternate">
+            <TimelineItem date="2006" title="Founded">
+                Two technicians start with five customers in a shared office.
+            </TimelineItem>
+            <TimelineItem date="2012" title="First apprentice">
+                We begin training our own IT specialists.
+            </TimelineItem>
+            <TimelineItem date="2019" title="Second office">
+                A branch opens in the neighboring town, closer to our customers there.
+            </TimelineItem>
+            <TimelineItem date="2024" title="150 customers">
+                Offices and practices across the region rely on our support.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

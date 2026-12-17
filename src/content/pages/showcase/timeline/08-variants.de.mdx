@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Den Rahmen wählen</Eyebrow>
+
+## Ohne oder mit Rahmen
+
+Der Standard `variant="plain"` zeigt den Text direkt neben der Linie. `variant="box"` setzt jeden Eintrag auf eine weiße Fläche mit Rahmen; das hilft bei längeren Beschreibungen und auf dezenten Abschnitten.
+
+<Tabs label="Zeitleiste mit gerahmten Einträgen: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Timeline variant="box">
+            <TimelineItem date="Montag" title="Sicherung">
+                Wir legen eine vollständige Kopie Ihrer Daten an.
+            </TimelineItem>
+            <TimelineItem date="Dienstag" title="Update">
+                Die neue Version wird nach Feierabend installiert.
+            </TimelineItem>
+            <TimelineItem date="Mittwoch" title="Prüfung">
+                Wir testen die wichtigsten Aufgaben mit Ihrem Team.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline variant="box">
+            <TimelineItem date="Montag" title="Sicherung">
+                Wir legen eine vollständige Kopie Ihrer Daten an.
+            </TimelineItem>
+            <TimelineItem date="Dienstag" title="Update">
+                Die neue Version wird nach Feierabend installiert.
+            </TimelineItem>
+            <TimelineItem date="Mittwoch" title="Prüfung">
+                Wir testen die wichtigsten Aufgaben mit Ihrem Team.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

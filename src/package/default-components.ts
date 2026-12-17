@@ -23,6 +23,8 @@ export { default as Steps } from '../themes/base/components/molecules/Steps/Step
 export { default as Step } from '../themes/base/components/molecules/Step/Step.astro';
 export { default as Stats } from '../themes/base/components/molecules/Stats/Stats.astro';
 export { default as Stat } from '../themes/base/components/molecules/Stat/Stat.astro';
+export { default as Timeline } from '../themes/base/components/molecules/Timeline/Timeline.astro';
+export { default as TimelineItem } from '../themes/base/components/molecules/TimelineItem/TimelineItem.astro';
 export { default as Column } from '../themes/base/components/layout/Column/Column.astro';
 export { default as Columns } from '../themes/base/components/layout/Columns/Columns.astro';
 export { default as Header } from '../themes/base/components/organisms/Header/Header.astro';

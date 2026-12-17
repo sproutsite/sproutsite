@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Farben anpassen</Eyebrow>
+
+## Theme- und eigene Farben
+
+`color` färbt Markierungen, Linie und Daten. Erlaubt sind die Theme-Farben `primary` (Standard), `secondary`, `accent`, `neutral`, `info`, `success`, `warning` und `error` oder eine CSS-Hex-Farbe. Bei einer Hex-Farbe werden Icons in den Markierungen weiß oder fast schwarz, je nachdem, was besser lesbar ist. Prüfe den Kontrast einer eigenen Farbe zum Hintergrund, denn die Daten sind Text.
+
+<Tabs label="Zeitleiste in eigener Farbe: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Timeline color="#527b37">
+            <TimelineItem date="2021" title="Erste Bäume">
+                Für jeden neuen Kunden pflanzen wir einen Baum.
+            </TimelineItem>
+            <TimelineItem date="2023" title="Digitale Rechnungen">
+                Wir verschicken keine Papierrechnungen mehr.
+            </TimelineItem>
+            <TimelineItem date="2025" title="Solarstrom">
+                Unser Büro läuft mit Solarstrom.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline color="#527b37">
+            <TimelineItem date="2021" title="Erste Bäume">
+                Für jeden neuen Kunden pflanzen wir einen Baum.
+            </TimelineItem>
+            <TimelineItem date="2023" title="Digitale Rechnungen">
+                Wir verschicken keine Papierrechnungen mehr.
+            </TimelineItem>
+            <TimelineItem date="2025" title="Solarstrom">
+                Unser Büro läuft mit Solarstrom.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

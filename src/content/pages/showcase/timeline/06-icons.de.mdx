@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Das Thema jedes Eintrags zeigen</Eyebrow>
+
+## Icons in den Markierungen
+
+`icon` zeigt ein Lucide-Icon in einer größeren Markierung statt des Punkts. Verwende die kanonischen PascalCase-Namen wie `Flag`, wie auf der [Icons-Seite](/showcase/icons/). Das Icon ist dekorativ, die Bedeutung steckt in Datum und Titel. Einträge mit und ohne Icon lassen sich mischen.
+
+<Tabs label="Zeitleiste mit Icons: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Timeline>
+            <TimelineItem date="März" title="Auftrag erteilt" icon="FileCheck">
+                Sie bestätigen das Angebot.
+            </TimelineItem>
+            <TimelineItem date="April" title="Lieferung" icon="Truck">
+                Die Geräte kommen in Ihrem Büro an.
+            </TimelineItem>
+            <TimelineItem date="Mai" title="Schulung" icon="GraduationCap">
+                Ihr Team lernt die neuen Werkzeuge in zwei kurzen Terminen kennen.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline>
+            <TimelineItem date="März" title="Auftrag erteilt" icon="FileCheck">
+                Sie bestätigen das Angebot.
+            </TimelineItem>
+            <TimelineItem date="April" title="Lieferung" icon="Truck">
+                Die Geräte kommen in Ihrem Büro an.
+            </TimelineItem>
+            <TimelineItem date="Mai" title="Schulung" icon="GraduationCap">
+                Ihr Team lernt die neuen Werkzeuge in zwei kurzen Terminen kennen.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>

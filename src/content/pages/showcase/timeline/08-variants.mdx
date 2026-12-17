@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Timeline, TimelineItem } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Choose the frame</Eyebrow>
+
+## Plain or framed
+
+The default `variant="plain"` shows the text directly beside the line. `variant="box"` puts each entry on a framed white surface, which helps with longer descriptions and on muted sections.
+
+<Tabs label="Timeline with framed entries: preview and code">
+    <Tab title="Preview">
+        <Timeline variant="box">
+            <TimelineItem date="Monday" title="Backup">
+                We save a full copy of your data.
+            </TimelineItem>
+            <TimelineItem date="Tuesday" title="Update">
+                The new version is installed after hours.
+            </TimelineItem>
+            <TimelineItem date="Wednesday" title="Check">
+                We test the most important tasks with your team.
+            </TimelineItem>
+        </Timeline>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Timeline, TimelineItem } from 'sproutsite/components';
+
+        <Timeline variant="box">
+            <TimelineItem date="Monday" title="Backup">
+                We save a full copy of your data.
+            </TimelineItem>
+            <TimelineItem date="Tuesday" title="Update">
+                The new version is installed after hours.
+            </TimelineItem>
+            <TimelineItem date="Wednesday" title="Check">
+                We test the most important tasks with your team.
+            </TimelineItem>
+        </Timeline>
+        ```
+    </Tab>
+
+</Tabs>
