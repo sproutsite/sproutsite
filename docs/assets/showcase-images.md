@@ -270,3 +270,11 @@ Edit the supplied first-party Sproutsite Stats Showcase illustration into a 16:9
 ## Avatar placeholder portraits
 
 Drawn on 2026-12-17 as simple first-party vector placeholders (head, hair and shoulders on a soft gradient in Sproutsite colors) and rendered with sharp to 400×400 PNG: `src/content/pages/showcase/avatars/_assets/portrait-anna.png`, `portrait-jonas.png`, `portrait-mira.png` and `portrait-lukas.png`. They show no real people and may be replaced by generated illustrations in the Showcase style.
+
+## Avatars and team overview card
+
+Generated on 2026-12-17 with OpenAI's built-in ImageGen tool using `src/content/pages/showcase/_assets/stats.png` as the reference. Both languages share `src/content/pages/showcase/_assets/avatars.png`.
+
+```text
+Edit the supplied first-party Sproutsite Stats Showcase illustration into a landscape 16:9 card for Avatars and Team. Use the reference as a locked photograph outside the face of the foreground board: preserve the same pale cool gray-blue wall around #d9e3eb including both upper corners, the single broad wave with its exact crest profile and its transition from navy left to muted petrol right, its soft fade into the pale studio floor, the original white oval plinth, little sage leaves, camera angle, close composition, diffuse upper-left lighting and soft contact shadows. Keep the same oversized matte white rounded ceramic board. Replace the three number tiles with three large distinct circular avatar medallions arranged side by side, each showing a simple dimensional head-and-shoulders profile icon, like generic account avatars in a team UI. Use deep navy, muted petrol and soft blue, with high-contrast light silhouettes, rounded subtly raised ceramic edges and two small horizontal placeholder strokes below each avatar to suggest a name and a role. Keep all three avatars centered and prominent within the central 52% of image width and central 40% of height so the three remain recognizable in portrait and wide cover crops. Keep the overall board and plinth big and close like the source. No photoreal people, names, initials, typography, logos, extra objects, additional waves, dark upper wall, chrome, gloss or neon.
+```
