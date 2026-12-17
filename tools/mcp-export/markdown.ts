@@ -184,6 +184,16 @@ export function normalizeMarkdown(
                         children: [{ type: 'text', value: title }],
                     });
                 }
+                if (node.name === 'Step' && typeof title === 'string')
+                    children.unshift({
+                        type: 'paragraph',
+                        children: [
+                            {
+                                type: 'strong',
+                                children: [{ type: 'text', value: title }],
+                            },
+                        ],
+                    });
                 if (node.name === 'Card') {
                     const badges = attribute(node, 'badges');
                     for (const badge of Array.isArray(badges)

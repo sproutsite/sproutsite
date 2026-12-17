@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Farben anpassen</Eyebrow>
+
+## Theme- und eigene Farben
+
+`color` färbt die Markierungen und die Verbindungslinie. Erlaubt sind die Theme-Farben `primary` (Standard), `secondary`, `accent`, `neutral`, `info`, `success`, `warning` und `error` oder eine CSS-Hex-Farbe. Bei einer Hex-Farbe wird die Zahl weiß oder fast schwarz, je nachdem, was besser lesbar ist. Prüfe den Kontrast einer eigenen Farbe zum Hintergrund.
+
+<Tabs label="Schritte in eigener Farbe: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Steps color="#527b37">
+            <Step title="Säen">
+                Die Inhalte planen.
+            </Step>
+            <Step title="Wachsen">
+                Schreiben und prüfen.
+            </Step>
+            <Step title="Ernten">
+                Die Seite veröffentlichen.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps color="#527b37">
+            <Step title="Säen">
+                Die Inhalte planen.
+            </Step>
+            <Step title="Wachsen">
+                Schreiben und prüfen.
+            </Step>
+            <Step title="Ernten">
+                Die Seite veröffentlichen.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

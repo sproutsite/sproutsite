@@ -86,6 +86,14 @@ export const baseComponents = {
         '../themes/base/components/molecules/AccordionItem/AccordionItem.astro',
         import.meta.url,
     ),
+    Steps: new URL(
+        '../themes/base/components/molecules/Steps/Steps.astro',
+        import.meta.url,
+    ),
+    Step: new URL(
+        '../themes/base/components/molecules/Step/Step.astro',
+        import.meta.url,
+    ),
     Column: new URL(
         '../themes/base/components/layout/Column/Column.astro',
         import.meta.url,

@@ -1,0 +1,49 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Getting started as a new customer
+
+**When to use:** For instructions people follow in order, such as onboarding, a booking or a move to a new system.
+
+**Ask your agent:** “List the three onboarding steps below each other with icons: sign the contract, share access, attend the kickoff.”
+
+<Tabs label="Getting started as a new customer: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Steps layout="vertical">
+            <Step title="Sign the contract" icon="PenLine">
+                Sign the agreement online. It takes about five minutes.
+            </Step>
+            <Step title="Share access" icon="KeyRound">
+                Send us the admin access for your email and devices through our secure form.
+            </Step>
+            <Step title="Attend the kickoff" icon="Video">
+                In a one-hour video call, we agree on priorities and contacts.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps layout="vertical">
+            <Step title="Sign the contract" icon="PenLine">
+                Sign the agreement online. It takes about five minutes.
+            </Step>
+            <Step title="Share access" icon="KeyRound">
+                Send us the admin access for your email and devices through our secure form.
+            </Step>
+            <Step title="Attend the kickoff" icon="Video">
+                In a one-hour video call, we agree on priorities and contacts.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

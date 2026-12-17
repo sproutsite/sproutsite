@@ -1,0 +1,49 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Start als neuer Kunde
+
+**Wann nutzen:** Für Anleitungen, die man der Reihe nach befolgt, etwa beim Start, bei einer Buchung oder beim Umzug auf ein neues System.
+
+**So sagst du es deinem Agenten:** „Liste die drei Schritte zum Start untereinander mit Icons auf: Vertrag unterschreiben, Zugänge teilen, Kick-off-Termin.“
+
+<Tabs label="Start als neuer Kunde: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Steps layout="vertical">
+            <Step title="Vertrag unterschreiben" icon="PenLine">
+                Unterschreiben Sie die Vereinbarung online. Das dauert etwa fünf Minuten.
+            </Step>
+            <Step title="Zugänge teilen" icon="KeyRound">
+                Senden Sie uns die Admin-Zugänge für E-Mail und Geräte über unser sicheres Formular.
+            </Step>
+            <Step title="Kick-off-Termin" icon="Video">
+                In einem einstündigen Videotermin legen wir Prioritäten und Ansprechpartner fest.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps layout="vertical">
+            <Step title="Vertrag unterschreiben" icon="PenLine">
+                Unterschreiben Sie die Vereinbarung online. Das dauert etwa fünf Minuten.
+            </Step>
+            <Step title="Zugänge teilen" icon="KeyRound">
+                Senden Sie uns die Admin-Zugänge für E-Mail und Geräte über unser sicheres Formular.
+            </Step>
+            <Step title="Kick-off-Termin" icon="Video">
+                In einem einstündigen Videotermin legen wir Prioritäten und Ansprechpartner fest.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

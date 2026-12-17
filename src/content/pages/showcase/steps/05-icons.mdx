@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Show the topic of each step</Eyebrow>
+
+## Icons instead of numbers
+
+`icon` replaces the number of a step with a Lucide icon. Use canonical PascalCase names such as `Phone`, as on the [Icons page](/showcase/icons/). The list still announces the order, so the icon is decorative.
+
+<Tabs label="Steps with icons: preview and code">
+    <Tab title="Preview">
+        <Steps>
+            <Step title="Call" icon="Phone">
+                Tell us what you need.
+            </Step>
+            <Step title="Plan" icon="ClipboardList">
+                We suggest a solution.
+            </Step>
+            <Step title="Done" icon="CircleCheck">
+                Everything runs.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps>
+            <Step title="Call" icon="Phone">
+                Tell us what you need.
+            </Step>
+            <Step title="Plan" icon="ClipboardList">
+                We suggest a solution.
+            </Step>
+            <Step title="Done" icon="CircleCheck">
+                Everything runs.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

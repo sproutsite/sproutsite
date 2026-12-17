@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- `Steps` and `Step` MDX components show a process such as an order or onboarding as a numbered list with markers, a connecting line, short titles and optional Markdown descriptions. `layout="horizontal"` (default) places the steps side by side once the content area is at least 40rem wide and stacks them below; `layout="vertical"` always stacks them. `color` accepts a semantic theme color or a CSS hex color, and `icon` on a step replaces its number with a Lucide icon. Import them with `import { Steps, Step } from 'sproutsite/components';`. Examples are on the new Showcase page `/showcase/steps/`.
+
 ## [0.8.1] - 2026-12-17
 
 ### Added

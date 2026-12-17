@@ -1,0 +1,145 @@
+/* DaisyUI steps uses the utilities layer; keep these local overrides there.
+ * The list stacks with a vertical connector by default. Horizontal steps sit
+ * side by side once the content area is at least 40rem wide. */
+@layer utilities {
+    .ss-steps {
+        --ss-steps-marker: 2.5rem;
+        --ss-steps-gap: 1rem;
+        container-type: inline-size;
+        margin-block: 1.5em;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .ss-steps__list.steps {
+            display: grid;
+            grid-auto-flow: row;
+            grid-auto-rows: auto;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        &.ss-steps--horizontal {
+            @container (min-width: 40rem) {
+                .ss-steps__list.steps {
+                    grid-auto-flow: column;
+                    grid-auto-columns: minmax(0, 1fr);
+                    column-gap: var(--ss-steps-gap);
+                }
+
+                .ss-steps__list .ss-step.step {
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-template-rows: auto 1fr;
+                    align-content: start;
+                    row-gap: 0.75rem;
+                    justify-items: center;
+                    padding: 0;
+                    text-align: center;
+
+                    &::before {
+                        inset-block: calc(var(--ss-steps-marker) / 2) auto;
+                        inset-inline: 50% calc(-50% - var(--ss-steps-gap));
+                        width: auto;
+                        height: 2px;
+                        translate: 0 -50%;
+                    }
+
+                    .ss-step__body {
+                        grid-column: 1;
+                        grid-row: 2;
+                        padding-top: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    .ss-steps__list .ss-step.step {
+        --step-bg: var(--ss-steps-color);
+        --step-fg: var(--ss-steps-content);
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--ss-steps-marker) minmax(0, 1fr);
+        grid-template-rows: auto;
+        column-gap: var(--ss-steps-gap);
+        place-items: start;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 0 0 1.5rem;
+        text-align: start;
+
+        &:last-child {
+            padding-bottom: 0;
+        }
+
+        /* Connector from this marker to the next one. */
+        &::before,
+        &:first-child::before {
+            content: '';
+            position: absolute;
+            inset-block: calc(var(--ss-steps-marker) / 2)
+                calc(var(--ss-steps-marker) / -2);
+            inset-inline-start: calc(var(--ss-steps-marker) / 2);
+            width: 2px;
+            height: auto;
+            margin: 0;
+            border: 0;
+            background: color-mix(
+                in oklab,
+                var(--ss-steps-color) 35%,
+                transparent
+            );
+            translate: -50% 0;
+        }
+
+        &:last-child::before {
+            content: none;
+        }
+
+        > .step-icon,
+        &:not(:has(.step-icon))::after {
+            grid-row: 1;
+            grid-column: 1;
+            place-self: start center;
+            width: var(--ss-steps-marker);
+            height: var(--ss-steps-marker);
+            font-weight: 600;
+        }
+
+        .ss-step__body {
+            grid-column: 2;
+            grid-row: 1;
+            min-width: 0;
+            padding-top: 0.45rem;
+        }
+
+        .ss-step__title {
+            display: block;
+            color: var(--color-base-content);
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .ss-step__text {
+            margin-top: 0.25rem;
+
+            > :first-child {
+                margin-top: 0;
+            }
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}

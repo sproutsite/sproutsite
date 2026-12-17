@@ -19,6 +19,8 @@ export { default as LegalIdentity } from '#sproutsite/legalidentity';
 export { default as PrivacyInfrastructure } from '#sproutsite/privacyinfrastructure';
 export { default as Accordion } from '#sproutsite/accordion';
 export { default as AccordionItem } from '#sproutsite/accordionitem';
+export { default as Steps } from '#sproutsite/steps';
+export { default as Step } from '#sproutsite/step';
 export { default as Column } from '#sproutsite/column';
 export { default as Columns } from '#sproutsite/columns';
 export { default as DefaultHeader } from '../themes/base/components/organisms/Header/Header.astro';

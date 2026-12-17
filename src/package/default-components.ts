@@ -19,6 +19,8 @@ export { default as LegalIdentity } from '../themes/base/components/molecules/Le
 export { default as PrivacyInfrastructure } from '../themes/base/components/molecules/PrivacyInfrastructure/PrivacyInfrastructure.astro';
 export { default as Accordion } from '../themes/base/components/molecules/Accordion/Accordion.astro';
 export { default as AccordionItem } from '../themes/base/components/molecules/AccordionItem/AccordionItem.astro';
+export { default as Steps } from '../themes/base/components/molecules/Steps/Steps.astro';
+export { default as Step } from '../themes/base/components/molecules/Step/Step.astro';
 export { default as Column } from '../themes/base/components/layout/Column/Column.astro';
 export { default as Columns } from '../themes/base/components/layout/Columns/Columns.astro';
 export { default as Header } from '../themes/base/components/organisms/Header/Header.astro';

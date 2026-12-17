@@ -1,0 +1,29 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Icon from '#sproutsite/icon';
+
+interface Props {
+    /** Short name of the step, shown next to or below its marker. */
+    title: string;
+    /** Optional canonical PascalCase Lucide name shown instead of the number. */
+    icon?: ComponentProps<typeof Icon>['name'];
+}
+const { title, icon } = Astro.props;
+if (!title?.trim()) throw new Error('Step requires a non-empty title.');
+---
+
+<li class="ss-step step">
+    {icon && (
+        <span class="ss-step__marker step-icon">
+            <Icon name={icon} size={18} />
+        </span>
+    )}
+    <div class="ss-step__body">
+        <span class="ss-step__title">{title}</span>
+        {Astro.slots.has('default') && (
+            <div class="ss-step__text content-prose">
+                <slot />
+            </div>
+        )}
+    </div>
+</li>

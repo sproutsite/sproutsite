@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Match your colors</Eyebrow>
+
+## Theme and custom colors
+
+`color` sets the markers and the connecting line. It accepts the theme colors `primary` (default), `secondary`, `accent`, `neutral`, `info`, `success`, `warning` and `error`, or a CSS hex color. With a hex color, the number is white or near-black, whichever is easier to read. Check the contrast of a custom color against the background.
+
+<Tabs label="Steps in a custom color: preview and code">
+    <Tab title="Preview">
+        <Steps color="#527b37">
+            <Step title="Sow">
+                Plan the content.
+            </Step>
+            <Step title="Grow">
+                Write and review it.
+            </Step>
+            <Step title="Harvest">
+                Publish the page.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps color="#527b37">
+            <Step title="Sow">
+                Plan the content.
+            </Step>
+            <Step title="Grow">
+                Write and review it.
+            </Step>
+            <Step title="Harvest">
+                Publish the page.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

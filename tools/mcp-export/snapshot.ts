@@ -40,6 +40,8 @@ const componentPages: Record<string, string> = {
     Form: 'showcase/forms',
     Accordion: 'showcase/accordions',
     AccordionItem: 'showcase/accordions',
+    Steps: 'showcase/steps',
+    Step: 'showcase/steps',
     Column: 'showcase/layout',
     Columns: 'showcase/layout',
     DefaultHeader:

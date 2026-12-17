@@ -141,6 +141,8 @@ const formComponentImport =
     /^import\s*\{\s*Form\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const accordionComponentImport =
     /^import\s*\{\s*Accordion\s*,\s*AccordionItem\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const stepsComponentImport =
+    /^import\s*\{\s*(?:Steps\s*,\s*Step|Step\s*,\s*Steps)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
     /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
@@ -261,6 +263,7 @@ function validateMdxLayout(
     let hasComponentImport = false;
     const usedComponents = new Set<string>();
     const validatedAccordionItems = new Set<MdxNode>();
+    const validatedSteps = new Set<MdxNode>();
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
     const validatedTabs = new Set<MdxNode>();
@@ -330,6 +333,7 @@ function validateMdxLayout(
                     !iconComponentImport.test(importValue) &&
                     !featureComponentImport.test(importValue) &&
                     !accordionComponentImport.test(importValue) &&
+                    !stepsComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
                     fail(
@@ -534,6 +538,85 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'AccordionItem must be a direct child of Accordion with a non-empty title, optional PascalCase icon, semantic or hex color, hex backgroundColor/surfaceColor/openSurfaceColor/openBorderColor, and boolean open.',
+                    );
+            } else if (mdxNode.name === 'Steps') {
+                usedComponents.add('Steps');
+                const attributes = mdxNode.attributes ?? [];
+                const children = mdxNode.children ?? [];
+                const steps = children.filter(
+                    (child) =>
+                        child.type === 'mdxJsxFlowElement' &&
+                        child.name === 'Step',
+                );
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const layout = value('layout');
+                const color = value('color');
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['layout', 'color'].includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    (layout !== undefined &&
+                        (typeof layout !== 'string' ||
+                            !['horizontal', 'vertical'].includes(layout))) ||
+                    (color !== undefined &&
+                        (typeof color !== 'string' ||
+                            (!isHexColor(color) &&
+                                ![
+                                    'primary',
+                                    'secondary',
+                                    'accent',
+                                    'neutral',
+                                    'info',
+                                    'success',
+                                    'warning',
+                                    'error',
+                                ].includes(color)))) ||
+                    steps.length < 2 ||
+                    steps.length > 8 ||
+                    children.some(
+                        (child) =>
+                            !steps.includes(child) &&
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Steps accepts optional layout (horizontal or vertical) and a semantic or hex color, and requires 2 to 8 direct Step children.',
+                    );
+                steps.forEach((step) => validatedSteps.add(step));
+            } else if (mdxNode.name === 'Step') {
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const title = value('title');
+                const icon = value('icon');
+                if (
+                    !validatedSteps.has(mdxNode) ||
+                    typeof title !== 'string' ||
+                    !title.trim() ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['title', 'icon'].includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    (icon !== undefined &&
+                        (typeof icon !== 'string' ||
+                            !/^[A-Z][A-Za-z0-9]*$/.test(icon)))
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Step must be a direct child of Steps with a non-empty title and an optional PascalCase icon.',
                     );
             } else if (mdxNode.name === 'Feature') {
                 usedComponents.add('Feature');

@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## How an order works
+
+**When to use:** To show what happens after someone contacts you, on a service page or the homepage.
+
+**Ask your agent:** “Show how an order works in four steps: first call, offer, setup and support, each with one sentence.”
+
+<Tabs label="How an order works: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Steps>
+            <Step title="First call">
+                We listen and clarify what your office needs.
+            </Step>
+            <Step title="Offer">
+                You receive a fixed price within two working days.
+            </Step>
+            <Step title="Setup">
+                We install and configure everything on site.
+            </Step>
+            <Step title="Support">
+                We stay available for questions and updates.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps>
+            <Step title="First call">
+                We listen and clarify what your office needs.
+            </Step>
+            <Step title="Offer">
+                You receive a fixed price within two working days.
+            </Step>
+            <Step title="Setup">
+                We install and configure everything on site.
+            </Step>
+            <Step title="Support">
+                We stay available for questions and updates.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

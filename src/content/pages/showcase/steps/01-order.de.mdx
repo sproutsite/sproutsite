@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## So läuft ein Auftrag ab
+
+**Wann nutzen:** Wenn du zeigen willst, was nach der ersten Anfrage passiert, etwa auf einer Leistungsseite oder der Startseite.
+
+**So sagst du es deinem Agenten:** „Zeig in vier Schritten, wie ein Auftrag abläuft: Erstgespräch, Angebot, Einrichtung und Betreuung, jeweils mit einem Satz.“
+
+<Tabs label="So läuft ein Auftrag ab: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Steps>
+            <Step title="Erstgespräch">
+                Wir hören zu und klären, was Ihr Büro braucht.
+            </Step>
+            <Step title="Angebot">
+                Sie erhalten innerhalb von zwei Werktagen einen Festpreis.
+            </Step>
+            <Step title="Einrichtung">
+                Wir installieren und konfigurieren alles vor Ort.
+            </Step>
+            <Step title="Betreuung">
+                Wir bleiben für Fragen und Updates erreichbar.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps>
+            <Step title="Erstgespräch">
+                Wir hören zu und klären, was Ihr Büro braucht.
+            </Step>
+            <Step title="Angebot">
+                Sie erhalten innerhalb von zwei Werktagen einen Festpreis.
+            </Step>
+            <Step title="Einrichtung">
+                Wir installieren und konfigurieren alles vor Ort.
+            </Step>
+            <Step title="Betreuung">
+                Wir bleiben für Fragen und Updates erreichbar.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

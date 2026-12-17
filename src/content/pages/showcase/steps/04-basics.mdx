@@ -1,0 +1,52 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Start with the steps</Eyebrow>
+
+## Numbered steps
+
+`Steps` groups 2 to 8 direct `Step` children into an ordered list. Each `Step` needs a `title`; Markdown in its default slot becomes the description. The markers show 1, 2, 3 automatically and a line connects them. Screen readers announce a numbered list.
+
+**Atomic Design:** Both components are molecules in `components/molecules/Steps/` and `components/molecules/Step/`. They use DaisyUI's steps classes for the markers; the layout with descriptions comes from the theme.
+
+<Tabs label="Numbered steps: preview and code">
+    <Tab title="Preview">
+        <Steps>
+            <Step title="Order">
+                Choose a package.
+            </Step>
+            <Step title="Setup">
+                We prepare your devices.
+            </Step>
+            <Step title="Start">
+                Your team gets to work.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps>
+            <Step title="Order">
+                Choose a package.
+            </Step>
+            <Step title="Setup">
+                We prepare your devices.
+            </Step>
+            <Step title="Start">
+                Your team gets to work.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Das Thema jedes Schritts zeigen</Eyebrow>
+
+## Icons statt Zahlen
+
+`icon` ersetzt die Zahl eines Schritts durch ein Lucide-Icon. Verwende die kanonischen PascalCase-Namen wie `Phone`, wie auf der [Icons-Seite](/showcase/icons/). Die Liste nennt die Reihenfolge weiterhin, das Icon ist daher rein dekorativ.
+
+<Tabs label="Schritte mit Icons: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Steps>
+            <Step title="Anrufen" icon="Phone">
+                Sagen Sie uns, was Sie brauchen.
+            </Step>
+            <Step title="Planen" icon="ClipboardList">
+                Wir schlagen eine Lösung vor.
+            </Step>
+            <Step title="Fertig" icon="CircleCheck">
+                Alles läuft.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps>
+            <Step title="Anrufen" icon="Phone">
+                Sagen Sie uns, was Sie brauchen.
+            </Step>
+            <Step title="Planen" icon="ClipboardList">
+                Wir schlagen eine Lösung vor.
+            </Step>
+            <Step title="Fertig" icon="CircleCheck">
+                Alles läuft.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

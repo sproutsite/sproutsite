@@ -1,0 +1,29 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="Steps properties">
+
+| Component | Property | Default      | Accepted values                                                                |
+| --------- | -------- | ------------ | ------------------------------------------------------------------------------ |
+| Steps     | `layout` | `horizontal` | `horizontal` or `vertical`                                                     |
+| Steps     | `color`  | `primary`    | primary, secondary, accent, neutral, info, success, warning, error, or CSS hex |
+| Step      | `title`  | Required     | Non-empty short name of the step                                               |
+| Step      | `icon`   | None         | Canonical PascalCase Lucide name                                               |
+| Step      | Content  | None         | Optional Markdown description                                                  |
+
+</ContentTable>
+
+Use steps for a sequence people go through, such as an order, onboarding or a move. For a list of equal benefits, use [Features](/showcase/features/) instead; for questions, use [Accordions](/showcase/accordions/). Keep titles to a few words and descriptions to one or two sentences. Do not put links in `title` or nest `Steps` inside a step.
+
+Storybook shows both components under **Molecules/Steps**; Step only works inside Steps, so its props appear in those stories. Try the controls for layout and color, and compare numbers, icons, titles only and long titles.

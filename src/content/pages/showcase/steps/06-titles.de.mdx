@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Kurz halten</Eyebrow>
+
+## Nur Titel
+
+Ein `Step` ohne Inhalt zeigt nur seinen Titel, etwa für die Stationen einer Bestellung. Nutze dafür die selbstschließende Form `<Step title="…" />`.
+
+<Tabs label="Schritte ohne Beschreibung: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Steps>
+            <Step title="Warenkorb" />
+            <Step title="Adresse" />
+            <Step title="Zahlung" />
+            <Step title="Fertig" />
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps>
+            <Step title="Warenkorb" />
+            <Step title="Adresse" />
+            <Step title="Zahlung" />
+            <Step title="Fertig" />
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

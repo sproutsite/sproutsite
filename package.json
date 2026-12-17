@@ -81,6 +81,8 @@
         "#sproutsite/privacyinfrastructure": "./src/themes/base/components/molecules/PrivacyInfrastructure/PrivacyInfrastructure.astro",
         "#sproutsite/accordion": "./src/themes/base/components/molecules/Accordion/Accordion.astro",
         "#sproutsite/accordionitem": "./src/themes/base/components/molecules/AccordionItem/AccordionItem.astro",
+        "#sproutsite/steps": "./src/themes/base/components/molecules/Steps/Steps.astro",
+        "#sproutsite/step": "./src/themes/base/components/molecules/Step/Step.astro",
         "#sproutsite/column": "./src/themes/base/components/layout/Column/Column.astro",
         "#sproutsite/columns": "./src/themes/base/components/layout/Columns/Columns.astro",
         "#sproutsite/hero": "./src/themes/base/components/organisms/Hero/Hero.astro",

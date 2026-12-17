@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Steps, Step } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Choose the layout</Eyebrow>
+
+## Side by side or stacked
+
+The default `layout="horizontal"` places the steps side by side as soon as the content area is at least 40rem wide; below that, they stack. `layout="vertical"` always stacks them, which suits longer descriptions or more than four steps.
+
+<Tabs label="Vertical steps: preview and code">
+    <Tab title="Preview">
+        <Steps layout="vertical">
+            <Step title="Back up">
+                Save a copy of your data before the change.
+            </Step>
+            <Step title="Migrate">
+                We move mailboxes and files over the weekend.
+            </Step>
+            <Step title="Check">
+                On Monday, we test sign-ins with your team.
+            </Step>
+        </Steps>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Steps, Step } from 'sproutsite/components';
+
+        <Steps layout="vertical">
+            <Step title="Back up">
+                Save a copy of your data before the change.
+            </Step>
+            <Step title="Migrate">
+                We move mailboxes and files over the weekend.
+            </Step>
+            <Step title="Check">
+                On Monday, we test sign-ins with your team.
+            </Step>
+        </Steps>
+        ```
+    </Tab>
+
+</Tabs>

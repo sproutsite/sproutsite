@@ -89,6 +89,12 @@ export interface ThemeComponentProps {
     AccordionItem: ComponentProps<
         typeof import('../themes/base/components/molecules/AccordionItem/AccordionItem.astro').default
     >;
+    Steps: ComponentProps<
+        typeof import('../themes/base/components/molecules/Steps/Steps.astro').default
+    >;
+    Step: ComponentProps<
+        typeof import('../themes/base/components/molecules/Step/Step.astro').default
+    >;
     Column: ComponentProps<
         typeof import('../themes/base/components/layout/Column/Column.astro').default
     >;

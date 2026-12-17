@@ -1,0 +1,49 @@
+---
+import {
+    contrastRatio,
+    isHexColor,
+} from '../../../../../lib/sproutsite/colors.js';
+
+const colors = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+] as const;
+
+interface Props {
+    /**
+     * `horizontal` places the steps side by side when the content area is
+     * wide enough and stacks them on narrow screens; `vertical` always stacks.
+     */
+    layout?: 'horizontal' | 'vertical';
+    /** Semantic theme color or CSS hex color of the markers and connectors. */
+    color?: (typeof colors)[number] | `#${string}`;
+}
+const { layout = 'horizontal', color = 'primary' } = Astro.props;
+if (layout !== 'horizontal' && layout !== 'vertical')
+    throw new Error('Steps layout must be horizontal or vertical.');
+const customColor = isHexColor(color);
+if (!customColor && !(colors as readonly string[]).includes(color))
+    throw new Error(
+        'Steps color must be a semantic theme color or CSS hex color.',
+    );
+// A custom marker gets the more readable of white or near-black numbers.
+const style = customColor
+    ? `--ss-steps-color: ${color}; --ss-steps-content: ${
+          contrastRatio(color, '#ffffff') >= contrastRatio(color, '#111827')
+              ? '#ffffff'
+              : '#111827'
+      }`
+    : `--ss-steps-color: var(--color-${color}); --ss-steps-content: var(--color-${color}-content)`;
+---
+
+<div class:list={['ss-steps', `ss-steps--${layout}`]} style={style}>
+    <ol class="ss-steps__list steps">
+        <slot />
+    </ol>
+</div>
