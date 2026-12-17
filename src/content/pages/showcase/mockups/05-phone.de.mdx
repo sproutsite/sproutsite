@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Mockup } from 'sproutsite/components';
+import immersivePhone from './_assets/demo-immersive-phone.jpg';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Auf dem Smartphone zeigen</Eyebrow>
+
+## Smartphone-Rahmen
+
+`type="phone"` zeigt einen Screenshot im Hochformat in einem Smartphone-Rahmen, höchstens 18rem breit und zentriert. Nutze einen Screenshot in den Proportionen eines Handybildschirms, etwa 390 × 826 Pixel; andere Formate werden von oben her zugeschnitten.
+
+<Tabs label="Smartphone-Mockup: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Mockup type="phone" image={immersivePhone} imageAlt="Startseite der Demo-Website von Ferncastle IT auf einem Smartphone im Immersive-Theme" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Mockup } from 'sproutsite/components';
+        import immersivePhone from './_assets/demo-immersive-phone.jpg';
+
+        <Mockup type="phone" image={immersivePhone} imageAlt="Startseite der Demo-Website von Ferncastle IT auf einem Smartphone im Immersive-Theme" />
+        ```
+    </Tab>
+
+</Tabs>

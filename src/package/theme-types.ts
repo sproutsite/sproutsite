@@ -116,6 +116,9 @@ export interface ThemeComponentProps {
     Testimonial: ComponentProps<
         typeof import('../themes/base/components/molecules/Testimonial/Testimonial.astro').default
     >;
+    Mockup: ComponentProps<
+        typeof import('../themes/base/components/molecules/Mockup/Mockup.astro').default
+    >;
     Column: ComponentProps<
         typeof import('../themes/base/components/layout/Column/Column.astro').default
     >;

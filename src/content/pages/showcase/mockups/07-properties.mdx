@@ -1,0 +1,28 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="Mockup properties">
+
+| Component | Property   | Default   | Accepted values                                 |
+| --------- | ---------- | --------- | ----------------------------------------------- |
+| Mockup    | `type`     | `browser` | `browser`, `phone` or `window`                  |
+| Mockup    | `image`    | Required  | Imported local image                            |
+| Mockup    | `imageAlt` | Required  | Meaningful alternative text                     |
+| Mockup    | `url`      | None      | Non-empty address bar text; only with `browser` |
+
+</ContentTable>
+
+Use mockups for screenshots of websites and software, for example in references or on product pages. Describe in `imageAlt` what the screenshot shows, not that it is a screenshot. Use screenshots of your own work, or of others only with their permission, and leave out personal data. For other pictures, use [images](/showcase/images/).
+
+The screenshots on this page show the Sproutsite demo websites. Storybook shows the component under **Molecules/Mockup**. Try the controls for the frame type and the address.

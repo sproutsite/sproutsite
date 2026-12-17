@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Mockup } from 'sproutsite/components';
+import minimalDesktop from './_assets/demo-minimal-desktop.jpg';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Show a program</Eyebrow>
+
+## Window frame
+
+`type="window"` draws a plain window with three dots and no address bar, for desktop programs, dashboards or a website without a visible address.
+
+<Tabs label="Window mockup: preview and code">
+    <Tab title="Preview">
+        <Mockup type="window" image={minimalDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Minimal theme, with a green hero and centered text" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Mockup } from 'sproutsite/components';
+        import minimalDesktop from './_assets/demo-minimal-desktop.jpg';
+
+        <Mockup type="window" image={minimalDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Minimal theme, with a green hero and centered text" />
+        ```
+    </Tab>
+
+</Tabs>

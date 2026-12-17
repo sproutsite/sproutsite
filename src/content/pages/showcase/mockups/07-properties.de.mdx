@@ -1,0 +1,28 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Gezielt konfigurieren</Eyebrow>
+
+## Parameter und Einsatzbereiche
+
+<ContentTable caption="Mockup-Parameter">
+
+| Komponente | Parameter  | Standard  | Erlaubte Werte                                       |
+| ---------- | ---------- | --------- | ---------------------------------------------------- |
+| Mockup     | `type`     | `browser` | `browser`, `phone` oder `window`                     |
+| Mockup     | `image`    | Pflicht   | Importiertes lokales Bild                            |
+| Mockup     | `imageAlt` | Pflicht   | Aussagekräftiger Alternativtext                      |
+| Mockup     | `url`      | Keine     | Nicht leerer Text der Adresszeile; nur mit `browser` |
+
+</ContentTable>
+
+Mockups eignen sich für Screenshots von Websites und Software, etwa in Referenzen oder auf Produktseiten. Beschreibe in `imageAlt`, was der Screenshot zeigt, nicht dass es ein Screenshot ist. Nutze Screenshots deiner eigenen Arbeit oder fremder nur mit Erlaubnis, und lass persönliche Daten weg. Für andere Bilder passen [Bilder](/showcase/images/).
+
+Die Screenshots auf dieser Seite zeigen die Sproutsite-Demo-Websites. Storybook zeigt die Komponente unter **Molecules/Mockup**. Teste die Controls für Rahmenart und Adresse.

@@ -28,6 +28,7 @@ export { default as TimelineItem } from '#sproutsite/timelineitem';
 export { default as Avatar } from '#sproutsite/avatar';
 export { default as TeamMember } from '#sproutsite/teammember';
 export { default as Testimonial } from '#sproutsite/testimonial';
+export { default as Mockup } from '#sproutsite/mockup';
 export { default as Column } from '#sproutsite/column';
 export { default as Columns } from '#sproutsite/columns';
 export { default as DefaultHeader } from '../themes/base/components/organisms/Header/Header.astro';

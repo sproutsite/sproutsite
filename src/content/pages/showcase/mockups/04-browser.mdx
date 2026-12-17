@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Mockup } from 'sproutsite/components';
+import minimalDesktop from './_assets/demo-minimal-desktop.jpg';
+import immersiveDesktop from './_assets/demo-immersive-desktop.jpg';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Show it in a browser</Eyebrow>
+
+## Browser frame
+
+`Mockup` puts an imported local screenshot in a drawn frame. The default `type="browser"` adds a toolbar with three dots and an address bar. `url` sets the text in the address bar; it is decorative, not a link, and screen readers skip it. Without `url`, the bar stays empty.
+
+**Atomic Design:** `Mockup` is a molecule in `components/molecules/Mockup/`. It uses DaisyUI's mockup classes and Astro's image optimization.
+
+<Tabs label="Browser mockups with and without an address: preview and code">
+    <Tab title="Preview">
+        <Mockup type="browser" url="https://demo-minimal.sproutsite.dev" image={minimalDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Minimal theme, with a green hero and centered text" />
+        <Mockup image={immersiveDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Immersive theme, with a dark petrol hero" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Mockup } from 'sproutsite/components';
+        import minimalDesktop from './_assets/demo-minimal-desktop.jpg';
+        import immersiveDesktop from './_assets/demo-immersive-desktop.jpg';
+
+        <Mockup type="browser" url="https://demo-minimal.sproutsite.dev" image={minimalDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Minimal theme, with a green hero and centered text" />
+        <Mockup image={immersiveDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Immersive theme, with a dark petrol hero" />
+        ```
+    </Tab>
+
+</Tabs>

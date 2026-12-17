@@ -1,0 +1,79 @@
+/* DaisyUI mockups use the utilities layer; keep these local overrides there. */
+@layer utilities {
+    .ss-mockup {
+        margin-block: 1.5em;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .ss-mockup__image {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0;
+        }
+
+        &.ss-mockup--browser .ss-mockup__frame,
+        &.ss-mockup--window .ss-mockup__frame {
+            border: 1px solid var(--color-base-300);
+            background: var(--color-base-200);
+            box-shadow: 0 1px 3px
+                color-mix(in oklab, var(--color-base-content) 10%, transparent);
+
+            .ss-mockup__image {
+                border-top: 1px solid var(--color-base-300);
+            }
+        }
+
+        &.ss-mockup--browser .ss-mockup__address {
+            /* The address is decorative text, not a form field. */
+            width: min(100%, 24rem);
+            min-width: 0;
+            border: 0;
+            color: color-mix(
+                in oklab,
+                var(--color-base-content) 72%,
+                transparent
+            );
+            pointer-events: none;
+
+            /* The flex bar cannot shorten its text, so the address can. */
+            .ss-mockup__url {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
+        &.ss-mockup--window .ss-mockup__frame::before {
+            margin-inline-start: 1rem;
+        }
+
+        &.ss-mockup--phone {
+            display: flex;
+            justify-content: center;
+
+            .ss-mockup__frame {
+                width: min(100%, 18rem);
+                border-width: 4px;
+                border-radius: 2.75rem;
+            }
+
+            .mockup-phone-display {
+                border-radius: 2.25rem;
+            }
+
+            .ss-mockup__image {
+                height: 100%;
+                object-fit: cover;
+                object-position: top;
+            }
+        }
+    }
+}

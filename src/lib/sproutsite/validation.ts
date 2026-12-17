@@ -153,6 +153,8 @@ const teamMemberComponentImport =
     /^import\s*\{\s*TeamMember\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const testimonialComponentImport =
     /^import\s*\{\s*Testimonial\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const mockupComponentImport =
+    /^import\s*\{\s*Mockup\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
     /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
@@ -351,6 +353,7 @@ function validateMdxLayout(
                     !avatarComponentImport.test(importValue) &&
                     !teamMemberComponentImport.test(importValue) &&
                     !testimonialComponentImport.test(importValue) &&
+                    !mockupComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
                     fail(
@@ -931,6 +934,49 @@ function validateMdxLayout(
                         component === 'Avatar'
                             ? 'Avatar requires a non-empty name and accepts an imported local image, size (sm, md, lg or xl), shape (circle or rounded), a semantic or hex color and boolean decorative; it takes no content.'
                             : 'TeamMember requires non-empty name and role and accepts an imported local image, layout (vertical or horizontal), variant (box or plain), a semantic or hex color and a numeric headingLevel from 2 to 6.',
+                    );
+            } else if (mdxNode.name === 'Mockup') {
+                usedComponents.add('Mockup');
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const type = value('type') ?? 'browser';
+                const image = value('image');
+                const imageAlt = value('imageAlt');
+                const url = value('url');
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['type', 'image', 'imageAlt', 'url'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    typeof type !== 'string' ||
+                    !['browser', 'phone', 'window'].includes(type) ||
+                    !(
+                        image !== null &&
+                        typeof image === 'object' &&
+                        localImageImports.has(image?.value ?? '')
+                    ) ||
+                    typeof imageAlt !== 'string' ||
+                    !imageAlt.trim() ||
+                    (url !== undefined &&
+                        (type !== 'browser' ||
+                            typeof url !== 'string' ||
+                            !url.trim())) ||
+                    (mdxNode.children ?? []).some(
+                        (child) =>
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Mockup requires an imported local image and a non-empty imageAlt; type is browser, phone or window, url is non-empty text for browser mockups only, and Mockup takes no content.',
                     );
             } else if (mdxNode.name === 'Testimonial') {
                 usedComponents.add('Testimonial');

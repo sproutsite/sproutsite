@@ -122,6 +122,10 @@ export const baseComponents = {
         '../themes/base/components/molecules/Testimonial/Testimonial.astro',
         import.meta.url,
     ),
+    Mockup: new URL(
+        '../themes/base/components/molecules/Mockup/Mockup.astro',
+        import.meta.url,
+    ),
     Column: new URL(
         '../themes/base/components/layout/Column/Column.astro',
         import.meta.url,

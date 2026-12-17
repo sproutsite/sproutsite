@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Mockup } from 'sproutsite/components';
+import defaultDesktop from './_assets/demo-default-desktop.jpg';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Show a finished website
+
+**When to use:** To present a reference project or your own product, on a portfolio or product page.
+
+**Ask your agent:** “Show the screenshot of the Ferncastle IT homepage in a browser frame with its address.”
+
+<Tabs label="Show a finished website: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Mockup url="https://demo-default.sproutsite.dev" image={defaultDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Default theme, with a dark blue hero and the heading “IT that runs while you work”" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Mockup } from 'sproutsite/components';
+        import defaultDesktop from './_assets/demo-default-desktop.jpg';
+
+        <Mockup url="https://demo-default.sproutsite.dev" image={defaultDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Default theme, with a dark blue hero and the heading “IT that runs while you work”" />
+        ```
+    </Tab>
+
+</Tabs>

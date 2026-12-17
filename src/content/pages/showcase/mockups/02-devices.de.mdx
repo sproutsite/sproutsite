@@ -1,0 +1,49 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Mockup } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import defaultDesktop from './_assets/demo-default-desktop.jpg';
+import defaultPhone from './_assets/demo-default-phone.jpg';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Desktop und Smartphone nebeneinander
+
+**Wann nutzen:** Wenn du zeigen willst, dass eine Website oder App auf großen und kleinen Bildschirmen funktioniert.
+
+**So sagst du es deinem Agenten:** „Setz den Desktop-Screenshot in einen Browser-Rahmen und daneben den Smartphone-Screenshot in einen Handy-Rahmen, in zwei Spalten.“
+
+<Tabs label="Desktop und Smartphone nebeneinander: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={8}>
+                <Mockup url="https://demo-default.sproutsite.dev" image={defaultDesktop} imageAlt="Startseite der Demo-Website von Ferncastle IT im Default-Theme, mit dunkelblauem Hero und der Überschrift „IT that runs while you work“" />
+            </Column>
+            <Column span={4}>
+                <Mockup type="phone" image={defaultPhone} imageAlt="Dieselbe Startseite auf einem Smartphone, mit Menü-Button und der Überschrift über zwei Buttons" />
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Mockup } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+        import defaultDesktop from './_assets/demo-default-desktop.jpg';
+        import defaultPhone from './_assets/demo-default-phone.jpg';
+
+        <Columns>
+            <Column span={8}>
+                <Mockup url="https://demo-default.sproutsite.dev" image={defaultDesktop} imageAlt="Startseite der Demo-Website von Ferncastle IT im Default-Theme, mit dunkelblauem Hero und der Überschrift „IT that runs while you work“" />
+            </Column>
+            <Column span={4}>
+                <Mockup type="phone" image={defaultPhone} imageAlt="Dieselbe Startseite auf einem Smartphone, mit Menü-Button und der Überschrift über zwei Buttons" />
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

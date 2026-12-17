@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Mockup } from 'sproutsite/components';
+import minimalDesktop from './_assets/demo-minimal-desktop.jpg';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Ein Programm zeigen</Eyebrow>
+
+## Fenster-Rahmen
+
+`type="window"` zeichnet ein schlichtes Fenster mit drei Punkten ohne Adresszeile, für Desktop-Programme, Dashboards oder eine Website ohne sichtbare Adresse.
+
+<Tabs label="Fenster-Mockup: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Mockup type="window" image={minimalDesktop} imageAlt="Startseite der Demo-Website von Ferncastle IT im Minimal-Theme, mit grünem Hero und zentriertem Text" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Mockup } from 'sproutsite/components';
+        import minimalDesktop from './_assets/demo-minimal-desktop.jpg';
+
+        <Mockup type="window" image={minimalDesktop} imageAlt="Startseite der Demo-Website von Ferncastle IT im Minimal-Theme, mit grünem Hero und zentriertem Text" />
+        ```
+    </Tab>
+
+</Tabs>

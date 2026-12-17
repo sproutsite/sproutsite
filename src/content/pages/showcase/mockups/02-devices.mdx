@@ -1,0 +1,49 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Mockup } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import defaultDesktop from './_assets/demo-default-desktop.jpg';
+import defaultPhone from './_assets/demo-default-phone.jpg';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Desktop and phone side by side
+
+**When to use:** To show that a website or app works on large and small screens.
+
+**Ask your agent:** “Put the desktop screenshot in a browser frame and the phone screenshot in a phone frame next to it, in two columns.”
+
+<Tabs label="Desktop and phone side by side: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={8}>
+                <Mockup url="https://demo-default.sproutsite.dev" image={defaultDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Default theme, with a dark blue hero and the heading “IT that runs while you work”" />
+            </Column>
+            <Column span={4}>
+                <Mockup type="phone" image={defaultPhone} imageAlt="The same homepage on a phone, with the menu button and the heading above two buttons" />
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Mockup } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+        import defaultDesktop from './_assets/demo-default-desktop.jpg';
+        import defaultPhone from './_assets/demo-default-phone.jpg';
+
+        <Columns>
+            <Column span={8}>
+                <Mockup url="https://demo-default.sproutsite.dev" image={defaultDesktop} imageAlt="Homepage of the Ferncastle IT demo website in the Default theme, with a dark blue hero and the heading “IT that runs while you work”" />
+            </Column>
+            <Column span={4}>
+                <Mockup type="phone" image={defaultPhone} imageAlt="The same homepage on a phone, with the menu button and the heading above two buttons" />
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

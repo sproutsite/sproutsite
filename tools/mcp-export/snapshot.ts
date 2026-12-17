@@ -49,6 +49,7 @@ const componentPages: Record<string, string> = {
     Avatar: 'showcase/avatars',
     TeamMember: 'showcase/avatars',
     Testimonial: 'showcase/testimonials',
+    Mockup: 'showcase/mockups',
     Column: 'showcase/layout',
     Columns: 'showcase/layout',
     DefaultHeader:

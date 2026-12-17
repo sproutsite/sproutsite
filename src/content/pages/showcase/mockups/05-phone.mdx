@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Mockup } from 'sproutsite/components';
+import immersivePhone from './_assets/demo-immersive-phone.jpg';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Show it on a phone</Eyebrow>
+
+## Phone frame
+
+`type="phone"` shows a portrait screenshot in a smartphone frame, at most 18rem wide and centered. Use a screenshot in the proportions of a phone screen, for example 390 × 826 pixels; other formats are cropped from the top.
+
+<Tabs label="Phone mockup: preview and code">
+    <Tab title="Preview">
+        <Mockup type="phone" image={immersivePhone} imageAlt="Homepage of the Ferncastle IT demo website on a phone in the Immersive theme" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Mockup } from 'sproutsite/components';
+        import immersivePhone from './_assets/demo-immersive-phone.jpg';
+
+        <Mockup type="phone" image={immersivePhone} imageAlt="Homepage of the Ferncastle IT demo website on a phone in the Immersive theme" />
+        ```
+    </Tab>
+
+</Tabs>

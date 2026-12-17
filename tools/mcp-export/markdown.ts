@@ -337,6 +337,10 @@ export function normalizeMarkdown(
                     const label = attribute(node, 'label');
                     return typeof label === 'string' ? [paragraph(label)] : [];
                 }
+                if (node.name === 'Mockup') {
+                    const alt = attribute(node, 'imageAlt');
+                    return typeof alt === 'string' ? [paragraph(alt)] : [];
+                }
                 if (node.name === 'ContentImage') {
                     const alt = attribute(node, 'alt');
                     return typeof alt === 'string' ? [paragraph(alt)] : [];

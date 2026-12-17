@@ -1,0 +1,83 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+/** A screenshot in a drawn browser, phone or program window frame. */
+interface Props {
+    /** `browser` adds an address bar, `phone` a smartphone frame, `window` a plain program window. */
+    type?: 'browser' | 'phone' | 'window';
+    /** Imported local screenshot. */
+    image: ImageMetadata;
+    /** Meaningful alternative text describing what the screenshot shows. */
+    imageAlt: string;
+    /** Text in the browser address bar; decorative, not a link. */
+    url?: string;
+}
+const { type = 'browser', image, imageAlt, url } = Astro.props;
+if (!['browser', 'phone', 'window'].includes(type))
+    throw new Error('Mockup type must be browser, phone or window.');
+if (!image || !imageAlt?.trim())
+    throw new Error('Mockup requires image and a non-empty imageAlt.');
+if (url !== undefined && (type !== 'browser' || !url.trim()))
+    throw new Error('Mockup url must be non-empty and needs type="browser".');
+const phone = type === 'phone';
+---
+
+<div class:list={['ss-mockup', `ss-mockup--${type}`, 'not-prose']}>
+    {type === 'browser' && (
+        <div class="ss-mockup__frame mockup-browser">
+            <div
+                class="ss-mockup__toolbar mockup-browser-toolbar"
+                aria-hidden="true"
+            >
+                <div class="ss-mockup__address input">
+                    {url && <span class="ss-mockup__url">{url}</span>}
+                </div>
+            </div>
+            <Image
+                src={image}
+                alt={imageAlt}
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 64rem) 60rem, 100vw"
+                format="webp"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                class="ss-mockup__image"
+            />
+        </div>
+    )}
+    {type === 'window' && (
+        <div class="ss-mockup__frame mockup-window">
+            <Image
+                src={image}
+                alt={imageAlt}
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 64rem) 60rem, 100vw"
+                format="webp"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                class="ss-mockup__image"
+            />
+        </div>
+    )}
+    {phone && (
+        <div class="ss-mockup__frame mockup-phone">
+            <div class="mockup-phone-camera" aria-hidden="true" />
+            <div class="mockup-phone-display">
+                <Image
+                    src={image}
+                    alt={imageAlt}
+                    widths={[320, 640]}
+                    sizes="18rem"
+                    format="webp"
+                    quality={80}
+                    loading="lazy"
+                    decoding="async"
+                    class="ss-mockup__image"
+                />
+            </div>
+        </div>
+    )}
+</div>
