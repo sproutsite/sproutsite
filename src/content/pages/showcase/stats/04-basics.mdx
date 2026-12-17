@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Start with the figures</Eyebrow>
+
+## Title and value
+
+`Stats` groups 1 to 6 direct `Stat` children. Each `Stat` needs a `title` and a `value`. The value is text, so it may contain units or signs such as `24 h`, `150+` or `99.9 %`. The figures form a description list, so screen readers read each title with its value.
+
+**Atomic Design:** Both components are molecules in `components/molecules/Stats/` and `components/molecules/Stat/`. They use DaisyUI's stats classes; layout, wrapping and colors come from the theme.
+
+<Tabs label="Figures with title and value: preview and code">
+    <Tab title="Preview">
+        <Stats>
+            <Stat title="Customers" value="150+" />
+            <Stat title="Response time" value="24 h" />
+            <Stat title="Uptime" value="99.9 %" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats>
+            <Stat title="Customers" value="150+" />
+            <Stat title="Response time" value="24 h" />
+            <Stat title="Uptime" value="99.9 %" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

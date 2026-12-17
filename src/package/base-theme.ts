@@ -94,6 +94,14 @@ export const baseComponents = {
         '../themes/base/components/molecules/Step/Step.astro',
         import.meta.url,
     ),
+    Stats: new URL(
+        '../themes/base/components/molecules/Stats/Stats.astro',
+        import.meta.url,
+    ),
+    Stat: new URL(
+        '../themes/base/components/molecules/Stat/Stat.astro',
+        import.meta.url,
+    ),
     Column: new URL(
         '../themes/base/components/layout/Column/Column.astro',
         import.meta.url,

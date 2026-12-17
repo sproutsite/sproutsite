@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Add context</Eyebrow>
+
+## Descriptions and icons
+
+`description` adds a short line below the value, such as a period or a comparison. `icon` shows a Lucide icon beside the figure; use canonical PascalCase names such as `Users`, as on the [Icons page](/showcase/icons/). The icon is decorative; the title carries the meaning.
+
+<Tabs label="Figures with descriptions and icons: preview and code">
+    <Tab title="Preview">
+        <Stats>
+            <Stat title="Customers" value="150+" description="Offices and practices" icon="Users" />
+            <Stat title="Tickets per week" value="35" description="Solved on average" icon="Headset" />
+            <Stat title="Uptime" value="99.9 %" description="Last 12 months" icon="Activity" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats>
+            <Stat title="Customers" value="150+" description="Offices and practices" icon="Users" />
+            <Stat title="Tickets per week" value="35" description="Solved on average" icon="Headset" />
+            <Stat title="Uptime" value="99.9 %" description="Last 12 months" icon="Activity" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

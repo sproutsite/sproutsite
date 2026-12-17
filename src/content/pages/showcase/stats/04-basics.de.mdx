@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Mit den Zahlen beginnen</Eyebrow>
+
+## Titel und Wert
+
+`Stats` fasst 1 bis 6 direkte `Stat`-Einträge zusammen. Jeder `Stat` braucht `title` und `value`. Der Wert ist Text und darf Einheiten oder Zeichen wie `24 h`, `150+` oder `99,9 %` enthalten. Die Kennzahlen bilden eine Beschreibungsliste, Screenreader lesen also jeden Titel mit seinem Wert vor.
+
+**Atomic Design:** Beide Komponenten sind Molecules in `components/molecules/Stats/` und `components/molecules/Stat/`. Sie nutzen die Stats-Klassen von DaisyUI; Layout, Umbruch und Farben kommen aus dem Theme.
+
+<Tabs label="Kennzahlen mit Titel und Wert: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Stats>
+            <Stat title="Kunden" value="150+" />
+            <Stat title="Reaktionszeit" value="24 h" />
+            <Stat title="Verfügbarkeit" value="99,9 %" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats>
+            <Stat title="Kunden" value="150+" />
+            <Stat title="Reaktionszeit" value="24 h" />
+            <Stat title="Verfügbarkeit" value="99,9 %" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

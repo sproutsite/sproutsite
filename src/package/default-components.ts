@@ -21,6 +21,8 @@ export { default as Accordion } from '../themes/base/components/molecules/Accord
 export { default as AccordionItem } from '../themes/base/components/molecules/AccordionItem/AccordionItem.astro';
 export { default as Steps } from '../themes/base/components/molecules/Steps/Steps.astro';
 export { default as Step } from '../themes/base/components/molecules/Step/Step.astro';
+export { default as Stats } from '../themes/base/components/molecules/Stats/Stats.astro';
+export { default as Stat } from '../themes/base/components/molecules/Stat/Stat.astro';
 export { default as Column } from '../themes/base/components/layout/Column/Column.astro';
 export { default as Columns } from '../themes/base/components/layout/Columns/Columns.astro';
 export { default as Header } from '../themes/base/components/organisms/Header/Header.astro';

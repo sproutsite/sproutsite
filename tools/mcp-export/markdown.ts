@@ -194,6 +194,28 @@ export function normalizeMarkdown(
                             },
                         ],
                     });
+                if (node.name === 'Stat') {
+                    const value = attribute(node, 'value');
+                    const description = attribute(node, 'description');
+                    if (typeof title === 'string' && typeof value === 'string')
+                        return [
+                            {
+                                type: 'paragraph',
+                                children: [
+                                    {
+                                        type: 'strong',
+                                        children: [
+                                            { type: 'text', value: title },
+                                        ],
+                                    },
+                                    {
+                                        type: 'text',
+                                        value: `: ${value}${typeof description === 'string' ? ` (${description})` : ''}`,
+                                    },
+                                ],
+                            },
+                        ];
+                }
                 if (node.name === 'Card') {
                     const badges = attribute(node, 'badges');
                     for (const badge of Array.isArray(badges)

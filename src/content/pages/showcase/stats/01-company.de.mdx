@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Dein Unternehmen in Zahlen
+
+**Wann nutzen:** Wenn du Erfahrung und Reichweite auf einen Blick zeigen willst, auf der Startseite oder der Über-uns-Seite.
+
+**So sagst du es deinem Agenten:** „Zeig drei Kennzahlen zu unserem Unternehmen in einer Box: 20 Jahre am Markt, über 150 Kunden und 24 Stunden Reaktionszeit, jeweils mit einem kurzen Hinweis.“
+
+<Tabs label="Dein Unternehmen in Zahlen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Stats>
+            <Stat title="Jahre am Markt" value="20" description="Seit 2006" />
+            <Stat title="Kunden" value="150+" description="Büros und Praxen in der Region" />
+            <Stat title="Reaktionszeit" value="24 h" description="An Werktagen" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats>
+            <Stat title="Jahre am Markt" value="20" description="Seit 2006" />
+            <Stat title="Kunden" value="150+" description="Büros und Praxen in der Region" />
+            <Stat title="Reaktionszeit" value="24 h" description="An Werktagen" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Ergebnisse eines Projekts
+
+**Wann nutzen:** Wenn du zeigen willst, was sich für einen Kunden verändert hat, etwa in einer Referenz oder Fallstudie.
+
+**So sagst du es deinem Agenten:** „Füge die Ergebnisse aus dem Kanzlei-Projekt als Kennzahlen mit Icons ein, ohne Rahmen: weniger Ausfälle, schnellere Anmeldung und betreute Geräte.“
+
+<Tabs label="Ergebnisse eines Projekts: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Stats variant="plain">
+            <Stat title="Ausfälle pro Monat" value="1" description="Vorher: 6" icon="ShieldCheck" />
+            <Stat title="Anmeldezeit" value="8 s" description="Vorher: 45 s" icon="Timer" />
+            <Stat title="Betreute Geräte" value="42" description="Laptops, Telefone und Drucker" icon="Laptop" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats variant="plain">
+            <Stat title="Ausfälle pro Monat" value="1" description="Vorher: 6" icon="ShieldCheck" />
+            <Stat title="Anmeldezeit" value="8 s" description="Vorher: 45 s" icon="Timer" />
+            <Stat title="Betreute Geräte" value="42" description="Laptops, Telefone und Drucker" icon="Laptop" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

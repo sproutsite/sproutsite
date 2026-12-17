@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Choose the layout</Eyebrow>
+
+## Side by side or stacked
+
+The default `layout="horizontal"` places the figures side by side as soon as the content area is at least 40rem wide; below that, they stack with a line between them. `layout="vertical"` always stacks them, for example in a narrow column.
+
+<Tabs label="Stacked figures: preview and code">
+    <Tab title="Preview">
+        <Stats layout="vertical">
+            <Stat title="Open positions" value="3" description="Apprentice and two technicians" />
+            <Stat title="Training days per year" value="10" description="For every team member" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats layout="vertical">
+            <Stat title="Open positions" value="3" description="Apprentice and two technicians" />
+            <Stat title="Training days per year" value="10" description="For every team member" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

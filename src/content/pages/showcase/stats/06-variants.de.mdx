@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Den Rahmen wählen</Eyebrow>
+
+## Mit oder ohne Rahmen
+
+Der Standard `variant="box"` zeigt die Kennzahlen auf einer weißen Fläche mit Rahmen. `variant="plain"` lässt den Rahmen weg; das passt zu markenfarbenen oder dezenten Abschnitten und zu Zahlen im Fließtext.
+
+<Tabs label="Kennzahlen ohne Rahmen: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Stats variant="plain">
+            <Stat title="Jahre am Markt" value="20" />
+            <Stat title="Mitarbeitende" value="12" />
+            <Stat title="Standorte" value="2" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats variant="plain">
+            <Stat title="Jahre am Markt" value="20" />
+            <Stat title="Mitarbeitende" value="12" />
+            <Stat title="Standorte" value="2" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

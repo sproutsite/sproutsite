@@ -1,0 +1,38 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Icon from '#sproutsite/icon';
+
+interface Props {
+    /** Short label of the figure, read before the value. */
+    title: string;
+    /** The figure itself, for example `150` or `24 h`. */
+    value: string;
+    /** Optional short context below the value. */
+    description?: string;
+    /** Optional canonical PascalCase Lucide name shown beside the figure. */
+    icon?: ComponentProps<typeof Icon>['name'];
+}
+const { title, value, description, icon } = Astro.props;
+if (!title?.trim()) throw new Error('Stat requires a non-empty title.');
+if (typeof value !== 'string' || !value.trim())
+    throw new Error('Stat requires a non-empty value string.');
+if (description !== undefined && !description.trim())
+    throw new Error('Stat description must not be empty.');
+---
+
+<!-- A dl group may only hold dt and dd, so the decorative icon sits in the
+     dt and the theme positions it beside the figure. -->
+<div class:list={['ss-stat', 'stat', { 'ss-stat--icon': Boolean(icon) }]}>
+    <dt class="ss-stat__title stat-title">
+        {icon && (
+            <span class="ss-stat__figure">
+                <Icon name={icon} size={32} />
+            </span>
+        )}
+        {title}
+    </dt>
+    <dd class="ss-stat__value stat-value">{value}</dd>
+    {description && (
+        <dd class="ss-stat__description stat-desc">{description}</dd>
+    )}
+</div>

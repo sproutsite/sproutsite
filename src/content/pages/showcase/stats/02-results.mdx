@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Results of a project
+
+**When to use:** To show what changed for a customer, for example in a reference or a case study.
+
+**Ask your agent:** “Add the results of the law firm project as figures with icons, without a frame: fewer outages, faster sign-in and devices managed.”
+
+<Tabs label="Results of a project: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Stats variant="plain">
+            <Stat title="Outages per month" value="1" description="Before: 6" icon="ShieldCheck" />
+            <Stat title="Sign-in time" value="8 s" description="Before: 45 s" icon="Timer" />
+            <Stat title="Devices managed" value="42" description="Laptops, phones and printers" icon="Laptop" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats variant="plain">
+            <Stat title="Outages per month" value="1" description="Before: 6" icon="ShieldCheck" />
+            <Stat title="Sign-in time" value="8 s" description="Before: 45 s" icon="Timer" />
+            <Stat title="Devices managed" value="42" description="Laptops, phones and printers" icon="Laptop" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

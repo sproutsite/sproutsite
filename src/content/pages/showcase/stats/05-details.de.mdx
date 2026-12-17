@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Einordnen</Eyebrow>
+
+## Beschreibungen und Icons
+
+`description` ergänzt eine kurze Zeile unter dem Wert, etwa einen Zeitraum oder einen Vergleich. `icon` zeigt ein Lucide-Icon neben der Zahl; verwende die kanonischen PascalCase-Namen wie `Users`, wie auf der [Icons-Seite](/showcase/icons/). Das Icon ist dekorativ, die Bedeutung steckt im Titel.
+
+<Tabs label="Kennzahlen mit Beschreibung und Icon: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Stats>
+            <Stat title="Kunden" value="150+" description="Büros und Praxen" icon="Users" />
+            <Stat title="Tickets pro Woche" value="35" description="Im Schnitt gelöst" icon="Headset" />
+            <Stat title="Verfügbarkeit" value="99,9 %" description="Letzte 12 Monate" icon="Activity" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats>
+            <Stat title="Kunden" value="150+" description="Büros und Praxen" icon="Users" />
+            <Stat title="Tickets pro Woche" value="35" description="Im Schnitt gelöst" icon="Headset" />
+            <Stat title="Verfügbarkeit" value="99,9 %" description="Letzte 12 Monate" icon="Activity" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

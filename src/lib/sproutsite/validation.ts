@@ -143,6 +143,8 @@ const accordionComponentImport =
     /^import\s*\{\s*Accordion\s*,\s*AccordionItem\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const stepsComponentImport =
     /^import\s*\{\s*(?:Steps\s*,\s*Step|Step\s*,\s*Steps)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const statsComponentImport =
+    /^import\s*\{\s*(?:Stats\s*,\s*Stat|Stat\s*,\s*Stats)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
     /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
@@ -264,6 +266,7 @@ function validateMdxLayout(
     const usedComponents = new Set<string>();
     const validatedAccordionItems = new Set<MdxNode>();
     const validatedSteps = new Set<MdxNode>();
+    const validatedStats = new Set<MdxNode>();
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
     const validatedTabs = new Set<MdxNode>();
@@ -334,6 +337,7 @@ function validateMdxLayout(
                     !featureComponentImport.test(importValue) &&
                     !accordionComponentImport.test(importValue) &&
                     !stepsComponentImport.test(importValue) &&
+                    !statsComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
                     fail(
@@ -617,6 +621,102 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'Step must be a direct child of Steps with a non-empty title and an optional PascalCase icon.',
+                    );
+            } else if (mdxNode.name === 'Stats') {
+                usedComponents.add('Stats');
+                const attributes = mdxNode.attributes ?? [];
+                const children = mdxNode.children ?? [];
+                const stats = children.filter(
+                    (child) =>
+                        child.type === 'mdxJsxFlowElement' &&
+                        child.name === 'Stat',
+                );
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const layout = value('layout');
+                const variant = value('variant');
+                const color = value('color');
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['layout', 'variant', 'color'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    (layout !== undefined &&
+                        (typeof layout !== 'string' ||
+                            !['horizontal', 'vertical'].includes(layout))) ||
+                    (variant !== undefined &&
+                        (typeof variant !== 'string' ||
+                            !['box', 'plain'].includes(variant))) ||
+                    (color !== undefined &&
+                        (typeof color !== 'string' ||
+                            (!isHexColor(color) &&
+                                ![
+                                    'primary',
+                                    'secondary',
+                                    'accent',
+                                    'neutral',
+                                    'info',
+                                    'success',
+                                    'warning',
+                                    'error',
+                                ].includes(color)))) ||
+                    stats.length < 1 ||
+                    stats.length > 6 ||
+                    children.some(
+                        (child) =>
+                            !stats.includes(child) &&
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Stats accepts optional layout (horizontal or vertical), variant (box or plain) and a semantic or hex color, and requires 1 to 6 direct Stat children.',
+                    );
+                stats.forEach((stat) => validatedStats.add(stat));
+            } else if (mdxNode.name === 'Stat') {
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const text = (name: string) => {
+                    const entry = value(name);
+                    return typeof entry === 'string' && entry.trim() !== '';
+                };
+                const icon = value('icon');
+                if (
+                    !validatedStats.has(mdxNode) ||
+                    !text('title') ||
+                    !text('value') ||
+                    (value('description') !== undefined &&
+                        !text('description')) ||
+                    (mdxNode.children ?? []).some(
+                        (child) =>
+                            !(child.type === 'text' && !child.value?.trim()),
+                    ) ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['title', 'value', 'description', 'icon'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    (icon !== undefined &&
+                        (typeof icon !== 'string' ||
+                            !/^[A-Z][A-Za-z0-9]*$/.test(icon)))
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Stat must be a direct child of Stats without content, with non-empty string title and value, an optional non-empty description and an optional PascalCase icon.',
                     );
             } else if (mdxNode.name === 'Feature') {
                 usedComponents.add('Feature');

@@ -42,6 +42,8 @@ const componentPages: Record<string, string> = {
     AccordionItem: 'showcase/accordions',
     Steps: 'showcase/steps',
     Step: 'showcase/steps',
+    Stats: 'showcase/stats',
+    Stat: 'showcase/stats',
     Column: 'showcase/layout',
     Columns: 'showcase/layout',
     DefaultHeader:

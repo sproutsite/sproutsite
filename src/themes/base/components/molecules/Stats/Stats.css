@@ -1,0 +1,140 @@
+/* DaisyUI stats uses the utilities layer; keep these local overrides there.
+ * Figures stack by default. Horizontal stats sit side by side once the
+ * content area is at least 40rem wide. Labels wrap instead of overflowing. */
+@layer utilities {
+    .ss-stats {
+        --ss-stats-divider: color-mix(
+            in oklab,
+            var(--color-base-content) 12%,
+            transparent
+        );
+        container-type: inline-size;
+        margin-block: 1.5em;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .ss-stats__list.stats {
+            display: grid;
+            grid-auto-flow: row;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+            border-radius: var(--radius-box);
+        }
+
+        &.ss-stats--box .ss-stats__list.stats {
+            border: 1px solid var(--color-base-300);
+            background: var(--color-base-100);
+            box-shadow: 0 1px 2px
+                color-mix(in oklab, var(--color-base-content) 8%, transparent);
+        }
+
+        .ss-stats__list .ss-stat.stat {
+            position: relative;
+            grid-template-columns: minmax(0, 1fr);
+            margin: 0;
+            padding: 1.25rem 1.5rem;
+            border: 0;
+
+            &:not(:last-child) {
+                border-block-end: 1px solid var(--ss-stats-divider);
+            }
+
+            &.ss-stat--icon {
+                padding-inline-end: 4.5rem;
+            }
+
+            dt,
+            dd {
+                margin: 0;
+                padding: 0;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .ss-stat__title {
+                color: color-mix(
+                    in oklab,
+                    var(--color-base-content) 72%,
+                    transparent
+                );
+                font-size: 0.875rem;
+                font-weight: 600;
+            }
+
+            .ss-stat__value {
+                color: var(--ss-stats-color);
+                font-size: 2.25rem;
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
+            .ss-stat__description {
+                color: color-mix(
+                    in oklab,
+                    var(--color-base-content) 72%,
+                    transparent
+                );
+                font-size: 0.875rem;
+            }
+
+            .ss-stat__figure {
+                position: absolute;
+                inset-inline-end: 1.5rem;
+                top: 50%;
+                display: flex;
+                color: var(--ss-stats-color);
+                translate: 0 -50%;
+            }
+        }
+
+        &.ss-stats--plain .ss-stats__list .ss-stat.stat {
+            padding-inline: 0;
+
+            &.ss-stat--icon {
+                padding-inline-end: 3rem;
+            }
+
+            .ss-stat__figure {
+                inset-inline-end: 0;
+            }
+        }
+
+        &.ss-stats--horizontal {
+            @container (min-width: 40rem) {
+                .ss-stats__list.stats {
+                    grid-auto-flow: column;
+                    grid-auto-columns: minmax(0, 1fr);
+                }
+
+                .ss-stats__list .ss-stat.stat:not(:last-child) {
+                    border-block-end: 0;
+                    border-inline-end: 1px solid var(--ss-stats-divider);
+                }
+
+                &.ss-stats--plain .ss-stats__list .ss-stat.stat {
+                    padding-inline: 1.5rem;
+
+                    &:first-child {
+                        padding-inline-start: 0;
+                    }
+
+                    &.ss-stat--icon {
+                        padding-inline-end: 4.5rem;
+                    }
+
+                    .ss-stat__figure {
+                        inset-inline-end: 1.5rem;
+                    }
+                }
+            }
+        }
+    }
+}

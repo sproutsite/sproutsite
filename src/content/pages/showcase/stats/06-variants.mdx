@@ -1,0 +1,38 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Choose the frame</Eyebrow>
+
+## Framed or plain
+
+The default `variant="box"` shows the figures on a framed white surface. `variant="plain"` leaves out the frame, which suits brand or muted sections and figures inside running text.
+
+<Tabs label="Figures without a frame: preview and code">
+    <Tab title="Preview">
+        <Stats variant="plain">
+            <Stat title="Years in business" value="20" />
+            <Stat title="Team members" value="12" />
+            <Stat title="Locations" value="2" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats variant="plain">
+            <Stat title="Years in business" value="20" />
+            <Stat title="Team members" value="12" />
+            <Stat title="Locations" value="2" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

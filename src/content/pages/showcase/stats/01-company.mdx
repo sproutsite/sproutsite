@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Your company in figures
+
+**When to use:** To show experience and reach at a glance, on the homepage or the About page.
+
+**Ask your agent:** “Show three figures about our company in a box: 20 years in business, more than 150 customers and a 24-hour response time, each with a short note.”
+
+<Tabs label="Your company in figures: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Stats>
+            <Stat title="Years in business" value="20" description="Since 2006" />
+            <Stat title="Customers" value="150+" description="Offices and practices in the region" />
+            <Stat title="Response time" value="24 h" description="On working days" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats>
+            <Stat title="Years in business" value="20" description="Since 2006" />
+            <Stat title="Customers" value="150+" description="Offices and practices in the region" />
+            <Stat title="Response time" value="24 h" description="On working days" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="Stats properties">
+
+| Component | Property      | Default      | Accepted values                                                                |
+| --------- | ------------- | ------------ | ------------------------------------------------------------------------------ |
+| Stats     | `layout`      | `horizontal` | `horizontal` or `vertical`                                                     |
+| Stats     | `variant`     | `box`        | `box` or `plain`                                                               |
+| Stats     | `color`       | `primary`    | primary, secondary, accent, neutral, info, success, warning, error, or CSS hex |
+| Stat      | `title`       | Required     | Non-empty label, read before the value                                         |
+| Stat      | `value`       | Required     | Non-empty text, such as `150+` or `24 h`                                       |
+| Stat      | `description` | None         | Short non-empty line below the value                                           |
+| Stat      | `icon`        | None         | Canonical PascalCase Lucide name                                               |
+
+</ContentTable>
+
+Use figures for a few facts that visitors can check or compare, such as experience, reach or results. Keep to figures you can back up and say what they refer to in `description`. For benefits without numbers, use [Features](/showcase/features/); for a sequence, use [Steps](/showcase/steps/). `Stat` takes no content; links and longer explanations belong in the surrounding section.
+
+Storybook shows both components under **Molecules/Stats**; Stat only works inside Stats, so its props appear in those stories. Try the controls for layout, variant and color, and compare icons, a single figure and long labels.

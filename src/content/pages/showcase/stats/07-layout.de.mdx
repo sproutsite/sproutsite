@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Das Layout wählen</Eyebrow>
+
+## Nebeneinander oder untereinander
+
+Mit dem Standard `layout="horizontal"` stehen die Kennzahlen nebeneinander, sobald der Inhaltsbereich mindestens 40rem breit ist; darunter stehen sie untereinander, getrennt durch eine Linie. `layout="vertical"` stellt sie immer untereinander, etwa in einer schmalen Spalte.
+
+<Tabs label="Kennzahlen untereinander: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Stats layout="vertical">
+            <Stat title="Offene Stellen" value="3" description="Ein Azubi und zwei Techniker" />
+            <Stat title="Schulungstage pro Jahr" value="10" description="Für jedes Teammitglied" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats layout="vertical">
+            <Stat title="Offene Stellen" value="3" description="Ein Azubi und zwei Techniker" />
+            <Stat title="Schulungstage pro Jahr" value="10" description="Für jedes Teammitglied" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>

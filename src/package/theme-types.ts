@@ -95,6 +95,12 @@ export interface ThemeComponentProps {
     Step: ComponentProps<
         typeof import('../themes/base/components/molecules/Step/Step.astro').default
     >;
+    Stats: ComponentProps<
+        typeof import('../themes/base/components/molecules/Stats/Stats.astro').default
+    >;
+    Stat: ComponentProps<
+        typeof import('../themes/base/components/molecules/Stat/Stat.astro').default
+    >;
     Column: ComponentProps<
         typeof import('../themes/base/components/layout/Column/Column.astro').default
     >;

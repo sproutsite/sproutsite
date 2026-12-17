@@ -1,0 +1,50 @@
+---
+import { isHexColor } from '../../../../../lib/sproutsite/colors.js';
+
+const colors = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+] as const;
+
+interface Props {
+    /**
+     * `horizontal` places the figures side by side when the content area is
+     * wide enough and stacks them on narrow screens; `vertical` always stacks.
+     */
+    layout?: 'horizontal' | 'vertical';
+    /** `box` shows a framed white surface; `plain` shows no frame. */
+    variant?: 'box' | 'plain';
+    /** Semantic theme color or CSS hex color of the values and icons. */
+    color?: (typeof colors)[number] | `#${string}`;
+}
+const {
+    layout = 'horizontal',
+    variant = 'box',
+    color = 'primary',
+} = Astro.props;
+if (layout !== 'horizontal' && layout !== 'vertical')
+    throw new Error('Stats layout must be horizontal or vertical.');
+if (variant !== 'box' && variant !== 'plain')
+    throw new Error('Stats variant must be box or plain.');
+const customColor = isHexColor(color);
+if (!customColor && !(colors as readonly string[]).includes(color))
+    throw new Error(
+        'Stats color must be a semantic theme color or CSS hex color.',
+    );
+const style = `--ss-stats-color: ${customColor ? color : `var(--color-${color})`}`;
+---
+
+<div
+    class:list={['ss-stats', `ss-stats--${layout}`, `ss-stats--${variant}`]}
+    style={style}
+>
+    <dl class="ss-stats__list stats">
+        <slot />
+    </dl>
+</div>

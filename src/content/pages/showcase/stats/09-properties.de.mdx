@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Gezielt konfigurieren</Eyebrow>
+
+## Parameter und Einsatzbereiche
+
+<ContentTable caption="Stats-Parameter">
+
+| Komponente | Parameter     | Standard     | Erlaubte Werte                                                                  |
+| ---------- | ------------- | ------------ | ------------------------------------------------------------------------------- |
+| Stats      | `layout`      | `horizontal` | `horizontal` oder `vertical`                                                    |
+| Stats      | `variant`     | `box`        | `box` oder `plain`                                                              |
+| Stats      | `color`       | `primary`    | primary, secondary, accent, neutral, info, success, warning, error oder CSS-Hex |
+| Stat       | `title`       | Pflicht      | Nicht leere Beschriftung, wird vor dem Wert gelesen                             |
+| Stat       | `value`       | Pflicht      | Nicht leerer Text, etwa `150+` oder `24 h`                                      |
+| Stat       | `description` | Keine        | Kurze, nicht leere Zeile unter dem Wert                                         |
+| Stat       | `icon`        | Keins        | Kanonischer PascalCase-Name eines Lucide-Icons                                  |
+
+</ContentTable>
+
+Kennzahlen eignen sich für wenige Fakten, die Besucher prüfen oder vergleichen können, etwa Erfahrung, Reichweite oder Ergebnisse. Nutze nur Zahlen, die du belegen kannst, und nenne in `description`, worauf sie sich beziehen. Für Vorteile ohne Zahlen passen [Features](/showcase/features/), für einen Ablauf [Schritte](/showcase/schritte/). `Stat` hat keinen Inhalt; Links und längere Erklärungen gehören in den umgebenden Abschnitt.
+
+Storybook zeigt beide Komponenten unter **Molecules/Stats**; `Stat` funktioniert nur innerhalb von `Stats`, daher erscheinen seine Parameter in diesen Stories. Teste die Controls für Layout, Variante und Farbe und vergleiche Icons, eine einzelne Kennzahl und lange Beschriftungen.

@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Stats, Stat } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Farben anpassen</Eyebrow>
+
+## Theme- und eigene Farben
+
+`color` färbt Werte und Icons. Erlaubt sind die Theme-Farben `primary` (Standard), `secondary`, `accent`, `neutral`, `info`, `success`, `warning` und `error` oder eine CSS-Hex-Farbe. Titel und Beschreibungen behalten die Textfarbe. Prüfe den Kontrast einer eigenen Farbe zum Hintergrund, denn die Werte sind Text.
+
+<Tabs label="Kennzahlen in eigener Farbe: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Stats color="#527b37">
+            <Stat title="Gepflanzte Bäume" value="480" description="Seit 2021" />
+            <Stat title="Eingespartes Papier" value="2 t" description="Durch digitale Rechnungen" />
+        </Stats>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Stats, Stat } from 'sproutsite/components';
+
+        <Stats color="#527b37">
+            <Stat title="Gepflanzte Bäume" value="480" description="Seit 2021" />
+            <Stat title="Eingespartes Papier" value="2 t" description="Durch digitale Rechnungen" />
+        </Stats>
+        ```
+    </Tab>
+
+</Tabs>
