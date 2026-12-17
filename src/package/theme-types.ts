@@ -113,6 +113,9 @@ export interface ThemeComponentProps {
     TeamMember: ComponentProps<
         typeof import('../themes/base/components/molecules/TeamMember/TeamMember.astro').default
     >;
+    Testimonial: ComponentProps<
+        typeof import('../themes/base/components/molecules/Testimonial/Testimonial.astro').default
+    >;
     Column: ComponentProps<
         typeof import('../themes/base/components/layout/Column/Column.astro').default
     >;

@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import miraPortrait from '../avatars/_assets/portrait-mira.png';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Eine Stimme hervorheben
+
+**Wann nutzen:** Wenn du eine starke Aussage hervorheben willst, etwa zwischen zwei Abschnitten einer Landingpage.
+
+**So sagst du es deinem Agenten:** „Zeig das Zitat von Mira Okafor von Okafor Steuerberatung als großes, hervorgehobenes Testimonial mit ihrem Foto.“
+
+<Tabs label="Eine Stimme hervorheben: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Testimonial name="Mira Okafor" role="Geschäftsführende Partnerin, Okafor Steuerberatung" image={miraPortrait} layout="featured">
+            Früher hatten wir drei verschiedene Dienstleister, und keiner fühlte sich zuständig. Heute kennt ein Team unsere Geräte, unsere Software und unsere Leute.
+        </Testimonial>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+        import miraPortrait from '../avatars/_assets/portrait-mira.png';
+
+        <Testimonial name="Mira Okafor" role="Geschäftsführende Partnerin, Okafor Steuerberatung" image={miraPortrait} layout="featured">
+            Früher hatten wir drei verschiedene Dienstleister, und keiner fühlte sich zuständig. Heute kennt ein Team unsere Geräte, unsere Software und unsere Leute.
+        </Testimonial>
+        ```
+    </Tab>
+
+</Tabs>

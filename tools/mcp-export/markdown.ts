@@ -194,6 +194,28 @@ export function normalizeMarkdown(
                             },
                         ],
                     });
+                if (node.name === 'Testimonial') {
+                    const name = attribute(node, 'name');
+                    const role = attribute(node, 'role');
+                    if (typeof name === 'string')
+                        return [
+                            {
+                                type: 'blockquote',
+                                children: [
+                                    ...(children as Extract<
+                                        RootContent,
+                                        { type: 'blockquote' }
+                                    >['children']),
+                                    paragraph(
+                                        `— ${name}${typeof role === 'string' ? `, ${role}` : ''}`,
+                                    ) as Extract<
+                                        RootContent,
+                                        { type: 'paragraph' }
+                                    >,
+                                ],
+                            },
+                        ];
+                }
                 if (node.name === 'TeamMember') {
                     const name = attribute(node, 'name');
                     const role = attribute(node, 'role');

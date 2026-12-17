@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import annaPortrait from '../avatars/_assets/portrait-anna.png';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Ein Zitat hervorheben</Eyebrow>
+
+## Hervorgehobenes Zitat
+
+`layout="featured"` zeigt das Zitat größer, zentriert und ohne Rahmen, mit größerem Avatar. Nutze es für ein einzelnes Zitat; für mehrere Zitate passt der Standard `layout="card"` in [Spalten](/showcase/layout/).
+
+<Tabs label="Hervorgehobenes Testimonial: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Testimonial name="Anna Lindner" role="Inhaberin, Bäckerei Lindner" image={annaPortrait} layout="featured">
+            Endlich ein IT-Partner, der Dinge so erklärt, dass wir sie verstehen.
+        </Testimonial>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+        import annaPortrait from '../avatars/_assets/portrait-anna.png';
+
+        <Testimonial name="Anna Lindner" role="Inhaberin, Bäckerei Lindner" image={annaPortrait} layout="featured">
+            Endlich ein IT-Partner, der Dinge so erklärt, dass wir sie verstehen.
+        </Testimonial>
+        ```
+    </Tab>
+
+</Tabs>

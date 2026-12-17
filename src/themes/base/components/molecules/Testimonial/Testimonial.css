@@ -1,0 +1,99 @@
+@layer components {
+    .ss-testimonial {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        height: 100%;
+        margin-block: 1.5em;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .ss-testimonial__mark {
+            display: flex;
+            color: var(--ss-testimonial-color);
+        }
+
+        /* Reset the prose blockquote: the figure provides the framing. */
+        .ss-testimonial__quote.content-prose {
+            flex: 1;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            color: var(--color-base-content);
+            font-style: normal;
+            quotes: none;
+
+            > :first-child {
+                margin-top: 0;
+            }
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+
+            p::before,
+            p::after {
+                content: none;
+            }
+        }
+
+        .ss-testimonial__source {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+        }
+
+        .ss-testimonial__person {
+            display: grid;
+            min-width: 0;
+        }
+
+        .ss-testimonial__name {
+            color: var(--color-base-content);
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .ss-testimonial__role {
+            color: color-mix(
+                in oklab,
+                var(--color-base-content) 72%,
+                transparent
+            );
+            font-size: 0.875rem;
+            overflow-wrap: anywhere;
+        }
+
+        &.ss-testimonial--card {
+            padding: 1.5rem;
+            border: 1px solid var(--color-base-300);
+            border-radius: var(--radius-box);
+            background: var(--color-base-100);
+            box-shadow: 0 1px 2px
+                color-mix(in oklab, var(--color-base-content) 8%, transparent);
+        }
+
+        &.ss-testimonial--featured {
+            align-items: center;
+            max-width: 48rem;
+            margin-inline: auto;
+            text-align: center;
+
+            .ss-testimonial__quote.content-prose {
+                font-family: var(--font-heading);
+                font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+                line-height: 1.4;
+            }
+
+            .ss-testimonial__source {
+                text-align: start;
+            }
+        }
+    }
+}

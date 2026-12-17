@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Gezielt konfigurieren</Eyebrow>
+
+## Parameter und Einsatzbereiche
+
+<ContentTable caption="Testimonial-Parameter">
+
+| Komponente  | Parameter | Standard  | Erlaubte Werte                                                                  |
+| ----------- | --------- | --------- | ------------------------------------------------------------------------------- |
+| Testimonial | `name`    | Pflicht   | Name der zitierten Person                                                       |
+| Testimonial | `role`    | Keine     | Nicht leere Funktion und Firma                                                  |
+| Testimonial | `image`   | Keins     | Importiertes lokales Bild                                                       |
+| Testimonial | `layout`  | `card`    | `card` oder `featured`                                                          |
+| Testimonial | `color`   | `primary` | primary, secondary, accent, neutral, info, success, warning, error oder CSS-Hex |
+| Testimonial | Inhalt    | Pflicht   | Das Zitat in Markdown                                                           |
+
+</ContentTable>
+
+Nutze Testimonials für echte Aussagen von Kunden, die mit dem Zitat einverstanden sind. Zitiere wörtlich, halte jedes Zitat bei zwei, drei Sätzen und nenne Person und Firma, damit Besucher die Quelle einschätzen können. Erfinde oder schöne keine Zitate. Für Zahlen wie die Anzahl der Kunden passen [Kennzahlen](/showcase/kennzahlen/).
+
+Die Porträts auf dieser Seite sind gezeichnete Platzhalter. Storybook zeigt die Komponente unter **Molecules/Testimonial**. Teste die Controls für Layout und Farbe und vergleiche Fotos, Initialen und lange Zitate.

@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import annaPortrait from '../avatars/_assets/portrait-anna.png';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Highlight one quote</Eyebrow>
+
+## Featured quote
+
+`layout="featured"` shows the quote larger, centered and without a frame, with a larger avatar. Use it for a single quote; for several quotes, use the default `layout="card"` in [columns](/showcase/layout/).
+
+<Tabs label="Featured testimonial: preview and code">
+    <Tab title="Preview">
+        <Testimonial name="Anna Lindner" role="Owner, Lindner Bakery" image={annaPortrait} layout="featured">
+            Finally, an IT partner who explains things so that we understand them.
+        </Testimonial>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+        import annaPortrait from '../avatars/_assets/portrait-anna.png';
+
+        <Testimonial name="Anna Lindner" role="Owner, Lindner Bakery" image={annaPortrait} layout="featured">
+            Finally, an IT partner who explains things so that we understand them.
+        </Testimonial>
+        ```
+    </Tab>
+
+</Tabs>

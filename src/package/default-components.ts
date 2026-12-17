@@ -27,6 +27,7 @@ export { default as Timeline } from '../themes/base/components/molecules/Timelin
 export { default as TimelineItem } from '../themes/base/components/molecules/TimelineItem/TimelineItem.astro';
 export { default as Avatar } from '../themes/base/components/atoms/Avatar/Avatar.astro';
 export { default as TeamMember } from '../themes/base/components/molecules/TeamMember/TeamMember.astro';
+export { default as Testimonial } from '../themes/base/components/molecules/Testimonial/Testimonial.astro';
 export { default as Column } from '../themes/base/components/layout/Column/Column.astro';
 export { default as Columns } from '../themes/base/components/layout/Columns/Columns.astro';
 export { default as Header } from '../themes/base/components/organisms/Header/Header.astro';

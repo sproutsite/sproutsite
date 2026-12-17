@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import jonasPortrait from '../avatars/_assets/portrait-jonas.png';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Show a face</Eyebrow>
+
+## With a photo
+
+`image` takes an imported local portrait, as in [Avatars and team](/showcase/avatars/). Use real photos only with the consent of the person shown.
+
+<Tabs label="Testimonial with a photo: preview and code">
+    <Tab title="Preview">
+        <Testimonial name="Jonas Krüger" role="Office manager, Krüger Logistics" image={jonasPortrait}>
+            Our new network was ready before the move. We started working on the first day.
+        </Testimonial>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+        import jonasPortrait from '../avatars/_assets/portrait-jonas.png';
+
+        <Testimonial name="Jonas Krüger" role="Office manager, Krüger Logistics" image={jonasPortrait}>
+            Our new network was ready before the move. We started working on the first day.
+        </Testimonial>
+        ```
+    </Tab>
+
+</Tabs>

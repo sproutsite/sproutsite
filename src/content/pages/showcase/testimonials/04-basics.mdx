@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Start with the quote</Eyebrow>
+
+## Quote, name and role
+
+`Testimonial` needs a `name` and the quote as Markdown content. `role` adds the job title and company below the name. Without a photo, the initials of the name appear. The quote is a `blockquote` in a `figure`, and the person is its caption, so screen readers connect the quote and its source.
+
+**Atomic Design:** `Testimonial` is a molecule in `components/molecules/Testimonial/`. It reuses the Avatar atom and the Lucide `Quote` icon.
+
+<Tabs label="Testimonial with name and role: preview and code">
+    <Tab title="Preview">
+        <Testimonial name="Petra Hofmann" role="Partner, Hofmann Law">
+            Since the switch, our office simply works.
+        </Testimonial>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+
+        <Testimonial name="Petra Hofmann" role="Partner, Hofmann Law">
+            Since the switch, our office simply works.
+        </Testimonial>
+        ```
+    </Tab>
+
+</Tabs>

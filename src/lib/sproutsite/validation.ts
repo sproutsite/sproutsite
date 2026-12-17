@@ -151,6 +151,8 @@ const avatarComponentImport =
     /^import\s*\{\s*Avatar\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const teamMemberComponentImport =
     /^import\s*\{\s*TeamMember\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const testimonialComponentImport =
+    /^import\s*\{\s*Testimonial\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
     /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
@@ -348,6 +350,7 @@ function validateMdxLayout(
                     !timelineComponentImport.test(importValue) &&
                     !avatarComponentImport.test(importValue) &&
                     !teamMemberComponentImport.test(importValue) &&
+                    !testimonialComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
                     fail(
@@ -928,6 +931,67 @@ function validateMdxLayout(
                         component === 'Avatar'
                             ? 'Avatar requires a non-empty name and accepts an imported local image, size (sm, md, lg or xl), shape (circle or rounded), a semantic or hex color and boolean decorative; it takes no content.'
                             : 'TeamMember requires non-empty name and role and accepts an imported local image, layout (vertical or horizontal), variant (box or plain), a semantic or hex color and a numeric headingLevel from 2 to 6.',
+                    );
+            } else if (mdxNode.name === 'Testimonial') {
+                usedComponents.add('Testimonial');
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const name = value('name');
+                const role = value('role');
+                const image = value('image');
+                const layout = value('layout');
+                const color = value('color');
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            ![
+                                'name',
+                                'role',
+                                'image',
+                                'layout',
+                                'color',
+                            ].includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    typeof name !== 'string' ||
+                    !name.trim() ||
+                    (role !== undefined &&
+                        (typeof role !== 'string' || !role.trim())) ||
+                    (image !== undefined &&
+                        !(
+                            image !== null &&
+                            typeof image === 'object' &&
+                            localImageImports.has(image.value ?? '')
+                        )) ||
+                    (layout !== undefined &&
+                        (typeof layout !== 'string' ||
+                            !['card', 'featured'].includes(layout))) ||
+                    (color !== undefined &&
+                        (typeof color !== 'string' ||
+                            (!isHexColor(color) &&
+                                ![
+                                    'primary',
+                                    'secondary',
+                                    'accent',
+                                    'neutral',
+                                    'info',
+                                    'success',
+                                    'warning',
+                                    'error',
+                                ].includes(color)))) ||
+                    !(mdxNode.children ?? []).some(
+                        (child) =>
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Testimonial requires a non-empty name and the quote as content; it accepts a non-empty role, an imported local image, layout (card or featured) and a semantic or hex color.',
                     );
             } else if (mdxNode.name === 'Feature') {
                 usedComponents.add('Feature');

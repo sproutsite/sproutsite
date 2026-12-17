@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Mit dem Zitat beginnen</Eyebrow>
+
+## Zitat, Name und Rolle
+
+`Testimonial` braucht einen `name` und das Zitat als Markdown-Inhalt. `role` ergänzt Funktion und Firma unter dem Namen. Ohne Foto erscheinen die Initialen. Das Zitat ist ein `blockquote` in einer `figure`, die Person ist ihre Bildunterschrift; so verbinden Screenreader Zitat und Quelle.
+
+**Atomic Design:** `Testimonial` ist ein Molecule in `components/molecules/Testimonial/`. Es nutzt das Avatar-Atom und das Lucide-Icon `Quote`.
+
+<Tabs label="Testimonial mit Name und Rolle: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Testimonial name="Petra Hofmann" role="Partnerin, Kanzlei Hofmann">
+            Seit der Umstellung läuft unser Büro einfach.
+        </Testimonial>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+
+        <Testimonial name="Petra Hofmann" role="Partnerin, Kanzlei Hofmann">
+            Seit der Umstellung läuft unser Büro einfach.
+        </Testimonial>
+        ```
+    </Tab>
+
+</Tabs>

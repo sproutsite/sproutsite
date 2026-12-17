@@ -118,6 +118,10 @@ export const baseComponents = {
         '../themes/base/components/molecules/TeamMember/TeamMember.astro',
         import.meta.url,
     ),
+    Testimonial: new URL(
+        '../themes/base/components/molecules/Testimonial/Testimonial.astro',
+        import.meta.url,
+    ),
     Column: new URL(
         '../themes/base/components/layout/Column/Column.astro',
         import.meta.url,

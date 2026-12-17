@@ -1,0 +1,54 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Farben anpassen</Eyebrow>
+
+## Theme- und eigene Farben
+
+`color` färbt das Anführungszeichen und die Fläche hinter den Initialen. Erlaubt sind die Theme-Farben `primary` (Standard), `secondary`, `accent`, `neutral`, `info`, `success`, `warning` und `error` oder eine CSS-Hex-Farbe.
+
+<Tabs label="Testimonials in verschiedenen Farben: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={6}>
+                <Testimonial name="Clara Stein" role="Inhaberin, Stein Architekten" color="secondary">
+                    Keine Überraschungen auf der Rechnung.
+                </Testimonial>
+            </Column>
+            <Column span={6}>
+                <Testimonial name="Tim Berger" role="Buchhändler" color="#527b37">
+                    Schnelle Hilfe, freundliche Leute.
+                </Testimonial>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={6}>
+                <Testimonial name="Clara Stein" role="Inhaberin, Stein Architekten" color="secondary">
+                    Keine Überraschungen auf der Rechnung.
+                </Testimonial>
+            </Column>
+            <Column span={6}>
+                <Testimonial name="Tim Berger" role="Buchhändler" color="#527b37">
+                    Schnelle Hilfe, freundliche Leute.
+                </Testimonial>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

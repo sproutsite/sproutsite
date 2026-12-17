@@ -1,0 +1,71 @@
+---
+import type { ComponentProps } from 'astro/types';
+import type { ImageMetadata } from 'astro';
+import Avatar from '#sproutsite/avatar';
+import Icon from '#sproutsite/icon';
+import { isHexColor } from '../../../../../lib/sproutsite/colors.js';
+
+const colors = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+] as const;
+
+/** A customer quote with the person's name, role and portrait or initials. */
+interface Props {
+    /** Name of the person quoted. */
+    name: string;
+    /** Optional role and company, for example `Managing director, Hofmann Law`. */
+    role?: string;
+    /** Imported local portrait. Without it, the avatar shows initials. */
+    image?: ImageMetadata;
+    /** `card` frames a compact quote; `featured` shows one large quote. */
+    layout?: 'card' | 'featured';
+    /** Semantic theme color or CSS hex color of the quote mark and initials. */
+    color?: ComponentProps<typeof Avatar>['color'];
+}
+const { name, role, image, layout = 'card', color = 'primary' } = Astro.props;
+if (!name?.trim()) throw new Error('Testimonial requires a non-empty name.');
+if (role !== undefined && !role.trim())
+    throw new Error('Testimonial role must not be empty.');
+if (layout !== 'card' && layout !== 'featured')
+    throw new Error('Testimonial layout must be card or featured.');
+const customColor = isHexColor(color);
+if (!customColor && !(colors as readonly string[]).includes(color))
+    throw new Error(
+        'Testimonial color must be a semantic theme color or CSS hex color.',
+    );
+if (!Astro.slots.has('default'))
+    throw new Error('Testimonial requires the quote as content.');
+const style = `--ss-testimonial-color: ${customColor ? color : `var(--color-${color})`}`;
+---
+
+<figure
+    class:list={['ss-testimonial', `ss-testimonial--${layout}`, 'not-prose']}
+    style={style}
+>
+    <span class="ss-testimonial__mark">
+        <Icon name="Quote" size={layout === 'featured' ? 40 : 28} />
+    </span>
+    <blockquote class="ss-testimonial__quote content-prose">
+        <slot />
+    </blockquote>
+    <figcaption class="ss-testimonial__source">
+        <Avatar
+            name={name}
+            image={image}
+            size={layout === 'featured' ? 'lg' : 'md'}
+            color={color}
+            decorative
+        />
+        <span class="ss-testimonial__person">
+            <span class="ss-testimonial__name">{name}</span>
+            {role && <span class="ss-testimonial__role">{role}</span>}
+        </span>
+    </figcaption>
+</figure>

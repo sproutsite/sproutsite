@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import miraPortrait from '../avatars/_assets/portrait-mira.png';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## One quote that stands out
+
+**When to use:** To highlight one strong statement, for example between two sections of a landing page.
+
+**Ask your agent:** “Show the quote from Mira Okafor of Okafor Tax Advisors as a large featured testimonial with her photo.”
+
+<Tabs label="One quote that stands out: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Testimonial name="Mira Okafor" role="Managing partner, Okafor Tax Advisors" image={miraPortrait} layout="featured">
+            We had three different service providers before, and nobody felt responsible. Now one team knows our devices, our software and our people.
+        </Testimonial>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+        import miraPortrait from '../avatars/_assets/portrait-mira.png';
+
+        <Testimonial name="Mira Okafor" role="Managing partner, Okafor Tax Advisors" image={miraPortrait} layout="featured">
+            We had three different service providers before, and nobody felt responsible. Now one team knows our devices, our software and our people.
+        </Testimonial>
+        ```
+    </Tab>
+
+</Tabs>

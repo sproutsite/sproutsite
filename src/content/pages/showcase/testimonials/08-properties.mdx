@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="Testimonial properties">
+
+| Component   | Property | Default   | Accepted values                                                                |
+| ----------- | -------- | --------- | ------------------------------------------------------------------------------ |
+| Testimonial | `name`   | Required  | Name of the person quoted                                                      |
+| Testimonial | `role`   | None      | Non-empty role and company                                                     |
+| Testimonial | `image`  | None      | Imported local image                                                           |
+| Testimonial | `layout` | `card`    | `card` or `featured`                                                           |
+| Testimonial | `color`  | `primary` | primary, secondary, accent, neutral, info, success, warning, error, or CSS hex |
+| Testimonial | Content  | Required  | The quote in Markdown                                                          |
+
+</ContentTable>
+
+Use testimonials for real statements from customers who agreed to be quoted. Quote them word for word, keep each quote to two or three sentences, and name the person and company so visitors can judge the source. Do not invent or polish quotes. For figures such as the number of customers, use [Stats](/showcase/stats/).
+
+The portraits on this page are drawn placeholders. Storybook shows the component under **Molecules/Testimonial**. Try the controls for layout and color, and compare photos, initials and long quotes.

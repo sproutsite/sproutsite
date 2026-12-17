@@ -1,0 +1,63 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Testimonial } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## What customers say
+
+**When to use:** To let customers vouch for your work, on the homepage or a service page.
+
+**Ask your agent:** “Add three short customer quotes in columns with name and company: a law firm, a dental practice and an architecture office.”
+
+<Tabs label="What customers say: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={4}>
+                <Testimonial name="Petra Hofmann" role="Partner, Hofmann Law">
+                    Since the switch, our office simply works. When something breaks, someone is on site the same day.
+                </Testimonial>
+            </Column>
+            <Column span={4}>
+                <Testimonial name="Dr. Ahmet Yilmaz" role="Dentist, Yilmaz Dental Practice" color="secondary">
+                    They set up our new practice software over one weekend. On Monday, everything ran.
+                </Testimonial>
+            </Column>
+            <Column span={4}>
+                <Testimonial name="Clara Stein" role="Owner, Stein Architects">
+                    Clear offers, fixed prices and no surprises on the invoice.
+                </Testimonial>
+            </Column>
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Testimonial } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={4}>
+                <Testimonial name="Petra Hofmann" role="Partner, Hofmann Law">
+                    Since the switch, our office simply works. When something breaks, someone is on site the same day.
+                </Testimonial>
+            </Column>
+            <Column span={4}>
+                <Testimonial name="Dr. Ahmet Yilmaz" role="Dentist, Yilmaz Dental Practice" color="secondary">
+                    They set up our new practice software over one weekend. On Monday, everything ran.
+                </Testimonial>
+            </Column>
+            <Column span={4}>
+                <Testimonial name="Clara Stein" role="Owner, Stein Architects">
+                    Clear offers, fixed prices and no surprises on the invoice.
+                </Testimonial>
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>
