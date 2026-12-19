@@ -3,7 +3,10 @@ import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { loadPrivacyInfrastructure } from '../src/lib/sproutsite/privacy-infrastructure.js';
+import {
+    loadPrivacyInfrastructure,
+    matomoHost,
+} from '../src/lib/sproutsite/privacy-infrastructure.js';
 import { validateSproutsiteContent } from '../src/lib/sproutsite/validation.js';
 
 const valid = {
@@ -105,4 +108,31 @@ test('PrivacyInfrastructure MDX accepts only its documented parts', () => {
     } finally {
         rmSync(root, { recursive: true, force: true });
     }
+});
+
+test('the Matomo host in the privacy policy comes from the statistics configuration', () => {
+    const statistics = {
+        privacyPolicy: '/privacy-policy/',
+        services: [
+            { id: 'example', name: 'Example' },
+            {
+                id: 'matomo',
+                name: 'Matomo',
+                provider: 'matomo',
+                url: 'https://stats.example.org/matomo/',
+            },
+        ],
+    };
+    assert.deepEqual(matomoHost(statistics, true), {
+        host: 'stats.example.org',
+        placeholder: false,
+    });
+    assert.deepEqual(matomoHost(undefined), {
+        host: 'matomo.example.com',
+        placeholder: true,
+    });
+    assert.throws(
+        () => matomoHost({ ...statistics, services: [] }, true),
+        /part="matomo-host" needs a statistics service with provider: matomo/,
+    );
 });

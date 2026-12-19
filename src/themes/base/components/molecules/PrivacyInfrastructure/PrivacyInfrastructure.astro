@@ -1,34 +1,60 @@
 ---
 import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
-import { loadPrivacyInfrastructure } from '../../../../../lib/sproutsite/privacy-infrastructure.js';
+import {
+    loadPrivacyInfrastructure,
+    matomoHost,
+} from '../../../../../lib/sproutsite/privacy-infrastructure.js';
 import { requireCompleteLegalDetails } from '../../../../../lib/sproutsite/legal-placeholders.js';
 import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 import { externalLinkAttributes } from '../../../../../lib/sproutsite/urls.js';
 import Feature from '#sproutsite/feature';
 import Alert from '#sproutsite/alert';
 interface Props {
-    part?: 'hosting' | 'email-retention' | 'log-size-limit' | 'log-retention';
+    part?:
+        | 'hosting'
+        | 'email-retention'
+        | 'log-size-limit'
+        | 'log-retention'
+        | 'matomo-host';
 }
 const { part = 'hosting' } = Astro.props;
 if (
-    !['hosting', 'email-retention', 'log-size-limit', 'log-retention'].includes(
-        part,
-    )
+    ![
+        'hosting',
+        'email-retention',
+        'log-size-limit',
+        'log-retention',
+        'matomo-host',
+    ].includes(part)
 )
     throw new Error('Invalid PrivacyInfrastructure part.');
-const { values, placeholder } = loadPrivacyInfrastructure(
-    requireCompleteLegalDetails(import.meta.env.PROD),
-);
 const locale = supportedLocale(Astro.currentLocale);
 const german = locale === 'de';
 const site = loadSiteConfig(locale);
+const requireComplete = requireCompleteLegalDetails(import.meta.env.PROD);
+// The Matomo host comes from site.yaml, not .env.
+const matomo =
+    part === 'matomo-host'
+        ? matomoHost(site.statistics, requireComplete)
+        : undefined;
+const { values, placeholder } = loadPrivacyInfrastructure(
+    requireComplete && !matomo,
+);
 const country =
     new Intl.DisplayNames([locale], { type: 'region' }).of(
         values.PRIVACY_SERVER_COUNTRY,
     ) ?? values.PRIVACY_SERVER_COUNTRY;
 ---
 
-{part === 'email-retention' ? (
+{matomo ? (
+    matomo.placeholder ? (
+        <code data-sproutsite-placeholder="privacy-infrastructure">
+            {matomo.host}
+        </code>
+    ) : (
+        <code>{matomo.host}</code>
+    )
+) : part === 'email-retention' ? (
     placeholder ? (
         <span data-sproutsite-placeholder="privacy-infrastructure">
             {values.PRIVACY_EMAIL_RETENTION_MONTHS}

@@ -255,4 +255,6 @@ Die `PRIVACY_HOST_*`- und `PRIVACY_SERVER_*`-Felder sowie die Größenrotation u
 
 `PRIVACY_LOG_RETENTION_DAYS` darf leer bleiben, solange keine zeitbasierte Frist umgesetzt ist. Bei einem Zahlenwert gilt die Aussage für die eingerichteten nginx-Zugriffs-/Fehlerprotokolle und die Betriebs-/Fehlerprotokolle des gemeinsamen Traefik-Dienstes im regulären Betrieb. Die Demo beschreibt stündliche Rotation, fünfminütige Altersbereinigung und eine Bereinigung beim nächsten Start nach einem Stillstand. Externe Kopien und Backups sind davon nicht pauschal erfasst. `PRIVACY_LOG_SIZE_LIMIT_MIB` beschreibt die zusätzliche Größenbegrenzung in MiB; sie ist keine Zeitfrist.
 
+`<PrivacyInfrastructure part="matomo-host" />` setzt den Host des Matomo-Dienstes aus `statistics` in `site.yaml` oder `site.local.yaml` ein, zum Beispiel `matomo.example.com`. So nennt deine Datenschutzerklärung genau den Server, den der Cookie-Banner lädt. Fehlt ein solcher Dienst, behandelt der Build das wie fehlende Hostingangaben.
+
 `PRIVACY_EMAIL_RETENTION_MONTHS` beschreibt die gewählte Obergrenze für bearbeitete allgemeine Anfragen im aktiven Postfach. Kopien und Backups sind gesondert zu prüfen. Die Variablen ändern nur den veröffentlichten Text; sie konfigurieren weder Server noch Postfach und löschen keine Daten.

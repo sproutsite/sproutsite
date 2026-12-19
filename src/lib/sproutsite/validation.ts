@@ -1939,6 +1939,7 @@ function validateMdxLayout(
                                 'email-retention',
                                 'log-size-limit',
                                 'log-retention',
+                                'matomo-host',
                             ].includes(String(attribute.value)),
                     ) ||
                     attributes.length > 1 ||
@@ -1947,7 +1948,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'PrivacyInfrastructure only accepts optional part="hosting|email-retention|log-size-limit|log-retention" and no children',
+                        'PrivacyInfrastructure only accepts optional part="hosting|email-retention|log-size-limit|log-retention|matomo-host" and no children',
                     );
             } else if (mdxNode.name === 'LegalIdentity') {
                 usedComponents.add('LegalIdentity');

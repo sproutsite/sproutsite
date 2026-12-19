@@ -39,7 +39,9 @@ jobs:
               run: npm test
 
             - name: Configure the demo build
-              run: cp .github/fixtures/build.env .env
+              run: |
+                  cp .github/fixtures/build.env .env
+                  cp .github/fixtures/site.local.yaml .github/fixtures/site.de.local.yaml src/content/
 
             - name: Build and verify the website
               run: npm run build

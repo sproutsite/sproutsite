@@ -1,0 +1,3 @@
+# Synthetic German privacy path for the CI demo build.
+statistics:
+    privacyPolicy: /datenschutz/

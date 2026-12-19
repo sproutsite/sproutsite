@@ -104,7 +104,7 @@ For local testing, run `npm run build`, then `npm run dev` or `npm run preview`.
 
 ### Statistics
 
-The demo's statistics settings are private and not committed. Put the `statistics` block in `src/content/site.local.yaml` and the German `privacyPolicy` and `description` in `src/content/site.de.local.yaml`. Both files are ignored by Git and overlay `site.yaml` and `site.de.yaml`; without them, the demo builds without a banner and without analytics. The fields are the same as in a website's `site.yaml`, see the [cookie banner guide](https://sproutsite.dev/documentation/getting-started/your-website/cookie-banner/).
+The demo's statistics settings are private and not committed. Put the `statistics` block in `src/content/site.local.yaml` and the German `privacyPolicy` and `description` in `src/content/site.de.local.yaml`. Both files are ignored by Git and overlay `site.yaml` and `site.de.yaml`. Without them, `npm run dev` shows no banner and a marked example host in the privacy policy, and `npm run build` stops because the privacy policy names the Matomo host from these files, as it does for missing `.env` details. CI copies synthetic versions from `.github/fixtures/`. The fields are the same as in a website's `site.yaml`, see the [cookie banner guide](https://sproutsite.dev/documentation/getting-started/your-website/cookie-banner/).
 
 ```yaml
 # src/content/site.local.yaml

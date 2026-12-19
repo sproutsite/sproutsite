@@ -1,0 +1,9 @@
+# Synthetic statistics service for the CI demo build.
+statistics:
+    privacyPolicy: /privacy-policy/
+    services:
+        - id: matomo
+          name: Matomo
+          provider: matomo
+          url: https://matomo.test.invalid/
+          siteId: '1'

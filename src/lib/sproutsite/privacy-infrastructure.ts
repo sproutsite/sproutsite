@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseEnv } from 'node:util';
 import { z } from 'zod';
+import type { SiteConfig } from './types.js';
 
 const text = z
     .string()
@@ -67,4 +68,27 @@ export function loadPrivacyInfrastructure(
         );
     }
     return { values, placeholder: !present || invalid.length > 0 || example };
+}
+
+const exampleMatomoHost = 'matomo.example.com';
+
+/**
+ * Host of the built-in Matomo service from `statistics` in site.yaml or
+ * site.local.yaml, so the privacy policy names the server the banner loads.
+ */
+export function matomoHost(
+    statistics: SiteConfig['statistics'],
+    requireComplete = false,
+) {
+    const service = statistics?.services.find(
+        (entry) => entry.provider === 'matomo',
+    );
+    const url = typeof service?.url === 'string' ? service.url : undefined;
+    if (url && URL.canParse(url))
+        return { host: new URL(url).host, placeholder: false };
+    if (requireComplete)
+        throw new Error(
+            'Privacy infrastructure: PrivacyInfrastructure part="matomo-host" needs a statistics service with provider: matomo and url in src/content/site.yaml or site.local.yaml.',
+        );
+    return { host: exampleMatomoHost, placeholder: true };
 }
