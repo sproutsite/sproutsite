@@ -130,6 +130,10 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 - **More feed formats.** Atom or JSON Feed in addition to RSS; low priority, RSS covers the common readers.
 - **Image sitemap and IndexNow.** Low priority; evaluate the benefit for small websites first.
 
+## Related projects
+
+- **Favicons with the new logo for mcp.sproutsite.dev and api.sproutsite.dev.** Both landing pages, https://mcp.sproutsite.dev/ and https://api.sproutsite.dev/, still need favicons derived from the current Sproutsite logo (faceted four-module symbol). Take the symbol from `src/themes/base/assets/branding/` or the output of `npm run branding:generate`, replace the favicon files in the `sproutsite-mcp` and `sproutsite-api` repositories, and check the bundled asset paths and Traefik routes there (the API routes exact asset paths). _Needs:_ the maintainer's approval to edit those repositories, then a release and deployment of each.
+
 ## Code quality
 
 - **Guard component docs in the MCP export.** Extend `scripts/verify-mcp-export.ts` so every page mapped in `tools/mcp-export/snapshot.ts` must contain at least one code example with the component import; today the check only ensures that pages are exported.
