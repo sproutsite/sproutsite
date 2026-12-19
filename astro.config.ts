@@ -1,92 +1,18 @@
-import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parseEnv } from 'node:util';
 import { defineConfig } from 'astro/config';
 import { createSproutsiteConfig } from 'sproutsite/config';
-import type { StatisticsConsentOptions } from 'sproutsite';
-import { z } from 'zod';
 import theme from './src/themes/website/theme';
 import { siteSearch } from './starters/website/common/src/search/integration';
 import { loadSiteConfig } from './src/lib/sproutsite/site-config';
 import { formProxy } from './tools/forms/proxy';
 
 const site = loadSiteConfig();
-const envFile = new URL('./.env', import.meta.url);
-const localEnv = existsSync(envFile)
-    ? parseEnv(readFileSync(envFile, 'utf8'))
-    : {};
-
-// Site scripts in the top-level directory run without the consent adapter.
-if (existsSync(new URL('./src/site-scripts/matomo.ts', import.meta.url)))
-    throw new Error(
-        'Move the legacy Matomo script to src/site-scripts/consent/ and register it in the local service list as a statistics consent adapter.',
-    );
-
-const statisticsSwitch =
-    process.env.STATISTICS_ENABLED ??
-    process.env.SPROUTSITE_STATISTICS_ENABLED ??
-    localEnv.STATISTICS_ENABLED ??
-    localEnv.SPROUTSITE_STATISTICS_ENABLED;
-if (
-    statisticsSwitch &&
-    statisticsSwitch !== 'true' &&
-    statisticsSwitch !== 'false'
-)
-    throw new Error('STATISTICS_ENABLED must be true or false.');
-
-const servicesPath = './src/site-scripts/consent/services.json';
-const servicesFile = new URL(servicesPath, import.meta.url);
-let localStatisticsConfig: unknown = [];
-if (statisticsSwitch !== 'false' && existsSync(servicesFile)) {
-    try {
-        localStatisticsConfig = JSON.parse(readFileSync(servicesFile, 'utf8'));
-    } catch (cause) {
-        throw new Error(
-            `Could not read the statistics service list at ${servicesPath}.`,
-            { cause },
-        );
-    }
-}
-const parsedStatisticsConfig = z
-    .strictObject({
-        services: z.array(z.unknown()),
-        description: z.unknown().optional(),
-    })
-    .safeParse(
-        Array.isArray(localStatisticsConfig)
-            ? { services: localStatisticsConfig }
-            : localStatisticsConfig,
-    );
-if (!parsedStatisticsConfig.success)
-    throw new Error(
-        `${servicesPath} must contain a service array or an object with services and an optional description.`,
-        { cause: parsedStatisticsConfig.error },
-    );
-
-// Sproutsite validates the individual entries and description.
-const { services, description } = parsedStatisticsConfig.data as Pick<
-    StatisticsConsentOptions,
-    'services' | 'description'
->;
-if (statisticsSwitch === 'true' && services.length === 0)
-    throw new Error(
-        `STATISTICS_ENABLED=true requires at least one entry in ${servicesPath}.`,
-    );
-
+// Statistics are configured in src/content/site.yaml; this demo keeps its
+// Matomo values in the uncommitted src/content/site.local.yaml and
+// site.de.local.yaml.
 const config = createSproutsiteConfig({
     theme,
     styles: ['./src/styles/custom.css'],
-    statisticsConsent: services.length
-        ? {
-              revision: 1,
-              description,
-              privacyPolicy: {
-                  en: '/privacy-policy/',
-                  de: '/datenschutz/',
-              },
-              services,
-          }
-        : undefined,
 });
 
 // Each theme selected with SPROUTSITE_THEME (also by `npm run preview:themes`)

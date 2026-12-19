@@ -95,6 +95,14 @@ export interface SiteConfig {
     header: { links: HeaderItem[] };
     search?: { enabled: boolean };
     breadcrumbs?: { enabled: boolean };
+    /** Statistics consent banner; language files may set privacyPolicy and description. */
+    statistics?: {
+        enabled?: boolean;
+        revision?: number;
+        privacyPolicy: string;
+        description?: string;
+        services: Record<string, unknown>[];
+    };
     /** Official theme that `siteTheme` resolves to; Default when omitted. */
     theme?: 'default' | 'minimal' | 'immersive';
     forms?: Partial<Record<FormVariant, string>>;

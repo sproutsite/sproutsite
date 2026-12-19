@@ -42,6 +42,15 @@ Legacy `language`, `locales`, `links.externalNewTab`, `links.externalIcon` and f
 
 Restart `npm run dev` after changing enabled languages, the default locale, production URL, base path or automatic link processing. These settings are also read when Astro loads its configuration.
 
+### Private overrides in site.local.yaml
+
+Optional `site.local.yaml` overlays `site.yaml`, and `site.de.local.yaml` overlays `site.de.yaml`, following the same rules: objects inherit fields, arrays replace the list. Use them for values that should stay out of your repository, such as the IDs of an analytics service, and add both to `.gitignore`. Your website builds without them. The build names both files in error messages.
+
+```text
+src/content/site.local.yaml
+src/content/site.*.local.yaml
+```
+
 ### Website search
 
 The starter includes optional Pagefind search as of `create-sproutsite@0.4.0`. Set `search.enabled: true` in the shared `site.yaml` and run `npm run build`. The [search guide](/documentation/getting-started/your-website/search/) covers previewing, indexing, and publishing.
@@ -93,6 +102,23 @@ colors:
 ```
 
 The [website colors guide](/documentation/getting-started/your-website/colors/) explains every field and contrast checks. SVG waves and images retain their embedded colors and need separate editing when required.
+
+### Cookie banner for analytics
+
+The optional `statistics` block shows a consent banner and loads analytics services such as Matomo or Google Analytics 4 only after visitors agree. `services` and `revision` are shared by all languages; a language file may set its own `privacyPolicy` and `description`.
+
+```yaml
+statistics:
+    privacyPolicy: /privacy-policy/
+    services:
+        - id: matomo
+          name: Matomo
+          provider: matomo
+          url: https://matomo.example.com/
+          siteId: '1'
+```
+
+The [cookie banner guide](/documentation/getting-started/your-website/cookie-banner/) explains every field.
 
 ### Your own CSS files
 

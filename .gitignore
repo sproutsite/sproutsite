@@ -13,3 +13,6 @@ storybook-static/
 npm-debug.log*
 *.tgz
 /src/site-scripts/
+# Private overlays of site.yaml and its language files.
+/src/content/site.local.yaml
+/src/content/site.*.local.yaml

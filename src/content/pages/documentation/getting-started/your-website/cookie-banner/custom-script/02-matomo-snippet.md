@@ -27,7 +27,7 @@ Matomo shows your tracking code under **Administration → Websites → Tracking
 <!-- End Matomo Code -->
 ```
 
-The snippet starts measuring as soon as the page loads. To wait for consent, save the following adapter as `src/site-scripts/consent/matomo.ts` and register it with the `entry` shown above. Then transfer the values from your snippet:
+The snippet starts measuring as soon as the page loads. To wait for consent, save the following adapter as `src/site-scripts/consent/matomo.ts` and register it in `site.yaml` as shown above. Then transfer the values from your snippet:
 
 - **Address:** Copy the value of `var u` to `matomoUrl`, with `https://` and a trailing slash.
 - **Site ID:** Copy the value from `setSiteId` to `siteId`.

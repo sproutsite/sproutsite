@@ -42,6 +42,15 @@ Aktiviere dafür in der Basis `i18n.locales: [en, de]`. `i18n.defaultLocale` bes
 
 Nach Änderungen an Sprachliste, Standardsprache, Produktionsadresse, Basispfad oder automatischer Linkverarbeitung starte `npm run dev` neu. Diese Angaben werden auch beim Laden der Astro-Konfiguration eingelesen.
 
+### Private Überschreibungen in site.local.yaml
+
+Die optionale Datei `site.local.yaml` überlagert `site.yaml`, und `site.de.local.yaml` überlagert `site.de.yaml`, nach denselben Regeln: Objekte erben Felder, Listen ersetzen die ganze Liste. Nutze sie für Werte, die nicht in dein Repository sollen, etwa die IDs eines Statistikdienstes, und trage beide in `.gitignore` ein. Deine Website baut auch ohne sie. Fehlermeldungen des Builds nennen beide Dateien.
+
+```text
+src/content/site.local.yaml
+src/content/site.*.local.yaml
+```
+
 ### Website-Suche
 
 Der Starter enthält ab `create-sproutsite@0.4.0` die Pagefind-Suche zum Einschalten. Setze `search.enabled: true` in der gemeinsamen `site.yaml` und führe `npm run build` aus. Der [Leitfaden zur Suche](/dokumentation/einstieg/deine-website/suche/) erklärt Vorschau, Index und Veröffentlichung.
@@ -93,6 +102,23 @@ colors:
 ```
 
 Die [Anleitung zu eigenen Farben](/dokumentation/einstieg/deine-website/farben/) erklärt alle Felder und die Kontrastprüfung. SVG-Wellen und Bilder behalten ihre eingebetteten Farben und müssen bei Bedarf separat angepasst werden.
+
+### Cookie-Banner für Statistik
+
+Der optionale Block `statistics` zeigt einen Einwilligungsbanner und lädt Statistikdienste wie Matomo oder Google Analytics 4 erst nach Zustimmung. `services` und `revision` gelten für alle Sprachen; eine Sprachdatei kann eigene Werte für `privacyPolicy` und `description` setzen.
+
+```yaml
+statistics:
+    privacyPolicy: /datenschutz/
+    services:
+        - id: matomo
+          name: Matomo
+          provider: matomo
+          url: https://matomo.example.com/
+          siteId: '1'
+```
+
+Die [Anleitung zum Cookie-Banner](/dokumentation/einstieg/deine-website/cookie-banner/) erklärt alle Felder.
 
 ### Eigene CSS-Dateien
 

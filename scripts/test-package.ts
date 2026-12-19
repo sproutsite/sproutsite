@@ -863,7 +863,7 @@ const { site, route } = Astro.props;
                 astroConfig,
                 readFileSync(astroConfig, 'utf8').replace(
                     'createSproutsiteConfig()',
-                    'createSproutsiteConfig({ styles: ["./src/styles/custom.css", "./src/styles/last overrides.css"], components: { Header: "./src/components/Header.astro" }, statisticsConsent: { revision: 1, description: { en: "Consumer statistics", de: "Besuchsstatistik im Testprojekt" }, privacyPolicy: { en: "/about/", de: "/ueber/" }, services: [{ id: "example", name: "Example statistics", entry: "./src/site-scripts/consent/example-statistics.ts" }, { id: "ga4", name: "Google Analytics 4", provider: "google-analytics", measurementId: "G-TEST123456" }] } })',
+                    'createSproutsiteConfig({ styles: ["./src/styles/custom.css", "./src/styles/last overrides.css"], components: { Header: "./src/components/Header.astro" } })',
                 ),
             );
             // The same archive must support a website's own public branding.
@@ -882,13 +882,15 @@ const { site, route } = Astro.props;
             writeFileSync(
                 configuration,
                 readFileSync(configuration, 'utf8') +
+                    // Statistics come from site.yaml; a service without provider loads src/site-scripts/consent/<id>.ts.
+                    '\nstatistics:\n    privacyPolicy: /about/\n    description: Consumer statistics\n    services:\n        - id: example-statistics\n          name: Example statistics\n        - id: ga4\n          name: Google Analytics 4\n          provider: google-analytics\n          measurementId: G-TEST123456\n        - id: matomo\n          name: Matomo\n          provider: matomo\n          url: https://matomo.example.com/\n          siteId: "1"\n' +
                     '\ncolors:\n    primary:\n        color: "#234e52"\n        content: "#ffffff"\n    surfaces:\n        muted: "#f2f6f4"\n    brand:\n        background: "#102a30"\n        backgroundEnd: "#173f43"\n        gradient: "#245c64"\n        highlight: "#9cdbda"\n        accent: "#b6e36c"\nbranding:\n    logo:\n        src: /branding/logo.svg\n        srcOnDark: /branding/favicon.svg\n        width: 180\n        height: 48\n    icons:\n        favicon: /branding/favicon.svg\n        appleTouch: /branding/apple-touch-icon.png\n        app192: /branding/icon-192.png\n        app512: /branding/icon-512.png\n    sharingImage:\n        src: /branding/icon-512.png\n        alt: Independent website preview\n',
             );
             const localized = join(consumer, 'src/content/site.de.yaml');
             writeFileSync(
                 localized,
                 readFileSync(localized, 'utf8') +
-                    '\ncolors:\n    primary:\n        color: "#3d5b32"\nbranding:\n    sharingImage:\n        alt: Eigene Website-Vorschau\n',
+                    '\ncolors:\n    primary:\n        color: "#3d5b32"\nbranding:\n    sharingImage:\n        alt: Eigene Website-Vorschau\nstatistics:\n    privacyPolicy: /ueber/\n    description: Besuchsstatistik im Testprojekt\n',
             );
             const assets = join(consumer, 'src/content/blog/_assets');
             mkdirSync(assets, { recursive: true });
@@ -956,7 +958,22 @@ const { site, route } = Astro.props;
                 home,
                 /googletagmanager\.com|google-analytics\.[\w-]+\.js/,
             );
-            assert.match(home, /Example statistics and Google Analytics 4/);
+            const matomo = bundle.match(
+                /import\(["'`]\.\/(matomo\.[^"'`]+\.js)["'`]\)/,
+            )?.[1];
+            assert.ok(
+                matomo,
+                'The built-in Matomo adapter must be a lazy import.',
+            );
+            assert.match(
+                readFileSync(join(consumer, 'dist/_astro', matomo), 'utf8'),
+                /requireConsent/,
+            );
+            assert.doesNotMatch(home, /matomo\.example\.com/);
+            assert.match(
+                home,
+                /Example statistics, Google Analytics 4, and Matomo/,
+            );
             assert.match(home, /data-statistics-consent[^>]*hidden/);
             assert.match(
                 home,

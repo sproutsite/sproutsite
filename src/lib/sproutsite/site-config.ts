@@ -226,6 +226,22 @@ const siteSchema = z.object({
     }),
     search: z.object({ enabled: z.boolean() }).strict().optional(),
     breadcrumbs: z.object({ enabled: z.boolean() }).strict().optional(),
+    // Services are validated in detail by the statistics consent integration.
+    statistics: z
+        .object({
+            enabled: z.boolean().optional(),
+            revision: z.number().int().positive().optional(),
+            privacyPolicy: z
+                .string()
+                .regex(
+                    /^\/(?:[a-z0-9-]+\/)+$/,
+                    'must be a path such as /privacy-policy/',
+                ),
+            description: z.string().trim().min(1).optional(),
+            services: z.array(z.record(z.string(), z.unknown())).min(1),
+        })
+        .strict()
+        .optional(),
     theme: z.enum(officialThemeNames).optional(),
     footer: z.object({
         text: z.string().trim().min(1),
@@ -398,8 +414,26 @@ export function loadSiteConfig(
     locale?: string,
     root = process.cwd(),
 ): SiteConfig {
-    const primaryRaw = readConfig(resolve(root, 'src/content/site.yaml'), true);
-    const primary = parseConfig(primaryRaw, 'site.yaml', root);
+    // Optional, uncommitted site.local.yaml and site.<locale>.local.yaml
+    // overlay their committed file, for example with private service IDs.
+    const overlay = (
+        raw: Record<string, unknown>,
+        name: string,
+    ): [Record<string, unknown>, string] => {
+        const local = resolve(root, 'src/content', name);
+        return existsSync(local)
+            ? [mergeConfig(raw, readConfig(local, false)), `+ ${name}`]
+            : [raw, ''];
+    };
+    const [primaryRaw, primaryLocal] = overlay(
+        readConfig(resolve(root, 'src/content/site.yaml'), true),
+        'site.local.yaml',
+    );
+    const primary = parseConfig(
+        primaryRaw,
+        `site.yaml ${primaryLocal}`.trim(),
+        root,
+    );
     if (primary.i18n.locale !== primary.i18n.defaultLocale)
         throw new Error(
             'Invalid src/content/site.yaml: i18n.locale must match i18n.defaultLocale in the base configuration',
@@ -409,20 +443,36 @@ export function loadSiteConfig(
         throw new Error(
             `Invalid site locale ${target}: must be included in i18n.locales`,
         );
-    const filename = `site.${target}.yaml`;
-    const localized = resolve(root, 'src/content', filename);
+    const localized = resolve(root, 'src/content', `site.${target}.yaml`);
+    const localName = `site.${target}.local.yaml`;
     let config = primary;
     if (
         locale !== undefined &&
-        (existsSync(localized) || target !== primary.i18n.defaultLocale)
+        (existsSync(localized) ||
+            existsSync(resolve(root, 'src/content', localName)) ||
+            target !== primary.i18n.defaultLocale)
     ) {
-        const layer = existsSync(localized)
-            ? readConfig(localized, false, primary.i18n.defaultLocale)
-            : {};
+        const [layer, layerLocal] = overlay(
+            existsSync(localized)
+                ? readConfig(localized, false, primary.i18n.defaultLocale)
+                : {},
+            localName,
+        );
+        const filename = `site.${target}.yaml ${layerLocal}`.trim();
         if ('theme' in layer)
             throw new Error(
-                `Invalid src/content/${filename}: theme is shared by all languages; set it only in site.yaml`,
+                `Invalid src/content/${filename}: theme is shared by all languages; set it only in site.yaml or site.local.yaml`,
             );
+        const statistics = layer.statistics;
+        if (statistics !== undefined && primaryRaw.statistics === undefined)
+            throw new Error(
+                `Invalid src/content/${filename}: statistics needs a statistics block with services in site.yaml or site.local.yaml`,
+            );
+        for (const field of ['enabled', 'revision', 'services'])
+            if (record(statistics) && field in statistics)
+                throw new Error(
+                    `Invalid src/content/${filename}: statistics.${field} is shared by all languages; set it only in site.yaml or site.local.yaml`,
+                );
         const override = mergeConfig({ i18n: { locale: target } }, layer);
         config = parseConfig(mergeConfig(primaryRaw, override), filename, root);
         if (config.i18n.locale !== target)

@@ -27,7 +27,7 @@ Matomo zeigt deinen Tracking-Code unter **Administration → Websites → Tracki
 <!-- End Matomo Code -->
 ```
 
-Das Snippet beginnt mit der Messung, sobald die Seite lädt. Damit Matomo auf die Einwilligung wartet, speichere den folgenden Adapter als `src/site-scripts/consent/matomo.ts` und registriere ihn mit dem `entry` von oben. Übertrage dann die Werte aus deinem Snippet:
+Das Snippet beginnt mit der Messung, sobald die Seite lädt. Damit Matomo auf die Einwilligung wartet, speichere den folgenden Adapter als `src/site-scripts/consent/matomo.ts` und registriere ihn wie oben gezeigt in der `site.yaml`. Übertrage dann die Werte aus deinem Snippet:
 
 - **Adresse:** Übernimm den Wert von `var u` in `matomoUrl`, mit `https://` und abschließendem Schrägstrich.
 - **Site-ID:** Übernimm den Wert aus `setSiteId` in `siteId`.

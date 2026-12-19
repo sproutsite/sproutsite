@@ -6,17 +6,17 @@ tone: muted
 
 Matomo ist in Sproutsite eingebaut. Trage deine Matomo-Adresse und die Website-ID ein; eine Skriptdatei brauchst du nicht. Beides zeigt Matomo in deinem Tracking-Code unter **Administration → Websites → Tracking-Code**: Die Adresse ist der Wert von `var u`, die Website-ID der Wert in `setSiteId`.
 
-```ts
-{
-    id: 'matomo',
-    name: 'Matomo',
-    provider: 'matomo',
-    url: 'https://matomo.example.com/',
-    siteId: '1',
-    // Optional:
-    cookies: false,
-    excludedQueryParams: ['fbclid', 'gclid', 'msclkid'],
-},
+```yaml
+statistics:
+    services:
+        - id: matomo
+          name: Matomo
+          provider: matomo
+          url: https://matomo.example.com/
+          siteId: '1'
+          # Optional:
+          cookies: false
+          excludedQueryParams: [fbclid, gclid, msclkid]
 ```
 
 | Feld                  | Erlaubte Werte                                                                                                                                              |
@@ -29,7 +29,7 @@ Matomo ist in Sproutsite eingebaut. Trage deine Matomo-Adresse und die Website-I
 
 Nach der Zustimmung lädt Sproutsite Matomo, erfasst den Seitenaufruf und misst Downloads und ausgehende Links. Suchen in der [Website-Suche](/dokumentation/einstieg/deine-website/suche/) erfasst Matomo als interne Suchen. Widerrufen Besucher ihre Einwilligung, endet die Messung und die Matomo-Cookies werden gelöscht. Sproutsite nutzt dafür die Einwilligungs-Schnittstelle von Matomo. [Matomo-Tracking-Consent-API](https://developer.matomo.org/guides/tracking-consent)
 
-Entferne das Matomo-Snippet aus deinem Layout oder Tag Manager, damit Matomo nicht doppelt lädt. Nutzt du bereits einen eigenen Matomo-Adapter, kannst du ihn durch diesen Eintrag ersetzen: Behalte `id` und `name` bei, damit Besucher ihre Auswahl behalten, und lösche dann die Adapter-Datei. Beschreibe Matomo in deiner Datenschutzerklärung, auch ob es Cookies setzt.
+Entferne das Matomo-Snippet aus deinem Layout oder Tag Manager, damit Matomo nicht doppelt lädt. Nutzt du bereits ein eigenes Matomo-Skript, kannst du es durch diesen Eintrag ersetzen: Behalte `id` und `name` bei, damit Besucher ihre Auswahl behalten, und lösche dann die Skriptdatei. Beschreibe Matomo in deiner Datenschutzerklärung, auch ob es Cookies setzt.
 
 ### Mehr als der eingebaute Eintrag nötig?
 

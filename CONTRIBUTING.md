@@ -104,29 +104,29 @@ For local testing, run `npm run build`, then `npm run dev` or `npm run preview`.
 
 ### Statistics
 
-Register the demo's statistics services in the local `src/site-scripts/consent/services.json` file. Its `services` list contains the same entries as `statisticsConsent.services` in a standalone website. Add an optional `description` to customize the banner text. The demo enables analytics when the list contains entries. Set `STATISTICS_ENABLED=false` in `.env` to turn off the banner and all statistics services in dev and build. An environment variable takes precedence over `.env`. Within each source, `STATISTICS_ENABLED` takes precedence over the former `SPROUTSITE_STATISTICS_ENABLED`. Restart the dev server or rerun the build to apply changes.
+The demo's statistics settings are private and not committed. Put the `statistics` block in `src/content/site.local.yaml` and the German `privacyPolicy` and `description` in `src/content/site.de.local.yaml`. Both files are ignored by Git and overlay `site.yaml` and `site.de.yaml`; without them, the demo builds without a banner and without analytics. The fields are the same as in a website's `site.yaml`, see the [cookie banner guide](https://sproutsite.dev/documentation/getting-started/your-website/cookie-banner/).
 
-```json
-{
-    "description": {
-        "en": "With your permission, Matomo records which pages you visit and what you search for. Matomo sets analytics cookies for this purpose.",
-        "de": "Mit deiner Zustimmung erfasst Matomo, welche Seiten besucht und welche Begriffe gesucht werden. Dafür setzt Matomo Statistik-Cookies."
-    },
-    "services": [
-        {
-            "id": "matomo",
-            "name": "Matomo",
-            "provider": "matomo",
-            "url": "https://matomo.example.com/",
-            "siteId": "1"
-        }
-    ]
-}
+```yaml
+# src/content/site.local.yaml
+statistics:
+    privacyPolicy: /privacy-policy/
+    description: With your permission, Matomo records which pages you visit and what you search for. Matomo sets analytics cookies for this purpose.
+    services:
+        - id: matomo
+          name: Matomo
+          provider: matomo
+          url: https://matomo.example.com/
+          siteId: '1'
 ```
 
-Entries with `entry` and a local adapter in `src/site-scripts/consent/` keep working. A plain array of services without `description` is still accepted and uses the default banner text. `STATISTICS_ENABLED=true` requires at least one entry.
+```yaml
+# src/content/site.de.local.yaml
+statistics:
+    privacyPolicy: /datenschutz/
+    description: Mit deiner Zustimmung erfasst Matomo, welche Seiten besucht und welche Begriffe gesucht werden. Dafür setzt Matomo Statistik-Cookies.
+```
 
-To migrate an existing demo deployment, create `services.json` on the deployment system before the next build, register the existing adapters from `src/site-scripts/consent/`, and move any GA4 measurement ID into a service entry. Then remove `SPROUTSITE_MATOMO_ENABLED` and `SPROUTSITE_GA4_MEASUREMENT_ID` from `.env`. The demo's privacy policy describes Matomo; add your GA4 details there before enabling GA4 on a published copy.
+Add `enabled: false` to the `statistics` block in `site.local.yaml` to turn off the banner and all services in dev and build. Restart the dev server or rerun the build to apply changes. To migrate a deployment that still uses `src/site-scripts/consent/services.json` and `STATISTICS_ENABLED`, create both local files on the deployment system before the next build, then remove `services.json`, its adapter files and `STATISTICS_ENABLED`. The demo's privacy policy describes Matomo; add your GA4 details there before enabling GA4 on a published copy.
 
 The dev server uses the same consent flow as the build. After you allow analytics, it loads the configured services. Use **Privacy settings** in the footer to change your decision.
 

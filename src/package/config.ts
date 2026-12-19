@@ -38,6 +38,7 @@ import {
 } from './legal-placeholders.js';
 import { siteScriptsIntegration } from './site-scripts.js';
 import {
+    siteStatisticsConsent,
     statisticsConsentIntegration,
     type StatisticsConsentOptions,
 } from './statistics-consent.js';
@@ -61,7 +62,10 @@ export interface SproutsiteConfigOptions {
     styles?: readonly string[];
     /** Optional website-owned Header/Footer Astro components. */
     components?: ComponentOverrides;
-    /** Optional visitor statistics, loaded after consent in dev and build. */
+    /**
+     * Deprecated: configure `statistics` in src/content/site.yaml instead.
+     * Still accepted with a build warning; a future minor release removes it.
+     */
     statisticsConsent?: StatisticsConsentOptions;
     /**
      * How builds treat incomplete LegalIdentity and PrivacyInfrastructure
@@ -105,6 +109,22 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
                 theme.colors,
             );
     }
+    const siteStatistics = siteStatisticsConsent(
+        [
+            site.i18n.defaultLocale,
+            ...site.i18n.locales.filter(
+                (locale) => locale !== site.i18n.defaultLocale,
+            ),
+        ].map((locale) => loadSiteConfig(locale)),
+    );
+    if (options.statisticsConsent && siteStatistics)
+        throw new Error(
+            'Statistics are configured twice: remove statisticsConsent from createSproutsiteConfig() in astro.config.ts and keep statistics in src/content/site.yaml.',
+        );
+    if (options.statisticsConsent)
+        console.warn(
+            'Sproutsite: statisticsConsent in astro.config.ts is deprecated and will be removed in a future minor release. Move it to a statistics block in src/content/site.yaml with the same revision, privacyPolicy, description and services; for a service with entry, name the file src/site-scripts/consent/<id>.ts and leave out entry. See https://sproutsite.dev/documentation/getting-started/your-website/cookie-banner/',
+        );
     let sitemapMetadata: ReturnType<typeof createSitemapMetadata> | undefined;
 
     return {
@@ -121,7 +141,15 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
             expressiveCode(codeBlockOptions),
             mdx(),
             siteScriptsIntegration,
-            statisticsConsentIntegration(options.statisticsConsent),
+            siteStatistics
+                ? statisticsConsentIntegration(
+                      siteStatistics,
+                      'statistics in src/content/site.yaml',
+                  )
+                : statisticsConsentIntegration(
+                      options.statisticsConsent,
+                      'statisticsConsent in astro.config.ts',
+                  ),
             legalPlaceholdersIntegration(legalPlaceholders),
             sitemap({
                 namespaces: {

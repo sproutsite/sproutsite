@@ -3,7 +3,8 @@ import { realpathSync, statSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import type { Locale } from '../lib/sproutsite/locales.js';
+import { supportedLocale, type Locale } from '../lib/sproutsite/locales.js';
+import type { SiteConfig } from '../lib/sproutsite/types.js';
 
 const policyPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)+$/);
 const description = z.string().trim().min(1);
@@ -38,14 +39,17 @@ const consentSchema = z
         ]),
         services: z
             .array(
-                z.union([
+                z.discriminatedUnion('provider', [
                     z.strictObject({
                         ...serviceInfo,
+                        provider: z.undefined().optional(),
+                        // Defaults to ./src/site-scripts/consent/<id>.ts.
                         entry: z
                             .string()
                             .regex(
                                 /^\.\/src\/site-scripts\/consent\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.ts$/,
-                            ),
+                            )
+                            .optional(),
                     }),
                     z.strictObject({
                         ...serviceInfo,
@@ -89,10 +93,8 @@ const consentSchema = z
             ['matomo', 'Matomo'],
         ] as const)
             if (
-                services.filter(
-                    (service) =>
-                        'provider' in service && service.provider === provider,
-                ).length > 1
+                services.filter((service) => service.provider === provider)
+                    .length > 1
             )
                 context.addIssue({
                     code: 'custom',
@@ -148,7 +150,7 @@ function buildServices(settings: z.output<typeof consentSchema>, root: string) {
             consentKey:
                 'measurementId' in service ? service.measurementId : undefined,
         });
-        if ('provider' in service && service.provider === 'matomo') {
+        if (service.provider === 'matomo') {
             const { url, siteId, cookies, excludedQueryParams, scriptUrl } =
                 service;
             const matomoSettings = JSON.stringify({
@@ -160,17 +162,17 @@ function buildServices(settings: z.output<typeof consentSchema>, root: string) {
             });
             return `{ ...${info}, load: () => (matomoAdapter ??= import(${JSON.stringify(matomo)}).then(({ createMatomo }) => ({ default: createMatomo(${matomoSettings}) }))) }`;
         }
-        if ('provider' in service)
+        if (service.provider === 'google-analytics')
             return `{ ...${info}, load: () => (googleAnalyticsAdapter ??= import(${JSON.stringify(googleAnalytics)}).then(({ createGoogleAnalytics }) => ({ default: createGoogleAnalytics(${JSON.stringify(service.measurementId)}) }))) }`;
 
-        const { entry } = service;
+        const entry = service.entry ?? `./src/site-scripts/consent/${id}.ts`;
         let physicalPath: string;
         try {
             physicalPath = realpathSync(resolve(root, entry));
             if (!statSync(physicalPath).isFile()) throw new Error();
         } catch {
             throw new Error(
-                `statisticsConsent service ${id} requires a local TypeScript adapter: ${entry}`,
+                `Statistics service ${id} needs a provider such as matomo or google-analytics, or a local TypeScript adapter at ${entry}.`,
             );
         }
         // Keep adapters out of the automatically executed entry directory.
@@ -186,11 +188,52 @@ function buildServices(settings: z.output<typeof consentSchema>, root: string) {
     });
 }
 
+/**
+ * Builds the consent options from the `statistics` block in site.yaml.
+ * `privacyPolicy` and `description` may differ per language.
+ */
+export function siteStatisticsConsent(
+    configs: readonly SiteConfig[],
+): StatisticsConsentOptions | undefined {
+    const statistics = configs[0]?.statistics;
+    if (!statistics) return undefined;
+    const perLocale = <T>(read: (config: SiteConfig) => T) => {
+        const values = Object.fromEntries(
+            configs.map((config) => [
+                supportedLocale(config.i18n.locale),
+                read(config),
+            ]),
+        ) as Record<Locale, T>;
+        return configs.length === 1 ? read(configs[0]!) : values;
+    };
+    return {
+        revision: statistics.revision ?? 1,
+        enabledInBuild: statistics.enabled,
+        privacyPolicy: perLocale(
+            (config) => config.statistics!.privacyPolicy,
+        ) as StatisticsConsentOptions['privacyPolicy'],
+        description: statistics.description
+            ? (perLocale(
+                  (config) => config.statistics!.description!,
+              ) as StatisticsConsentOptions['description'])
+            : undefined,
+        services: statistics.services as StatisticsConsentOptions['services'],
+    };
+}
+
 export function statisticsConsentIntegration(
     options: StatisticsConsentOptions | undefined,
+    source = 'statisticsConsent',
 ): AstroIntegration {
-    const settings =
-        options === undefined ? undefined : consentSchema.parse(options);
+    let settings: z.output<typeof consentSchema> | undefined;
+    if (options !== undefined) {
+        const parsed = consentSchema.safeParse(options);
+        if (!parsed.success)
+            throw new Error(
+                `Invalid ${source}: ${parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`).join('; ')}`,
+            );
+        settings = parsed.data;
+    }
     return {
         name: 'sproutsite/statistics-consent',
         hooks: {
