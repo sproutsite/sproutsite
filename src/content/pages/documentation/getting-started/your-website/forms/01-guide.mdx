@@ -43,6 +43,6 @@ Use your own endpoint or a service you have chosen for real contact requests.
 
 The public contact page submits to `/_forms/contact` on the same origin. The form service sends the request to [Sproutsite API](https://github.com/sproutsite/sproutsite-api#send-contact-email) using a separate server-side `FORM_KEY`. The mail recipient and SMTP credentials are configured only in the API deployment.
 
-When deploying sproutsite.dev, keep the same `FORM_KEY` in the private environment of the form service and the API. Forward `/_forms/contact` to the form service with the path and Origin header intact. Apply a rate limit to this public route, test it with sample data, and verify that the message reaches the configured mailbox.
+When deploying sproutsite.dev, use the same key as `FORM_KEY` in the private environment of the form service and in the sproutsite.dev entry of the API’s `config/sites.json`. Forward `/_forms/contact` to the form service with the path and Origin header intact. Apply a rate limit to this public route, test it with sample data, and verify that the message reaches the configured mailbox.
 
 [Back to the quick start](/documentation/getting-started/your-website/)

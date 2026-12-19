@@ -18,7 +18,7 @@ For instructions on adding a form to your own website, see the [contact form set
 
 ### Configure the keys and SMTP
 
-Set the same `FORM_KEY` in the private `.env` files of the website’s form service and the API. The browser never receives this key. `FORM_TEST_KEY` is separate and is used by the Showcase test endpoints.
+Set `FORM_KEY` in the private `.env` of the website’s form service, and the same value as `key` of the sproutsite.dev entry in the API’s `config/sites.json`. The browser never receives this key. `FORM_TEST_KEY` is separate and is used by the Showcase test endpoints.
 
 Keep `CONTACT_MAIL_TO`, `CONTACT_MAIL_FROM`, and the `CONTACT_SMTP_*` settings in the API’s private `.env`. Apply a rate limit to the public contact route in Nginx. The [API setup guide](https://github.com/sproutsite/sproutsite-api#send-contact-email) lists the SMTP settings.
 
@@ -26,7 +26,7 @@ Keep `CONTACT_MAIL_TO`, `CONTACT_MAIL_FROM`, and the `CONTACT_SMTP_*` settings i
 
 - **Success.** Submit one message with sample data and a unique reference. Expect HTTP 200 with `status: "sent"` and a green confirmation. This means the SMTP server accepted the message. Check the recipient’s inbox for the reference to confirm delivery.
 - **Invalid input (422).** Check the fields, including the email address. An intentionally invalid email address can be used to verify the API’s validation without sending a message.
-- **Routing or authentication (404 or 401).** For a 404, check the Nginx route to the form service and the API’s route to `/contact/send`. For a 401, check that the running form service and API use the same `FORM_KEY`.
+- **Routing or authentication (404 or 401).** For a 404, check the Nginx route to the form service and the API’s route to `/contact/send`. For a 401, check that `FORM_KEY` of the running form service matches the key of the sproutsite.dev entry in the API’s `config/sites.json`.
 - **Limits or delivery errors (429, 502, or 503).** Wait for the rate limit to clear on a 429. For a 502, check the form service’s connection to the API and the API’s SMTP logs. For a 503, check the form key and mail configuration. After a timeout, check whether SMTP already accepted the message before sending again.
 
 Use a local SMTP test server when testing delivery failures. The [Showcase](/showcase/forms/) uses test endpoints and does not send email.

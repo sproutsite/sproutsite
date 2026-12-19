@@ -18,7 +18,7 @@ Wie du ein Formular in deine eigene Website einbindest, steht in der [Anleitung 
 
 ### Schlüssel und SMTP einrichten
 
-Hinterlege denselben `FORM_KEY` in den privaten `.env`-Dateien des Formulardienstes und der API. Der Browser erhält den Schlüssel nicht. Der separate `FORM_TEST_KEY` gehört zu den Testendpunkten des Showcases.
+Hinterlege `FORM_KEY` in der privaten `.env` des Formulardienstes und denselben Wert als `key` des sproutsite.dev-Eintrags in der `config/sites.json` der API. Der Browser erhält den Schlüssel nicht. Der separate `FORM_TEST_KEY` gehört zu den Testendpunkten des Showcases.
 
 `CONTACT_MAIL_TO`, `CONTACT_MAIL_FROM` und die `CONTACT_SMTP_*`-Einstellungen stehen in der privaten `.env` der API. Begrenze die Anfragen auf der öffentlichen Kontaktformularroute in Nginx. Die [API-Anleitung](https://github.com/sproutsite/sproutsite-api#send-contact-email) listet die SMTP-Einstellungen auf.
 
@@ -26,7 +26,7 @@ Hinterlege denselben `FORM_KEY` in den privaten `.env`-Dateien des Formulardiens
 
 - **Erfolg.** Sende eine Nachricht mit Beispieldaten und einer eindeutigen Kennung. Erwartet werden HTTP 200 mit `status: "sent"` und eine grüne Bestätigung. Damit hat der SMTP-Server die Nachricht angenommen. Ob sie zugestellt wurde, prüfst du anhand der Kennung im Empfängerpostfach.
 - **Ungültige Eingaben (422).** Prüfe die Felder, insbesondere die E-Mail-Adresse. Eine absichtlich ungültige E-Mail-Adresse eignet sich, um die Prüfung der API ohne Mailversand zu testen.
-- **Weiterleitung oder Anmeldung (404 oder 401).** Prüfe bei 404 die Nginx-Weiterleitung zum Formulardienst und das Routing der API für `/contact/send`. Prüfe bei 401, ob der laufende Formulardienst und die API denselben `FORM_KEY` verwenden.
+- **Weiterleitung oder Anmeldung (404 oder 401).** Prüfe bei 404 die Nginx-Weiterleitung zum Formulardienst und das Routing der API für `/contact/send`. Prüfe bei 401, ob `FORM_KEY` des laufenden Formulardienstes zum Schlüssel des sproutsite.dev-Eintrags in der `config/sites.json` der API passt.
 - **Anfragelimit oder Versandfehler (429, 502 oder 503).** Warte bei 429, bis wieder Anfragen möglich sind. Prüfe bei 502 die Verbindung vom Formulardienst zur API und die SMTP-Protokolle der API. Prüfe bei 503 den Formularschlüssel und die Mail-Konfiguration. Kläre nach einem Timeout vor einem erneuten Versand, ob der SMTP-Server die Nachricht bereits angenommen hat.
 
 Prüfe Versandfehler mit einem lokalen SMTP-Testserver. Der [Showcase](/showcase/formulare/) nutzt Testendpunkte und verschickt keine E-Mails.
