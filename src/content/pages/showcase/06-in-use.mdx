@@ -1,0 +1,45 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import benkertImage from './_assets/benkert-life.jpg';
+import sproutsiteImage from './_assets/sproutsite-dev.jpg';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>In use</Eyebrow>
+
+## Websites built with Sproutsite
+
+These public websites run on Sproutsite and use the building blocks shown above.
+
+<Columns>
+    <Column span={6}>
+        <Card image={benkertImage} imageAlt="Homepage of benkert.life with the heading “Fitter werden. Auf deine Art.” and a photo of a personal training session on an exercise mat.">
+            ### benkert.life
+
+            Website of a personal fitness trainer: training options and prices, a blog, booking a free consultation and a contact form, in German and English.
+
+            <CardActions>
+                [Visit benkert.life](https://benkert.life/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={6}>
+        <Card image={sproutsiteImage} imageAlt="Homepage of sproutsite.dev with the Sproutsite logo and the claim “Your agent. Your files. Your website.” on a navy and teal background.">
+            ### sproutsite.dev
+
+            This website: product pages, documentation, Showcase and blog in English and German, plus a contact form.
+
+            <CardActions>
+                [Visit the homepage](/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>
