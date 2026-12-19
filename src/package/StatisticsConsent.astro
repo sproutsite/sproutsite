@@ -245,9 +245,13 @@ const copy =
             gap: 0.625rem;
             margin-block-start: 1.25rem;
 
+            /* Both buttons share a row while their labels fit on one line;
+               otherwise each takes its own row instead of wrapping its label. */
             button {
-                flex: 1 1 8rem;
+                flex: 1 1 auto;
                 block-size: auto;
+                /* Narrow phones keep the label with its icon on one line. */
+                padding-inline: 1rem;
                 min-block-size: var(--size, 3rem);
                 margin: 0;
 

@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Fixed
+
+- The statistics consent banner keeps the labels of its two buttons on one line. Both buttons share a row when their labels fit and otherwise each take a full row, so themes with wider button padding no longer wrap "Statistik erlauben" onto two lines on desktop. On 320-pixel-wide phones the labels also stay on one line.
+
 ## [0.8.3] - 2026-12-19
 
 ### Added
