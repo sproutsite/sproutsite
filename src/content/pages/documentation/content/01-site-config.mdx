@@ -217,7 +217,7 @@ Set `footer.background-image` to a file under `public/`, written as a website-ro
 
 The demo's legal-notice pages read the operator's name, address and contact details from the local `.env`. Copy `.env.dist` to `.env` and replace the examples. `.env` is ignored by Git; `.env.dist` contains examples only. The generated HTML intentionally displays the operator details publicly.
 
-Required keys are `LEGAL_NAME`, `LEGAL_STREET`, `LEGAL_POSTAL_CODE`, `LEGAL_CITY`, `LEGAL_COUNTRY` (two-letter country code), and `LEGAL_EMAIL`; `LEGAL_LINKEDIN` is optional and adds a LinkedIn link to the contact card. Without complete details, `npm run dev` shows marked examples. Builds reject a missing `.env`, invalid or incomplete values, and the unchanged example identity, unless `createSproutsiteConfig({ legalPlaceholders: 'warn' })` is set: then the build shows marked examples and lists the affected pages in a warning. The [contact and legal guide](/documentation/getting-started/your-website/contact-and-legal/) explains this option. Restart the dev server after changing `.env`.
+Required keys are `LEGAL_NAME`, `LEGAL_STREET`, `LEGAL_POSTAL_CODE`, `LEGAL_CITY`, `LEGAL_COUNTRY` (two-letter country code), and `LEGAL_EMAIL`; `LEGAL_PHONE` (with `+` and country code, for example `+49 351 1234567`) and `LEGAL_LINKEDIN` are optional and add a phone link or a LinkedIn link to the contact card. Without complete details, `npm run dev` shows marked examples. Builds reject a missing `.env`, invalid or incomplete values, and the unchanged example identity, unless `createSproutsiteConfig({ legalPlaceholders: 'warn' })` is set: then the build shows marked examples and lists the affected pages in a warning. The [contact and legal guide](/documentation/getting-started/your-website/contact-and-legal/) explains this option. Restart the dev server after changing `.env`.
 
 The documented MDX component reuses the existing Columns and Feature building blocks:
 
@@ -235,7 +235,7 @@ Omitting `part` selects `contact`, which renders the address and contact details
 
 ### Hosting and privacy information
 
-For privacy policies, `LegalIdentity part="controller"` renders operator cards without LinkedIn, and `part="email"` inserts an email link from `.env`. `PrivacyInfrastructure` reads hosting and retention metadata server-side from the same file:
+For privacy policies, `LegalIdentity part="controller"` renders operator cards without LinkedIn, `part="email"` inserts an email link and `part="phone"` a phone link from `.env`; `part="phone"` stops the build when `LEGAL_PHONE` is empty. `PrivacyInfrastructure` reads hosting and retention metadata server-side from the same file:
 
 ```mdx
 import { PrivacyInfrastructure } from 'sproutsite/components';

@@ -1,6 +1,9 @@
 ---
 import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
-import { loadLegalIdentity } from '../../../../../lib/sproutsite/legal-identity.js';
+import {
+    loadLegalIdentity,
+    phoneHref,
+} from '../../../../../lib/sproutsite/legal-identity.js';
 import { requireCompleteLegalDetails } from '../../../../../lib/sproutsite/legal-placeholders.js';
 import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 import { externalLinkAttributes } from '../../../../../lib/sproutsite/urls.js';
@@ -10,16 +13,20 @@ import Feature from '#sproutsite/feature';
 import Alert from '#sproutsite/alert';
 
 interface Props {
-    part?: 'contact' | 'name' | 'email' | 'controller';
+    part?: 'contact' | 'name' | 'email' | 'phone' | 'controller';
 }
 const { part = 'contact' } = Astro.props;
-if (!['contact', 'name', 'email', 'controller'].includes(part))
+if (!['contact', 'name', 'email', 'phone', 'controller'].includes(part))
     throw new Error(
-        'LegalIdentity part must be contact, name, email or controller.',
+        'LegalIdentity part must be contact, name, email, phone or controller.',
     );
 const { values, placeholder } = loadLegalIdentity(
     requireCompleteLegalDetails(import.meta.env.PROD),
 );
+if (part === 'phone' && !values.LEGAL_PHONE)
+    throw new Error(
+        'LegalIdentity part="phone" needs LEGAL_PHONE in .env, for example LEGAL_PHONE="+49 351 1234567".',
+    );
 const locale = supportedLocale(Astro.currentLocale);
 const german = locale === 'de';
 const site = loadSiteConfig(locale);
@@ -43,6 +50,13 @@ const country =
         data-sproutsite-placeholder={placeholder ? 'legal-identity' : undefined}
     >
         {values.LEGAL_EMAIL}
+    </a>
+) : part === 'phone' ? (
+    <a
+        href={phoneHref(values.LEGAL_PHONE)}
+        data-sproutsite-placeholder={placeholder ? 'legal-identity' : undefined}
+    >
+        {values.LEGAL_PHONE}
     </a>
 ) : (
     <div
@@ -88,6 +102,15 @@ const country =
                             {values.LEGAL_EMAIL}
                         </a>
                     </p>
+                    {values.LEGAL_PHONE && (
+                        <p>
+                            <strong>{german ? 'Telefon' : 'Phone'}</strong>
+                            <br />
+                            <a href={phoneHref(values.LEGAL_PHONE)}>
+                                {values.LEGAL_PHONE}
+                            </a>
+                        </p>
+                    )}
                     {part !== 'controller' && values.LEGAL_LINKEDIN && (
                         <p>
                             <strong>LinkedIn</strong>

@@ -217,7 +217,7 @@ Lege das Bild unter `public/` ab und trage den Pfad ab Website-Wurzel in `footer
 
 Die Impressumsseiten der Demo lesen Name, Anschrift und Kontakt aus der lokalen `.env`. Kopiere `.env.dist` nach `.env` und ersetze die Musterdaten. Die `.env` wird nicht eingecheckt; `.env.dist` enthält nur Beispiele. Im fertigen HTML werden die Betreiberangaben wie vorgesehen öffentlich angezeigt.
 
-Pflichtfelder sind `LEGAL_NAME`, `LEGAL_STREET`, `LEGAL_POSTAL_CODE`, `LEGAL_CITY`, `LEGAL_COUNTRY` (zweistelliger Ländercode), und `LEGAL_EMAIL`; `LEGAL_LINKEDIN` ist optional und ergänzt die Kontaktkarte um einen LinkedIn-Link. Ohne vollständige Angaben zeigt `npm run dev` gekennzeichnete Beispieldaten. Der Build bricht bei fehlender `.env`, ungültigen oder unvollständigen Werten und unveränderter Musteridentität ab, außer `createSproutsiteConfig({ legalPlaceholders: 'warn' })` ist gesetzt: Dann zeigt der Build gekennzeichnete Beispieldaten und nennt die betroffenen Seiten in einer Warnung. Die [Anleitung zu Kontakt und Rechtlichem](/dokumentation/einstieg/deine-website/kontakt-und-betreiberangaben/) erklärt diese Option. Nach Änderungen an `.env` den Dev-Server neu starten.
+Pflichtfelder sind `LEGAL_NAME`, `LEGAL_STREET`, `LEGAL_POSTAL_CODE`, `LEGAL_CITY`, `LEGAL_COUNTRY` (zweistelliger Ländercode), und `LEGAL_EMAIL`; `LEGAL_PHONE` (mit `+` und Ländervorwahl, zum Beispiel `+49 351 1234567`) und `LEGAL_LINKEDIN` sind optional und ergänzen die Kontaktkarte um einen Telefon- oder LinkedIn-Link. Ohne vollständige Angaben zeigt `npm run dev` gekennzeichnete Beispieldaten. Der Build bricht bei fehlender `.env`, ungültigen oder unvollständigen Werten und unveränderter Musteridentität ab, außer `createSproutsiteConfig({ legalPlaceholders: 'warn' })` ist gesetzt: Dann zeigt der Build gekennzeichnete Beispieldaten und nennt die betroffenen Seiten in einer Warnung. Die [Anleitung zu Kontakt und Rechtlichem](/dokumentation/einstieg/deine-website/kontakt-und-betreiberangaben/) erklärt diese Option. Nach Änderungen an `.env` den Dev-Server neu starten.
 
 Die dokumentierte MDX-Komponente verwendet die bestehenden Columns- und Feature-Bausteine:
 
@@ -235,7 +235,7 @@ Ohne `part` wird `contact` verwendet und es erscheinen Anschrift und Kontakt. `p
 
 ### Hosting und Datenschutzangaben
 
-Für Datenschutzerklärungen ergänzt `LegalIdentity part="controller"` die Betreiberkarten ohne LinkedIn und `part="email"` einen E-Mail-Link aus `.env`. `PrivacyInfrastructure` liest die Hosting- und Aufbewahrungsangaben ebenfalls serverseitig aus dieser Datei:
+Für Datenschutzerklärungen ergänzt `LegalIdentity part="controller"` die Betreiberkarten ohne LinkedIn, `part="email"` einen E-Mail-Link und `part="phone"` einen Telefon-Link aus `.env`; `part="phone"` bricht den Build ab, wenn `LEGAL_PHONE` leer ist. `PrivacyInfrastructure` liest die Hosting- und Aufbewahrungsangaben ebenfalls serverseitig aus dieser Datei:
 
 ```mdx
 import { PrivacyInfrastructure } from 'sproutsite/components';

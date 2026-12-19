@@ -138,7 +138,7 @@ The legal-notice pages read operator details from a local `.env`. Copy `.env.dis
 cp .env.dist .env
 ```
 
-Required keys: `LEGAL_NAME`, `LEGAL_STREET`, `LEGAL_POSTAL_CODE`, `LEGAL_CITY`, `LEGAL_COUNTRY` (two-letter country code), `LEGAL_EMAIL`; `LEGAL_LINKEDIN` is optional. The component reads only `.env`, not `.env.local` or inherited shell variables, so the validated file and rendered identity stay consistent. Restart the dev server after editing `.env`.
+Required keys: `LEGAL_NAME`, `LEGAL_STREET`, `LEGAL_POSTAL_CODE`, `LEGAL_CITY`, `LEGAL_COUNTRY` (two-letter country code), `LEGAL_EMAIL`; `LEGAL_PHONE` (international format with `+`) and `LEGAL_LINKEDIN` are optional. The component reads only `.env`, not `.env.local` or inherited shell variables, so the validated file and rendered identity stay consistent. Restart the dev server after editing `.env`.
 
 Import `{ LegalIdentity }` from `sproutsite/components` in MDX: `<LegalIdentity />` renders address/contact cards; `part="controller"` omits LinkedIn for the privacy policy, `part="name"` inserts the operator's name, and `part="email"` renders a mailto link. The component reuses Columns and Feature. Node's native `.env` parser reads the values server-side; unrelated environment variables are not included in the output. There is no Markdown variable substitution.
 

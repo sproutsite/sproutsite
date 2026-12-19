@@ -3,7 +3,10 @@ import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { loadLegalIdentity } from '../src/lib/sproutsite/legal-identity.js';
+import {
+    loadLegalIdentity,
+    phoneHref,
+} from '../src/lib/sproutsite/legal-identity.js';
 import { validateSproutsiteContent } from '../src/lib/sproutsite/validation.js';
 
 const valid = {
@@ -13,6 +16,7 @@ const valid = {
     LEGAL_CITY: 'Teststadt',
     LEGAL_COUNTRY: 'DE',
     LEGAL_EMAIL: 'ada@test.invalid',
+    LEGAL_PHONE: '+49 351 1234567',
     LEGAL_LINKEDIN: 'https://www.linkedin.com/in/ada-test/',
 };
 function envFile(values: Record<string, string>) {
@@ -49,19 +53,26 @@ test('legal identity permits preview examples but requires a complete non-exampl
             loadLegalIdentity(true, root).values.LEGAL_POSTAL_CODE,
             '01234',
         );
-        const { LEGAL_LINKEDIN: _linkedIn, ...withoutLinkedIn } = valid;
-        for (const optional of [
-            withoutLinkedIn,
-            { ...withoutLinkedIn, LEGAL_LINKEDIN: '' },
-        ]) {
-            writeFileSync(join(root, '.env'), envFile(optional));
-            assert.deepEqual(loadLegalIdentity(true, root), {
-                values: { ...withoutLinkedIn, LEGAL_LINKEDIN: '' },
-                placeholder: false,
-            });
+        for (const key of ['LEGAL_PHONE', 'LEGAL_LINKEDIN'] as const) {
+            const { [key]: _omitted, ...without } = valid;
+            for (const optional of [without, { ...without, [key]: '' }]) {
+                writeFileSync(join(root, '.env'), envFile(optional));
+                assert.deepEqual(loadLegalIdentity(true, root), {
+                    values: { ...valid, [key]: '' },
+                    placeholder: false,
+                });
+            }
         }
+        writeFileSync(
+            join(root, '.env'),
+            envFile({ ...valid, LEGAL_PHONE: '+49 123 4567890' }),
+        );
+        assert.throws(() => loadLegalIdentity(true, root), /example identity/);
         for (const invalid of [
             { ...valid, LEGAL_EMAIL: 'not-an-email' },
+            { ...valid, LEGAL_PHONE: '0351 1234567' },
+            { ...valid, LEGAL_PHONE: '+49 (351) 1234567' },
+            { ...valid, LEGAL_PHONE: '+49 351 1234567; ext' },
             { ...valid, LEGAL_LINKEDIN: 'not-a-url' },
             { ...valid, LEGAL_LINKEDIN: 'javascript:alert(1)' },
             { ...valid, LEGAL_LINKEDIN: 'https://example.com/in/ada' },
@@ -78,6 +89,10 @@ test('legal identity permits preview examples but requires a complete non-exampl
     } finally {
         rmSync(root, { recursive: true, force: true });
     }
+});
+
+test('phone links contain only the plus sign and digits', () => {
+    assert.equal(phoneHref('+49 351 123-4567'), 'tel:+493511234567');
 });
 
 test('LegalIdentity MDX allows only documented contact/name variants without expressions or children', () => {
@@ -99,6 +114,7 @@ test('LegalIdentity MDX allows only documented contact/name variants without exp
             '<LegalIdentity part="contact" />',
             '<LegalIdentity part="controller" />',
             '<LegalIdentity part="email" />',
+            '<LegalIdentity part="phone" />',
             '**<LegalIdentity part="name" />**',
         ])
             validate(markup);

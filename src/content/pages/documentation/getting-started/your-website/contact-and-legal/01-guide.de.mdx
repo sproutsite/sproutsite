@@ -55,10 +55,11 @@ LEGAL_POSTAL_CODE="Deine Postleitzahl"
 LEGAL_CITY="Dein Ort"
 LEGAL_COUNTRY="DE"
 LEGAL_EMAIL="hallo@example.com"
+LEGAL_PHONE="+49 351 1234567"
 LEGAL_LINKEDIN="https://www.linkedin.com/in/dein-profil/"
 ```
 
-Das sind Beispiele, keine fertigen Produktionsangaben. Verwende den zweistelligen Ländercode deiner Anschrift. `LEGAL_LINKEDIN` ist optional: Lässt du es leer oder weg, zeigt die Kontaktkarte keinen LinkedIn-Link. Alle anderen Felder sind Pflicht, auch wenn ein gewählter Ausgabeteil nicht alle Werte zeigt.
+Das sind Beispiele, keine fertigen Produktionsangaben. Verwende den zweistelligen Ländercode deiner Anschrift. `LEGAL_PHONE` und `LEGAL_LINKEDIN` sind optional: Lässt du sie leer oder weg, zeigt die Kontaktkarte keine Telefonnummer und keinen LinkedIn-Link. Schreib die Telefonnummer mit `+` und Ländervorwahl, ohne die führende Null der Ortsvorwahl; sie wird zu einem Link, der die Telefon-App öffnet. Alle anderen Felder sind Pflicht, auch wenn ein gewählter Ausgabeteil nicht alle Werte zeigt.
 
 ### Konfiguration und Veröffentlichung unterscheiden
 
@@ -80,7 +81,7 @@ Die in `dist` ausgegebenen Werte werden öffentlich auf deiner Website sichtbar.
 
 ### Impressum und Datenschutz
 
-Erstelle die Angaben passend zu deinem eigenen Betreiber, Publikum und tatsächlichen Hosting. `LegalIdentity` unterstützt auch `part="name"`, `part="email"` und `part="controller"` für einzelne Betreiberangaben. Daraus entsteht kein vollständiges Impressum und keine vollständige Datenschutzerklärung.
+Erstelle die Angaben passend zu deinem eigenen Betreiber, Publikum und tatsächlichen Hosting. `LegalIdentity` unterstützt auch `part="name"`, `part="email"`, `part="phone"` und `part="controller"` für einzelne Betreiberangaben. Daraus entsteht kein vollständiges Impressum und keine vollständige Datenschutzerklärung.
 
 Wenn du `PrivacyInfrastructure` verwendest, müssen dessen Einstellungen deinen tatsächlichen Server- und E-Mail-Betrieb beschreiben. Die Ausgabe richtet weder Protokollierung noch Löschung oder Hosting ein. Übernimm die Hoster- oder Aufbewahrungsangaben der Sproutsite-Demo nur, wenn sie für deine Website stimmen.
 

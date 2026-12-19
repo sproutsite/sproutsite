@@ -55,10 +55,11 @@ LEGAL_POSTAL_CODE="Your postal code"
 LEGAL_CITY="Your city"
 LEGAL_COUNTRY="GB"
 LEGAL_EMAIL="hello@example.com"
+LEGAL_PHONE="+44 20 7946 0000"
 LEGAL_LINKEDIN="https://www.linkedin.com/in/your-profile/"
 ```
 
-These are examples, not production-ready values. Use the two-letter country code for your address. `LEGAL_LINKEDIN` is optional: leave it empty or omit it, and the contact card shows no LinkedIn link. All other fields are required, even when a selected display part does not show every value.
+These are examples, not production-ready values. Use the two-letter country code for your address. `LEGAL_PHONE` and `LEGAL_LINKEDIN` are optional: leave them empty or omit them, and the contact card shows no phone number or LinkedIn link. Write the phone number with `+` and the country code, without the leading zero of the area code; it becomes a link that opens the phone app. All other fields are required, even when a selected display part does not show every value.
 
 ### Keep configuration and publication separate
 
@@ -80,7 +81,7 @@ The values rendered into `dist` become public website content. An ignored `.env`
 
 ### Legal and privacy pages
 
-Prepare the information required for your own operator, audience and actual hosting. `LegalIdentity` also supports `part="name"`, `part="email"` and `part="controller"`; these output selected operator information. They do not generate a complete legal notice or privacy policy.
+Prepare the information required for your own operator, audience and actual hosting. `LegalIdentity` also supports `part="name"`, `part="email"`, `part="phone"` and `part="controller"`; these output selected operator information. They do not generate a complete legal notice or privacy policy.
 
 If you use `PrivacyInfrastructure`, configure it from your real server and email arrangements. Its output describes those settings; it does not configure logging, deletion or hosting. Do not copy Sproutsite's demo host or retention claims unless they are true for your website.
 

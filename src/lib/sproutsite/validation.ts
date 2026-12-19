@@ -1962,6 +1962,7 @@ function validateMdxLayout(
                                 'contact',
                                 'name',
                                 'email',
+                                'phone',
                                 'controller',
                             ].includes(String(attribute.value)),
                     ) ||
@@ -1971,7 +1972,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'LegalIdentity only accepts optional part="contact|name|email|controller" and no children',
+                        'LegalIdentity only accepts optional part="contact|name|email|phone|controller" and no children',
                     );
             } else if (mdxNode.name === 'Eyebrow') {
                 usedComponents.add('Eyebrow');

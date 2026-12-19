@@ -19,6 +19,14 @@ const schema = z.object({
         .trim()
         .regex(/^[A-Z]{2}$/),
     LEGAL_EMAIL: z.email(),
+    // International format, for example +49 351 1234567; spaces and hyphens group the digits.
+    LEGAL_PHONE: z
+        .string()
+        .trim()
+        .regex(
+            /^\+[1-9](?:[ -]?\d){5,19}$/,
+            'must start with + and the country code',
+        ),
     LEGAL_LINKEDIN: z.url().refine((value) => {
         try {
             const url = new URL(value);
@@ -32,8 +40,8 @@ const schema = z.object({
         }
     }, 'must be an HTTPS LinkedIn profile URL'),
 });
-// LinkedIn is optional: an empty or omitted value hides the profile link.
-const optionalKeys = new Set<string>(['LEGAL_LINKEDIN']);
+// Phone and LinkedIn are optional: an empty or omitted value hides them.
+const optionalKeys = new Set<string>(['LEGAL_PHONE', 'LEGAL_LINKEDIN']);
 
 export const legalIdentityExamples = {
     LEGAL_NAME: 'Max Mustermann',
@@ -42,8 +50,14 @@ export const legalIdentityExamples = {
     LEGAL_CITY: 'Musterstadt',
     LEGAL_COUNTRY: 'DE',
     LEGAL_EMAIL: 'kontakt@example.com',
+    LEGAL_PHONE: '+49 123 4567890',
     LEGAL_LINKEDIN: 'https://www.linkedin.com/in/example/',
 } as const;
+
+/** The tel: link target of a phone number in international format. */
+export function phoneHref(phone: string) {
+    return 'tel:+' + phone.replace(/\D/g, '');
+}
 
 /** Read only .env, without mutating process.env or exposing unrelated values. */
 export function loadLegalIdentity(
@@ -70,6 +84,7 @@ export function loadLegalIdentity(
     const exampleIdentity =
         values.LEGAL_NAME === legalIdentityExamples.LEGAL_NAME ||
         values.LEGAL_EMAIL.endsWith('@example.com') ||
+        values.LEGAL_PHONE === legalIdentityExamples.LEGAL_PHONE ||
         values.LEGAL_LINKEDIN === legalIdentityExamples.LEGAL_LINKEDIN;
     if (
         requireComplete &&
