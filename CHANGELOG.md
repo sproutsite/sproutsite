@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-19
+
 ### Added
 
 - `Pricing` and `PricingPlan` show one to four packages side by side, each with a name, a price, an optional period and description, the included services as a Markdown list with checkmarks, and an optional action button. `featured` frames one recommended plan, `badge` adds a short label, and `color` on `Pricing` sets the checkmarks and the featured frame. Import them with `import { Pricing, PricingPlan } from 'sproutsite/components';`. Examples are on the new Showcase page `/showcase/pricing/`.
