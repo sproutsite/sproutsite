@@ -10,6 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Added
 
 - The optional `colors.consent` group in `site.yaml` gives the statistics consent banner its own `background`, `backgroundEnd` and `content` colors. Omitted fields keep following `colors.brand`, so websites without the group look unchanged. An omitted `backgroundEnd` continues `consent.background` as a solid color. The build checks that the text color reaches 4.5:1 against both background colors, and the outline of the decline button follows the text color. The new documentation page `/documentation/getting-started/your-website/cookie-banner/` collects the consent setup, which moved there from Website settings, and the color options.
+- `statisticsConsent` includes Matomo: a service entry with `provider: 'matomo'`, `url` and `siteId` replaces the local adapter file. After consent it records the page view, downloads, outbound links and searches from the website search; on withdrawal it stops measuring and deletes the Matomo cookies. Optional `cookies: false` measures without cookies, `excludedQueryParams` removes URL parameters such as campaign IDs from recorded addresses, and `scriptUrl` loads `matomo.js` from a different address. Local adapters registered with `entry` keep working. To switch, keep the service's `id` and `name` so visitors keep their saved choice, then delete the adapter file. Converting the Matomo snippet into an own adapter is now documented on `/documentation/getting-started/your-website/cookie-banner/custom-script/`.
 
 ### Fixed
 

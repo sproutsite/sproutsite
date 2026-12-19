@@ -8,7 +8,7 @@ The search component in the Sproutsite demo dispatches `sproutsite:search` on `w
 
 Existing starter websites may have an earlier copy of `src/components/SiteSearch/search.ts`. If your file does not dispatch the event yet, merge the event implementation from the [Sproutsite search component](https://github.com/sproutsite/sproutsite/blob/main/starters/website/common/src/components/SiteSearch/search.ts) into your local copy.
 
-Matomo accepts the term and total as a site search. The [Matomo adapter for the cookie banner](/documentation/getting-started/your-website/cookie-banner/#matomo-convert-the-matomo-html-snippet) already registers this listener. For an adapter of your own, check the event detail before passing it on, and register the listener in `start(signal)` after the tracker has started. Sproutsite aborts `signal` on withdrawal and the browser removes the listener. The adapter declares `window._paq` globally; without that declaration, TypeScript reports `window._paq` as unknown.
+Matomo accepts the term and total as a site search. The [built-in Matomo entry](/documentation/getting-started/your-website/cookie-banner/#matomo-enable-matomo) and the [example adapter](/documentation/getting-started/your-website/cookie-banner/custom-script/#matomo-snippet-convert-the-matomo-html-snippet) already record it. For an adapter of your own, check the event detail before passing it on, and register the listener in `start(signal)` after the tracker has started. Sproutsite aborts `signal` on withdrawal and the browser removes the listener. The adapter declares `window._paq` globally; without that declaration, TypeScript reports `window._paq` as unknown.
 
 ```ts
 function trackSearch(event: Event) {

@@ -22,7 +22,7 @@ import { Column, Columns, Eyebrow } from 'sproutsite/components';
     <Column span={8}>
 
         - **Consent banner:** Visitors allow or decline statistics. A **Privacy settings** button in the footer lets them change their choice later.
-        - **Google Analytics 4 and Matomo:** GA4 needs only its measurement ID. Matomo and other services connect through a small TypeScript adapter.
+        - **Google Analytics 4 and Matomo:** GA4 needs only its measurement ID, Matomo its address and site ID. Other services connect through a small TypeScript adapter.
         - **Fresh consent when needed:** Visitors are asked again when you add or remove a service.
         - **Site-wide scripts:** TypeScript files in `src/site-scripts/` are loaded on every page without changing the theme.
         - **Operator details outside Git:** The legal notice component reads your name and address from a local `.env` file, so they stay out of the repository.

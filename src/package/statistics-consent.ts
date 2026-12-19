@@ -7,6 +7,15 @@ import type { Locale } from '../lib/sproutsite/locales.js';
 
 const policyPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)+$/);
 const description = z.string().trim().min(1);
+const httpsUrl = (ending: RegExp, message: string) =>
+    z
+        .string()
+        .regex(
+            /^https:\/\/[^/?#\s]+(?:\/[^?#\s]*)?$/,
+            'Use an https:// address.',
+        )
+        .refine((value) => URL.canParse(value), 'Enter a valid address.')
+        .regex(ending, message);
 const serviceInfo = {
     id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     name: z.string().trim().min(1),
@@ -40,6 +49,28 @@ const consentSchema = z
                     }),
                     z.strictObject({
                         ...serviceInfo,
+                        provider: z.literal('matomo'),
+                        url: httpsUrl(
+                            /\/$/,
+                            'Enter the Matomo address with a trailing slash, for example https://matomo.example.com/.',
+                        ),
+                        siteId: z
+                            .union([
+                                z.string().regex(/^[1-9]\d*$/),
+                                z.number().int().positive(),
+                            ])
+                            .transform(String),
+                        cookies: z.boolean().default(true),
+                        excludedQueryParams: z
+                            .array(z.string().trim().min(1))
+                            .optional(),
+                        scriptUrl: httpsUrl(
+                            /\.js$/,
+                            'Enter the address of the Matomo script ending in .js.',
+                        ).optional(),
+                    }),
+                    z.strictObject({
+                        ...serviceInfo,
                         provider: z.literal('google-analytics'),
                         measurementId: z
                             .string()
@@ -52,15 +83,23 @@ const consentSchema = z
             )
             .min(1),
     })
-    .refine(
-        ({ services }) =>
-            services.filter((service) => 'provider' in service).length <= 1,
-        {
-            path: ['services'],
-            message:
-                'Configure at most one built-in Google Analytics 4 service.',
-        },
-    );
+    .superRefine(({ services }, context) => {
+        for (const [provider, label] of [
+            ['google-analytics', 'Google Analytics 4'],
+            ['matomo', 'Matomo'],
+        ] as const)
+            if (
+                services.filter(
+                    (service) =>
+                        'provider' in service && service.provider === provider,
+                ).length > 1
+            )
+                context.addIssue({
+                    code: 'custom',
+                    path: ['services'],
+                    message: `Configure at most one built-in ${label} service.`,
+                });
+    });
 
 export type StatisticsConsentOptions = z.input<typeof consentSchema>;
 
@@ -92,6 +131,7 @@ function modulePath(file: string) {
 }
 const client = modulePath('./statistics-consent-browser.ts');
 const googleAnalytics = modulePath('./google-analytics.ts');
+const matomo = modulePath('./matomo.ts');
 
 function buildServices(settings: z.output<typeof consentSchema>, root: string) {
     const adapterDirectory = resolve(root, 'src/site-scripts/consent');
@@ -108,6 +148,18 @@ function buildServices(settings: z.output<typeof consentSchema>, root: string) {
             consentKey:
                 'measurementId' in service ? service.measurementId : undefined,
         });
+        if ('provider' in service && service.provider === 'matomo') {
+            const { url, siteId, cookies, excludedQueryParams, scriptUrl } =
+                service;
+            const matomoSettings = JSON.stringify({
+                url,
+                siteId,
+                cookies,
+                excludedQueryParams,
+                scriptUrl,
+            });
+            return `{ ...${info}, load: () => (matomoAdapter ??= import(${JSON.stringify(matomo)}).then(({ createMatomo }) => ({ default: createMatomo(${matomoSettings}) }))) }`;
+        }
         if ('provider' in service)
             return `{ ...${info}, load: () => (googleAnalyticsAdapter ??= import(${JSON.stringify(googleAnalytics)}).then(({ createGoogleAnalytics }) => ({ default: createGoogleAnalytics(${JSON.stringify(service.measurementId)}) }))) }`;
 
@@ -159,6 +211,7 @@ export function statisticsConsentIntegration(
                         realpathSync(fileURLToPath(config.root)),
                     );
                     source = `let googleAnalyticsAdapter;
+                    let matomoAdapter;
                     export const statisticsConsent = {
                         revision: ${settings.revision},
                         description: ${JSON.stringify(settings.description)},

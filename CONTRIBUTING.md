@@ -116,13 +116,15 @@ Register the demo's statistics services in the local `src/site-scripts/consent/s
         {
             "id": "matomo",
             "name": "Matomo",
-            "entry": "./src/site-scripts/consent/matomo.ts"
+            "provider": "matomo",
+            "url": "https://matomo.example.com/",
+            "siteId": "1"
         }
     ]
 }
 ```
 
-A plain array of services without `description` is still accepted and uses the default banner text. `STATISTICS_ENABLED=true` requires at least one entry.
+Entries with `entry` and a local adapter in `src/site-scripts/consent/` keep working. A plain array of services without `description` is still accepted and uses the default banner text. `STATISTICS_ENABLED=true` requires at least one entry.
 
 To migrate an existing demo deployment, create `services.json` on the deployment system before the next build, register the existing adapters from `src/site-scripts/consent/`, and move any GA4 measurement ID into a service entry. Then remove `SPROUTSITE_MATOMO_ENABLED` and `SPROUTSITE_GA4_MEASUREMENT_ID` from `.env`. The demo's privacy policy describes Matomo; add your GA4 details there before enabling GA4 on a published copy.
 
