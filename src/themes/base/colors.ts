@@ -117,6 +117,12 @@ export const colorVariables = {
         highlight: '--color-hero-cyan',
         accent: '--color-hero-green',
     },
+    // No palette defaults: unset variables fall back to `brand` in the banner CSS.
+    consent: {
+        background: '--color-consent-background',
+        backgroundEnd: '--color-consent-background-end',
+        content: '--color-consent-content',
+    },
 } satisfies {
     [G in keyof Required<SiteColors>]: {
         [K in keyof Required<Required<SiteColors>[G]>]: `--${string}`;
@@ -236,6 +242,24 @@ export function colorContrastIssues(
             'colors.brand.background',
             3,
         );
+    }
+    const { consent } = input;
+    if (consent) {
+        // Mirrors the fallbacks in StatisticsConsent.astro: an omitted end
+        // color continues the consent background, then brand.backgroundEnd.
+        const [content, contentField] = consent.content
+            ? [consent.content, 'colors.consent.content']
+            : [palette.brand.content, 'colors.brand.content'];
+        const start: [string, string] = consent.background
+            ? [consent.background, 'colors.consent.background']
+            : [palette.brand.background, 'colors.brand.background'];
+        const end: [string, string] = consent.backgroundEnd
+            ? [consent.backgroundEnd, 'colors.consent.backgroundEnd']
+            : consent.background
+              ? start
+              : [palette.brand.backgroundEnd, 'colors.brand.backgroundEnd'];
+        for (const [background, field] of new Map([start, end]))
+            check(content, background, contentField, field);
     }
     return issues;
 }

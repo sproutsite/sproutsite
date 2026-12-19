@@ -41,6 +41,15 @@ export const siteColorsSchema = z
             })
             .strict()
             .optional(),
+        /** Statistics consent banner; omitted fields follow `brand`. */
+        consent: z
+            .object({
+                background: hex.optional(),
+                backgroundEnd: hex.optional(),
+                content: hex.optional(),
+            })
+            .strict()
+            .optional(),
     })
     .strict();
 

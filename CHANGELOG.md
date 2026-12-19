@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- The optional `colors.consent` group in `site.yaml` gives the statistics consent banner its own `background`, `backgroundEnd` and `content` colors. Omitted fields keep following `colors.brand`, so websites without the group look unchanged. An omitted `backgroundEnd` continues `consent.background` as a solid color. The build checks that the text color reaches 4.5:1 against both background colors, and the outline of the decline button follows the text color. The new documentation page `/documentation/getting-started/your-website/cookie-banner/` collects the consent setup, which moved there from Website settings, and the color options.
+
 ### Fixed
 
 - The statistics consent banner keeps the labels of its two buttons on one line. Both buttons share a row when their labels fit and otherwise each take a full row, so themes with wider button padding no longer wrap "Statistik erlauben" onto two lines on desktop. On 320-pixel-wide phones the labels also stay on one line.

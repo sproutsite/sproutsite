@@ -4,7 +4,7 @@ tone: muted
 
 ## Browser-Skripte für alle Seiten einbinden
 
-Mit einem globalen Skript kannst du Browser-Funktionen für alle Seiten ergänzen. Für optionale Statistikdienste wie Matomo gilt die Anleitung zur Einwilligung weiter unten. Zum Ausprobieren lege in deinem Website-Projekt den Ordner `src/site-scripts/` an und speichere dieses Beispiel als `src/site-scripts/example.ts`.
+Mit einem globalen Skript kannst du Browser-Funktionen für alle Seiten ergänzen. Für optionale Statistikdienste wie Matomo gilt die Anleitung zum [Cookie-Banner](/dokumentation/einstieg/deine-website/cookie-banner/). Zum Ausprobieren lege in deinem Website-Projekt den Ordner `src/site-scripts/` an und speichere dieses Beispiel als `src/site-scripts/example.ts`.
 
 ```ts
 document.documentElement.dataset.siteScript = 'loaded';

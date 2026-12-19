@@ -129,6 +129,60 @@ test('checks real foreground/background pairs, including inherited defaults and 
     );
 });
 
+test('consent banner colors are optional, follow brand when omitted and pass the contrast check', () => {
+    const css = readFileSync('src/package/StatisticsConsent.astro', 'utf8');
+    for (const variable of Object.values(colorVariables.consent))
+        assert.match(css, new RegExp(String.raw`var\(\s*${variable},`));
+    assert.deepEqual(
+        siteColorsSchema.parse({ consent: { background: '#f5f7fa' } }),
+        { consent: { background: '#f5f7fa' } },
+    );
+    for (const invalid of [
+        { consent: '#fff' },
+        { consent: { color: '#fff' } },
+        { consent: { background: 'white' } },
+    ])
+        assert.equal(siteColorsSchema.safeParse(invalid).success, false);
+    assert.deepEqual(
+        colorStyles({
+            consent: {
+                background: '#f5f7fa',
+                backgroundEnd: '#e2e8f0',
+                content: '#0b1f3a',
+            },
+        }),
+        {
+            '--color-consent-background': '#f5f7fa',
+            '--color-consent-background-end': '#e2e8f0',
+            '--color-consent-content': '#0b1f3a',
+        },
+    );
+    // The inherited white brand text fails on a light consent background,
+    // which also continues as the gradient's end color.
+    assert.deepEqual(
+        colorContrastIssues({ consent: { background: '#f5f7fa' } }).map(
+            (issue) => issue.split(':')[0],
+        ),
+        ['colors.brand.content against colors.consent.background'],
+    );
+    // Dark consent text is checked against the inherited brand backgrounds.
+    assert.throws(
+        () => colorStyles({ consent: { content: '#0b1f3a' } }),
+        /colors\.consent\.content against colors\.brand\.background:.*colors\.consent\.content against colors\.brand\.backgroundEnd/,
+    );
+    assert.throws(
+        () =>
+            colorStyles({
+                consent: { background: '#071a36', backgroundEnd: '#f5f7fa' },
+            }),
+        /colors\.brand\.content against colors\.consent\.backgroundEnd/,
+    );
+    assert.deepEqual(
+        colorContrastIssues({ consent: { background: '#2f6b5a' } }, 'minimal'),
+        [],
+    );
+});
+
 test('locale palettes inherit individual fields, including an overridden colour with inherited content', () => {
     const root = mkdtempSync(join(tmpdir(), 'sproutsite-palette-'));
     mkdirSync(join(root, 'src/content'), { recursive: true });

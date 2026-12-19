@@ -4,7 +4,7 @@ tone: muted
 
 ## Add site-wide browser scripts
 
-Use a site-wide script for browser behavior shared by all your pages. For optional analytics such as Matomo, follow the statistics consent section below. To try a site-wide script, create `src/site-scripts/` in your website project and save this example as `src/site-scripts/example.ts`.
+Use a site-wide script for browser behavior shared by all your pages. For optional analytics such as Matomo, follow the [cookie banner guide](/documentation/getting-started/your-website/cookie-banner/). To try a site-wide script, create `src/site-scripts/` in your website project and save this example as `src/site-scripts/example.ts`.
 
 ```ts
 document.documentElement.dataset.siteScript = 'loaded';
