@@ -11,6 +11,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - Optional `LEGAL_PHONE` in `.env` for `LegalIdentity`. Write it with `+` and the country code, for example `+49 351 1234567`. The contact and controller cards show it as a phone link, and `<LegalIdentity part="phone" />` inserts the link on its own. Without the key, nothing changes.
 
+### Changed
+
+- The contact card of `LegalIdentity` lists email, phone and LinkedIn as full-width link rows with an icon, a small label and the value. Each row is one link target with a hover background. The postal address card is unchanged.
+
 ## [0.8.4] - 2026-12-19
 
 ### Added

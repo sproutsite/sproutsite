@@ -11,6 +11,7 @@ import Column from '#sproutsite/column';
 import Columns from '#sproutsite/columns';
 import Feature from '#sproutsite/feature';
 import Alert from '#sproutsite/alert';
+import Icon from '#sproutsite/icon';
 
 interface Props {
     part?: 'contact' | 'name' | 'email' | 'phone' | 'controller';
@@ -95,38 +96,75 @@ const country =
                     layout="card"
                     color="secondary"
                 >
-                    <p>
-                        <strong>{german ? 'E-Mail' : 'Email'}</strong>
-                        <br />
-                        <a href={`mailto:${values.LEGAL_EMAIL}`}>
-                            {values.LEGAL_EMAIL}
-                        </a>
-                    </p>
-                    {values.LEGAL_PHONE && (
-                        <p>
-                            <strong>{german ? 'Telefon' : 'Phone'}</strong>
-                            <br />
-                            <a href={phoneHref(values.LEGAL_PHONE)}>
-                                {values.LEGAL_PHONE}
-                            </a>
-                        </p>
-                    )}
-                    {part !== 'controller' && values.LEGAL_LINKEDIN && (
-                        <p>
-                            <strong>LinkedIn</strong>
-                            <br />
+                    <ul class="ss-legal-identity__links">
+                        <li>
                             <a
-                                href={values.LEGAL_LINKEDIN}
-                                {...externalLinkAttributes(
-                                    values.LEGAL_LINKEDIN,
-                                    site,
-                                )}
+                                class="ss-legal-identity__link"
+                                href={`mailto:${values.LEGAL_EMAIL}`}
                             >
-                                {values.LEGAL_NAME}{' '}
-                                {german ? 'auf LinkedIn' : 'on LinkedIn'}
+                                <Icon name="Mail" size={22} color="primary" />
+                                <span class="ss-legal-identity__text">
+                                    <span class="ss-legal-identity__label">
+                                        {german ? 'E-Mail' : 'Email'}
+                                    </span>
+                                    <span class="ss-legal-identity__value">
+                                        {values.LEGAL_EMAIL}
+                                    </span>
+                                </span>
                             </a>
-                        </p>
-                    )}
+                        </li>
+                        {values.LEGAL_PHONE && (
+                            <li>
+                                <a
+                                    class="ss-legal-identity__link"
+                                    href={phoneHref(values.LEGAL_PHONE)}
+                                >
+                                    <Icon
+                                        name="Phone"
+                                        size={22}
+                                        color="primary"
+                                    />
+                                    <span class="ss-legal-identity__text">
+                                        <span class="ss-legal-identity__label">
+                                            {german ? 'Telefon' : 'Phone'}
+                                        </span>
+                                        <span class="ss-legal-identity__value">
+                                            {values.LEGAL_PHONE}
+                                        </span>
+                                    </span>
+                                </a>
+                            </li>
+                        )}
+                        {part !== 'controller' && values.LEGAL_LINKEDIN && (
+                            <li>
+                                <a
+                                    class="ss-legal-identity__link"
+                                    href={values.LEGAL_LINKEDIN}
+                                    {...externalLinkAttributes(
+                                        values.LEGAL_LINKEDIN,
+                                        site,
+                                    )}
+                                >
+                                    <Icon
+                                        name="UserRound"
+                                        size={22}
+                                        color="primary"
+                                    />
+                                    <span class="ss-legal-identity__text">
+                                        <span class="ss-legal-identity__label">
+                                            LinkedIn
+                                        </span>
+                                        <span class="ss-legal-identity__value">
+                                            {values.LEGAL_NAME}{' '}
+                                            {german
+                                                ? 'auf LinkedIn'
+                                                : 'on LinkedIn'}
+                                        </span>
+                                    </span>
+                                </a>
+                            </li>
+                        )}
+                    </ul>
                 </Feature>
             </Column>
         </Columns>

@@ -18,5 +18,77 @@
         p {
             margin-block: 0 0.75rem;
         }
+
+        .ss-legal-identity__links {
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            > li {
+                margin: 0;
+                padding: 0;
+
+                & + li {
+                    border-block-start: 1px solid
+                        color-mix(in oklab, currentColor 14%, transparent);
+                }
+            }
+
+            /* The whole row is the link target; the value carries the hover underline.
+             * The element selectors outrank the Feature description link style. */
+            > li > a.ss-legal-identity__link:not(.ss-button) {
+                display: flex;
+                align-items: center;
+                gap: 0.875rem;
+                min-block-size: 3.25rem;
+                margin-inline: -0.75rem;
+                padding: 0.625rem 0.75rem;
+                border-radius: var(--radius-field, 0.5rem);
+                color: inherit;
+                font-weight: 400;
+                text-decoration: none;
+
+                &:hover,
+                &:focus-visible {
+                    background-color: color-mix(
+                        in oklab,
+                        var(--color-primary) 8%,
+                        transparent
+                    );
+                    text-decoration: none;
+
+                    .ss-legal-identity__value {
+                        text-decoration: underline;
+                    }
+                }
+
+                > svg {
+                    flex: none;
+                }
+
+                /* Fills the row, so the external-link arrow sits at its end. */
+                .ss-legal-identity__text {
+                    display: flex;
+                    flex: 1;
+                    flex-direction: column;
+                    min-inline-size: 0;
+                }
+
+                .ss-legal-identity__label {
+                    font-size: 0.8125rem;
+                    line-height: 1.3;
+                }
+
+                .ss-legal-identity__value {
+                    color: var(--color-primary);
+                    font-weight: 600;
+                    line-height: 1.4;
+                    overflow-wrap: anywhere;
+                    text-underline-offset: 0.2em;
+                }
+            }
+        }
     }
 }
