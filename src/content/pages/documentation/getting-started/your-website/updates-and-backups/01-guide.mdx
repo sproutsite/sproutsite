@@ -41,6 +41,28 @@ Then run `npm run check`, `npm run build` and `npm run preview`. Check your navi
 
 If a problem appears, restore the previous content, manifest and lockfile from your saved working version, then run `npm ci`. Keep the failed update separate so you can investigate it.
 
+### Reports from npm audit
+
+After `npm install`, npm may report vulnerabilities in dependencies that Sproutsite and Astro bring along. As of Sproutsite 0.8.3 (December 2026), a new website shows two moderate reports:
+
+- `postcss-selector-parser` below 6.1.5, required in exactly version 6.0.10 by `@tailwindcss/typography`.
+- `css-what` below 8.1.0, required through `svgo` by Astro.
+
+Both packages run only while your computer builds the website. The published `dist/` folder does not contain them, so visitors are not affected. Sproutsite configures no SVG optimizer, so `svgo` and `css-what` do not run in its builds. The reports disappear with a normal `npm update` once these packages publish fixed dependencies.
+
+Do not run `npm audit fix --force`. For these reports it suggests replacing Astro with an older major version, which breaks your website.
+
+If you want a clean audit now, add an `overrides` block to your own `package.json`. npm then installs the fixed versions instead of the ones these packages request:
+
+```json
+"overrides": {
+    "postcss-selector-parser": "^6.1.5",
+    "css-what": "^8.1.0"
+}
+```
+
+Run `npm install`, `npm audit`, `npm run check` and `npm run build`, and compare your pages with the previous state. The `^` allows later fixes within the same major version. Remove the block once `npm audit` no longer reports these packages without it; otherwise it keeps overriding versions after the packages have updated themselves.
+
 ### Add features to your existing website
 
 - **Search.** If `src/search/integration.ts` already exists and your header has search wired in, set `search.enabled: true` in `src/content/site.yaml`. Run `npm run build`, then open the magnifying glass in `npm run preview`. Deploy the full `dist/` directory with its `pagefind/` bundle. For older projects, merge the search integration, header changes, and dependencies from a reference starter. [Activate or retrofit search](/documentation/getting-started/your-website/search/)

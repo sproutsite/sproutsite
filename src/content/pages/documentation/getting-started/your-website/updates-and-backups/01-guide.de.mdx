@@ -41,6 +41,28 @@ Führe danach `npm run check`, `npm run build` und `npm run preview` aus. Kontro
 
 Bei Problemen stellst du Inhalte, Manifest und Lockfile aus dem gesicherten funktionierenden Stand wieder her und führst `npm ci` aus. Halte das fehlgeschlagene Update getrennt, damit du es untersuchen kannst.
 
+### Meldungen von npm audit
+
+Nach `npm install` meldet npm eventuell Schwachstellen in Abhängigkeiten, die Sproutsite und Astro mitbringen. Mit Sproutsite 0.8.3 (Dezember 2026) zeigt eine neue Website zwei Meldungen mit mittlerem Schweregrad:
+
+- `postcss-selector-parser` unter 6.1.5, von `@tailwindcss/typography` fest in Version 6.0.10 verlangt.
+- `css-what` unter 8.1.0, von Astro über `svgo` verlangt.
+
+Beide Pakete laufen nur, während dein Rechner die Website baut. Der veröffentlichte Ordner `dist/` enthält sie nicht, Besucher sind also nicht betroffen. Sproutsite konfiguriert keinen SVG-Optimierer, deshalb laufen `svgo` und `css-what` in seinen Builds nicht. Die Meldungen verschwinden mit einem normalen `npm update`, sobald diese Pakete korrigierte Abhängigkeiten veröffentlichen.
+
+Führe nicht `npm audit fix --force` aus. Für diese Meldungen schlägt es vor, Astro durch eine ältere Hauptversion zu ersetzen, und das macht deine Website kaputt.
+
+Wenn du schon jetzt ein sauberes Audit willst, ergänze in deiner eigenen `package.json` einen `overrides`-Block. npm installiert dann die korrigierten Versionen statt der von diesen Paketen verlangten:
+
+```json
+"overrides": {
+    "postcss-selector-parser": "^6.1.5",
+    "css-what": "^8.1.0"
+}
+```
+
+Führe `npm install`, `npm audit`, `npm run check` und `npm run build` aus und vergleiche deine Seiten mit dem vorherigen Stand. Das `^` erlaubt spätere Korrekturen innerhalb derselben Hauptversion. Entferne den Block, sobald `npm audit` diese Pakete auch ohne ihn nicht mehr meldet; sonst überschreibt er weiter Versionen, nachdem die Pakete sich selbst aktualisiert haben.
+
 ### Funktionen in deiner bestehenden Website ergänzen
 
 - **Suche.** Wenn `src/search/integration.ts` vorhanden und die Suche im Header eingebunden ist, setze `search.enabled: true` in `src/content/site.yaml`. Führe `npm run build` aus und öffne die Lupe in `npm run preview`. Veröffentliche den vollständigen Ordner `dist/` mit dem Unterordner `pagefind/`. Bei älteren Projekten übernimmst du zuerst die Suchintegration, die Header-Anpassungen und die Abhängigkeiten aus einem Referenzstarter. [Suche einschalten oder nachrüsten](/dokumentation/einstieg/deine-website/suche/)
