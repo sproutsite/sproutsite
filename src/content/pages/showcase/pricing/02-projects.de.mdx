@@ -1,0 +1,51 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Preise für einzelne Projekte
+
+**Wann nutzen:** Wenn du Festpreise für Projekte ohne Abo zeigen willst, etwa eine Website, einen Büroumzug oder einen Workshop.
+
+**So sagst du es deinem Agenten:** „Zeig zwei Projektpreise nebeneinander: Büroumzug für 1.200 € und neues Netzwerk ab 2.500 €, jeweils mit drei enthaltenen Leistungen.“
+
+<Tabs label="Preise für einzelne Projekte: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Pricing>
+            <PricingPlan name="Büroumzug" price="1.200 €" description="Festpreis für bis zu zehn Arbeitsplätze.">
+                - Abbau und Aufbau
+                - Netzwerk und Drucker am ersten Tag
+                - Zwei Stunden Nachbetreuung
+            </PricingPlan>
+            <PricingPlan name="Neues Netzwerk" price="ab 2.500 €" description="Planung und Installation für einen Standort.">
+                - Begehung vor Ort
+                - Firewall und WLAN
+                - Dokumentation aller Geräte
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Büroumzug" price="1.200 €" description="Festpreis für bis zu zehn Arbeitsplätze.">
+                - Abbau und Aufbau
+                - Netzwerk und Drucker am ersten Tag
+                - Zwei Stunden Nachbetreuung
+            </PricingPlan>
+            <PricingPlan name="Neues Netzwerk" price="ab 2.500 €" description="Planung und Installation für einen Standort.">
+                - Begehung vor Ort
+                - Firewall und WLAN
+                - Dokumentation aller Geräte
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

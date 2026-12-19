@@ -1,0 +1,61 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Monatliche Pakete
+
+**Wann nutzen:** Wenn du wiederkehrende Angebote mit festen Preisen zeigen willst, etwa Wartungsverträge oder Mitgliedschaften, damit Besucher sie auf einen Blick vergleichen können.
+
+**So sagst du es deinem Agenten:** „Füge eine Preistabelle mit drei IT-Betreuungspaketen ein: Basis für 49 €, Business für 79 € als beliebtestes Paket und Individuell auf Anfrage. Jedes Paket verlinkt auf die Kontaktseite.“
+
+<Tabs label="Monatliche Pakete: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Pricing>
+            <PricingPlan name="Basis" price="49 €" period="pro Arbeitsplatz und Monat" description="Für kleine Büros mit wenigen Computern." actionLabel="Angebot anfragen" actionHref="/kontakt/">
+                - Updates und Virenschutz
+                - Tägliche Datensicherung
+                - Support per E-Mail an Werktagen
+            </PricingPlan>
+            <PricingPlan name="Business" price="79 €" period="pro Arbeitsplatz und Monat" description="Für Büros, die jeden Tag auf ihre IT angewiesen sind." featured badge="Am beliebtesten" actionLabel="Angebot anfragen" actionHref="/kontakt/">
+                - Alles aus Basis
+                - Telefon-Support innerhalb von 4 Stunden
+                - Pflege von Netzwerk und Firewall
+            </PricingPlan>
+            <PricingPlan name="Individuell" price="Auf Anfrage" description="Für Praxen und Kanzleien mit Spezialsoftware." actionLabel="Gespräch vereinbaren" actionHref="/kontakt/">
+                - Alles aus Business
+                - Termine vor Ort nach Bedarf
+                - Ein fester Ansprechpartner
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Basis" price="49 €" period="pro Arbeitsplatz und Monat" description="Für kleine Büros mit wenigen Computern." actionLabel="Angebot anfragen" actionHref="/kontakt/">
+                - Updates und Virenschutz
+                - Tägliche Datensicherung
+                - Support per E-Mail an Werktagen
+            </PricingPlan>
+            <PricingPlan name="Business" price="79 €" period="pro Arbeitsplatz und Monat" description="Für Büros, die jeden Tag auf ihre IT angewiesen sind." featured badge="Am beliebtesten" actionLabel="Angebot anfragen" actionHref="/kontakt/">
+                - Alles aus Basis
+                - Telefon-Support innerhalb von 4 Stunden
+                - Pflege von Netzwerk und Firewall
+            </PricingPlan>
+            <PricingPlan name="Individuell" price="Auf Anfrage" description="Für Praxen und Kanzleien mit Spezialsoftware." actionLabel="Gespräch vereinbaren" actionHref="/kontakt/">
+                - Alles aus Business
+                - Termine vor Ort nach Bedarf
+                - Ein fester Ansprechpartner
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

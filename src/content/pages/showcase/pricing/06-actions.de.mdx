@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Zum nächsten Schritt führen</Eyebrow>
+
+## Aktions-Link
+
+`actionLabel` und `actionHref` ergänzen einen Button unten im Paket; setze beide oder keinen. Der Button eines hervorgehobenen Pakets ist gefüllt, die anderen sind umrandet. Nutze eine Beschriftung, die sagt, was passiert, etwa „Angebot anfragen“, und verlinke eine Kontakt- oder Bestellseite. Interne Links beginnen mit `/`.
+
+<Tabs label="Paket mit Aktion: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Pricing>
+            <PricingPlan name="Basis" price="49 €" period="pro Monat" actionLabel="Angebot anfragen" actionHref="/kontakt/">
+                - Updates und Virenschutz
+                - Tägliche Datensicherung
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Basis" price="49 €" period="pro Monat" actionLabel="Angebot anfragen" actionHref="/kontakt/">
+                - Updates und Virenschutz
+                - Tägliche Datensicherung
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

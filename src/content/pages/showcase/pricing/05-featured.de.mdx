@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Ein Paket empfehlen</Eyebrow>
+
+## Hervorgehobenes Paket mit Badge
+
+`featured` rahmt ein Paket in der Theme-Farbe; nutze es für höchstens ein Paket. `badge` ergänzt ein kurzes Label über dem Namen, etwa „Am beliebtesten“. Das Badge ist Text und wird vorgelesen, der Rahmen ist also nicht der einzige Hinweis.
+
+<Tabs label="Hervorgehobenes Paket: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Pricing>
+            <PricingPlan name="Business" price="79 €" period="pro Monat" featured badge="Am beliebtesten">
+                - Alles aus Basis
+                - Telefon-Support innerhalb von 4 Stunden
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Business" price="79 €" period="pro Monat" featured badge="Am beliebtesten">
+                - Alles aus Basis
+                - Telefon-Support innerhalb von 4 Stunden
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

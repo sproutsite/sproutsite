@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="Pricing properties">
+
+| Component   | Property                    | Default   | Accepted values                                                                |
+| ----------- | --------------------------- | --------- | ------------------------------------------------------------------------------ |
+| Pricing     | `color`                     | `primary` | primary, secondary, accent, neutral, info, success, warning, error, or CSS hex |
+| Pricing     | Content                     | Required  | 1 to 4 `PricingPlan` elements                                                  |
+| PricingPlan | `name`                      | Required  | Name of the package                                                            |
+| PricingPlan | `price`                     | Required  | Price as text, for example `€49`                                               |
+| PricingPlan | `period`                    | None      | Non-empty text after the price                                                 |
+| PricingPlan | `description`               | None      | Non-empty sentence below the price                                             |
+| PricingPlan | `featured`                  | Off       | Bare flag `featured`                                                           |
+| PricingPlan | `badge`                     | None      | Non-empty short label                                                          |
+| PricingPlan | `actionLabel`, `actionHref` | None      | Both together: button text and link                                            |
+| PricingPlan | `headingLevel`              | `3`       | 2 to 6                                                                         |
+| PricingPlan | Content                     | Required  | Included services as a Markdown list                                           |
+
+</ContentTable>
+
+Use price tables when your prices are fixed and comparable. Keep each plan to three to six services, name the same kind of service in the same order across plans, and state whether prices include VAT. For prices that depend on the project, a short text with a contact link is often clearer. For the steps after an order, use [Steps](/showcase/steps/).
+
+Storybook shows the component under **Molecules/Pricing**. Try the color control and compare three plans, two plans, a single plan and plans without actions.

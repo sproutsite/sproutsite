@@ -337,6 +337,53 @@ export function normalizeMarkdown(
                     const label = attribute(node, 'label');
                     return typeof label === 'string' ? [paragraph(label)] : [];
                 }
+                if (node.name === 'PricingPlan') {
+                    const name = attribute(node, 'name');
+                    const price = attribute(node, 'price');
+                    const period = attribute(node, 'period');
+                    const description = attribute(node, 'description');
+                    const actionLabel = attribute(node, 'actionLabel');
+                    const actionHref = attribute(node, 'actionHref');
+                    if (typeof name !== 'string' || typeof price !== 'string')
+                        return children;
+                    const level = attribute(node, 'headingLevel');
+                    return [
+                        {
+                            type: 'heading',
+                            depth:
+                                typeof level === 'number' &&
+                                level >= 2 &&
+                                level <= 6
+                                    ? (level as 2 | 3 | 4 | 5 | 6)
+                                    : 3,
+                            children: [{ type: 'text', value: name }],
+                        },
+                        paragraph(
+                            `${price}${typeof period === 'string' ? ` ${period}` : ''}${typeof description === 'string' ? `. ${description}` : ''}`,
+                        ),
+                        ...children,
+                        ...(typeof actionLabel === 'string' &&
+                        typeof actionHref === 'string'
+                            ? [
+                                  {
+                                      type: 'paragraph' as const,
+                                      children: [
+                                          {
+                                              type: 'link' as const,
+                                              url: resolveLink(actionHref),
+                                              children: [
+                                                  {
+                                                      type: 'text' as const,
+                                                      value: actionLabel,
+                                                  },
+                                              ],
+                                          },
+                                      ],
+                                  },
+                              ]
+                            : []),
+                    ];
+                }
                 if (node.name === 'Mockup') {
                     const alt = attribute(node, 'imageAlt');
                     return typeof alt === 'string' ? [paragraph(alt)] : [];

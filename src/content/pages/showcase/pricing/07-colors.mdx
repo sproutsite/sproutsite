@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Match your colors</Eyebrow>
+
+## Theme and custom colors
+
+`color` on `Pricing` sets the checkmarks and the frame of the featured plan. It accepts the theme colors `primary` (default), `secondary`, `accent`, `neutral`, `info`, `success`, `warning` and `error`, or a CSS hex color. `headingLevel` on a plan changes the heading level of its name from 2 to 6 when the page structure needs it.
+
+<Tabs label="Pricing in a custom color: preview and code">
+    <Tab title="Preview">
+        <Pricing color="#527b37">
+            <PricingPlan name="Workshop" price="€390" period="per day" featured>
+                - Up to eight people
+                - Materials included
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing color="#527b37">
+            <PricingPlan name="Workshop" price="€390" period="per day" featured>
+                - Up to eight people
+                - Materials included
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

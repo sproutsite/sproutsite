@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Lead to the next step</Eyebrow>
+
+## Action link
+
+`actionLabel` and `actionHref` add a button at the bottom of the plan; set both or neither. The button of a featured plan is filled, the others are outlined. Use a label that says what happens, for example “Request an offer”, and link to a contact or order page. Internal links start with `/`.
+
+<Tabs label="Pricing plan with an action: preview and code">
+    <Tab title="Preview">
+        <Pricing>
+            <PricingPlan name="Basic" price="€49" period="per month" actionLabel="Request an offer" actionHref="/contact/">
+                - Updates and virus protection
+                - Daily backups
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Basic" price="€49" period="per month" actionLabel="Request an offer" actionHref="/contact/">
+                - Updates and virus protection
+                - Daily backups
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

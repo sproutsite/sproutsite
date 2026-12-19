@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Recommend one package</Eyebrow>
+
+## Featured plan with a badge
+
+`featured` frames a plan in the theme color; use it for at most one plan. `badge` adds a short label above the name, such as “Most popular”. The badge is text, so it is read aloud, and the frame is not the only hint.
+
+<Tabs label="Featured pricing plan: preview and code">
+    <Tab title="Preview">
+        <Pricing>
+            <PricingPlan name="Business" price="€79" period="per month" featured badge="Most popular">
+                - Everything in Basic
+                - Phone support within 4 hours
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Business" price="€79" period="per month" featured badge="Most popular">
+                - Everything in Basic
+                - Phone support within 4 hours
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

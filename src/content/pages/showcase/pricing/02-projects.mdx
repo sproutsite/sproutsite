@@ -1,0 +1,51 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Prices for one-off projects
+
+**When to use:** To show fixed prices for projects without a subscription, such as a website, an office move or a workshop.
+
+**Ask your agent:** “Show two project prices side by side: office move for €1,200 and new network for €2,500, each with three included services.”
+
+<Tabs label="Prices for one-off projects: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Pricing>
+            <PricingPlan name="Office move" price="€1,200" description="Fixed price for up to ten workplaces.">
+                - Dismantling and setup
+                - Network and printers on the first day
+                - Two hours of follow-up support
+            </PricingPlan>
+            <PricingPlan name="New network" price="from €2,500" description="Planning and installation for one location.">
+                - On-site survey
+                - Firewall and Wi-Fi
+                - Documentation of all devices
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Office move" price="€1,200" description="Fixed price for up to ten workplaces.">
+                - Dismantling and setup
+                - Network and printers on the first day
+                - Two hours of follow-up support
+            </PricingPlan>
+            <PricingPlan name="New network" price="from €2,500" description="Planning and installation for one location.">
+                - On-site survey
+                - Firewall and Wi-Fi
+                - Documentation of all devices
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

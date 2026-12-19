@@ -1,0 +1,90 @@
+---
+import Badge from '#sproutsite/badge';
+import Button from '#sproutsite/button';
+
+/** One package inside Pricing: name, price, included services and an optional action. */
+interface Props {
+    /** Name of the package. */
+    name: string;
+    /** The price as written, for example `€49` or `On request`. */
+    price: string;
+    /** Optional billing period after the price, for example `per month`. */
+    period?: string;
+    /** Optional one-sentence summary below the price. */
+    description?: string;
+    /** Highlights the plan with a colored frame. */
+    featured?: boolean;
+    /** Optional short label above the name, for example `Most popular`. */
+    badge?: string;
+    /** Label of the action link; requires `actionHref`. */
+    actionLabel?: string;
+    /** Target of the action link; requires `actionLabel`. */
+    actionHref?: string;
+    /** Heading level of the package name. Default 3. */
+    headingLevel?: 2 | 3 | 4 | 5 | 6;
+}
+const {
+    name,
+    price,
+    period,
+    description,
+    featured = false,
+    badge,
+    actionLabel,
+    actionHref,
+    headingLevel = 3,
+} = Astro.props;
+if (!name?.trim()) throw new Error('PricingPlan requires a non-empty name.');
+if (typeof price !== 'string' || !price.trim())
+    throw new Error('PricingPlan requires a non-empty price string.');
+for (const [key, value] of [
+    ['period', period],
+    ['description', description],
+    ['badge', badge],
+] as const)
+    if (value !== undefined && !value.trim())
+        throw new Error(`PricingPlan ${key} must not be empty.`);
+if (Boolean(actionLabel?.trim()) !== Boolean(actionHref?.trim()))
+    throw new Error(
+        'PricingPlan requires actionLabel and actionHref together, or neither prop.',
+    );
+if (![2, 3, 4, 5, 6].includes(headingLevel))
+    throw new Error('PricingPlan headingLevel must be 2, 3, 4, 5, or 6.');
+if (!Astro.slots.has('default'))
+    throw new Error('PricingPlan requires the included services as content.');
+const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+---
+
+<li class:list={['ss-pricing-plan', { 'ss-pricing-plan--featured': featured }]}>
+    <div class="ss-pricing-plan__header">
+        {badge && (
+            <span class="ss-pricing-plan__badge">
+                <Badge variant="primary" size="sm">
+                    {badge}
+                </Badge>
+            </span>
+        )}
+        <Heading class="ss-pricing-plan__name">{name}</Heading>
+        <p class="ss-pricing-plan__price">
+            <span class="ss-pricing-plan__amount">{price}</span>
+            {period && <span class="ss-pricing-plan__period">{period}</span>}
+        </p>
+        {description && (
+            <p class="ss-pricing-plan__description">{description}</p>
+        )}
+    </div>
+    <div class="ss-pricing-plan__features content-prose">
+        <slot />
+    </div>
+    {actionLabel && actionHref && (
+        <div class="ss-pricing-plan__action">
+            <Button
+                href={actionHref}
+                variant="primary"
+                style={featured ? 'solid' : 'outline'}
+            >
+                {actionLabel}
+            </Button>
+        </div>
+    )}
+</li>

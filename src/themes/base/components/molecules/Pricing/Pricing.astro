@@ -1,0 +1,33 @@
+---
+import { isHexColor } from '../../../../../lib/sproutsite/colors.js';
+
+const colors = [
+    'primary',
+    'secondary',
+    'accent',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+] as const;
+
+/** A list of one to four PricingPlan packages, side by side when there is room. */
+interface Props {
+    /** Semantic theme color or CSS hex color of the checkmarks and the featured plan. */
+    color?: (typeof colors)[number] | `#${string}`;
+}
+const { color = 'primary' } = Astro.props;
+const customColor = isHexColor(color);
+if (!customColor && !(colors as readonly string[]).includes(color))
+    throw new Error(
+        'Pricing color must be a semantic theme color or CSS hex color.',
+    );
+const style = `--ss-pricing-color: ${customColor ? color : `var(--color-${color})`}`;
+---
+
+<div class="ss-pricing not-prose" style={style}>
+    <ul class="ss-pricing__list">
+        <slot />
+    </ul>
+</div>

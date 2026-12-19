@@ -1,0 +1,61 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Monthly packages
+
+**When to use:** To show recurring offers with fixed prices, such as maintenance contracts or memberships, so visitors can compare them at a glance.
+
+**Ask your agent:** “Add a price table with three IT support packages: Basic for €49, Business for €79 as the most popular, and Custom on request. Each links to the contact page.”
+
+<Tabs label="Monthly packages: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Pricing>
+            <PricingPlan name="Basic" price="€49" period="per workplace and month" description="For small offices with a few computers." actionLabel="Request an offer" actionHref="/contact/">
+                - Updates and virus protection
+                - Daily backups
+                - Support by email on working days
+            </PricingPlan>
+            <PricingPlan name="Business" price="€79" period="per workplace and month" description="For offices that depend on their IT every day." featured badge="Most popular" actionLabel="Request an offer" actionHref="/contact/">
+                - Everything in Basic
+                - Support by phone within 4 hours
+                - Network and firewall care
+            </PricingPlan>
+            <PricingPlan name="Custom" price="On request" description="For practices and firms with special software." actionLabel="Talk to us" actionHref="/contact/">
+                - Everything in Business
+                - On-site visits as needed
+                - A fixed contact person
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Basic" price="€49" period="per workplace and month" description="For small offices with a few computers." actionLabel="Request an offer" actionHref="/contact/">
+                - Updates and virus protection
+                - Daily backups
+                - Support by email on working days
+            </PricingPlan>
+            <PricingPlan name="Business" price="€79" period="per workplace and month" description="For offices that depend on their IT every day." featured badge="Most popular" actionLabel="Request an offer" actionHref="/contact/">
+                - Everything in Basic
+                - Support by phone within 4 hours
+                - Network and firewall care
+            </PricingPlan>
+            <PricingPlan name="Custom" price="On request" description="For practices and firms with special software." actionLabel="Talk to us" actionHref="/contact/">
+                - Everything in Business
+                - On-site visits as needed
+                - A fixed contact person
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

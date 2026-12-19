@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Farben anpassen</Eyebrow>
+
+## Theme- und eigene Farben
+
+`color` an `Pricing` färbt die Häkchen und den Rahmen des hervorgehobenen Pakets. Erlaubt sind die Theme-Farben `primary` (Standard), `secondary`, `accent`, `neutral`, `info`, `success`, `warning` und `error` oder eine CSS-Hex-Farbe. `headingLevel` an einem Paket ändert die Überschriftenebene seines Namens zwischen 2 und 6, wenn die Seitenstruktur es verlangt.
+
+<Tabs label="Preistabelle in eigener Farbe: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Pricing color="#527b37">
+            <PricingPlan name="Workshop" price="390 €" period="pro Tag" featured>
+                - Bis zu acht Personen
+                - Material inklusive
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing color="#527b37">
+            <PricingPlan name="Workshop" price="390 €" period="pro Tag" featured>
+                - Bis zu acht Personen
+                - Material inklusive
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Gezielt konfigurieren</Eyebrow>
+
+## Parameter und Einsatzbereiche
+
+<ContentTable caption="Pricing-Parameter">
+
+| Komponente  | Parameter                   | Standard  | Erlaubte Werte                                                                  |
+| ----------- | --------------------------- | --------- | ------------------------------------------------------------------------------- |
+| Pricing     | `color`                     | `primary` | primary, secondary, accent, neutral, info, success, warning, error oder CSS-Hex |
+| Pricing     | Inhalt                      | Pflicht   | 1 bis 4 `PricingPlan`-Elemente                                                  |
+| PricingPlan | `name`                      | Pflicht   | Name des Pakets                                                                 |
+| PricingPlan | `price`                     | Pflicht   | Preis als Text, etwa `49 €`                                                     |
+| PricingPlan | `period`                    | Keine     | Nicht leerer Text hinter dem Preis                                              |
+| PricingPlan | `description`               | Keine     | Nicht leerer Satz unter dem Preis                                               |
+| PricingPlan | `featured`                  | Aus       | Flag `featured` ohne Wert                                                       |
+| PricingPlan | `badge`                     | Keins     | Nicht leeres kurzes Label                                                       |
+| PricingPlan | `actionLabel`, `actionHref` | Keine     | Beide zusammen: Button-Text und Link                                            |
+| PricingPlan | `headingLevel`              | `3`       | 2 bis 6                                                                         |
+| PricingPlan | Inhalt                      | Pflicht   | Enthaltene Leistungen als Markdown-Liste                                        |
+
+</ContentTable>
+
+Preistabellen passen, wenn deine Preise fest und vergleichbar sind. Halte jedes Paket bei drei bis sechs Leistungen, nenne gleiche Leistungen in allen Paketen in derselben Reihenfolge und gib an, ob die Preise die Mehrwertsteuer enthalten. Hängen Preise vom Projekt ab, ist ein kurzer Text mit Kontakt-Link oft klarer. Für die Schritte nach einer Bestellung passen [Schritte](/showcase/schritte/).
+
+Storybook zeigt die Komponente unter **Molecules/Pricing**. Teste das Farb-Control und vergleiche drei Pakete, zwei Pakete, ein einzelnes Paket und Pakete ohne Aktion.

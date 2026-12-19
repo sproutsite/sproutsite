@@ -126,6 +126,14 @@ export const baseComponents = {
         '../themes/base/components/molecules/Mockup/Mockup.astro',
         import.meta.url,
     ),
+    Pricing: new URL(
+        '../themes/base/components/molecules/Pricing/Pricing.astro',
+        import.meta.url,
+    ),
+    PricingPlan: new URL(
+        '../themes/base/components/molecules/PricingPlan/PricingPlan.astro',
+        import.meta.url,
+    ),
     Column: new URL(
         '../themes/base/components/layout/Column/Column.astro',
         import.meta.url,

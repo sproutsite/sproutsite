@@ -1,0 +1,42 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Pricing, PricingPlan } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Mit einem Paket beginnen</Eyebrow>
+
+## Name, Preis und Leistungen
+
+`Pricing` enthält ein bis vier `PricingPlan`-Pakete. Jedes Paket braucht einen `name`, einen `price` als Text und die enthaltenen Leistungen als Markdown-Liste; Häkchen ersetzen die Aufzählungspunkte. `period` steht hinter dem Preis, `description` ergänzt einen Satz darunter. Schreib den Preis so, wie Besucher ihn lesen sollen, mit Währung, etwa `49 €` oder `Auf Anfrage`.
+
+**Atomic Design:** `Pricing` und `PricingPlan` sind Molecules in `components/molecules/`. Die Pakete bilden eine Liste, jeder Name ist eine `h3`; so springen Screenreader von Paket zu Paket.
+
+<Tabs label="Paket mit Name, Preis und Leistungen: Vorschau und Code">
+    <Tab title="Vorschau">
+        <Pricing>
+            <PricingPlan name="Basis" price="49 €" period="pro Monat">
+                - Updates und Virenschutz
+                - Tägliche Datensicherung
+            </PricingPlan>
+        </Pricing>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { Pricing, PricingPlan } from 'sproutsite/components';
+
+        <Pricing>
+            <PricingPlan name="Basis" price="49 €" period="pro Monat">
+                - Updates und Virenschutz
+                - Tägliche Datensicherung
+            </PricingPlan>
+        </Pricing>
+        ```
+    </Tab>
+
+</Tabs>

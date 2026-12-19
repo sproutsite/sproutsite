@@ -1,0 +1,119 @@
+@layer components {
+    .ss-pricing-plan {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        min-width: 0;
+        padding: 1.5rem;
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-box);
+        background: var(--color-base-100);
+        box-shadow: 0 1px 3px
+            color-mix(in oklab, var(--color-base-content) 8%, transparent);
+
+        .ss-pricing-plan__header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* The badge sits on the top edge, so prices stay aligned across plans. */
+        .ss-pricing-plan__badge {
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline-start: 1.5rem;
+            display: flex;
+            transform: translateY(-50%);
+        }
+
+        .ss-pricing-plan__name {
+            margin: 0;
+            font-size: 1.25rem;
+            line-height: 1.3;
+        }
+
+        .ss-pricing-plan__price {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.25rem 0.5rem;
+            margin: 0;
+        }
+
+        .ss-pricing-plan__amount {
+            font-family: var(--font-heading);
+            font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .ss-pricing-plan__period,
+        .ss-pricing-plan__description {
+            color: color-mix(
+                in oklab,
+                var(--color-base-content) 75%,
+                transparent
+            );
+            font-size: 0.9375rem;
+        }
+
+        .ss-pricing-plan__description {
+            margin: 0;
+        }
+
+        /* Included services: a checkmark replaces the bullet. */
+        .ss-pricing-plan__features {
+            flex: 1;
+
+            > :first-child {
+                margin-top: 0;
+            }
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+
+            ul {
+                padding-inline-start: 0;
+                list-style: none;
+
+                > li {
+                    position: relative;
+                    margin-block: 0.5rem;
+                    padding-inline-start: 1.75rem;
+
+                    &::marker {
+                        content: none;
+                    }
+
+                    &::before {
+                        position: absolute;
+                        inset-block-start: 0.3em;
+                        inset-inline-start: 0;
+                        width: 1.125rem;
+                        height: 1.125rem;
+                        background-color: var(--ss-pricing-color);
+                        content: '';
+                        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+                            center / contain no-repeat;
+                    }
+                }
+            }
+        }
+
+        .ss-pricing-plan__action {
+            display: flex;
+
+            > * {
+                flex: 1;
+            }
+        }
+
+        &.ss-pricing-plan--featured {
+            border: 2px solid var(--ss-pricing-color);
+            box-shadow: 0 6px 20px
+                color-mix(in oklab, var(--ss-pricing-color) 18%, transparent);
+        }
+    }
+}

@@ -153,6 +153,8 @@ const teamMemberComponentImport =
     /^import\s*\{\s*TeamMember\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const testimonialComponentImport =
     /^import\s*\{\s*Testimonial\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const pricingComponentImport =
+    /^import\s*\{\s*(?:Pricing\s*,\s*PricingPlan|PricingPlan\s*,\s*Pricing)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const mockupComponentImport =
     /^import\s*\{\s*Mockup\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
@@ -277,6 +279,7 @@ function validateMdxLayout(
     const validatedAccordionItems = new Set<MdxNode>();
     const validatedSteps = new Set<MdxNode>();
     const validatedStats = new Set<MdxNode>();
+    const validatedPricingPlans = new Set<MdxNode>();
     const validatedTimelineItems = new Set<MdxNode>();
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
@@ -354,6 +357,7 @@ function validateMdxLayout(
                     !teamMemberComponentImport.test(importValue) &&
                     !testimonialComponentImport.test(importValue) &&
                     !mockupComponentImport.test(importValue) &&
+                    !pricingComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
                     fail(
@@ -934,6 +938,122 @@ function validateMdxLayout(
                         component === 'Avatar'
                             ? 'Avatar requires a non-empty name and accepts an imported local image, size (sm, md, lg or xl), shape (circle or rounded), a semantic or hex color and boolean decorative; it takes no content.'
                             : 'TeamMember requires non-empty name and role and accepts an imported local image, layout (vertical or horizontal), variant (box or plain), a semantic or hex color and a numeric headingLevel from 2 to 6.',
+                    );
+            } else if (mdxNode.name === 'Pricing') {
+                usedComponents.add('Pricing');
+                const attributes = mdxNode.attributes ?? [];
+                const children = mdxNode.children ?? [];
+                const plans = children.filter(
+                    (child) =>
+                        child.type === 'mdxJsxFlowElement' &&
+                        child.name === 'PricingPlan',
+                );
+                const color = attributes.find(
+                    (attribute) => attribute.name === 'color',
+                )?.value;
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            attribute.name !== 'color',
+                    ) ||
+                    attributes.length > 1 ||
+                    (color !== undefined &&
+                        (typeof color !== 'string' ||
+                            (!isHexColor(color) &&
+                                ![
+                                    'primary',
+                                    'secondary',
+                                    'accent',
+                                    'neutral',
+                                    'info',
+                                    'success',
+                                    'warning',
+                                    'error',
+                                ].includes(color)))) ||
+                    plans.length < 1 ||
+                    plans.length > 4 ||
+                    children.some(
+                        (child) =>
+                            !plans.includes(child) &&
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Pricing accepts an optional semantic or hex color and requires 1 to 4 direct PricingPlan children.',
+                    );
+                plans.forEach((plan) => validatedPricingPlans.add(plan));
+            } else if (mdxNode.name === 'PricingPlan') {
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const optionalText = (name: string) => {
+                    const entry = value(name);
+                    return (
+                        entry === undefined ||
+                        (typeof entry === 'string' && entry.trim() !== '')
+                    );
+                };
+                const featured = attributes.find(
+                    (attribute) => attribute.name === 'featured',
+                );
+                const headingLevel = value('headingLevel');
+                const level =
+                    headingLevel !== null &&
+                    typeof headingLevel === 'object' &&
+                    typeof headingLevel?.value === 'string'
+                        ? Number(headingLevel.value)
+                        : undefined;
+                if (
+                    !validatedPricingPlans.has(mdxNode) ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            ![
+                                'name',
+                                'price',
+                                'period',
+                                'description',
+                                'featured',
+                                'badge',
+                                'actionLabel',
+                                'actionHref',
+                                'headingLevel',
+                            ].includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    typeof value('name') !== 'string' ||
+                    !String(value('name')).trim() ||
+                    typeof value('price') !== 'string' ||
+                    !String(value('price')).trim() ||
+                    !optionalText('period') ||
+                    !optionalText('description') ||
+                    !optionalText('badge') ||
+                    !optionalText('actionLabel') ||
+                    !optionalText('actionHref') ||
+                    (value('actionLabel') === undefined) !==
+                        (value('actionHref') === undefined) ||
+                    (typeof value('actionHref') === 'string' &&
+                        /^(?:javascript:|data:|\/\/)/i.test(
+                            String(value('actionHref')),
+                        )) ||
+                    (featured !== undefined && featured.value !== null) ||
+                    (headingLevel !== undefined &&
+                        (level === undefined ||
+                            ![2, 3, 4, 5, 6].includes(level))) ||
+                    !(mdxNode.children ?? []).some(
+                        (child) =>
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'PricingPlan must be a direct child of Pricing with non-empty name and price strings and the included services as content; it accepts non-empty period, description and badge, a bare featured flag, actionLabel and actionHref together, and headingLevel 2 to 6.',
                     );
             } else if (mdxNode.name === 'Mockup') {
                 usedComponents.add('Mockup');
