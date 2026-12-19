@@ -71,7 +71,7 @@ test('rejects orphan panels and missing labels', () => {
 test('accepts button controls with Lucide icons and rejects invalid values', () => {
     assert.doesNotThrow(() =>
         validate(
-            `<SelectPanels label="Group" control="buttons">\n${details.replace('label="Details"', 'label="Details" icon="Bike"')}\n${overview}\n</SelectPanels>\n\n<SelectPanels label="Second" control="select">\n${overview}\n</SelectPanels>`,
+            `<SelectPanels label="Group" control="buttons">\n${details.replace('label="Details"', 'label="Details" icon="PersonCycling"')}\n${overview}\n</SelectPanels>\n\n<SelectPanels label="Second" control="select">\n${overview}\n</SelectPanels>`,
         ),
     );
     assert.throws(

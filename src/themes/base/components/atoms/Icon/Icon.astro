@@ -1,11 +1,19 @@
 ---
 import { icons } from '@lucide/astro';
 import { isHexColor } from '../../../../../lib/sproutsite/colors.js';
+import {
+    lucideReplacement,
+    warnDeprecatedLucideName,
+    type DeprecatedLucideName,
+} from '../../../../../lib/sproutsite/lucide-aliases.js';
 
 /** A locally rendered Lucide SVG; decorative unless a label is provided. */
 interface Props {
-    /** Canonical Lucide component name, for example Sprout or ArrowRight. */
-    name: keyof typeof icons;
+    /**
+     * Canonical Lucide component name, for example Sprout or ArrowRight.
+     * Renamed names listed in `lucide-aliases.ts` still work with a build warning.
+     */
+    name: keyof typeof icons | DeprecatedLucideName;
     /** Width and height in pixels. */
     size?: number;
     /** Stroke width in the icon's 24 × 24 coordinate system. */
@@ -44,7 +52,9 @@ const {
     background,
     label,
 } = Astro.props;
-if (!Object.hasOwn(icons, name)) {
+const replacement = lucideReplacement(name);
+const iconName = (replacement ?? name) as keyof typeof icons;
+if (!Object.hasOwn(icons, iconName)) {
     throw new Error(
         `Sproutsite Icon: unknown Lucide name "${name}". Use a canonical component name such as Sprout or ArrowRight.`,
     );
@@ -72,7 +82,8 @@ if (
 if (label !== undefined && !label.trim()) {
     throw new Error('Sproutsite Icon: label must be non-empty when provided.');
 }
-const LucideIcon = icons[name];
+if (replacement) warnDeprecatedLucideName(name, Astro.url.pathname);
+const LucideIcon = icons[iconName];
 ---
 
 <LucideIcon

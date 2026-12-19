@@ -11,6 +11,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - `Pricing` and `PricingPlan` show one to four packages side by side, each with a name, a price, an optional period and description, the included services as a Markdown list with checkmarks, and an optional action button. `featured` frames one recommended plan, `badge` adds a short label, and `color` on `Pricing` sets the checkmarks and the featured frame. Import them with `import { Pricing, PricingPlan } from 'sproutsite/components';`. Examples are on the new Showcase page `/showcase/pricing/`.
 
+### Fixed
+
+- Websites that use a Lucide icon name renamed in `@lucide/astro` 1.94 build again. A fresh install could receive the newer Lucide version within Sproutsite's dependency range, and `Icon` (also used by `icon` props such as on `SelectPanel`, `Step` or `Feature`) then stopped the build with "unknown Lucide name", for example for `Bike`. Nineteen such names, including `Bike`, `Accessibility`, `PersonStanding`, `Link2` and `Unlink`, now render their renamed icons. The build warns once per name and page with the replacement, for example `PersonCycling` for `Bike`. Replace these names soon; a future breaking release may remove them.
+
 ## [0.8.2] - 2026-12-17
 
 ### Added

@@ -13,7 +13,7 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Ein Icon auswählen
 
-Suche ein Symbol im [Lucide-Katalog](https://lucide.dev/icons/). Verwende den offiziellen Astro-Komponentennamen in PascalCase: Aus `arrow-right` wird `ArrowRight`, aus `file-text` wird `FileText` und aus `sprout` wird `Sprout`. Ein unbekannter Name bricht den Build mit einer Fehlermeldung ab.
+Suche ein Symbol im [Lucide-Katalog](https://lucide.dev/icons/). Verwende den offiziellen Astro-Komponentennamen in PascalCase: Aus `arrow-right` wird `ArrowRight`, aus `file-text` wird `FileText` und aus `sprout` wird `Sprout`. Ein unbekannter Name bricht den Build mit einer Fehlermeldung ab. Benennt Lucide ein Icon um, funktioniert der alte Name vorerst weiter: Der Build zeigt eine Warnung mit der Seite und dem neuen Namen, etwa wird aus `Bike` jetzt `PersonCycling`. Ersetze alte Namen bald, denn eine künftige Sproutsite-Version kann sie entfernen.
 
 <Tabs label="Icon auswählen: Vorschau und Code" variant="border">
     <Tab title="Vorschau">
