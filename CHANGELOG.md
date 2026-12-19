@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.5] - 2026-12-20
+
 ### Added
 
 - Optional `LEGAL_PHONE` in `.env` for `LegalIdentity`. Write it with `+` and the country code, for example `+49 351 1234567`. The contact and controller cards show it as a phone link, and `<LegalIdentity part="phone" />` inserts the link on its own. Without the key, nothing changes.
