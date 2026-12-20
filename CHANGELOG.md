@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.6] - 2026-12-20
+
 ### Changed
 
 - A contact `Form` with `response="inline"` is cleared after a successful submission, so a visitor does not send the same message twice by accident. After an error, the input stays in place. The image, store and lookup variants keep their input.
