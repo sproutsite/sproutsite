@@ -152,6 +152,9 @@ document.addEventListener('submit', async (event) => {
                 : copy[kind],
             list,
         );
+        // A sent message is done; clear it so it is not sent twice by accident.
+        // Other variants keep their input because the result refers to it.
+        if (kind === 'contact') form.reset();
     } catch {
         showFeedback('error', copy.error);
     } finally {
