@@ -1,0 +1,5 @@
+title: Matomo and Cookie Consent Without Custom Code
+description: Set up Matomo in site.yaml, customize the banner, and check when tracking starts and stops.
+pubDate: 2026-12-20
+image: ../_assets/matomo-consent.png
+imageAlt: Bar chart behind a cookie banner with buttons to decline or accept

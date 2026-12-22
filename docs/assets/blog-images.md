@@ -117,3 +117,35 @@ The English and German blog cards share this PNG. OpenAI's built-in image-genera
 ```text
 Create a new 16:9 Sproutsite blog cover by editing the attached Browser Scripts and Analytics blog illustration. Treat the source as a locked studio photograph. Keep its exact pale cool gray-blue wall around #d9e3eb, including both upper corners; keep the exact silhouette, crest position, scale and navy-to-petrol color transition of its one broad wave, with its soft lower fade into the pale studio floor. Preserve the same white oval plinth, little muted green leaves, shadows, camera, crop, matte ceramic lighting and prominent close framing. Change only the foreground motif. Keep a single rounded white browser with a navy header and three small pale dots. Replace the code symbol, consent bar and analytics chart with three simple editorial article rows (short navy and pale blue placeholder lines on white), and put one large rounded petrol-teal ceramic tile in front of the browser's lower right, embossed with the unmistakable white RSS symbol: a small circular dot in the bottom left and exactly two concentric quarter arcs, opening upwards and to the right, no other symbols. The RSS tile should be central enough that its whole symbol stays visible in a narrow card crop. The motif fills approximately 80% of width and 70% of height, with the objects centered and a modest breathing margin. No readable text, numbers, watermarks, orange, dark upper wall, extra waves, hard horizon, gloss, or neon. Keep strong visual continuity with the original blog cover.
 ```
+
+## December 20, 2026 — themes, navigation, service pages, and Matomo
+
+OpenAI ImageGen edited `src/content/blog/_assets/blog-rss.png` separately for each cover. Both languages use the same unmodified output. Each prompt consists of this shared instruction followed by a space and the corresponding subject below.
+
+```text
+Edit the attached Sproutsite RSS cover into a matching 16:9 blog cover. Lock the background exactly: same pale #d9e3eb upper wall, same single broad navy-to-teal wave rising from mid-left to its crest high on the right, same soft fade down into the floor. Keep the low oval white plinth, little sage leaves, matte ceramic surfaces, soft studio shadows, camera and framing identical. Remove RSS symbol and article rows. Replace foreground only, centered and close, about 70% of width and 65% of height. Keep essential details near center for responsive cropping. No text, letters, digits, logos or watermark.
+```
+
+### `src/content/blog/_assets/three-themes.png`
+
+```text
+Three slightly overlapping rounded browser windows in a fan, central window in front. Show the same landscape web page in three treatments: left warm white and sage with centered lines, middle white with blue header and teal landscape, right deep petrol with a tall immersive mountain image and tiny peach accent. Keep all three easily identifiable.
+```
+
+### `src/content/blog/_assets/website-navigation.png`
+
+```text
+One white browser with a navy header. A row of three simple teal breadcrumb bars separated by crisp navy right chevrons, and a raised white dropdown menu with three rows, one highlighted in pale cyan and a small teal pointer choosing it.
+```
+
+### `src/content/blog/_assets/service-page.png`
+
+```text
+A compact group of three white pricing plan cards, middle raised with teal top and little white star, navy placeholder price bars and rows of teal checkmarks. A small white customer quote tile with teal quotation marks overlaps the lower right. No browser needed.
+```
+
+### `src/content/blog/_assets/matomo-consent.png`
+
+```text
+One rounded white browser with navy header and a raised teal ascending bar chart, a large white cookie consent panel across its lower half with a navy cookie pictogram with a bite taken out, and two distinct rounded buttons with X and check symbols.
+```

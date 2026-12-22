@@ -1,0 +1,5 @@
+title: Matomo und Cookie-Banner ohne eigenen Code
+description: Richte Matomo in site.yaml ein, passe den Banner an und prüfe, wann die Statistik startet und stoppt.
+pubDate: 2026-12-20
+image: ../_assets/matomo-consent.png
+imageAlt: Balkendiagramm hinter einem Cookie-Banner mit Schaltflächen zum Ablehnen und Zustimmen
