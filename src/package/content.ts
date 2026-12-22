@@ -79,6 +79,22 @@ export function createSproutsiteCollections(
         }),
     });
 
+    // Local images in hero.md resolve relative to the file and are optimized by Astro.
+    const relativeImage = (image: ImageFunction) =>
+        z.preprocess((value, context) => {
+            if (
+                typeof value !== 'string' ||
+                !(value.startsWith('./') || value.startsWith('../'))
+            ) {
+                context.addIssue({
+                    code: 'custom',
+                    message: 'must be a relative local image path',
+                });
+                return z.NEVER;
+            }
+            return value;
+        }, image());
+
     const documentSchema = ({ image }: { image: ImageFunction }) =>
         z.object({
             title: z.string().trim().min(1).optional(),
@@ -95,23 +111,13 @@ export function createSproutsiteCollections(
                                 publicBackgroundImage.safeParse(src).success,
                             'must be a public image path',
                         ),
-                    z.preprocess((value, context) => {
-                        if (
-                            typeof value !== 'string' ||
-                            !(value.startsWith('./') || value.startsWith('../'))
-                        ) {
-                            context.addIssue({
-                                code: 'custom',
-                                message: 'must be a relative local image path',
-                            });
-                            return z.NEVER;
-                        }
-                        return value;
-                    }, image()),
+                    relativeImage(image),
                 ])
                 .nullable()
                 .optional(),
             ...backgroundPositionFields,
+            image: relativeImage(image).optional(),
+            imageAlt: z.string().trim().min(1).optional(),
             actions: z.array(heroAction).min(1).max(2).optional(),
             claim: z.string().trim().min(1).optional(),
             tagline: z.string().trim().min(1).optional(),

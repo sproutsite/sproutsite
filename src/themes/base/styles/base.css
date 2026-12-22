@@ -59,6 +59,7 @@
 @import '../components/molecules/PricingPlan/PricingPlan.css';
 @import '../components/molecules/CardActions/CardActions.css';
 @import '../components/molecules/Breadcrumbs/Breadcrumbs.css';
+@import '../components/molecules/HeroSplit/HeroSplit.css';
 @import '../components/organisms/Header/Header.css';
 @import '../components/organisms/Footer/Footer.css';
 @import '../components/organisms/Hero/Hero.css';

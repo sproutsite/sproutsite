@@ -27,6 +27,23 @@ Lege neben dem Hero den Ordner `_assets` mit deinem Bild `werkstatt.jpg` an. Die
 
 `classes: null` entfernt die globalen Hero-Klassen; das Hintergrundbild wird unabhängig davon gewählt. Ohne lokale Bildangabe gilt der globale Standard. Mit `background-image: null` entfernst du diesen auf einer einzelnen Seite. Ohne globale und lokale Bildangabe wird kein Bild ausgegeben; CSS-Verläufe bleiben bestehen. Prüfe schmale und breite Bildschirme.
 
+### Ein Bild neben dem Text
+
+Für ein Foto oder eine Illustration neben dem Text setzt du `image` auf ein lokales Bild und beschreibst es in `imageAlt`. Ab einer Breite von 64rem steht das Bild rechts neben dem Text, auf kleineren Bildschirmen folgt es unter dem Text. Astro optimiert das Bild.
+
+```yaml
+---
+title: Willkommen in meiner Werkstatt
+eyebrow: Handwerk aus Dresden
+type: big
+image: ./_assets/werkstatt.jpg
+imageAlt: Eichentisch mit frischen Holzspänen auf einer Werkbank.
+---
+Möbel, Reparaturen und die Geschichten dahinter.
+```
+
+Das Bild ist Inhalt, deshalb beschreibt `imageAlt`, was darauf zu sehen ist; die Prüfung meldet einen Fehler, wenn eines der beiden Felder fehlt. `background-image` wirkt unabhängig davon weiter hinter dem ganzen Hero. Sieh dir den [Hero mit Bild](/showcase/heroes/image/) an.
+
 ### Ein Hintergrund für alle Seiten
 
 Lege die Datei etwa unter `public/backgrounds/hero-waves.svg` ab. Ergänze in der jeweiligen Website-Konfiguration:

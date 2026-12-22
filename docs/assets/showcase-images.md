@@ -306,3 +306,7 @@ Edit the supplied first-party Sproutsite Stats Showcase illustration into a land
 ## Websites built with Sproutsite
 
 `src/content/pages/showcase/_assets/benkert-life.jpg`, `sproutsite-dev.jpg` and `sproutsite-dev.de.jpg` are unedited browser screenshots of the live homepages https://benkert.life/, https://sproutsite.dev/ and https://sproutsite.dev/de/, taken on 2026-12-19 with Playwright (Chromium) at a 1672 × 941 viewport, JPEG quality 85. The statistics banner was hidden and Matomo requests were blocked. The operator of benkert.life permitted its use as a reference on 2026-12-19; the photo on it belongs to that website. Retake the screenshots when a homepage changes visibly.
+
+## Hero with an image example
+
+`src/content/pages/showcase/heroes/_assets/hero-image-services.png` is an unedited copy of the blog illustration `src/content/blog/_assets/service-page.png` (prompt and provenance in `docs/assets/blog-images.md`), copied on 2026-12-22 so the Showcase page does not depend on blog assets. Both languages of `/showcase/heroes/image/` use it as the `image` beside the hero text.

@@ -27,6 +27,23 @@ Create the `_assets` directory beside this hero and add your own `workshop.jpg`.
 
 `classes: null` removes the global hero classes; the background image is selected independently. Without a local image setting, the global default applies. Set `background-image: null` to remove it on one page. With neither a global nor local image, no image is rendered; CSS gradients remain. Test narrow screens as well as desktop.
 
+### An image beside the text
+
+To show a photo or illustration beside the text, set `image` to a local image and describe it in `imageAlt`. From a width of 64rem, the image appears to the right of the text; on smaller screens, it follows below the text. Astro optimizes the image.
+
+```yaml
+---
+title: Welcome to my workshop
+eyebrow: Handmade in Bristol
+type: big
+image: ./_assets/workshop.jpg
+imageAlt: Oak table with fresh wood shavings on a workbench.
+---
+Furniture, repairs and the stories behind them.
+```
+
+The image is content, so `imageAlt` describes what it shows; the check reports an error when one of the two fields is missing. `background-image` still works independently behind the whole hero. See the [hero with an image](/showcase/heroes/image/).
+
 ### One background for all pages
 
 Place the file at a path such as `public/backgrounds/hero-waves.svg`. Add this to the relevant site configuration:

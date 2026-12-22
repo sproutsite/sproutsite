@@ -92,6 +92,15 @@ const heroSchema = markdownSchema
         classes: z.array(heroClass).max(8).nullable().optional(),
         'background-image': z.string().trim().min(1).nullable().optional(),
         ...backgroundPositionFields,
+        image: z
+            .string()
+            .trim()
+            .regex(/^\.\.?\//, {
+                message:
+                    'must be a relative local image path such as ./_assets/photo.webp',
+            })
+            .optional(),
+        imageAlt: z.string().trim().min(1).optional(),
         actions: z.array(heroAction).min(1).max(2).optional(),
         claim: z.string().trim().min(1).optional(),
         tagline: z.string().trim().min(1).optional(),
@@ -102,6 +111,15 @@ const heroSchema = markdownSchema
                 code: 'custom',
                 path: ['titleHighlight'],
                 message: 'must occur in title',
+            });
+        }
+        if (Boolean(hero.image) !== Boolean(hero.imageAlt)) {
+            context.addIssue({
+                code: 'custom',
+                path: [hero.image ? 'imageAlt' : 'image'],
+                message: hero.image
+                    ? 'is required with image; describe what the photo shows'
+                    : 'is required with imageAlt',
             });
         }
     });

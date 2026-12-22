@@ -31,7 +31,9 @@ tagline: Ein kurzer unterstützender Claim.
 ---
 ```
 
-`background-image` überschreibt den globalen Standard `hero.background-image` aus `site.yaml`. Du kannst einen öffentlichen SVG- oder Rasterbildpfad wie `/backgrounds/hero-waves.svg` oder ein relatives lokales Bild wie `./_assets/hero-visual.png` verwenden. Lokale Rasterbilder optimiert Astro; öffentliche Dateien und SVGs bleiben unverändert. Ohne lokale Angabe gilt der globale Standard, mit `background-image: null` erscheint kein Bild. Fehlen beide Angaben, bleiben nur die vorhandenen CSS-Hintergründe. Aussagekräftige Bilder gehören mit Alternativtext in reguläre Sections.
+`background-image` überschreibt den globalen Standard `hero.background-image` aus `site.yaml`. Du kannst einen öffentlichen SVG- oder Rasterbildpfad wie `/backgrounds/hero-waves.svg` oder ein relatives lokales Bild wie `./_assets/hero-visual.png` verwenden. Lokale Rasterbilder optimiert Astro; öffentliche Dateien und SVGs bleiben unverändert. Ohne lokale Angabe gilt der globale Standard, mit `background-image: null` erscheint kein Bild. Fehlen beide Angaben, bleiben nur die vorhandenen CSS-Hintergründe. Aussagekräftige Bilder gehören mit Alternativtext in reguläre Sections oder mit `image` neben den Hero-Text.
+
+`image` stellt ein relatives lokales Bild wie `./_assets/team.jpg` ab `64rem` neben den Text und auf kleineren Bildschirmen darunter. Astro optimiert es. `imageAlt` ist zusammen mit `image` Pflicht und beschreibt das Bild; die Prüfung meldet ein fehlendes Partnerfeld. Der Hero erhält die Klasse `ss-hero--split`, das Bild steht in `ss-hero-split__media`. Websites können in ihrem CSS `--ss-hero-split-ratio` (Standard `4 / 3`) und `--ss-hero-split-radius` setzen. `image` ist unabhängig von `background-image`.
 
 Mit `background-position` oder `background-position-mobile` überschreibst du für diese Seite die jeweilige globale Einstellung. Felder ohne Angabe werden einzeln geerbt. Unterhalb von `64rem` verwendet das Standard-Theme die so ermittelte mobile Position, falls vorhanden, sonst die allgemeine Position. Möglich sind `center`, `top`, `bottom`, `left` und `right`.
 

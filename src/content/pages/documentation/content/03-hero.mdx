@@ -31,7 +31,9 @@ tagline: A short supporting tagline.
 ---
 ```
 
-`background-image` overrides the global `hero.background-image` from `site.yaml`. Use a public SVG/raster path such as `/backgrounds/hero-waves.svg` or a relative local image such as `./_assets/hero-visual.png`. Astro optimizes imported raster images; public files and SVGs are preserved. Omission inherits the global default; `background-image: null` disables it. With neither setting, only existing CSS backgrounds remain. Meaningful images belong in regular sections with alternative text.
+`background-image` overrides the global `hero.background-image` from `site.yaml`. Use a public SVG/raster path such as `/backgrounds/hero-waves.svg` or a relative local image such as `./_assets/hero-visual.png`. Astro optimizes imported raster images; public files and SVGs are preserved. Omission inherits the global default; `background-image: null` disables it. With neither setting, only existing CSS backgrounds remain. Meaningful images belong in regular sections with alternative text, or beside the hero text with `image`.
+
+`image` places a relative local image such as `./_assets/team.jpg` beside the text from `64rem` and below it on smaller screens. Astro optimizes it. `imageAlt` is required with `image` and describes the image; the check reports a missing partner field. The hero receives the `ss-hero--split` class, and the image is rendered in `ss-hero-split__media`. Websites can set `--ss-hero-split-ratio` (default `4 / 3`) and `--ss-hero-split-radius` in their CSS. `image` is independent of `background-image`.
 
 Set `background-position` or `background-position-mobile` to override the corresponding site-wide setting for this page. Omitted fields inherit individually. Below `64rem`, the default theme uses the resolved mobile position if set, otherwise the resolved general position. The values are `center`, `top`, `bottom`, `left`, and `right`.
 

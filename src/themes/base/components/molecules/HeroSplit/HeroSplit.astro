@@ -1,0 +1,30 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+    /** Content image from hero.md; without it only the slot is rendered. */
+    image?: ImageMetadata;
+    imageAlt?: string;
+}
+const { image, imageAlt } = Astro.props;
+---
+
+{image ? (
+    <div class="ss-hero-split site-shell">
+        <slot />
+        <div class="ss-hero-split__media">
+            <Image
+                class="ss-hero-split__image"
+                src={image}
+                alt={imageAlt ?? ''}
+                widths={[480, 720, 960, 1280]}
+                sizes="(min-width: 64rem) 40vw, 100vw"
+                loading="eager"
+                fetchpriority="high"
+            />
+        </div>
+    </div>
+) : (
+    <slot />
+)}

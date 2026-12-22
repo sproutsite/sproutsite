@@ -6,7 +6,7 @@ tone:
 
 ## Details for implementation
 
-All three sizes use the same fields in `hero.md`; `type` selects the size.
+All variants use the same fields in `hero.md`; `type` selects the size.
 
 | Setting                                             | Effect                                                                                      |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -18,6 +18,7 @@ All three sizes use the same fields in `hero.md`; `type` selects the size.
 | `tone`, `classes`                                   | Choose the `default`, `muted`, or `brand` tone and set page-specific theme classes.         |
 | `background-image`                                  | Inherits the image from `site.yaml`. A path replaces it for this page, and `null` hides it. |
 | `background-position`, `background-position-mobile` | Set the image crop on wide and narrow screens.                                              |
+| `image`, `imageAlt`                                 | Show a described content image beside the text, below it on phones.                         |
 
 The [hero guide](/documentation/getting-started/your-website/hero/) explains global settings and page overrides. The [content reference](/documentation/content/) lists all fields.
 

@@ -10,6 +10,7 @@ import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
 import Button from '#sproutsite/button';
 import Eyebrow from '#sproutsite/eyebrow';
 import Breadcrumbs from '../../molecules/Breadcrumbs/Breadcrumbs.astro';
+import HeroSplit from '../../molecules/HeroSplit/HeroSplit.astro';
 import type { BreadcrumbItem } from '../../../../../lib/sproutsite/breadcrumbs.js';
 
 interface Props {
@@ -35,6 +36,8 @@ const backgroundImage = selectHeroBackground(
     hero.data['background-image'],
     site.hero['background-image'],
 );
+// Optional content image beside the text; meaningful, so it carries imageAlt.
+const splitImage = hero.data.image;
 const heroTitle = hero.data.title;
 if (!heroTitle) throw new Error('Sproutsite Hero requires a title.');
 const titleHighlight = hero.data.titleHighlight;
@@ -59,6 +62,7 @@ const titleLines = heroTitle.split('\n').map((line) => {
         `ss-hero--${hero.data.type ?? 'small'}`,
         { 'ss-hero--has-background-image': Boolean(backgroundImage) },
         { 'ss-hero--background-svg': isSvgHeroImage(backgroundImage) },
+        { 'ss-hero--split': Boolean(splitImage) },
         ...heroClasses,
     ]}
     aria-labelledby="page-title"
@@ -77,45 +81,49 @@ const titleLines = heroTitle.split('\n').map((line) => {
             }
         />
     )}
-    <div class="ss-hero__inner site-shell">
-        <Breadcrumbs items={breadcrumbs} site={site} />
-        {hero.data.eyebrow && <Eyebrow>{hero.data.eyebrow}</Eyebrow>}
-        <h1 id="page-title" class="ss-hero__title">
-            {titleLines.map((line) => (
-                <span class="ss-hero__title-line">
-                    {line.before}
-                    {line.highlighted && (
-                        <span class="ss-hero__title-highlight">
-                            {line.highlighted}
-                        </span>
-                    )}
-                    {line.after}
-                </span>
-            ))}
-        </h1>
-        {hero.data.claim && <p class="ss-hero__claim">{hero.data.claim}</p>}
-        <slot name="meta" />
-        <div class="ss-hero__content content-prose">
-            {Content ? <Content /> : <slot />}
-        </div>
-        {hero.data.actions && (
-            <div class="ss-hero__actions ss-button-group--outline-on-dark">
-                {hero.data.actions.map((action) => (
-                    <Button
-                        href={action.href}
-                        variant={action.variant}
-                        style={
-                            action.variant === 'secondary' ? 'outline' : 'solid'
-                        }
-                        size="lg"
-                    >
-                        {action.label}
-                    </Button>
+    <HeroSplit image={splitImage} imageAlt={hero.data.imageAlt}>
+        <div class:list={['ss-hero__inner', { 'site-shell': !splitImage }]}>
+            <Breadcrumbs items={breadcrumbs} site={site} />
+            {hero.data.eyebrow && <Eyebrow>{hero.data.eyebrow}</Eyebrow>}
+            <h1 id="page-title" class="ss-hero__title">
+                {titleLines.map((line) => (
+                    <span class="ss-hero__title-line">
+                        {line.before}
+                        {line.highlighted && (
+                            <span class="ss-hero__title-highlight">
+                                {line.highlighted}
+                            </span>
+                        )}
+                        {line.after}
+                    </span>
                 ))}
+            </h1>
+            {hero.data.claim && <p class="ss-hero__claim">{hero.data.claim}</p>}
+            <slot name="meta" />
+            <div class="ss-hero__content content-prose">
+                {Content ? <Content /> : <slot />}
             </div>
-        )}
-        {hero.data.tagline && (
-            <p class="ss-hero__tagline">{hero.data.tagline}</p>
-        )}
-    </div>
+            {hero.data.actions && (
+                <div class="ss-hero__actions ss-button-group--outline-on-dark">
+                    {hero.data.actions.map((action) => (
+                        <Button
+                            href={action.href}
+                            variant={action.variant}
+                            style={
+                                action.variant === 'secondary'
+                                    ? 'outline'
+                                    : 'solid'
+                            }
+                            size="lg"
+                        >
+                            {action.label}
+                        </Button>
+                    ))}
+                </div>
+            )}
+            {hero.data.tagline && (
+                <p class="ss-hero__tagline">{hero.data.tagline}</p>
+            )}
+        </div>
+    </HeroSplit>
 </section>
