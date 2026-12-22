@@ -11,6 +11,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - `hero.md` accepts `image` and `imageAlt` to show a content image beside the hero text. From a width of 64rem, the image sits to the right of the text; on smaller screens, it follows below. Astro optimizes the relative local image. Both fields must be set together. The hero receives the class `ss-hero--split`; websites can adjust the image with `--ss-hero-split-ratio` and `--ss-hero-split-radius`. The Showcase example is at `/showcase/heroes/image/`.
 
+### Fixed
+
+- The language switcher's accessible name now starts with the visible language code, for example “EN, Choose language”, so speech-input users can activate it by what they see (WCAG 2.5.3 Label in Name).
+
 ## [0.8.6] - 2026-12-20
 
 ### Changed
