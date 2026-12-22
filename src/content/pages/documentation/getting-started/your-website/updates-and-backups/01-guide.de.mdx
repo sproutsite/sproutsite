@@ -43,12 +43,13 @@ Bei Problemen stellst du Inhalte, Manifest und Lockfile aus dem gesicherten funk
 
 ### Meldungen von npm audit
 
-Nach `npm install` meldet npm eventuell Schwachstellen in Abhängigkeiten, die Sproutsite und Astro mitbringen. Mit Sproutsite 0.8.3 (Dezember 2026) zeigt eine neue Website zwei Meldungen mit mittlerem Schweregrad:
+Nach `npm install` meldet npm eventuell Schwachstellen in Abhängigkeiten, die Sproutsite und Astro mitbringen. Mit Sproutsite 0.8.6 (Dezember 2026) zeigt eine neue Website Meldungen zu drei Paketen:
 
-- `postcss-selector-parser` unter 6.1.5, von `@tailwindcss/typography` fest in Version 6.0.10 verlangt.
-- `css-what` unter 8.1.0, von Astro über `svgo` verlangt.
+- `postcss-selector-parser` unter 6.1.5, von `@tailwindcss/typography` fest in Version 6.0.10 verlangt (mittel).
+- `css-what` unter 8.1.0, von Astro über `svgo` verlangt (mittel).
+- `domutils` bis 4.0.2, von Astro über `svgo` und `css-select` verlangt (hoch). npm zeigt dafür mehrere hohe Meldungen, weil jedes abhängige Paket mitzählt: `css-select`, `svgo`, `astro`, `@astrojs/mdx` und `sproutsite`.
 
-Beide Pakete laufen nur, während dein Rechner die Website baut. Der veröffentlichte Ordner `dist/` enthält sie nicht, Besucher sind also nicht betroffen. Sproutsite konfiguriert keinen SVG-Optimierer, deshalb laufen `svgo` und `css-what` in seinen Builds nicht. Die Meldungen verschwinden mit einem normalen `npm update`, sobald diese Pakete korrigierte Abhängigkeiten veröffentlichen.
+Diese Pakete laufen nur, während dein Rechner die Website baut. Der veröffentlichte Ordner `dist/` enthält sie nicht, Besucher sind also nicht betroffen. Sproutsite konfiguriert keinen SVG-Optimierer, deshalb laufen `svgo`, `css-what` und `domutils` in seinen Builds nicht. Die Meldungen verschwinden mit einem normalen `npm update`, sobald diese Pakete korrigierte Abhängigkeiten veröffentlichen.
 
 Führe nicht `npm audit fix --force` aus. Für diese Meldungen schlägt es vor, Astro durch eine ältere Hauptversion zu ersetzen, und das macht deine Website kaputt.
 
@@ -57,7 +58,8 @@ Wenn du schon jetzt ein sauberes Audit willst, ergänze in deiner eigenen `packa
 ```json
 "overrides": {
     "postcss-selector-parser": "^6.1.5",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
 }
 ```
 

@@ -43,12 +43,13 @@ If a problem appears, restore the previous content, manifest and lockfile from y
 
 ### Reports from npm audit
 
-After `npm install`, npm may report vulnerabilities in dependencies that Sproutsite and Astro bring along. As of Sproutsite 0.8.3 (December 2026), a new website shows two moderate reports:
+After `npm install`, npm may report vulnerabilities in dependencies that Sproutsite and Astro bring along. As of Sproutsite 0.8.6 (December 2026), a new website shows reports for three packages:
 
-- `postcss-selector-parser` below 6.1.5, required in exactly version 6.0.10 by `@tailwindcss/typography`.
-- `css-what` below 8.1.0, required through `svgo` by Astro.
+- `postcss-selector-parser` below 6.1.5, required in exactly version 6.0.10 by `@tailwindcss/typography` (moderate).
+- `css-what` below 8.1.0, required through `svgo` by Astro (moderate).
+- `domutils` up to 4.0.2, required through `svgo` and `css-select` by Astro (high). npm lists it as several high reports, because every package that depends on it counts as well: `css-select`, `svgo`, `astro`, `@astrojs/mdx` and `sproutsite`.
 
-Both packages run only while your computer builds the website. The published `dist/` folder does not contain them, so visitors are not affected. Sproutsite configures no SVG optimizer, so `svgo` and `css-what` do not run in its builds. The reports disappear with a normal `npm update` once these packages publish fixed dependencies.
+These packages run only while your computer builds the website. The published `dist/` folder does not contain them, so visitors are not affected. Sproutsite configures no SVG optimizer, so `svgo`, `css-what` and `domutils` do not run in its builds. The reports disappear with a normal `npm update` once these packages publish fixed dependencies.
 
 Do not run `npm audit fix --force`. For these reports it suggests replacing Astro with an older major version, which breaks your website.
 
@@ -57,7 +58,8 @@ If you want a clean audit now, add an `overrides` block to your own `package.jso
 ```json
 "overrides": {
     "postcss-selector-parser": "^6.1.5",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
 }
 ```
 

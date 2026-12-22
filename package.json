@@ -112,7 +112,8 @@
     },
     "overrides": {
         "postcss-selector-parser": "^6.1.5",
-        "css-what": "^8.1.0"
+        "css-what": "^8.1.0",
+        "domutils": "^4.1.2"
     },
     "scripts": {
         "branding:generate": "node --import tsx scripts/generate-branding.ts && npm run starter-assets:generate",
