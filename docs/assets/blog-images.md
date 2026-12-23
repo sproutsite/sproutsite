@@ -149,3 +149,19 @@ A compact group of three white pricing plan cards, middle raised with teal top a
 ```text
 One rounded white browser with navy header and a raised teal ascending bar chart, a large white cookie consent panel across its lower half with a navy cookie pictogram with a bite taken out, and two distinct rounded buttons with X and check symbols.
 ```
+
+## December 23, 2026 — hero layouts and contact form feedback
+
+OpenAI ImageGen edited `src/content/blog/_assets/matomo-consent.png` separately for each cover. The German and English cards share each output without further edits.
+
+### `src/content/blog/_assets/choosing-a-hero.png`
+
+```text
+Edit this 16:9 blog cover as a locked studio photograph. Keep the exact existing background unchanged, pale blue-gray #d9e3eb upper wall, the same single broad navy-to-teal wave rising from mid-left to its smooth crest high at right and fading softly downward to the floor. Preserve the existing white oval plinth, sage leaves at left, matte ceramic surfaces, soft light, shadows, scale, camera, crop. Replace only the foreground motif. Keep objects prominent and close like the reference, centered with modest breathing room, group including plinth about 76% wide and 72% tall. No readable text, numbers, watermark or logo. Show three staggered overlapping browser windows, one large wide horizontal white window in front and two partly visible alternate page layouts behind. On the front window, a navy top bar with three pale dots, and a clear split hero layout with two short dark blue title bars, pale text lines and a small teal button on the LEFT, a prominent rounded landscape illustration of teal hills and a sun on the RIGHT. Remove all analytics, cookies and consent controls.
+```
+
+### `src/content/blog/_assets/better-forms.png`
+
+```text
+Edit this 16:9 blog cover as a locked studio photograph. Keep the exact existing background unchanged, pale blue-gray #d9e3eb upper wall, the same single broad navy-to-teal wave rising from mid-left to its smooth crest high at right and fading softly downward to the floor. Preserve the existing white oval plinth, sage leaves at left, matte ceramic surfaces, soft light, shadows, scale, camera, crop. Replace only the foreground motif. Keep objects prominent and close like the reference, centered with modest breathing room, group including plinth about 76% wide and 72% tall. No readable text, numbers, watermark or logo. Show one rounded white browser with navy top bar and three white dots. A contact form with two slim pale inset input rows, navy placeholder lines and a teal send button. In front at lower right a large white closed mail envelope with navy flap edges and an attached round emerald-green seal with a raised white check mark. Keep envelope and seal fully visible. Remove cookie banner, analytics chart and all other symbols.
+```
