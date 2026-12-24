@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.8] - 2026-12-24
+
 ### Added
 
 - `ContentImage` accepts `zoom`: a click, tap or Enter opens the image enlarged. On phones the view fills the screen edge to edge, and pinch or double-tap zooms in up to the original resolution. Esc, the close button or a swipe down closes it, and the focus returns to the image. Sproutsite generates large WebP versions up to the original width; without JavaScript, the image links to the large file.
