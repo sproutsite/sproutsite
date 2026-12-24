@@ -310,3 +310,11 @@ Edit the supplied first-party Sproutsite Stats Showcase illustration into a land
 ## Hero with an image example
 
 `src/content/pages/showcase/heroes/_assets/hero-image-services.png` is an unedited copy of the blog illustration `src/content/blog/_assets/service-page.png` (prompt and provenance in `docs/assets/blog-images.md`), copied on 2026-12-22 so the Showcase page does not depend on blog assets. Both languages of `/showcase/heroes/image/` use it as the `image` beside the hero text.
+
+## Gallery — December 24, 2026
+
+OpenAI ImageGen edited `src/content/pages/showcase/_assets/stats.png` to produce `src/content/pages/showcase/_assets/gallery.png`. Both locales use the same PNG without further edits.
+
+```text
+Edit the attached Sproutsite Stats card illustration to depict a photo gallery. Keep the 16:9 canvas and lock the entire studio set exactly as it is: same pale cool gray blue upper wall #d9e3eb, same single broad navy-to-petrol wave, identical crest silhouette rising high on the right, soft lower fade into the pale studio floor, low matte white oval plinth, little sage leaves, shadows and camera. Keep the large white ceramic board in the same position, same tilt and exactly the same prominent size. Change only the face of the board. Remove all three number tiles and replace with a centered neat gallery grid of six rounded landscape photo thumbnails in three columns and two rows, narrow white gutters. Each shows a different simple miniature layered matte relief landscape, hills, sea, mountains or a sun, in the same navy, muted teal, cyan and white palette. Place a small raised petrol round zoom button with a white magnifying glass and plus over the lower right thumbnail, well inside the board. Keep the thumbnail grid in the central 49% width and 43% height of the canvas for tight crops. No numbers, text, watermarks, extra props, dark upper sky or additional background waves. Preserve soft studio lighting and rounded clay material.
+```
