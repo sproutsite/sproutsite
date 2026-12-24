@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import imagesImage from '../_assets/images.png';
+import { Gallery, GalleryImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Choose the format</Eyebrow>
+
+## Two columns in landscape format
+
+**When to use:** For screenshots, rooms and other wide subjects that need more room per picture.
+
+**Ask your agent:** “Show the four project screenshots as a gallery in two columns and landscape format.”
+
+<Tabs label="Two columns in landscape format: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Gallery columns={2} aspect="landscape">
+            <GalleryImage src={heroesImage} alt="Browser window with three hero areas of different heights" caption="Hero variants" />
+            <GalleryImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" caption="Cards" />
+            <GalleryImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" caption="Features" />
+            <GalleryImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" caption="Images" />
+        </Gallery>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import imagesImage from '../_assets/images.png';
+        import { Gallery, GalleryImage } from 'sproutsite/components';
+
+        <Gallery columns={2} aspect="landscape">
+            <GalleryImage src={heroesImage} alt="Browser window with three hero areas of different heights" caption="Hero variants" />
+            <GalleryImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" caption="Cards" />
+            <GalleryImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" caption="Features" />
+            <GalleryImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" caption="Images" />
+        </Gallery>
+        ```
+    </Tab>
+
+</Tabs>

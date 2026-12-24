@@ -42,3 +42,9 @@ foundationBodyLabel: Systemschrift · Fließtext
 foundationBody: Gut lesbare Texte geben Inhalten Raum. Die Systemschrift ergänzt die weicheren Formen der Überschrift.
 foundationFocus: Wechsle mit der Tabulatortaste zum Link. Die Kontur zeigt das aktive Tastaturziel; der Link führt zum Hauptinhalt dieser Seite.
 foundationFocusLink: Zum Hauptinhalt
+lightboxEnlarge: Bild vergrößern
+lightboxClose: Schließen (Esc)
+lightboxZoom: Zoomen
+lightboxPrevious: Vorheriges Bild
+lightboxNext: Nächstes Bild
+lightboxError: Das Bild konnte nicht geladen werden.

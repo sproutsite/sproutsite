@@ -30,6 +30,8 @@
 @import '../components/atoms/Badge/Badge.css';
 @import '../components/atoms/Button/Button.css';
 @import '../components/atoms/ContentImage/ContentImage.css';
+@import 'photoswipe/style.css' layer(components);
+@import '../components/atoms/Lightbox/Lightbox.css';
 @import '../components/atoms/Eyebrow/Eyebrow.css';
 @import '../components/atoms/Icon/Icon.css';
 @import '../components/atoms/Tab/Tab.css';
@@ -60,6 +62,8 @@
 @import '../components/molecules/CardActions/CardActions.css';
 @import '../components/molecules/Breadcrumbs/Breadcrumbs.css';
 @import '../components/molecules/HeroSplit/HeroSplit.css';
+@import '../components/molecules/Gallery/Gallery.css';
+@import '../components/molecules/GalleryImage/GalleryImage.css';
 @import '../components/organisms/Header/Header.css';
 @import '../components/organisms/Footer/Footer.css';
 @import '../components/organisms/Hero/Hero.css';

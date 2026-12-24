@@ -1,0 +1,10 @@
+@layer components {
+    .ss-gallery-image {
+        margin: 0;
+
+        .ss-gallery-image__preview {
+            @apply block w-full rounded-box object-cover;
+            aspect-ratio: var(--ss-gallery-aspect, 1);
+        }
+    }
+}

@@ -1,0 +1,27 @@
+---
+const aspects = ['square', 'landscape', 'portrait'] as const;
+
+interface Props {
+    /** Columns from 48rem viewport width; phones always show two. */
+    columns?: 2 | 3 | 4;
+    /** Crop of the previews; the enlarged view always shows the whole image. */
+    aspect?: (typeof aspects)[number];
+}
+const { columns = 3, aspect = 'square' } = Astro.props;
+if (![2, 3, 4].includes(columns))
+    throw new Error('Gallery columns must be 2, 3 or 4.');
+if (!(aspects as readonly string[]).includes(aspect))
+    throw new Error('Gallery aspect must be square, landscape or portrait.');
+---
+
+<ul
+    class:list={[
+        'ss-gallery',
+        'not-prose',
+        `ss-gallery--columns-${columns}`,
+        `ss-gallery--${aspect}`,
+    ]}
+    data-ss-lightbox-gallery
+>
+    <slot />
+</ul>

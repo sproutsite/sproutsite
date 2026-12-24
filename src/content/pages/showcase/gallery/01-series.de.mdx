@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import imagesImage from '../_assets/images.png';
+import mockupsImage from '../_assets/mockups.png';
+import typographyImage from '../_assets/typography.png';
+import { Gallery, GalleryImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Eine Bilderserie zeigen
+
+**Wann nutzen:** Für deine Arbeiten, eine Veranstaltung oder deine Räume: viele Bilder auf wenig Platz, jedes öffnet sich vergrößert.
+
+**So sagst du es deinem Agenten:** „Füge eine Galerie mit unseren sechs Werkstattfotos und je einer kurzen Bildunterschrift ein.“
+
+<Tabs label="Eine Bilderserie zeigen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Gallery>
+            <GalleryImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" caption="Hero-Varianten" />
+            <GalleryImage src={cardsImage} alt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Button" caption="Karten" />
+            <GalleryImage src={featuresImage} alt="Dreidimensionale Feature-Zeilen mit Symbolen, Überschriften und Beschreibungen in Navy und Petrol" caption="Features" />
+            <GalleryImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" caption="Bilder" />
+            <GalleryImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" caption="Mockups" />
+            <GalleryImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" caption="Typografie" />
+        </Gallery>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import imagesImage from '../_assets/images.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Gallery, GalleryImage } from 'sproutsite/components';
+
+        <Gallery>
+            <GalleryImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" caption="Hero-Varianten" />
+            <GalleryImage src={cardsImage} alt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Button" caption="Karten" />
+            <GalleryImage src={featuresImage} alt="Dreidimensionale Feature-Zeilen mit Symbolen, Überschriften und Beschreibungen in Navy und Petrol" caption="Features" />
+            <GalleryImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" caption="Bilder" />
+            <GalleryImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" caption="Mockups" />
+            <GalleryImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" caption="Typografie" />
+        </Gallery>
+        ```
+    </Tab>
+
+</Tabs>

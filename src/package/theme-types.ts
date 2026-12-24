@@ -119,6 +119,12 @@ export interface ThemeComponentProps {
     Mockup: ComponentProps<
         typeof import('../themes/base/components/molecules/Mockup/Mockup.astro').default
     >;
+    Gallery: ComponentProps<
+        typeof import('../themes/base/components/molecules/Gallery/Gallery.astro').default
+    >;
+    GalleryImage: ComponentProps<
+        typeof import('../themes/base/components/molecules/GalleryImage/GalleryImage.astro').default
+    >;
     Pricing: ComponentProps<
         typeof import('../themes/base/components/molecules/Pricing/Pricing.astro').default
     >;

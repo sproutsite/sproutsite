@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Gezielt konfigurieren</Eyebrow>
+
+## Parameter und Einsatzbereiche
+
+<ContentTable caption="Galerie-Parameter">
+
+| Komponente   | Parameter | Standard | Erlaubte Werte                                                      |
+| ------------ | --------- | -------- | ------------------------------------------------------------------- |
+| Gallery      | `columns` | `3`      | `{2}`, `{3}` oder `{4}`; Spalten ab 48rem, auf dem Handy immer zwei |
+| Gallery      | `aspect`  | `square` | `square`, `landscape` (4:3) oder `portrait` (3:4)                   |
+| Gallery      | Inhalt    | Pflicht  | 2 bis 48 direkte `GalleryImage`-Elemente                            |
+| GalleryImage | `src`     | Pflicht  | Importiertes lokales Bild (AVIF, JPEG, PNG oder WebP)               |
+| GalleryImage | `alt`     | Pflicht  | Aussagekräftiger Alternativtext                                     |
+| GalleryImage | `caption` | Keine    | Nicht leerer Text unter dem vergrößerten Bild                       |
+
+</ContentTable>
+
+Nutze eine Galerie für mehrere gleichwertige Bilder, etwa Projekte, Räume oder eine Veranstaltung. Für ein einzelnes Bild neben Text nimm [Bilder](/showcase/images/) mit `zoom`. Beschreibe im `alt`, was das Bild zeigt. Die Bildunterschrift ergänzt Zusammenhang wie Ort oder Datum und ersetzt den Alternativtext nicht.
+
+Storybook zeigt die Komponenten unter **Molecules/Gallery**.

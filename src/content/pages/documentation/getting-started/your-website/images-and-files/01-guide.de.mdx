@@ -39,6 +39,30 @@ import { ContentImage } from 'sproutsite/components';
 
 `width` und `height` erlauben eine gewünschte Darstellungsgröße beziehungsweise einen Ausschnitt; `shape` erlaubt `rounded` oder `square`, `border` die Werte `default` oder `none`. Prüfe die [Bildbeispiele](/showcase/images/), bevor du einen Ausschnitt wählst, der wichtige Details entfernen könnte.
 
+### Vergrößerbare Bilder und Galerien
+
+Mit `zoom` an einem `ContentImage` können Besucher das Bild groß öffnen und auf dem Handy hineinzoomen. Für mehrere Bilder zeigt eine `Gallery` ein kompaktes Raster, in dem sich jedes Bild groß öffnet:
+
+```mdx
+import workshopImage from './_assets/workshop.jpg';
+import teamImage from './_assets/team.png';
+import { Gallery, GalleryImage } from 'sproutsite/components';
+
+<Gallery columns={3}>
+    <GalleryImage
+        src={workshopImage}
+        alt="Teilnehmende an der Werkbank"
+        caption="Workshop, Mai 2026"
+    />
+    <GalleryImage
+        src={teamImage}
+        alt="Unser Team bereitet einen Workshop vor"
+    />
+</Gallery>
+```
+
+Lade Bilder für den Zoom groß genug hoch, etwa 2000 Pixel an der langen Seite. Die [Galerie-Beispiele](/showcase/galerie/) zeigen Spalten, Formate und wie die Ansicht auf dem Handy funktioniert.
+
 ### Dateien zum Herunterladen
 
 Dateien, die unverändert ausgeliefert werden sollen, etwa ein PDF, kommen nach `public/downloads/`. Eine Datei `ueberblick.pdf` verlinkst du so:

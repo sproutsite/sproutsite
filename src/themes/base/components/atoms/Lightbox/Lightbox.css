@@ -1,0 +1,45 @@
+@layer components {
+    .ss-lightbox {
+        @apply block rounded-box;
+        inline-size: fit-content;
+        max-inline-size: 100%;
+        cursor: zoom-in;
+
+        &.ss-lightbox--full {
+            inline-size: 100%;
+        }
+    }
+
+    .pswp {
+        --pswp-bg: var(--color-neutral);
+        --pswp-icon-color: var(--color-neutral-content);
+        --pswp-icon-color-secondary: var(--color-neutral);
+        --pswp-error-text-color: var(--color-neutral-content);
+        font-family: var(--font-sans);
+
+        .pswp__button:focus-visible {
+            outline: 3px solid var(--color-neutral-content);
+            outline-offset: -3px;
+        }
+
+        .ss-lightbox-caption {
+            position: absolute;
+            inset-inline: 0;
+            bottom: 0;
+            padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+            background: color-mix(
+                in oklab,
+                var(--color-neutral) 80%,
+                transparent
+            );
+            color: var(--color-neutral-content);
+            font-size: 0.9375rem;
+            line-height: 1.4;
+            text-align: center;
+
+            &:empty {
+                display: none;
+            }
+        }
+    }
+}

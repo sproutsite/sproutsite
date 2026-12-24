@@ -33,7 +33,28 @@ import { ContentImage } from 'sproutsite/components';
 <ContentImage src={teamImage} alt="Our team preparing a workshop" fullWidth />
 ```
 
-`width` and `height` can request a particular display size or crop; `shape` accepts `rounded` or `square`, and `border` accepts `default` or `none`. Check the full [image examples](/showcase/images/) before choosing a crop that could remove important details.
+`width` and `height` can request a particular display size or crop; `shape` accepts `rounded` or `square`, `border` accepts `default` or `none`, and `zoom` opens the image enlarged. Check the full [image examples](/showcase/images/) before choosing a crop that could remove important details.
+
+### Enlarged images and galleries
+
+Add `zoom` to a `ContentImage` so visitors can open it large and zoom in on a phone. For several pictures, a `Gallery` shows a compact grid in which every picture opens large:
+
+```mdx
+import workshopImage from './_assets/workshop.jpg';
+import teamImage from './_assets/team.png';
+import { Gallery, GalleryImage } from 'sproutsite/components';
+
+<Gallery columns={3}>
+    <GalleryImage
+        src={workshopImage}
+        alt="Participants at the workbench"
+        caption="Workshop, May 2026"
+    />
+    <GalleryImage src={teamImage} alt="Our team preparing a workshop" />
+</Gallery>
+```
+
+Upload pictures for zooming large enough, about 2000 pixels on the long side. The [gallery examples](/showcase/gallery/) show columns, formats and how the view works on phones.
 
 ### Downloadable files
 

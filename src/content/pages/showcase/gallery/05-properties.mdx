@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="Gallery properties">
+
+| Component    | Property  | Default  | Accepted values                                                   |
+| ------------ | --------- | -------- | ----------------------------------------------------------------- |
+| Gallery      | `columns` | `3`      | `{2}`, `{3}` or `{4}`; columns from 48rem, phones always show two |
+| Gallery      | `aspect`  | `square` | `square`, `landscape` (4:3) or `portrait` (3:4)                   |
+| Gallery      | Children  | Required | 2 to 48 direct `GalleryImage` elements                            |
+| GalleryImage | `src`     | Required | Imported local image (AVIF, JPEG, PNG or WebP)                    |
+| GalleryImage | `alt`     | Required | Meaningful alternative text                                       |
+| GalleryImage | `caption` | None     | Non-empty text shown below the enlarged picture                   |
+
+</ContentTable>
+
+Use a gallery for several pictures of equal weight, such as projects, rooms or an event. For a single picture next to text, use [images](/showcase/images/) with `zoom`. Describe in `alt` what the picture shows; the caption adds context such as a place or a date and does not replace the alternative text.
+
+Storybook shows the components under **Molecules/Gallery**.

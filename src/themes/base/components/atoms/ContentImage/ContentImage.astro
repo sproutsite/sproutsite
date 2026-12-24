@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import Lightbox from '../Lightbox/Lightbox.astro';
 
 type Shape = 'rounded' | 'square';
 type Border = 'default' | 'none';
@@ -21,6 +22,8 @@ interface Props {
     shape?: Shape;
     /** Optional visible image border. */
     border?: Border;
+    /** Opens the image enlarged on click or tap, with zoom up to its original size. */
+    zoom?: boolean;
 }
 
 const {
@@ -31,24 +34,38 @@ const {
     fullWidth = false,
     shape = 'rounded',
     border = 'none',
+    zoom = false,
 } = Astro.props;
----
-
-<Image
-    src={src}
-    alt={alt}
-    width={width}
-    height={height}
-    format="webp"
-    quality={80}
-    loading="lazy"
-    decoding="async"
-    class:list={[
+const image = {
+    src,
+    alt,
+    width,
+    height,
+    format: 'webp',
+    quality: 80,
+    loading: 'lazy',
+    decoding: 'async',
+    class: [
         'ss-content-image',
         fullWidth && 'ss-content-image--full',
         shape === 'rounded'
             ? 'ss-content-image--rounded'
             : 'ss-content-image--square',
         border === 'default' && 'ss-content-image--bordered',
-    ]}
-/>
+    ]
+        .filter(Boolean)
+        .join(' '),
+} as const;
+---
+
+{zoom ? (
+    <Lightbox
+        src={src}
+        fullWidth={fullWidth}
+        cropped={Boolean(width && height)}
+    >
+        <Image {...image} />
+    </Lightbox>
+) : (
+    <Image {...image} />
+)}

@@ -1,0 +1,64 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+import { t } from '../../../i18n/index.js';
+
+/**
+ * Internal wrapper that makes an image open enlarged in the shared lightbox.
+ * Without JavaScript the link opens the large image file.
+ */
+interface Props {
+    /** The original image; the enlarged view never upscales it. */
+    src: ImageMetadata;
+    /** Optional caption shown in the enlarged view. */
+    caption?: string;
+    /** True when the preview crops the image, so the opening animation starts from the crop. */
+    cropped?: boolean;
+    /** Lets the link fill the content width, for full-width images and gallery cells. */
+    fullWidth?: boolean;
+}
+
+const { src, caption, cropped = false, fullWidth = false } = Astro.props;
+const locale = supportedLocale(loadSiteConfig(Astro.currentLocale).i18n.locale);
+
+// Large WebP variants up to the original width; the browser picks one through srcset.
+const widths = [960, 1440, 1920, 2560].filter((width) => width < src.width);
+widths.push(src.width);
+const variants = await Promise.all(
+    widths.map((width) =>
+        getImage({ src, width, format: 'webp', quality: 82 }),
+    ),
+);
+const largest = variants.at(-1)!;
+const srcset = variants
+    .map((variant, index) => `${variant.src} ${widths[index]}w`)
+    .join(', ');
+const labels = JSON.stringify({
+    close: t(locale, 'lightboxClose'),
+    zoom: t(locale, 'lightboxZoom'),
+    previous: t(locale, 'lightboxPrevious'),
+    next: t(locale, 'lightboxNext'),
+    error: t(locale, 'lightboxError'),
+});
+---
+
+<a
+    class:list={['ss-lightbox', fullWidth && 'ss-lightbox--full']}
+    href={largest.src}
+    data-ss-lightbox-item
+    data-pswp-width={src.width}
+    data-pswp-height={src.height}
+    data-pswp-srcset={srcset}
+    data-cropped={cropped ? 'true' : undefined}
+    data-caption={caption}
+    data-labels={labels}
+>
+    <slot />
+    <span class="sr-only">{t(locale, 'lightboxEnlarge')}</span>
+</a>
+
+<script>
+    import './lightbox';
+</script>

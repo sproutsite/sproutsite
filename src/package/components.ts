@@ -29,6 +29,8 @@ export { default as Avatar } from '#sproutsite/avatar';
 export { default as TeamMember } from '#sproutsite/teammember';
 export { default as Testimonial } from '#sproutsite/testimonial';
 export { default as Mockup } from '#sproutsite/mockup';
+export { default as Gallery } from '#sproutsite/gallery';
+export { default as GalleryImage } from '#sproutsite/galleryimage';
 export { default as Pricing } from '#sproutsite/pricing';
 export { default as PricingPlan } from '#sproutsite/pricing-plan';
 export { default as Column } from '#sproutsite/column';

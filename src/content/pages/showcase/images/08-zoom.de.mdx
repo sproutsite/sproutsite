@@ -1,0 +1,44 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import layoutPortrait from '../_assets/layout-portrait.png';
+import { ContentImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Details zeigen</Eyebrow>
+
+## Ein einzelnes Bild vergrößern
+
+Mit `zoom` öffnet ein Klick oder Tippen das Bild groß. Auf dem Handy füllt die Ansicht den Bildschirm, und mit zwei Fingern oder Doppeltippen zoomst du bis zur Originalauflösung hinein. Esc, der Schließen-Knopf oder Wischen nach unten schließt sie. Nutze das für Bilder mit Details, die man genauer ansehen will, etwa einen Grundriss, ein Produkt oder einen Screenshot. Für mehrere Bilder nimm eine [Galerie](/showcase/galerie/).
+
+<Tabs label="Ein einzelnes Bild vergrößern: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <ContentImage
+            src={layoutPortrait}
+            alt="Abstrakte Illustration eines Seitenlayouts, gestapelt für einen Handybildschirm"
+            width={320}
+            zoom
+        />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import layoutPortrait from '../_assets/layout-portrait.png';
+        import { ContentImage } from 'sproutsite/components';
+
+        <ContentImage
+            src={layoutPortrait}
+            alt="Abstrakte Illustration eines Seitenlayouts, gestapelt für einen Handybildschirm"
+            width={320}
+            zoom
+        />
+        ```
+    </Tab>
+
+</Tabs>
+
+Die vergrößerte Ansicht nutzt große WebP-Versionen bis zur Breite der Originaldatei. Lade das Bild groß genug für den Zoom hoch, etwa 2000 Pixel an der langen Seite. `zoom` lässt sich mit allen anderen Optionen dieser Seite kombinieren.

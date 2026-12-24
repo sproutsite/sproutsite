@@ -1,0 +1,27 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+The following examples document every option for the people who set up or maintain a website, and for coding agents. Each example opens with a preview; the Code tab contains the matching MDX and imports. Relative paths are based on this showcase file. Adjust them to the location of your images on other pages.
+
+**How the enlarged view works:**
+
+- The grid shows two columns on phones and the configured number from 48rem. Previews are cropped to the chosen format; the enlarged view always shows the whole picture.
+- A click, a tap or Enter opens the picture. Arrows, the arrow keys or a swipe move to the previous or next picture. Esc, the close button or a swipe down closes the view, and the focus returns to the picture.
+- On phones the view fills the screen edge to edge. Pinch or double-tap zooms in up to the original resolution of the file, so upload pictures large enough for that, about 2000 pixels on the long side.
+- Sproutsite creates large WebP versions up to the original width and never enlarges a file beyond it. The code for the enlarged view loads only when a visitor opens the first picture. Without JavaScript, each preview links to the large file.
+
+The same view is available for single images through `zoom` on [`ContentImage`](/showcase/images/#zoom-enlarge-a-single-image).
+
+**Atomic Design:** Molecules `Gallery` and `GalleryImage`, built on the internal atom `Lightbox` with [PhotoSwipe](https://photoswipe.com/) (MIT license).
+
+Component paths within `src/themes/base/components/`: `molecules/Gallery/`, `molecules/GalleryImage/` and `atoms/Lightbox/`.

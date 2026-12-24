@@ -50,6 +50,12 @@ const messagesSchema = z
         foundationBody: z.string().trim().min(1),
         foundationFocus: z.string().trim().min(1),
         foundationFocusLink: z.string().trim().min(1),
+        lightboxEnlarge: z.string().trim().min(1),
+        lightboxClose: z.string().trim().min(1),
+        lightboxZoom: z.string().trim().min(1),
+        lightboxPrevious: z.string().trim().min(1),
+        lightboxNext: z.string().trim().min(1),
+        lightboxError: z.string().trim().min(1),
     })
     .strict();
 

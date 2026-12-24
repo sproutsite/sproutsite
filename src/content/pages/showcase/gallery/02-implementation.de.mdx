@@ -1,0 +1,27 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details zur Umsetzung
+
+Die folgenden Beispiele dokumentieren alle Optionen für alle, die eine Website einrichten oder pflegen, und für Coding-Agenten. Jedes Beispiel zeigt zunächst die Vorschau. Im Reiter „Code“ findest du den passenden MDX-Code samt Imports. Relative Pfade beziehen sich auf diese Showcase-Datei. Passe sie auf anderen Seiten an den Ort deiner Bilder an.
+
+**So funktioniert die vergrößerte Ansicht:**
+
+- Das Raster zeigt auf dem Handy zwei Spalten und ab 48rem die eingestellte Anzahl. Die Vorschauen sind auf das gewählte Format zugeschnitten, die vergrößerte Ansicht zeigt immer das ganze Bild.
+- Ein Klick, ein Tippen oder Enter öffnet das Bild. Pfeile, die Pfeiltasten oder Wischen wechseln zum vorherigen oder nächsten Bild. Esc, der Schließen-Knopf oder Wischen nach unten schließt die Ansicht, und der Fokus springt zurück zum Bild.
+- Auf dem Handy füllt die Ansicht den Bildschirm randlos. Mit zwei Fingern oder Doppeltippen zoomst du bis zur Originalauflösung der Datei hinein. Lade Bilder daher groß genug hoch, etwa 2000 Pixel an der langen Seite.
+- Sproutsite erzeugt große WebP-Versionen bis zur Originalbreite und vergrößert eine Datei nie darüber hinaus. Der Code für die vergrößerte Ansicht lädt erst, wenn jemand das erste Bild öffnet. Ohne JavaScript verlinkt jede Vorschau auf die große Datei.
+
+Dieselbe Ansicht gibt es für einzelne Bilder über `zoom` an [`ContentImage`](/showcase/images/#zoom-ein-einzelnes-bild-vergrößern).
+
+**Atomic Design:** Moleküle `Gallery` und `GalleryImage`, aufgebaut auf dem internen Atom `Lightbox` mit [PhotoSwipe](https://photoswipe.com/) (MIT-Lizenz).
+
+Komponentenpfade unter `src/themes/base/components/`: `molecules/Gallery/`, `molecules/GalleryImage/` und `atoms/Lightbox/`.

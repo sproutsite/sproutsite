@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import imagesImage from '../_assets/images.png';
+import { Gallery, GalleryImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Choose the format</Eyebrow>
+
+## Four columns in portrait format
+
+**When to use:** For portraits of people, for example a team, a cast or speakers.
+
+**Ask your agent:** “Show our eight trainers as a gallery in four columns and portrait format.”
+
+<Tabs label="Four columns in portrait format: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Gallery columns={4} aspect="portrait">
+            <GalleryImage src={heroesImage} alt="Browser window with three hero areas of different heights" />
+            <GalleryImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" />
+            <GalleryImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" />
+            <GalleryImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" />
+        </Gallery>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import imagesImage from '../_assets/images.png';
+        import { Gallery, GalleryImage } from 'sproutsite/components';
+
+        <Gallery columns={4} aspect="portrait">
+            <GalleryImage src={heroesImage} alt="Browser window with three hero areas of different heights" />
+            <GalleryImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" />
+            <GalleryImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" />
+            <GalleryImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" />
+        </Gallery>
+        ```
+    </Tab>
+
+</Tabs>

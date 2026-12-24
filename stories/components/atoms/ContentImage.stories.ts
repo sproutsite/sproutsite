@@ -14,6 +14,7 @@ export default {
         fullWidth: false,
         shape: 'rounded',
         border: 'none',
+        zoom: false,
     },
     argTypes: {
         alt: {
@@ -36,6 +37,12 @@ export default {
         border: {
             control: 'select',
             options: ['default', 'none'],
+        },
+        zoom: {
+            control: 'inline-radio',
+            options: [false, true],
+            description:
+                'Opens the image enlarged on click or tap, with zoom up to its original size.',
         },
     },
 };
@@ -75,5 +82,14 @@ export const SquareWithoutBorder = {
         height: 320,
         shape: 'square',
         border: 'none',
+    },
+};
+
+export const Zoom = {
+    args: {
+        src: layoutPortrait,
+        alt: 'Abstract illustration of a page layout stacked for a phone screen',
+        width: 320,
+        zoom: true,
     },
 };

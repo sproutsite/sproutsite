@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import imagesImage from '../_assets/images.png';
+import { Gallery, GalleryImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Das Format wählen</Eyebrow>
+
+## Zwei Spalten im Querformat
+
+**Wann nutzen:** Für Screenshots, Räume und andere breite Motive, die pro Bild mehr Platz brauchen.
+
+**So sagst du es deinem Agenten:** „Zeig die vier Projekt-Screenshots als Galerie in zwei Spalten im Querformat.“
+
+<Tabs label="Zwei Spalten im Querformat: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Gallery columns={2} aspect="landscape">
+            <GalleryImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" caption="Hero-Varianten" />
+            <GalleryImage src={cardsImage} alt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Button" caption="Karten" />
+            <GalleryImage src={featuresImage} alt="Dreidimensionale Feature-Zeilen mit Symbolen, Überschriften und Beschreibungen in Navy und Petrol" caption="Features" />
+            <GalleryImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" caption="Bilder" />
+        </Gallery>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import imagesImage from '../_assets/images.png';
+        import { Gallery, GalleryImage } from 'sproutsite/components';
+
+        <Gallery columns={2} aspect="landscape">
+            <GalleryImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" caption="Hero-Varianten" />
+            <GalleryImage src={cardsImage} alt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Button" caption="Karten" />
+            <GalleryImage src={featuresImage} alt="Dreidimensionale Feature-Zeilen mit Symbolen, Überschriften und Beschreibungen in Navy und Petrol" caption="Features" />
+            <GalleryImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" caption="Bilder" />
+        </Gallery>
+        ```
+    </Tab>
+
+</Tabs>

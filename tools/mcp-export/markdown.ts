@@ -392,6 +392,19 @@ export function normalizeMarkdown(
                     const alt = attribute(node, 'alt');
                     return typeof alt === 'string' ? [paragraph(alt)] : [];
                 }
+                if (node.name === 'GalleryImage') {
+                    const alt = attribute(node, 'alt');
+                    const caption = attribute(node, 'caption');
+                    return typeof alt === 'string'
+                        ? [
+                              paragraph(
+                                  typeof caption === 'string'
+                                      ? `${caption}: ${alt}`
+                                      : alt,
+                              ),
+                          ]
+                        : [];
+                }
                 if (node.name === 'Button') {
                     const href = attribute(node, 'href');
                     if (typeof href === 'string')

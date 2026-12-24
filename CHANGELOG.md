@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- `ContentImage` accepts `zoom`: a click, tap or Enter opens the image enlarged. On phones the view fills the screen edge to edge, and pinch or double-tap zooms in up to the original resolution. Esc, the close button or a swipe down closes it, and the focus returns to the image. Sproutsite generates large WebP versions up to the original width; without JavaScript, the image links to the large file.
+- `Gallery` with `GalleryImage` children shows 2 to 48 local images in a grid: two columns on phones, `columns={2}`, `{3}` (default) or `{4}` from 48rem, and previews cropped by `aspect` (`square`, `landscape` or `portrait`). Every picture opens in the same enlarged view, with previous and next by button, arrow key or swipe, and an optional `caption`. The Showcase example is at `/showcase/gallery/`.
+- The enlarged view uses the new dependency `photoswipe` (MIT). Its JavaScript is added only to pages that use these components, and the larger part loads only when a visitor opens the first image. Its CSS (about 1.5 KB compressed) is part of the shared stylesheet.
+
 ## [0.8.7] - 2026-12-22
 
 ### Added

@@ -42,3 +42,9 @@ foundationBodyLabel: System font · body text
 foundationBody: Readable text gives content room. The system font complements the softer shapes of the heading.
 foundationFocus: Press Tab to reach the link. The outline identifies the keyboard target; the link leads to this page's main content.
 foundationFocusLink: Go to main content
+lightboxEnlarge: Enlarge image
+lightboxClose: Close (Esc)
+lightboxZoom: Zoom
+lightboxPrevious: Previous image
+lightboxNext: Next image
+lightboxError: The image could not be loaded.

@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import imagesImage from '../_assets/images.png';
+import mockupsImage from '../_assets/mockups.png';
+import typographyImage from '../_assets/typography.png';
+import { Gallery, GalleryImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Show a series of photos
+
+**When to use:** For your work, an event or your premises: several pictures in little space, each one opens enlarged.
+
+**Ask your agent:** “Add a gallery with our six workshop photos and a short caption for each.”
+
+<Tabs label="Show a series of photos: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Gallery>
+            <GalleryImage src={heroesImage} alt="Browser window with three hero areas of different heights" caption="Hero variants" />
+            <GalleryImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" caption="Cards" />
+            <GalleryImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" caption="Features" />
+            <GalleryImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" caption="Images" />
+            <GalleryImage src={mockupsImage} alt="A browser and a smartphone in white frames showing the same website design" caption="Mockups" />
+            <GalleryImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" caption="Typography" />
+        </Gallery>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import imagesImage from '../_assets/images.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Gallery, GalleryImage } from 'sproutsite/components';
+
+        <Gallery>
+            <GalleryImage src={heroesImage} alt="Browser window with three hero areas of different heights" caption="Hero variants" />
+            <GalleryImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" caption="Cards" />
+            <GalleryImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" caption="Features" />
+            <GalleryImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" caption="Images" />
+            <GalleryImage src={mockupsImage} alt="A browser and a smartphone in white frames showing the same website design" caption="Mockups" />
+            <GalleryImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" caption="Typography" />
+        </Gallery>
+        ```
+    </Tab>
+
+</Tabs>

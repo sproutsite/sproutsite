@@ -175,6 +175,8 @@ const pricingComponentImport =
     /^import\s*\{\s*(?:Pricing\s*,\s*PricingPlan|PricingPlan\s*,\s*Pricing)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const mockupComponentImport =
     /^import\s*\{\s*Mockup\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const galleryComponentImport =
+    /^import\s*\{\s*(?:Gallery\s*,\s*GalleryImage|GalleryImage\s*,\s*Gallery)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
     /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
@@ -296,6 +298,7 @@ function validateMdxLayout(
     const usedComponents = new Set<string>();
     const validatedAccordionItems = new Set<MdxNode>();
     const validatedSteps = new Set<MdxNode>();
+    const validatedGalleryImages = new Set<MdxNode>();
     const validatedStats = new Set<MdxNode>();
     const validatedPricingPlans = new Set<MdxNode>();
     const validatedTimelineItems = new Set<MdxNode>();
@@ -375,6 +378,7 @@ function validateMdxLayout(
                     !teamMemberComponentImport.test(importValue) &&
                     !testimonialComponentImport.test(importValue) &&
                     !mockupComponentImport.test(importValue) &&
+                    !galleryComponentImport.test(importValue) &&
                     !pricingComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
@@ -580,6 +584,89 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'AccordionItem must be a direct child of Accordion with a non-empty title, optional PascalCase icon, semantic or hex color, hex backgroundColor/surfaceColor/openSurfaceColor/openBorderColor, and boolean open.',
+                    );
+            } else if (mdxNode.name === 'Gallery') {
+                usedComponents.add('Gallery');
+                const attributes = mdxNode.attributes ?? [];
+                const children = mdxNode.children ?? [];
+                const images = children.filter(
+                    (child) =>
+                        child.type === 'mdxJsxFlowElement' &&
+                        child.name === 'GalleryImage',
+                );
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const columns = value('columns');
+                const aspect = value('aspect');
+                const columnsNumber = Number(
+                    columns !== null && typeof columns === 'object'
+                        ? columns.value
+                        : undefined,
+                );
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['columns', 'aspect'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    (columns !== undefined &&
+                        ![2, 3, 4].includes(columnsNumber)) ||
+                    (aspect !== undefined &&
+                        (typeof aspect !== 'string' ||
+                            !['square', 'landscape', 'portrait'].includes(
+                                aspect,
+                            ))) ||
+                    images.length < 2 ||
+                    images.length > 48 ||
+                    children.some(
+                        (child) =>
+                            !images.includes(child) &&
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'Gallery accepts optional columns={2}, {3} or {4} and aspect (square, landscape or portrait), and requires 2 to 48 direct GalleryImage children.',
+                    );
+                images.forEach((image) => validatedGalleryImages.add(image));
+            } else if (mdxNode.name === 'GalleryImage') {
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const src = value('src');
+                const alt = value('alt');
+                const caption = value('caption');
+                if (
+                    !validatedGalleryImages.has(mdxNode) ||
+                    mdxNode.children?.length ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['src', 'alt', 'caption'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    src === null ||
+                    typeof src !== 'object' ||
+                    !localImageImports.has(src.value ?? '') ||
+                    typeof alt !== 'string' ||
+                    !alt.trim() ||
+                    (caption !== undefined &&
+                        (typeof caption !== 'string' || !caption.trim()))
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'GalleryImage must be a direct child of Gallery without children, with a local image src expression, a non-empty alt and an optional non-empty caption.',
                     );
             } else if (mdxNode.name === 'Steps') {
                 usedComponents.add('Steps');
@@ -2037,6 +2124,11 @@ function validateMdxLayout(
                         attribute.type === 'mdxJsxAttribute' &&
                         attribute.name === 'border',
                 );
+                const zoom = attributes.find(
+                    (attribute) =>
+                        attribute.type === 'mdxJsxAttribute' &&
+                        attribute.name === 'zoom',
+                );
                 const srcValue = src?.value;
                 const widthValue = width?.value;
                 const heightValue = height?.value;
@@ -2066,6 +2158,7 @@ function validateMdxLayout(
                                 'fullWidth',
                                 'shape',
                                 'border',
+                                'zoom',
                             ].includes(attribute.name ?? ''),
                     ) ||
                     new Set(attributeNames).size !== attributeNames.length ||
@@ -2079,6 +2172,7 @@ function validateMdxLayout(
                         (!Number.isInteger(heightNumber) ||
                             heightNumber < 1)) ||
                     (fullWidth && fullWidth.value !== null) ||
+                    (zoom && zoom.value !== null) ||
                     (shape &&
                         shape.value !== 'rounded' &&
                         shape.value !== 'square') ||
@@ -2089,7 +2183,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'ContentImage requires a local image src expression and non-empty alt; optional width and height are positive integers, fullWidth is a boolean prop, shape is rounded or square, and border is default or none',
+                        'ContentImage requires a local image src expression and non-empty alt; optional width and height are positive integers, fullWidth is a boolean prop, shape is rounded or square, border is default or none, and zoom is a boolean prop',
                     );
             } else if (mdxNode.name === 'Card') {
                 usedComponents.add('Card');

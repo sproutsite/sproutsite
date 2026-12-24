@@ -34,6 +34,8 @@ Lucide icons are rendered from `@lucide/astro` 1.73.0. Its full, unmodified [lic
 
 The default theme also includes Lucide's ArrowUpRight paths in `src/themes/base/assets/arrow-up-right.svg` for the shared CSS link indicator. The same Lucide license applies.
 
+The enlarged image view of `ContentImage` with `zoom` and of `Gallery` uses `photoswipe` 5.4.4, licensed under MIT. Its full, unmodified [license text](third-party-licenses/photoswipe-LICENSE), including Dmitry Semenov's copyright notice, is included with the npm package. Generated websites bundle PhotoSwipe's JavaScript and CSS only through these components; retain the notice when distributing such a website.
+
 Dependencies remain separately licensed packages. This review inspected the root manifest, locked license metadata, and the license/NOTICE files present in the installed dependencies. It is not a certification of every transitive component or a grant of rights to their code.
 
 The npm archive contains Sproutsite sources and assets, not `node_modules` or bundled dependency executables. Dependencies are installed separately with their own notices. A generated website or separately distributed build/tool bundle must retain the applicable upstream notices for the code and fonts it actually includes.
