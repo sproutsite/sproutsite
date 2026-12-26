@@ -687,6 +687,12 @@ function validateMdxLayout(
                 const columns = value('columns');
                 const aspect = value('aspect');
                 const label = value('label');
+                const autoplay = value('autoplay');
+                const autoplaySeconds = Number(
+                    autoplay !== null && typeof autoplay === 'object'
+                        ? autoplay.value
+                        : undefined,
+                );
                 const columnsNumber = Number(
                     columns !== null && typeof columns === 'object'
                         ? columns.value
@@ -696,9 +702,12 @@ function validateMdxLayout(
                     attributes.some(
                         (attribute) =>
                             attribute.type !== 'mdxJsxAttribute' ||
-                            !['columns', 'aspect', 'label'].includes(
-                                attribute.name ?? '',
-                            ),
+                            ![
+                                'columns',
+                                'aspect',
+                                'label',
+                                'autoplay',
+                            ].includes(attribute.name ?? ''),
                     ) ||
                     new Set(attributes.map((attribute) => attribute.name))
                         .size !== attributes.length ||
@@ -709,6 +718,10 @@ function validateMdxLayout(
                             !['square', 'landscape', 'portrait'].includes(
                                 aspect,
                             ))) ||
+                    (autoplay !== undefined &&
+                        (!Number.isInteger(autoplaySeconds) ||
+                            autoplaySeconds < 3 ||
+                            autoplaySeconds > 30)) ||
                     (label !== undefined &&
                         (typeof label !== 'string' || !label.trim())) ||
                     images.length < 2 ||
@@ -722,7 +735,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'Carousel accepts optional columns={1}, {2} or {3}, aspect (square, landscape or portrait) and a non-empty label, and requires 2 to 24 direct CarouselImage children.',
+                        'Carousel accepts optional columns={1}, {2} or {3}, aspect (square, landscape or portrait), a non-empty label and autoplay={3} to {30} seconds, and requires 2 to 24 direct CarouselImage children.',
                     );
                 images.forEach((image) => validatedCarouselImages.add(image));
             } else if (mdxNode.name === 'CarouselImage') {

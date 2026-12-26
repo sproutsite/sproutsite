@@ -1,0 +1,58 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import mockupsImage from '../_assets/mockups.png';
+import imagesImage from '../_assets/images.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Optional</Eyebrow>
+
+## Automatisch weiterschalten
+
+Standardmäßig bewegt sich ein Karussell nie von selbst. Mit `autoplay` schaltet es nach der angegebenen Zahl von Sekunden (3 bis 30) zum nächsten Bild und nach dem letzten zurück zum ersten. Eine Laufleiste zeigt, wann es weitergeht, ein Knopf hält es an und startet es wieder.
+
+**Wann nutzen:** Selten, etwa für wenige große Stimmungsbilder, die man nicht alle selbst durchklicken muss. Wichtige Inhalte gehören nicht in ein Bild, das von selbst verschwindet.
+
+**So sagst du es deinem Agenten:** „Lass das Karussell mit unseren vier Projektfotos alle sechs Sekunden automatisch weiterschalten.“
+
+<Tabs label="Automatisch weiterschalten: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Carousel columns={1} autoplay={6}>
+            <CarouselImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" caption="Hero-Varianten" />
+            <CarouselImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" caption="Mockups" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" caption="Bilder" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" caption="Typografie" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import imagesImage from '../_assets/images.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel columns={1} autoplay={6}>
+            <CarouselImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" caption="Hero-Varianten" />
+            <CarouselImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" caption="Mockups" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" caption="Bilder" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" caption="Typografie" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>
+
+**Damit niemand beim Lesen gestört wird:**
+
+- Das Karussell wartet, solange der Mauszeiger darüber liegt, der Fokus darin steht, es nicht zu sehen ist oder der Browser-Tab im Hintergrund liegt.
+- Wischt jemand selbst, nutzt die Pfeilknöpfe oder öffnet ein Bild, endet das automatische Weiterschalten. Der Abspielknopf startet es wieder.
+- Ist im Betriebssystem „Bewegung reduzieren“ eingeschaltet, startet es nie. Laufleiste und Knopf entfallen dann.

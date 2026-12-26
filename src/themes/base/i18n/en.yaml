@@ -52,3 +52,5 @@ carouselLabel: Image carousel
 carouselRole: carousel
 carouselPrevious: Scroll back
 carouselNext: Scroll forward
+carouselPause: Pause carousel
+carouselPlay: Play carousel

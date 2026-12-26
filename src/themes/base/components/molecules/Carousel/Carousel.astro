@@ -13,14 +13,24 @@ interface Props {
     aspect?: (typeof aspects)[number];
     /** Accessible name of the carousel; defaults to a localized “Image carousel”. */
     label?: string;
+    /**
+     * Seconds from 3 to 30 after which the row moves on by itself, with a
+     * progress bar and a pause button. Omitted, the carousel never moves on its own.
+     */
+    autoplay?: number;
 }
-const { columns = 2, aspect = 'landscape', label } = Astro.props;
+const { columns = 2, aspect = 'landscape', label, autoplay } = Astro.props;
 if (![1, 2, 3].includes(columns))
     throw new Error('Carousel columns must be 1, 2 or 3.');
 if (!(aspects as readonly string[]).includes(aspect))
     throw new Error('Carousel aspect must be square, landscape or portrait.');
 if (label !== undefined && !label.trim())
     throw new Error('Carousel label must not be empty.');
+if (
+    autoplay !== undefined &&
+    (!Number.isInteger(autoplay) || autoplay < 3 || autoplay > 30)
+)
+    throw new Error('Carousel autoplay must be a whole number from 3 to 30.');
 const locale = supportedLocale(loadSiteConfig(Astro.currentLocale).i18n.locale);
 ---
 
@@ -35,11 +45,34 @@ const locale = supportedLocale(loadSiteConfig(Astro.currentLocale).i18n.locale);
     aria-roledescription={t(locale, 'carouselRole')}
     aria-label={label ?? t(locale, 'carouselLabel')}
     data-ss-carousel
+    data-ss-carousel-autoplay={autoplay}
 >
     <ul class="ss-carousel__track" data-ss-lightbox-gallery>
         <slot />
     </ul>
     <div class="ss-carousel__controls" hidden>
+        {autoplay !== undefined && (
+            <div class="ss-carousel__autoplay">
+                <div class="ss-carousel__progress" aria-hidden="true">
+                    <span class="ss-carousel__progress-bar" />
+                </div>
+                <button
+                    class="btn btn-circle btn-outline ss-carousel__button"
+                    type="button"
+                    aria-label={t(locale, 'carouselPause')}
+                    data-ss-carousel-toggle
+                    data-label-pause={t(locale, 'carouselPause')}
+                    data-label-play={t(locale, 'carouselPlay')}
+                >
+                    <span class="ss-carousel__icon-pause">
+                        <Icon name="Pause" size={20} />
+                    </span>
+                    <span class="ss-carousel__icon-play">
+                        <Icon name="Play" size={20} />
+                    </span>
+                </button>
+            </div>
+        )}
         <button
             class="btn btn-circle btn-outline ss-carousel__button"
             type="button"

@@ -60,6 +60,8 @@ const messagesSchema = z
         carouselRole: z.string().trim().min(1),
         carouselPrevious: z.string().trim().min(1),
         carouselNext: z.string().trim().min(1),
+        carouselPause: z.string().trim().min(1),
+        carouselPlay: z.string().trim().min(1),
     })
     .strict();
 

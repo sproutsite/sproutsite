@@ -1,0 +1,58 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import mockupsImage from '../_assets/mockups.png';
+import imagesImage from '../_assets/images.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Optional</Eyebrow>
+
+## Move on automatically
+
+By default a carousel never moves on its own. With `autoplay` it moves to the next picture after the given number of seconds (3 to 30) and back to the first after the last. A progress bar shows when it moves on, and a button pauses and restarts it.
+
+**When to use:** Rarely, for example for a few large mood pictures that visitors need not click through themselves. Do not put important content into a picture that disappears on its own.
+
+**Ask your agent:** “Let the carousel with our four project photos move on automatically every six seconds.”
+
+<Tabs label="Move on automatically: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Carousel columns={1} autoplay={6}>
+            <CarouselImage src={heroesImage} alt="Browser window with three hero areas of different heights" caption="Hero variants" />
+            <CarouselImage src={mockupsImage} alt="A browser and a smartphone in white frames showing the same website design" caption="Mockups" />
+            <CarouselImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" caption="Images" />
+            <CarouselImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" caption="Typography" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import imagesImage from '../_assets/images.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel columns={1} autoplay={6}>
+            <CarouselImage src={heroesImage} alt="Browser window with three hero areas of different heights" caption="Hero variants" />
+            <CarouselImage src={mockupsImage} alt="A browser and a smartphone in white frames showing the same website design" caption="Mockups" />
+            <CarouselImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" caption="Images" />
+            <CarouselImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" caption="Typography" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>
+
+**So that nobody is disturbed while reading:**
+
+- The carousel waits while the pointer is over it, the focus is inside it, it is off screen or the browser tab is in the background.
+- Once a visitor swipes, uses the arrow buttons or opens a picture, automatic moving ends. The play button restarts it.
+- With reduced motion turned on in the operating system, it never starts, and the progress bar and the button are left out.

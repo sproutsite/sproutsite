@@ -52,3 +52,5 @@ carouselLabel: Bildkarussell
 carouselRole: Karussell
 carouselPrevious: Zurückblättern
 carouselNext: Weiterblättern
+carouselPause: Karussell anhalten
+carouselPlay: Karussell abspielen

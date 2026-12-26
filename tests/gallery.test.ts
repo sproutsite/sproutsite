@@ -79,13 +79,23 @@ test('validates Carousel options and CarouselImage children', () => {
             `<Carousel columns={3} aspect="portrait">\n${images}\n</Carousel>`,
             imports,
         );
+        validate(`<Carousel autoplay={3}>\n${images}\n</Carousel>`, imports);
+        validate(
+            `<Carousel columns={1} autoplay={30}>\n${images}\n</Carousel>`,
+            imports,
+        );
         for (const body of [
             '<Carousel>\n    <CarouselImage src={one} alt="Only one" />\n</Carousel>',
+            `<Carousel autoplay={2}>\n${images}\n</Carousel>`,
+            `<Carousel autoplay={31}>\n${images}\n</Carousel>`,
+            `<Carousel autoplay={4.5}>\n${images}\n</Carousel>`,
+            `<Carousel autoplay="6">\n${images}\n</Carousel>`,
+            `<Carousel autoplay>\n${images}\n</Carousel>`,
             `<Carousel columns={4}>\n${images}\n</Carousel>`,
             `<Carousel columns="2">\n${images}\n</Carousel>`,
             `<Carousel aspect="wide">\n${images}\n</Carousel>`,
             `<Carousel label="">\n${images}\n</Carousel>`,
-            `<Carousel autoplay>\n${images}\n</Carousel>`,
+            `<Carousel loop>\n${images}\n</Carousel>`,
             '<Carousel>\n    <CarouselImage src={one} alt="" />\n    <CarouselImage src={two} alt="Second" />\n</Carousel>',
             '<Carousel>\n    <CarouselImage src={one} alt="First" caption="" />\n    <CarouselImage src={two} alt="Second" />\n</Carousel>',
             '<Carousel>\n    <CarouselImage src="/one.png" alt="First" />\n    <CarouselImage src={two} alt="Second" />\n</Carousel>',

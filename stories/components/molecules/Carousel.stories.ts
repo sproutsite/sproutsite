@@ -61,6 +61,11 @@ export default {
             description:
                 'Crop of the pictures. The enlarged view always shows the whole picture.',
         },
+        autoplay: {
+            control: { type: 'number', min: 3, max: 30 },
+            description:
+                'Seconds until the row moves on by itself, with a progress bar and a pause button. Omitted, it never moves on its own.',
+        },
         label: {
             control: 'text',
             description:
@@ -75,4 +80,7 @@ export const OneAtATime = {
 };
 export const ThreeSquare = {
     args: { columns: 3, aspect: 'square', label: 'Showcase illustrations' },
+};
+export const Autoplay = {
+    args: { columns: 1, autoplay: 6, slots: { default: pictures.slice(0, 4) } },
 };

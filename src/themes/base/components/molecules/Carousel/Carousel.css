@@ -62,6 +62,64 @@
             }
         }
 
+        /* Autoplay: the bar fills until the row moves on; the button pauses it. */
+        .ss-carousel__autoplay {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ss-carousel__progress {
+            flex: 1;
+            height: 0.25rem;
+            margin-inline-end: 0.5rem;
+            overflow: hidden;
+            border-radius: 999px;
+            background: color-mix(
+                in oklab,
+                var(--color-base-content) 12%,
+                transparent
+            );
+
+            .ss-carousel__progress-bar {
+                display: block;
+                height: 100%;
+                background: var(--color-primary);
+                transform: scaleX(0);
+                transform-origin: left;
+            }
+        }
+
+        .ss-carousel__icon-play {
+            display: none;
+        }
+
+        &[data-ss-carousel-playing='false'] {
+            .ss-carousel__progress {
+                visibility: hidden;
+            }
+
+            .ss-carousel__icon-pause {
+                display: none;
+            }
+
+            .ss-carousel__icon-play {
+                display: contents;
+            }
+        }
+
+        .ss-carousel__icon-pause {
+            display: contents;
+        }
+
+        /* Reduced motion never starts autoplay, so its controls are not needed. */
+        @media (prefers-reduced-motion: reduce) {
+            .ss-carousel__autoplay {
+                display: none;
+            }
+        }
+
         .ss-carousel__button {
             &[aria-disabled='true'] {
                 @apply opacity-40;
