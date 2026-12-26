@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import imagesImage from '../_assets/images.png';
+import mockupsImage from '../_assets/mockups.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Show pictures in a row to swipe through
+
+**When to use:** For a series of projects, products or rooms that should take little height: two pictures side by side, the rest follows with a swipe or the arrow buttons.
+
+**Ask your agent:** “Show our six reference projects in a carousel with a short caption below each.”
+
+<Tabs label="Show pictures in a row to swipe through: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Carousel>
+            <CarouselImage src={heroesImage} alt="Browser window with three hero areas of different heights" caption="Hero variants" />
+            <CarouselImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" caption="Cards" />
+            <CarouselImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" caption="Features" />
+            <CarouselImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" caption="Images" />
+            <CarouselImage src={mockupsImage} alt="A browser and a smartphone in white frames showing the same website design" caption="Mockups" />
+            <CarouselImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" caption="Typography" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import imagesImage from '../_assets/images.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel>
+            <CarouselImage src={heroesImage} alt="Browser window with three hero areas of different heights" caption="Hero variants" />
+            <CarouselImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" caption="Cards" />
+            <CarouselImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" caption="Features" />
+            <CarouselImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" caption="Images" />
+            <CarouselImage src={mockupsImage} alt="A browser and a smartphone in white frames showing the same website design" caption="Mockups" />
+            <CarouselImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" caption="Typography" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>

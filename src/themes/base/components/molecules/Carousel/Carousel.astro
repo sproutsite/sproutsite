@@ -1,0 +1,64 @@
+---
+import Icon from '../../atoms/Icon/Icon.astro';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+import { t } from '../../../i18n/index.js';
+
+const aspects = ['square', 'landscape', 'portrait'] as const;
+
+interface Props {
+    /** Images visible at once from 48rem viewport width; phones show one and a part of the next. */
+    columns?: 1 | 2 | 3;
+    /** Crop of the images in the row; the enlarged view always shows the whole image. */
+    aspect?: (typeof aspects)[number];
+    /** Accessible name of the carousel; defaults to a localized “Image carousel”. */
+    label?: string;
+}
+const { columns = 2, aspect = 'landscape', label } = Astro.props;
+if (![1, 2, 3].includes(columns))
+    throw new Error('Carousel columns must be 1, 2 or 3.');
+if (!(aspects as readonly string[]).includes(aspect))
+    throw new Error('Carousel aspect must be square, landscape or portrait.');
+if (label !== undefined && !label.trim())
+    throw new Error('Carousel label must not be empty.');
+const locale = supportedLocale(loadSiteConfig(Astro.currentLocale).i18n.locale);
+---
+
+<div
+    class:list={[
+        'ss-carousel',
+        'not-prose',
+        `ss-carousel--columns-${columns}`,
+        `ss-carousel--${aspect}`,
+    ]}
+    role="group"
+    aria-roledescription={t(locale, 'carouselRole')}
+    aria-label={label ?? t(locale, 'carouselLabel')}
+    data-ss-carousel
+>
+    <ul class="ss-carousel__track" data-ss-lightbox-gallery>
+        <slot />
+    </ul>
+    <div class="ss-carousel__controls" hidden>
+        <button
+            class="btn btn-circle btn-outline ss-carousel__button"
+            type="button"
+            aria-label={t(locale, 'carouselPrevious')}
+            data-ss-carousel-previous
+        >
+            <Icon name="ChevronLeft" size={20} />
+        </button>
+        <button
+            class="btn btn-circle btn-outline ss-carousel__button"
+            type="button"
+            aria-label={t(locale, 'carouselNext')}
+            data-ss-carousel-next
+        >
+            <Icon name="ChevronRight" size={20} />
+        </button>
+    </div>
+</div>
+
+<script>
+    import './carousel';
+</script>

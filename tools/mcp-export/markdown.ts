@@ -392,7 +392,10 @@ export function normalizeMarkdown(
                     const alt = attribute(node, 'alt');
                     return typeof alt === 'string' ? [paragraph(alt)] : [];
                 }
-                if (node.name === 'GalleryImage') {
+                if (
+                    node.name === 'GalleryImage' ||
+                    node.name === 'CarouselImage'
+                ) {
                     const alt = attribute(node, 'alt');
                     const caption = attribute(node, 'caption');
                     return typeof alt === 'string'

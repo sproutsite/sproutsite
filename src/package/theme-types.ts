@@ -125,6 +125,12 @@ export interface ThemeComponentProps {
     GalleryImage: ComponentProps<
         typeof import('../themes/base/components/molecules/GalleryImage/GalleryImage.astro').default
     >;
+    Carousel: ComponentProps<
+        typeof import('../themes/base/components/molecules/Carousel/Carousel.astro').default
+    >;
+    CarouselImage: ComponentProps<
+        typeof import('../themes/base/components/molecules/CarouselImage/CarouselImage.astro').default
+    >;
     Pricing: ComponentProps<
         typeof import('../themes/base/components/molecules/Pricing/Pricing.astro').default
     >;

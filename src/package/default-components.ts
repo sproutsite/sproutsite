@@ -31,6 +31,8 @@ export { default as Testimonial } from '../themes/base/components/molecules/Test
 export { default as Mockup } from '../themes/base/components/molecules/Mockup/Mockup.astro';
 export { default as Gallery } from '../themes/base/components/molecules/Gallery/Gallery.astro';
 export { default as GalleryImage } from '../themes/base/components/molecules/GalleryImage/GalleryImage.astro';
+export { default as Carousel } from '../themes/base/components/molecules/Carousel/Carousel.astro';
+export { default as CarouselImage } from '../themes/base/components/molecules/CarouselImage/CarouselImage.astro';
 export { default as Pricing } from '../themes/base/components/molecules/Pricing/Pricing.astro';
 export { default as PricingPlan } from '../themes/base/components/molecules/PricingPlan/PricingPlan.astro';
 export { default as Column } from '../themes/base/components/layout/Column/Column.astro';

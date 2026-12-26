@@ -134,6 +134,14 @@ export const baseComponents = {
         '../themes/base/components/molecules/GalleryImage/GalleryImage.astro',
         import.meta.url,
     ),
+    Carousel: new URL(
+        '../themes/base/components/molecules/Carousel/Carousel.astro',
+        import.meta.url,
+    ),
+    CarouselImage: new URL(
+        '../themes/base/components/molecules/CarouselImage/CarouselImage.astro',
+        import.meta.url,
+    ),
     Pricing: new URL(
         '../themes/base/components/molecules/Pricing/Pricing.astro',
         import.meta.url,

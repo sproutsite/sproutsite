@@ -64,6 +64,8 @@
 @import '../components/molecules/HeroSplit/HeroSplit.css';
 @import '../components/molecules/Gallery/Gallery.css';
 @import '../components/molecules/GalleryImage/GalleryImage.css';
+@import '../components/molecules/Carousel/Carousel.css';
+@import '../components/molecules/CarouselImage/CarouselImage.css';
 @import '../components/organisms/Header/Header.css';
 @import '../components/organisms/Footer/Footer.css';
 @import '../components/organisms/Hero/Hero.css';

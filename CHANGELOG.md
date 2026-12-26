@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- `Carousel` with `CarouselImage` children shows 2 to 24 local images in one row that visitors swipe through on phones or move with arrow buttons. `columns` sets 1, 2 or 3 visible images from 48rem, `aspect` the crop, `label` the accessible name. It never advances on its own, shows captions below the images and opens each image in the same enlarged view as `Gallery`. Without JavaScript the row still scrolls.
+
 ## [0.8.8] - 2026-12-24
 
 ### Added

@@ -56,6 +56,10 @@ const messagesSchema = z
         lightboxPrevious: z.string().trim().min(1),
         lightboxNext: z.string().trim().min(1),
         lightboxError: z.string().trim().min(1),
+        carouselLabel: z.string().trim().min(1),
+        carouselRole: z.string().trim().min(1),
+        carouselPrevious: z.string().trim().min(1),
+        carouselNext: z.string().trim().min(1),
     })
     .strict();
 

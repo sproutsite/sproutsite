@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import statsImage from '../_assets/stats.png';
+import timelineImage from '../_assets/timeline.png';
+import imagesImage from '../_assets/images.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Three square pictures with a custom label
+
+**When to use:** For many small pictures such as products or details. `label` names the carousel for screen readers when a page has more than one.
+
+**Ask your agent:** “Show the product photos as a carousel with three square pictures side by side and call it Products.”
+
+<Tabs label="Three square pictures with a custom label: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Carousel columns={3} aspect="square" label="Showcase illustrations">
+            <CarouselImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" />
+            <CarouselImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" />
+            <CarouselImage src={statsImage} alt="White panel with three large example figures in navy and teal" />
+            <CarouselImage src={timelineImage} alt="White panel with three milestones on a vertical timeline" />
+            <CarouselImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" />
+            <CarouselImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import statsImage from '../_assets/stats.png';
+        import timelineImage from '../_assets/timeline.png';
+        import imagesImage from '../_assets/images.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel columns={3} aspect="square" label="Showcase illustrations">
+            <CarouselImage src={cardsImage} alt="Three-dimensional content cards with an image area, text lines and a button" />
+            <CarouselImage src={featuresImage} alt="Three-dimensional feature rows with icons, headings and descriptions in navy and teal" />
+            <CarouselImage src={statsImage} alt="White panel with three large example figures in navy and teal" />
+            <CarouselImage src={timelineImage} alt="White panel with three milestones on a vertical timeline" />
+            <CarouselImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" />
+            <CarouselImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>

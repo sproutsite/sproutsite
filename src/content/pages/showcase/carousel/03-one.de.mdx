@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import mockupsImage from '../_assets/mockups.png';
+import imagesImage from '../_assets/images.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Aufteilung wählen</Eyebrow>
+
+## Ein großes Bild nach dem anderen
+
+**Wann nutzen:** Wenn jedes Bild die volle Breite verdient, etwa Vorher-nachher-Fotos oder wenige große Projektbilder.
+
+**So sagst du es deinem Agenten:** „Füge ein Karussell mit unseren vier Projektfotos ein, immer ein großes Bild auf einmal.“
+
+<Tabs label="Ein großes Bild nach dem anderen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Carousel columns={1}>
+            <CarouselImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" />
+            <CarouselImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import imagesImage from '../_assets/images.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel columns={1}>
+            <CarouselImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" />
+            <CarouselImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>

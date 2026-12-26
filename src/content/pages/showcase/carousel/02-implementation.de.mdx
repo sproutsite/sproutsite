@@ -1,0 +1,28 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details zur Umsetzung
+
+Die folgenden Beispiele dokumentieren alle Optionen für alle, die eine Website einrichten oder pflegen, und für Coding-Agenten. Jedes Beispiel zeigt zunächst die Vorschau. Im Reiter „Code“ findest du den passenden MDX-Code samt Imports. Relative Pfade beziehen sich auf diese Showcase-Datei. Passe sie auf anderen Seiten an den Ort deiner Bilder an.
+
+**So funktioniert das Karussell:**
+
+- Auf dem Handy siehst du ein Bild und einen Teil des nächsten, so ist klar, dass die Reihe weitergeht. Ab 48rem legt `columns` fest, wie viele Bilder gleichzeitig sichtbar sind. Die Bilder sind auf das gewählte Format zugeschnitten, die vergrößerte Ansicht zeigt immer das ganze Bild.
+- Wischen, das Trackpad oder die Pfeilknöpfe unter der Reihe schieben sie um ein Bild weiter. Die Knöpfe erscheinen nur, wenn die Reihe breiter als die Seite ist, und sind am Anfang und am Ende abgeblendet. Mit der Tab-Taste gehst du durch die Bilder, und jedes rückt dabei ins Bild.
+- Das Karussell läuft nie von selbst weiter, niemand muss es beim Lesen anhalten. Ist im Betriebssystem „Bewegung reduzieren“ eingeschaltet, wechselt es ohne Gleitanimation.
+- Ein Klick, ein Tippen oder Enter öffnet ein Bild vergrößert in derselben Ansicht wie die [Galerie](/showcase/galerie/), mit Zoom auf dem Handy und Wechsel zum vorherigen oder nächsten Bild. Bildunterschriften erscheinen unter dem Bild und in der vergrößerten Ansicht.
+- Ohne JavaScript lässt sich die Reihe weiterhin per Wischen, Trackpad oder sichtbarer Scrollleiste bewegen, und jedes Bild verlinkt auf die große Datei.
+
+**Galerie oder Karussell:** Eine Galerie zeigt alle Bilder auf einmal und eignet sich für bis zu 48 gleichwertige Bilder. Ein Karussell spart Höhe und eignet sich für 2 bis 24 Bilder, die man nacheinander ansieht.
+
+**Atomic Design:** Moleküle `Carousel` und `CarouselImage`, aufgebaut auf dem internen Atom `Lightbox` mit [PhotoSwipe](https://photoswipe.com/) (MIT-Lizenz).
+
+Komponentenpfade unter `src/themes/base/components/`: `molecules/Carousel/`, `molecules/CarouselImage/` und `atoms/Lightbox/`.

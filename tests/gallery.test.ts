@@ -64,6 +64,46 @@ test('validates Gallery options and GalleryImage children', () => {
     });
 });
 
+test('validates Carousel options and CarouselImage children', () => {
+    withPage((validate) => {
+        const imports =
+            "import { Carousel, CarouselImage } from 'sproutsite/components';";
+        const images =
+            '    <CarouselImage src={one} alt="First" caption="Caption" />\n    <CarouselImage src={two} alt="Second" />';
+        validate(`<Carousel>\n${images}\n</Carousel>`, imports);
+        validate(
+            `<Carousel columns={1} aspect="square" label="Projects">\n${images}\n</Carousel>`,
+            imports,
+        );
+        validate(
+            `<Carousel columns={3} aspect="portrait">\n${images}\n</Carousel>`,
+            imports,
+        );
+        for (const body of [
+            '<Carousel>\n    <CarouselImage src={one} alt="Only one" />\n</Carousel>',
+            `<Carousel columns={4}>\n${images}\n</Carousel>`,
+            `<Carousel columns="2">\n${images}\n</Carousel>`,
+            `<Carousel aspect="wide">\n${images}\n</Carousel>`,
+            `<Carousel label="">\n${images}\n</Carousel>`,
+            `<Carousel autoplay>\n${images}\n</Carousel>`,
+            '<Carousel>\n    <CarouselImage src={one} alt="" />\n    <CarouselImage src={two} alt="Second" />\n</Carousel>',
+            '<Carousel>\n    <CarouselImage src={one} alt="First" caption="" />\n    <CarouselImage src={two} alt="Second" />\n</Carousel>',
+            '<Carousel>\n    <CarouselImage src="/one.png" alt="First" />\n    <CarouselImage src={two} alt="Second" />\n</Carousel>',
+            `<Carousel>\n${images}\n\nText between images\n</Carousel>`,
+            '<CarouselImage src={one} alt="Outside a carousel" />',
+            '<Gallery>\n    <CarouselImage src={one} alt="First" />\n    <CarouselImage src={two} alt="Second" />\n</Gallery>',
+        ])
+            assert.throws(
+                () =>
+                    validate(
+                        body,
+                        `${imports}\nimport { Gallery, GalleryImage } from 'sproutsite/components';`,
+                    ),
+                /Carousel|Gallery/,
+            );
+    });
+});
+
 test('accepts zoom as a boolean ContentImage prop only', () => {
     withPage((validate) => {
         const imports = "import { ContentImage } from 'sproutsite/components';";

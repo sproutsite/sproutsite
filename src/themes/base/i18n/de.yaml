@@ -48,3 +48,7 @@ lightboxZoom: Zoomen
 lightboxPrevious: Vorheriges Bild
 lightboxNext: Nächstes Bild
 lightboxError: Das Bild konnte nicht geladen werden.
+carouselLabel: Bildkarussell
+carouselRole: Karussell
+carouselPrevious: Zurückblättern
+carouselNext: Weiterblättern

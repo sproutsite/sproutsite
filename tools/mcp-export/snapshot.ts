@@ -52,6 +52,8 @@ const componentPages: Record<string, string> = {
     Mockup: 'showcase/mockups',
     Gallery: 'showcase/gallery',
     GalleryImage: 'showcase/gallery',
+    Carousel: 'showcase/carousel',
+    CarouselImage: 'showcase/carousel',
     Pricing: 'showcase/pricing',
     PricingPlan: 'showcase/pricing',
     Column: 'showcase/layout',

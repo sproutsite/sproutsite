@@ -48,3 +48,7 @@ lightboxZoom: Zoom
 lightboxPrevious: Previous image
 lightboxNext: Next image
 lightboxError: The image could not be loaded.
+carouselLabel: Image carousel
+carouselRole: carousel
+carouselPrevious: Scroll back
+carouselNext: Scroll forward

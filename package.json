@@ -93,6 +93,8 @@
         "#sproutsite/mockup": "./src/themes/base/components/molecules/Mockup/Mockup.astro",
         "#sproutsite/gallery": "./src/themes/base/components/molecules/Gallery/Gallery.astro",
         "#sproutsite/galleryimage": "./src/themes/base/components/molecules/GalleryImage/GalleryImage.astro",
+        "#sproutsite/carousel": "./src/themes/base/components/molecules/Carousel/Carousel.astro",
+        "#sproutsite/carouselimage": "./src/themes/base/components/molecules/CarouselImage/CarouselImage.astro",
         "#sproutsite/pricing": "./src/themes/base/components/molecules/Pricing/Pricing.astro",
         "#sproutsite/pricing-plan": "./src/themes/base/components/molecules/PricingPlan/PricingPlan.astro",
         "#sproutsite/column": "./src/themes/base/components/layout/Column/Column.astro",

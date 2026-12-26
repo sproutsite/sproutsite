@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import statsImage from '../_assets/stats.png';
+import timelineImage from '../_assets/timeline.png';
+import imagesImage from '../_assets/images.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Drei quadratische Bilder mit eigenem Namen
+
+**Wann nutzen:** Für viele kleine Bilder wie Produkte oder Details. `label` benennt das Karussell für Screenreader, wenn eine Seite mehrere enthält.
+
+**So sagst du es deinem Agenten:** „Zeig die Produktfotos als Karussell mit drei quadratischen Bildern nebeneinander und nenne es Produkte.“
+
+<Tabs label="Drei quadratische Bilder mit eigenem Namen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Carousel columns={3} aspect="square" label="Showcase-Illustrationen">
+            <CarouselImage src={cardsImage} alt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Button" />
+            <CarouselImage src={featuresImage} alt="Dreidimensionale Feature-Zeilen mit Symbolen, Überschriften und Beschreibungen in Navy und Petrol" />
+            <CarouselImage src={statsImage} alt="Weiße Tafel mit drei großen Beispielzahlen in Dunkelblau und Petrol" />
+            <CarouselImage src={timelineImage} alt="Weiße Tafel mit drei Meilensteinen auf einer senkrechten Zeitleiste" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import statsImage from '../_assets/stats.png';
+        import timelineImage from '../_assets/timeline.png';
+        import imagesImage from '../_assets/images.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel columns={3} aspect="square" label="Showcase-Illustrationen">
+            <CarouselImage src={cardsImage} alt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Button" />
+            <CarouselImage src={featuresImage} alt="Dreidimensionale Feature-Zeilen mit Symbolen, Überschriften und Beschreibungen in Navy und Petrol" />
+            <CarouselImage src={statsImage} alt="Weiße Tafel mit drei großen Beispielzahlen in Dunkelblau und Petrol" />
+            <CarouselImage src={timelineImage} alt="Weiße Tafel mit drei Meilensteinen auf einer senkrechten Zeitleiste" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>

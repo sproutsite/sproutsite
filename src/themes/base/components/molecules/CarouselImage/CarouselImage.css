@@ -1,0 +1,23 @@
+@layer components {
+    .ss-carousel-image {
+        flex: 0 0 var(--ss-carousel-item, 85%);
+        /* Keeps the visually hidden link text inside the scrolling row. */
+        position: relative;
+        margin: 0;
+        scroll-snap-align: start;
+
+        .ss-carousel-image__figure {
+            margin: 0;
+        }
+
+        .ss-carousel-image__preview {
+            @apply block w-full rounded-box object-cover;
+            aspect-ratio: var(--ss-carousel-aspect, 4 / 3);
+        }
+
+        .ss-carousel-image__caption {
+            @apply text-sm text-base-content/75;
+            margin-top: 0.5rem;
+        }
+    }
+}

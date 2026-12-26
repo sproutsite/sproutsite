@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import cardsImage from '../_assets/cards.png';
+import featuresImage from '../_assets/features.png';
+import imagesImage from '../_assets/images.png';
+import mockupsImage from '../_assets/mockups.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Bilder in einer Reihe zum Durchwischen zeigen
+
+**Wann nutzen:** Für eine Reihe von Projekten, Produkten oder Räumen, die wenig Höhe einnehmen soll: zwei Bilder nebeneinander, der Rest folgt per Wischen oder über die Pfeilknöpfe.
+
+**So sagst du es deinem Agenten:** „Zeig unsere sechs Referenzprojekte in einem Karussell mit je einer kurzen Bildunterschrift darunter.“
+
+<Tabs label="Bilder in einer Reihe zum Durchwischen zeigen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Carousel>
+            <CarouselImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" caption="Hero-Varianten" />
+            <CarouselImage src={cardsImage} alt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Button" caption="Karten" />
+            <CarouselImage src={featuresImage} alt="Dreidimensionale Feature-Zeilen mit Symbolen, Überschriften und Beschreibungen in Navy und Petrol" caption="Features" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" caption="Bilder" />
+            <CarouselImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" caption="Mockups" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" caption="Typografie" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import cardsImage from '../_assets/cards.png';
+        import featuresImage from '../_assets/features.png';
+        import imagesImage from '../_assets/images.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel>
+            <CarouselImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" caption="Hero-Varianten" />
+            <CarouselImage src={cardsImage} alt="Dreidimensionale Inhaltskarten mit Bildbereich, Textzeilen und Button" caption="Karten" />
+            <CarouselImage src={featuresImage} alt="Dreidimensionale Feature-Zeilen mit Symbolen, Überschriften und Beschreibungen in Navy und Petrol" caption="Features" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" caption="Bilder" />
+            <CarouselImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" caption="Mockups" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" caption="Typografie" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>

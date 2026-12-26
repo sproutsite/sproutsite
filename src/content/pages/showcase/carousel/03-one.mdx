@@ -1,0 +1,50 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import mockupsImage from '../_assets/mockups.png';
+import imagesImage from '../_assets/images.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Choose the layout</Eyebrow>
+
+## One large picture at a time
+
+**When to use:** When each picture deserves the full width, such as before-and-after photos or a few large project pictures.
+
+**Ask your agent:** “Add a carousel with our four project photos, one large picture at a time.”
+
+<Tabs label="One large picture at a time: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Carousel columns={1}>
+            <CarouselImage src={heroesImage} alt="Browser window with three hero areas of different heights" />
+            <CarouselImage src={mockupsImage} alt="A browser and a smartphone in white frames showing the same website design" />
+            <CarouselImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" />
+            <CarouselImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import imagesImage from '../_assets/images.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel columns={1}>
+            <CarouselImage src={heroesImage} alt="Browser window with three hero areas of different heights" />
+            <CarouselImage src={mockupsImage} alt="A browser and a smartphone in white frames showing the same website design" />
+            <CarouselImage src={imagesImage} alt="Three-dimensional image frames with landscapes in wide, square and portrait format" />
+            <CarouselImage src={typographyImage} alt="Three-dimensional typography board with letterforms, headings, text lines and a list" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>
