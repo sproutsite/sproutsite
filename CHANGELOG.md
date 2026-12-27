@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.10] - 2026-12-27
+
 ### Added
 
 - `MapEmbed` shows a location with `provider="openstreetmap"` (needs `lat` and `lon`) or `provider="google"` (needs `address` or `lat` and `lon`). Nothing is requested from the map service until a visitor clicks “Load map”; the placeholder shows the `title`, the optional `address`, a notice on what loading transfers, a link to the privacy policy (`privacyPolicy`, otherwise `statistics.privacyPolicy`) and a link that opens the place on the map service's website. “Always load” is stored in the browser for 180 days, separately for each service, and can be withdrawn below the loaded map. Optional `zoom`, `aspect` (`landscape`, `square`, `portrait`) and a local preview `image`. Google Maps needs `GOOGLE_MAPS_EMBED_KEY` in `.env`; builds stop without it, the dev preview shows a note. The Showcase example is at `/showcase/maps/`.
