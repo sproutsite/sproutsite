@@ -27,30 +27,64 @@ const aqua = color('aqua');
 const amber = color('amber');
 const leaf = color('leaf');
 
-// Source coordinates span x 0…227 and y −21…206 once the leaf is scaled to
-// 110 % about its lower-left corner. Each module then moves `spread` units
-// away from the center, widening the inner gaps from 6 to 6 + 2 × spread.
+// The symbol follows the final design reference “03 – Aufstieg”. Each module
+// keeps its source shape and is scaled about its corner at the central cross:
+// amber 80 %, leaf 115 % (on top of its own 110 %), navy 90 %, aqua 100 %.
+// The inner gaps stay 6 + 2 × spread units wide. Arcs from the outer lower
+// corner to the outer upper corner (9 to 12 o'clock) split light and shadow.
 const spread = 4;
-const symbolSize = 227 + 2 * spread;
-const modules = {
+const gapWidth = 6 + 2 * spread;
+// Lockups size and place the wordmark from the earlier square symbol, so the
+// wordmark itself is unchanged.
+const nominalSize = 227 + 2 * spread;
+interface SymbolModule {
+    path: string;
+    gradient: readonly [number, number, number, number];
+    stops: readonly [string, string];
+    /** Corner at the central cross, the fixed point of the scaling. */
+    anchor: readonly [number, number];
+    /** Offset of the anchor from the amber anchor. */
+    place: readonly [number, number];
+    scale: number;
+    /** Source bounds after the module's own transform. */
+    bounds: readonly [number, number, number, number];
+    flat: string;
+    facets: readonly (readonly [string, string, number])[];
+    transform?: string;
+}
+const arc = (x0: number, y0: number, x1: number, y1: number, radius: number) =>
+    `M${x0},${y0} A${radius},${radius} 0 0 1 ${x1},${y1}`;
+const modules: Record<'amber' | 'leaf' | 'navy' | 'aqua', SymbolModule> = {
     amber: {
         path: 'M 40,0 H 88 A 12,12 0 0 1 100,12 V 88 A 12,12 0 0 1 88,100 H 12 A 12,12 0 0 1 0,88 V 40 A 40,40 0 0 1 40,0 Z',
         gradient: [0, 0, 100, 100],
         stops: [color('amber-light'), amber],
-        direction: [-1, -1],
+        anchor: [100, 100],
+        place: [0, 0],
+        scale: 0.8,
+        bounds: [0, 0, 100, 100],
+        flat: amber,
         facets: [
-            ['M 0,0 H 100 L 43,56 L 0,100 Z', white, 0.12],
-            ['M 100,0 V 100 H 0 L 43,56 Z', '#b87817', 0.13],
+            [`${arc(0, 100, 100, 0, 407.206566)} L0,0 Z`, white, 0.12],
+            [`${arc(0, 100, 100, 0, 407.206566)} L100,100 Z`, '#b87817', 0.13],
         ],
     },
     leaf: {
         path: 'M 106,88 V 56 C 106,14 159,-10 216,-10 C 216,47 192,100 150,100 H 118 A 12,12 0 0 1 106,88 Z',
         gradient: [106, 100, 216, -10],
         stops: [color('leaf-light'), leaf],
-        direction: [1, -1],
+        anchor: [106, 100],
+        place: [gapWidth, 0],
+        scale: 1.15,
+        bounds: [106, -21, 227, 100],
+        flat: leaf,
         facets: [
-            ['M 106,100 L 216,-10 L 106,-10 Z', white, 0.12],
-            ['M 106,100 L 216,-10 L 216,100 Z', '#174d12', 0.1],
+            [`${arc(106, 100, 216, -10, 447.927223)} L106,-10 Z`, white, 0.12],
+            [
+                `${arc(106, 100, 216, -10, 447.927223)} L216,100 Z`,
+                '#174d12',
+                0.1,
+            ],
         ],
         transform: 'translate(106 100) scale(1.1) translate(-106 -100)',
     },
@@ -58,51 +92,99 @@ const modules = {
         path: 'M 40,106 H 88 A 12,12 0 0 1 100,118 V 166 A 40,40 0 0 1 60,206 H 12 A 12,12 0 0 1 0,194 V 146 A 40,40 0 0 1 40,106 Z',
         gradient: [0, 106, 100, 206],
         stops: [navy, navy],
-        direction: [-1, 1],
+        anchor: [100, 106],
+        place: [0, gapWidth],
+        scale: 0.9,
+        bounds: [0, 106, 100, 206],
+        flat: navy,
         facets: [
-            ['M 0,106 H 100 L 43,162 L 0,206 Z', white, 0.12],
-            ['M 100,106 V 206 H 0 L 43,162 Z', '#061427', 0.13],
+            [`${arc(0, 206, 100, 106, 407.206566)} L0,106 Z`, white, 0.09],
+            [
+                `${arc(0, 206, 100, 106, 407.206566)} L100,206 Z`,
+                '#061427',
+                0.13,
+            ],
         ],
     },
     aqua: {
         path: 'M 118,106 H 194 A 12,12 0 0 1 206,118 V 166 A 40,40 0 0 1 166,206 H 118 A 12,12 0 0 1 106,194 V 118 A 12,12 0 0 1 118,106 Z',
         gradient: [106, 106, 206, 206],
         stops: [aqua, aqua],
-        direction: [1, 1],
+        anchor: [106, 106],
+        place: [gapWidth, gapWidth],
+        scale: 1,
+        bounds: [106, 106, 206, 206],
+        flat: aqua,
         facets: [
-            ['M 106,106 H 206 L 149,162 L 106,206 Z', white, 0.12],
-            ['M 206,106 V 206 H 106 L 149,162 Z', '#087f91', 0.13],
+            [`${arc(106, 206, 206, 106, 407.206566)} L106,106 Z`, white, 0.08],
+            [
+                `${arc(106, 206, 206, 106, 407.206566)} L206,206 Z`,
+                '#087f91',
+                0.13,
+            ],
         ],
     },
-} as const;
-type SymbolStyle = 'color' | 'dark' | { mono: string };
+};
+// Outer bounds of the scaled modules, relative to the amber anchor.
+const extent = Object.values(modules).reduce(
+    (box, { anchor, place, scale, bounds }) => {
+        const x0 = place[0] + (bounds[0] - anchor[0]) * scale;
+        const y0 = place[1] + (bounds[1] - anchor[1]) * scale;
+        const x1 = place[0] + (bounds[2] - anchor[0]) * scale;
+        const y1 = place[1] + (bounds[3] - anchor[1]) * scale;
+        return [
+            Math.min(box[0], x0),
+            Math.min(box[1], y0),
+            Math.max(box[2], x1),
+            Math.max(box[3], y1),
+        ];
+    },
+    [Infinity, Infinity, -Infinity, -Infinity],
+);
+const round = (value: number) => Number(value.toFixed(3));
+/** Width and height of the symbol's outer bounds. */
+const symbolWidth = round(extent[2] - extent[0]);
+const symbolHeight = round(extent[3] - extent[1]);
+/** Side of a square that holds the symbol centered by its outer bounds. */
+const symbolSquare = Math.ceil(Math.max(symbolWidth, symbolHeight));
+
+type SymbolStyle = 'color' | 'dark' | 'flat' | { mono: string };
 // On dark backgrounds the navy module turns blue so all four stay visible.
-const darkNavyStops = [color('navy-light'), '#16375f'];
+const darkNavyStops = [color('navy-light'), '#16375f'] as const;
 
 /**
- * `facetBoost` multiplies the light and shadow facets; tab-sized favicons
- * need stronger facets for the 3D effect to remain visible.
+ * The symbol with its outer bounds starting at 0,0. `flat` draws solid token
+ * colors without gradients and facets, for favicons up to 32 px; its navy
+ * module carries the class ss-navy for a dark-mode override.
  */
-function symbol(style: SymbolStyle, facetBoost = 1): string {
+function symbol(style: SymbolStyle): string {
     const parts = Object.entries(modules).map(([name, module]) => {
-        const transform =
-            'transform' in module ? ` transform="${module.transform}"` : '';
-        const [dx, dy] = module.direction;
+        const own = module.transform ? ` transform="${module.transform}"` : '';
+        const [ax, ay] = module.anchor;
         const place = (markup: string) =>
-            `<g transform="translate(${dx * spread} ${dy * spread})">${markup}</g>`;
+            `<g transform="translate(${module.place[0]} ${module.place[1]}) scale(${module.scale}) translate(${-ax} ${-ay})">${markup}</g>`;
         if (typeof style === 'object')
             return place(
-                `<path${transform} fill="${style.mono}" d="${module.path}"/>`,
+                `<path${own} fill="${style.mono}" d="${module.path}"/>`,
+            );
+        if (style === 'flat')
+            return place(
+                `<path${own}${name === 'navy' ? ' class="ss-navy"' : ''} fill="${module.flat}" d="${module.path}"/>`,
             );
         const id = `ss-${name}`;
         const stops =
             style === 'dark' && name === 'navy' ? darkNavyStops : module.stops;
         const [x1, y1, x2, y2] = module.gradient;
         return place(
-            `<g${transform}><defs><linearGradient id="${id}-fill" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${stops[0]}"/><stop offset="1" stop-color="${stops[1]}"/></linearGradient><clipPath id="${id}-clip"><path d="${module.path}"/></clipPath></defs><path fill="url(#${id}-fill)" d="${module.path}"/><g clip-path="url(#${id}-clip)">${module.facets.map(([d, fill, opacity]) => `<path d="${d}" fill="${fill}" opacity="${Math.min(1, opacity * facetBoost).toFixed(2)}"/>`).join('')}</g></g>`,
+            `<g${own}><defs><linearGradient id="${id}-fill" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${stops[0]}"/><stop offset="1" stop-color="${stops[1]}"/></linearGradient><clipPath id="${id}-clip"><path d="${module.path}"/></clipPath></defs><path fill="url(#${id}-fill)" d="${module.path}"/><g clip-path="url(#${id}-clip)">${module.facets.map(([d, fill, opacity]) => `<path d="${d}" fill="${fill}" opacity="${opacity.toFixed(2)}"/>`).join('')}</g></g>`,
         );
     });
-    return `<g transform="translate(${spread} ${21 + spread})">${parts.join('')}</g>`;
+    return `<g transform="translate(${round(-extent[0])} ${round(-extent[1])})">${parts.join('')}</g>`;
+}
+
+/** The symbol centered by its outer bounds in a square of `symbolSquare`. */
+function centeredSymbol(style: SymbolStyle): string {
+    return `<g transform="translate(${round((symbolSquare - symbolWidth) / 2)} ${round((symbolSquare - symbolHeight) / 2)})">${symbol(style)}</g>`;
 }
 
 const sourceFont = openSync(
@@ -168,27 +250,41 @@ interface Colorway {
 }
 type Layout = 'horizontal' | 'stacked' | 'symbol' | 'wordmark';
 
+/**
+ * Symbol and wordmark side by side. The wordmark keeps the size and the gap
+ * of the earlier square symbol, starts after the symbol's outer bounds and
+ * is centered on their height, as in the design reference.
+ */
+function horizontalLockup(colors: Colorway): {
+    body: string;
+    width: number;
+    height: number;
+} {
+    // The cap height is half the nominal symbol size.
+    const size = (nominalSize * 0.5) / capHeight;
+    const baseline = symbolHeight / 2 + (size * capHeight) / 2;
+    const gap = nominalSize * 0.17;
+    const word = wordmark(
+        size,
+        symbolWidth + gap,
+        baseline,
+        colors.sprout,
+        colors.site,
+    );
+    return {
+        body: `${symbol(colors.symbol)}${word.paths}`,
+        width: symbolWidth + gap + word.width,
+        height: symbolHeight,
+    };
+}
+
 /** Lockups keep tight bounds; spacing around them is up to the placement. */
 function logo(layout: Layout, colors: Colorway): string {
-    const mark = symbol(colors.symbol);
-    if (layout === 'symbol') return svg(mark, symbolSize, symbolSize);
+    if (layout === 'symbol')
+        return svg(centeredSymbol(colors.symbol), symbolSquare, symbolSquare);
     if (layout === 'horizontal') {
-        // The cap height is half the symbol and centered on it.
-        const size = (symbolSize * 0.5) / capHeight;
-        const baseline = symbolSize / 2 + (size * capHeight) / 2;
-        const gap = symbolSize * 0.17;
-        const word = wordmark(
-            size,
-            symbolSize + gap,
-            baseline,
-            colors.sprout,
-            colors.site,
-        );
-        return svg(
-            `${mark}${word.paths}`,
-            symbolSize + gap + word.width,
-            symbolSize,
-        );
+        const lockup = horizontalLockup(colors);
+        return svg(lockup.body, lockup.width, lockup.height);
     }
     if (layout === 'wordmark') {
         const size = 200;
@@ -197,15 +293,16 @@ function logo(layout: Layout, colors: Colorway): string {
         // Room for the descender of “p”.
         return svg(word.paths, word.width, top + size * descent * 0.85);
     }
-    // Stacked: the wordmark is about 2.2 symbol widths wide below the symbol.
+    // Stacked: the wordmark is about 2.2 nominal symbol widths wide below the
+    // symbol, which is centered by its outer bounds.
     const probe = wordmark(100, 0, 0, colors.sprout, colors.site);
-    const size = (100 * symbolSize * 2.2) / probe.width;
+    const size = (100 * nominalSize * 2.2) / probe.width;
     const width = probe.width * (size / 100);
-    const gap = symbolSize * 0.16;
-    const baseline = symbolSize + gap + size * capHeight;
+    const gap = nominalSize * 0.16;
+    const baseline = symbolHeight + gap + size * capHeight;
     const word = wordmark(size, 0, baseline, colors.sprout, colors.site);
     return svg(
-        `<g transform="translate(${(width - symbolSize) / 2} 0)">${mark}</g>${word.paths}`,
+        `<g transform="translate(${round((width - symbolWidth) / 2)} 0)">${symbol(colors.symbol)}</g>${word.paths}`,
         width,
         baseline + size * descent * 0.85,
     );
@@ -234,15 +331,23 @@ function tile(background: string, style: SymbolStyle, radius = 0.17): string {
     const inner = size * 0.7;
     const offset = (size - inner) / 2;
     return svg(
-        `<rect width="${size}" height="${size}" rx="${size * radius}" fill="${background}"/><g transform="translate(${offset} ${offset}) scale(${inner / symbolSize})">${symbol(style)}</g>`,
+        `<rect width="${size}" height="${size}" rx="${size * radius}" fill="${background}"/><g transform="translate(${offset} ${offset}) scale(${round(inner / symbolSquare)})">${centeredSymbol(style)}</g>`,
         size,
         size,
     );
 }
 
 // Theme assets shipped in the npm package.
-// Favicons use the same faceted symbol as the logo.
-const small = svg(symbol('color', 3), symbolSize, symbolSize);
+// Favicons up to 32 px and favicon.svg use the flat symbol in the base token
+// colors; the SVG switches navy to the lighter navy on dark browser chrome.
+// From 48 px, raster favicons use the full faceted symbol. Both fill the
+// square edge to edge, centered by the symbol's outer bounds.
+const small = svg(
+    `<style>@media (prefers-color-scheme: dark){.ss-navy{fill:${color('navy-light')}}}</style>${centeredSymbol('flat')}`,
+    symbolSquare,
+    symbolSquare,
+);
+const full = svg(centeredSymbol('color'), symbolSquare, symbolSquare);
 const files: Record<string, string> = {
     'logo.svg': logo('horizontal', colorways.light),
     'logo-dark.svg': logo('horizontal', colorways.dark),
@@ -256,7 +361,9 @@ for (const [name, content] of Object.entries(files))
     await writeFile(new URL(name, output), content);
 const faviconPngs: Buffer[] = [];
 for (const size of [16, 32, 48]) {
-    const png = await sharp(Buffer.from(small), { density: 300 })
+    const png = await sharp(Buffer.from(size < 48 ? small : full), {
+        density: 300,
+    })
         .resize(size, size)
         .png()
         .toBuffer();
@@ -299,18 +406,11 @@ for (const size of [180, 192, 512])
 
 /** Navy card with the dark lockup and the claim, for link previews. */
 function socialCard(width: number, height: number): string {
-    const lockupHeight = 150;
-    const scale = lockupHeight / symbolSize;
-    const size = (symbolSize * 0.5) / capHeight;
-    const gap = symbolSize * 0.17;
-    const word = wordmark(
-        size,
-        symbolSize + gap,
-        symbolSize / 2 + (size * capHeight) / 2,
-        white,
-        aqua,
-    );
-    const lockupWidth = (symbolSize + gap + word.width) * scale;
+    // The wordmark keeps its earlier size; the symbol is as tall as designed.
+    const scale = 150 / nominalSize;
+    const lockup = horizontalLockup(colorways.dark);
+    const lockupWidth = lockup.width * scale;
+    const lockupHeight = lockup.height * scale;
     const claim = wordmark(
         24,
         0,
@@ -324,7 +424,7 @@ function socialCard(width: number, height: number): string {
     const x = (width - lockupWidth) / 2;
     const y = (height - lockupHeight - 70) / 2;
     return svg(
-        `<rect width="${width}" height="${height}" fill="${navy}"/><g transform="translate(${x} ${y}) scale(${scale})">${symbol('dark')}${word.paths}</g><g transform="translate(${(width - claim.width) / 2} ${y + lockupHeight + 70})">${claim.paths}</g>`,
+        `<rect width="${width}" height="${height}" fill="${navy}"/><g transform="translate(${x} ${y}) scale(${scale})">${lockup.body}</g><g transform="translate(${(width - claim.width) / 2} ${y + lockupHeight + 70})">${claim.paths}</g>`,
         width,
         height,
     );
