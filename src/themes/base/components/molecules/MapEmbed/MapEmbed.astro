@@ -1,0 +1,107 @@
+---
+import type { ImageMetadata } from 'astro';
+import ExternalContent from '../ExternalContent/ExternalContent.astro';
+import Icon from '../../atoms/Icon/Icon.astro';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import {
+    mapEmbedUrl,
+    mapLocationError,
+    mapOpenUrl,
+    mapProviders,
+    type MapProvider,
+} from '../../../../../lib/sproutsite/maps.js';
+import { loadGoogleMapsKey } from '../../../../../lib/sproutsite/service-keys.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+import {
+    contentHref,
+    externalLinkAttributes,
+} from '../../../../../lib/sproutsite/urls.js';
+import { t } from '../../../i18n/index.js';
+
+const providers = Object.keys(mapProviders) as MapProvider[];
+const aspects = ['landscape', 'square', 'portrait'] as const;
+
+interface Props {
+    /** Map service. Google Maps needs GOOGLE_MAPS_EMBED_KEY in .env. */
+    provider: MapProvider;
+    /** What the map shows, for example “Our office in Dresden”; names the loaded map. */
+    title: string;
+    /** Address shown on the placeholder; Google Maps also searches for it. */
+    address?: string;
+    /** Latitude of the marker; required for OpenStreetMap. */
+    lat?: number;
+    /** Longitude of the marker; required for OpenStreetMap. */
+    lon?: number;
+    /** Zoom level from 1 (world) to 19 (building); defaults to 16. */
+    zoom?: number;
+    /** Format of the map; landscape is 4:3 on phones and 16:9 from 48rem. */
+    aspect?: (typeof aspects)[number];
+    /** Optional local preview image behind the notice, for example a screenshot of the map. */
+    image?: ImageMetadata;
+    /** Website path of the privacy policy; defaults to statistics.privacyPolicy from site.yaml. */
+    privacyPolicy?: string;
+}
+const {
+    provider,
+    title,
+    address,
+    lat,
+    lon,
+    zoom = 16,
+    aspect = 'landscape',
+    image,
+    privacyPolicy,
+} = Astro.props;
+if (!providers.includes(provider))
+    throw new Error('MapEmbed provider must be openstreetmap or google.');
+if (!title?.trim()) throw new Error('MapEmbed requires a non-empty title.');
+if (!(aspects as readonly string[]).includes(aspect))
+    throw new Error('MapEmbed aspect must be landscape, square or portrait.');
+if (privacyPolicy !== undefined && !/^\/(?:[a-z0-9-]+\/)*$/.test(privacyPolicy))
+    throw new Error(
+        'MapEmbed privacyPolicy must be a website path such as /privacy-policy/.',
+    );
+const location = { lat, lon, address, zoom };
+const error = mapLocationError(provider, location);
+if (error) throw new Error(error);
+
+const site = loadSiteConfig(Astro.currentLocale);
+const locale = supportedLocale(site.i18n.locale);
+const { service, name, recipient } = mapProviders[provider];
+// Builds stop without a key; the dev preview shows the placeholder only.
+const key =
+    provider === 'google' ? loadGoogleMapsKey(import.meta.env.PROD) : undefined;
+const missingKey = provider === 'google' && !key;
+const policy = privacyPolicy ?? site.statistics?.privacyPolicy;
+const openUrl = mapOpenUrl(provider, location);
+---
+
+<ExternalContent
+    service={service}
+    serviceName={name}
+    src={mapEmbedUrl(provider, location, { key, language: locale })}
+    title={title}
+    notice={t(locale, 'mapNotice').replace('{recipient}', recipient)}
+    loadLabel={t(locale, 'mapLoad')}
+    privacyHref={policy ? contentHref(policy, site) : undefined}
+    aspect={aspect}
+    image={image}
+    class="ss-map"
+>
+    <p class="ss-map__title">
+        <Icon name="MapPin" size={20} />
+        <span>
+            <strong>{title}</strong>
+            {address && <span class="ss-map__address">{address}</span>}
+        </span>
+    </p>
+    {missingKey && (
+        <p class="ss-map__missing-key">
+            GOOGLE_MAPS_EMBED_KEY is missing in .env. The build stops until it
+            is set.
+        </p>
+    )}
+    <a slot="links" href={openUrl} {...externalLinkAttributes(openUrl, site)}>
+        {t(locale, 'mapOpen').replace('{service}', name)}
+    </a>
+</ExternalContent>

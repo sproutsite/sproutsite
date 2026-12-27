@@ -258,3 +258,7 @@ Die `PRIVACY_HOST_*`- und `PRIVACY_SERVER_*`-Felder sowie die Größenrotation u
 `<PrivacyInfrastructure part="matomo-host" />` setzt den Host des Matomo-Dienstes aus `statistics` in `site.yaml` oder `site.local.yaml` ein, zum Beispiel `matomo.example.com`. So nennt deine Datenschutzerklärung genau den Server, den der Cookie-Banner lädt. Fehlt ein solcher Dienst, behandelt der Build das wie fehlende Hostingangaben.
 
 `PRIVACY_EMAIL_RETENTION_MONTHS` beschreibt die gewählte Obergrenze für bearbeitete allgemeine Anfragen im aktiven Postfach. Kopien und Backups sind gesondert zu prüfen. Die Variablen ändern nur den veröffentlichten Text; sie konfigurieren weder Server noch Postfach und löschen keine Daten.
+
+### Schlüssel für eingebettete Dienste
+
+`MapEmbed provider="google"` liest `GOOGLE_MAPS_EMBED_KEY` aus derselben `.env`: den Schlüssel der Maps Embed API, in der Google Cloud Console auf deine Domain und diese API beschränkt. Builds von Seiten mit einer Google-Karte brechen ohne gültigen Schlüssel ab; die Entwicklungsvorschau zeigt einen Hinweis auf dem Platzhalter. OpenStreetMap braucht keinen Schlüssel. Der [Showcase zu Karten](/showcase/karten/) erklärt, wie du den Schlüssel anlegst.

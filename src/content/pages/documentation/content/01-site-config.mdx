@@ -258,3 +258,7 @@ Leave `PRIVACY_LOG_RETENTION_DAYS` empty until a time-based policy is implemente
 `<PrivacyInfrastructure part="matomo-host" />` inserts the host of the Matomo service from `statistics` in `site.yaml` or `site.local.yaml`, for example `matomo.example.com`, so your privacy policy names the server the cookie banner loads. Without such a service, the build treats it like missing hosting details.
 
 `PRIVACY_EMAIL_RETENTION_MONTHS` records the chosen maximum for completed ordinary inquiries in the active mailbox. Copies and backups require separate verification. These variables change the published text; they do not configure the server or mailbox or delete data.
+
+### Keys for embedded services
+
+`MapEmbed provider="google"` reads `GOOGLE_MAPS_EMBED_KEY` from the same `.env`: the key of the Maps Embed API, restricted in the Google Cloud console to your domain and to that API. Builds of pages with a Google map stop without a valid key; the dev preview shows a note on the placeholder. OpenStreetMap needs no key. The [maps Showcase](/showcase/maps/) explains how to create the key.

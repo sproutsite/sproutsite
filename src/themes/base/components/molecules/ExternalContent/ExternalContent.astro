@@ -1,0 +1,137 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+import { t } from '../../../i18n/index.js';
+
+/**
+ * Placeholder for content from another provider, for example a map. Nothing
+ * is requested from the provider until the visitor clicks the load button.
+ * “Always load” is stored in the browser for this one service only, and can
+ * be withdrawn below the loaded content. Used by MapEmbed; not an MDX component.
+ */
+const aspects = ['landscape', 'square', 'portrait'] as const;
+interface Props {
+    /** Stable id the consent is stored under, for example google-maps. */
+    service: string;
+    /** Provider name shown to visitors, for example Google Maps. */
+    serviceName: string;
+    /** Address of the iframe, set only after consent. */
+    src: string;
+    /** Accessible name of the loaded iframe. */
+    title: string;
+    /** Localized notice on what loading transfers to whom. */
+    notice: string;
+    /** Localized label of the load button. */
+    loadLabel: string;
+    /** Website path of the privacy policy, already with the base path. */
+    privacyHref?: string;
+    aspect?: (typeof aspects)[number];
+    /** Optional local preview image; decorative, because the slot names the content. */
+    image?: ImageMetadata;
+    /** Block class of the component using the placeholder, for example ss-map. */
+    class?: string;
+}
+const {
+    service,
+    serviceName,
+    src,
+    title,
+    notice,
+    loadLabel,
+    privacyHref,
+    aspect = 'landscape',
+    image,
+    class: blockClass,
+} = Astro.props;
+if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(service))
+    throw new Error('ExternalContent service must be a lowercase id.');
+if (!src.startsWith('https://'))
+    throw new Error('ExternalContent src must be an https:// address.');
+const site = loadSiteConfig(Astro.currentLocale);
+const locale = supportedLocale(site.i18n.locale);
+const message = (key: Parameters<typeof t>[1]) =>
+    t(locale, key).replace('{service}', serviceName);
+---
+
+<div
+    class:list={[
+        'ss-external',
+        'not-prose',
+        `ss-external--${aspect}`,
+        image && 'ss-external--image',
+        blockClass,
+    ]}
+    data-ss-external={service}
+    data-ss-external-src={src}
+    data-ss-external-title={title}
+    data-ss-external-base={site.base}
+>
+    <div class="ss-external__frame" data-ss-external-frame>
+        {image && (
+            <Image
+                class="ss-external__image"
+                src={image}
+                alt=""
+                widths={[480, 768, 1024, 1536]}
+                sizes="(min-width: 64rem) 48rem, 100vw"
+                format="webp"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+            />
+        )}
+        <div class="ss-external__panel">
+            <slot />
+            <p class="ss-external__notice">
+                {notice}
+                {privacyHref && (
+                    <>
+                        {' '}
+                        <a href={privacyHref}>{t(locale, 'externalPrivacy')}</a>
+                    </>
+                )}
+            </p>
+            <div class="ss-external__actions" data-ss-external-actions hidden>
+                <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-ss-external-load
+                >
+                    {loadLabel}
+                </button>
+                <label class="ss-external__always">
+                    <input
+                        class="checkbox checkbox-sm"
+                        type="checkbox"
+                        data-ss-external-always
+                    />
+                    {message('externalAlways')}
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="ss-external__footer">
+        <slot name="links" />
+        <button
+            class="ss-external__revoke"
+            type="button"
+            data-ss-external-revoke
+            hidden
+        >
+            {message('externalRevoke')}
+        </button>
+        <span
+            class="ss-external__status"
+            role="status"
+            tabindex="-1"
+            data-ss-external-status
+            data-message={message('externalRevoked')}
+        ></span>
+    </div>
+</div>
+
+<script>
+    import './external-content';
+</script>

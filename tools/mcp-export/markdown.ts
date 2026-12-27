@@ -408,6 +408,19 @@ export function normalizeMarkdown(
                           ]
                         : [];
                 }
+                if (node.name === 'MapEmbed') {
+                    const title = attribute(node, 'title');
+                    const address = attribute(node, 'address');
+                    return typeof title === 'string'
+                        ? [
+                              paragraph(
+                                  typeof address === 'string'
+                                      ? `${title}: ${address}`
+                                      : title,
+                              ),
+                          ]
+                        : [];
+                }
                 if (node.name === 'Button') {
                     const href = attribute(node, 'href');
                     if (typeof href === 'string')

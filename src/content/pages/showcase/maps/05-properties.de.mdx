@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Gezielt konfigurieren</Eyebrow>
+
+## Eigenschaften und passende Einsätze
+
+<ContentTable caption="Eigenschaften von MapEmbed">
+
+| Eigenschaft     | Standard                   | Erlaubte Werte                                                                            |
+| --------------- | -------------------------- | ----------------------------------------------------------------------------------------- |
+| `provider`      | Pflicht                    | `openstreetmap` oder `google`; `google` braucht `GOOGLE_MAPS_EMBED_KEY` in der `.env`     |
+| `title`         | Pflicht                    | Was die Karte zeigt, zum Beispiel Firma und Ort; benennt die geladene Karte               |
+| `address`       | Keiner                     | Text auf dem Platzhalter; Google Maps sucht danach                                        |
+| `lat`, `lon`    | Keiner                     | `{-85}` bis `{85}` und `{-180}` bis `{180}`; beide oder keiner; Pflicht für OpenStreetMap |
+| `zoom`          | `16`                       | `{1}` (Welt) bis `{19}` (Gebäude)                                                         |
+| `aspect`        | `landscape`                | `landscape` (4:3 auf dem Handy, 16:9 ab 48rem), `square` oder `portrait` (3:4)            |
+| `image`         | Keines                     | Importiertes lokales Bild hinter dem Hinweis, zum Beispiel ein Screenshot der Karte       |
+| `privacyPolicy` | `statistics.privacyPolicy` | Website-Pfad wie `/datenschutz/`; ohne beides hat der Hinweis keinen Link                 |
+
+</ContentTable>
+
+Google Maps braucht entweder `address` oder `lat` und `lon`; mit beidem zentrieren die Koordinaten die Karte. Ein Vorschaubild über `image` ist dekorativ, weil Titel und Adresse den Ort beschreiben. Mach den Screenshot selbst und prüf die Nutzungsbedingungen des Kartendienstes für Screenshots.
+
+Storybook zeigt die Komponente unter **Molecules/MapEmbed**.

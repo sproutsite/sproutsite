@@ -1,0 +1,64 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { MapEmbed } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Die Karte neben die Kontaktdaten stellen
+
+**Wann nutzen:** Wenn Adresse, Öffnungszeiten und Karte zusammengehören. Eine quadratische Karte neben dem Text braucht weniger Höhe als eine breite.
+
+**Frag deinen Agenten:** „Zeig links unsere Adresse und Öffnungszeiten und rechts eine quadratische Karte.“
+
+<Tabs label="Die Karte neben die Kontaktdaten stellen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={5}>
+                ### Besuch uns
+
+                Ferncastle IT, Altmarkt, 01067 Dresden
+
+                Montag bis Freitag, 8 bis 17 Uhr. Parkplätze gibt es in der Tiefgarage unter dem Platz.
+            </Column>
+
+            <Column span={7}>
+                <MapEmbed provider="openstreetmap" title="Ferncastle IT in Dresden" lat={51.0504} lon={13.7384} zoom={15} aspect="square" privacyPolicy="/datenschutz/" />
+            </Column>
+
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { MapEmbed } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={5}>
+                ### Besuch uns
+
+                Ferncastle IT, Altmarkt, 01067 Dresden
+
+                Montag bis Freitag, 8 bis 17 Uhr. Parkplätze gibt es in der Tiefgarage unter dem Platz.
+            </Column>
+
+            <Column span={7}>
+                <MapEmbed
+                    provider="openstreetmap"
+                    title="Ferncastle IT in Dresden"
+                    lat={51.0504}
+                    lon={13.7384}
+                    zoom={15}
+                    aspect="square"
+                    privacyPolicy="/datenschutz/"
+                />
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

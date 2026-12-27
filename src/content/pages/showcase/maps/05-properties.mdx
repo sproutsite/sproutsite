@@ -1,0 +1,32 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="MapEmbed properties">
+
+| Property        | Default                    | Accepted values                                                                        |
+| --------------- | -------------------------- | -------------------------------------------------------------------------------------- |
+| `provider`      | Required                   | `openstreetmap` or `google`; `google` needs `GOOGLE_MAPS_EMBED_KEY` in `.env`          |
+| `title`         | Required                   | What the map shows, for example the company and the city; names the loaded map         |
+| `address`       | None                       | Text on the placeholder; Google Maps searches for it                                   |
+| `lat`, `lon`    | None                       | `{-85}` to `{85}` and `{-180}` to `{180}`; both or neither; required for OpenStreetMap |
+| `zoom`          | `16`                       | `{1}` (world) to `{19}` (building)                                                     |
+| `aspect`        | `landscape`                | `landscape` (4:3 on phones, 16:9 from 48rem), `square` or `portrait` (3:4)             |
+| `image`         | None                       | Imported local image behind the notice, for example a screenshot of the map            |
+| `privacyPolicy` | `statistics.privacyPolicy` | Website path such as `/privacy-policy/`; without either, the notice has no link        |
+
+</ContentTable>
+
+Google Maps needs either `address` or `lat` and `lon`; with both, the coordinates center the map. A preview `image` is decorative, because the title and the address describe the place; take a screenshot yourself and check the map service's terms for screenshots.
+
+Storybook shows the component under **Molecules/MapEmbed**.

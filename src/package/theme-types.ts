@@ -131,6 +131,9 @@ export interface ThemeComponentProps {
     CarouselImage: ComponentProps<
         typeof import('../themes/base/components/molecules/CarouselImage/CarouselImage.astro').default
     >;
+    MapEmbed: ComponentProps<
+        typeof import('../themes/base/components/molecules/MapEmbed/MapEmbed.astro').default
+    >;
     Pricing: ComponentProps<
         typeof import('../themes/base/components/molecules/Pricing/Pricing.astro').default
     >;

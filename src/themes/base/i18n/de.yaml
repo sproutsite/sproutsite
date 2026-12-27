@@ -54,3 +54,10 @@ carouselPrevious: Zurückblättern
 carouselNext: Weiterblättern
 carouselPause: Karussell anhalten
 carouselPlay: Karussell abspielen
+externalPrivacy: Mehr in der Datenschutzerklärung.
+externalAlways: '{service} immer laden'
+externalRevoke: '{service} nicht mehr automatisch laden'
+externalRevoked: '{service} wird nicht mehr automatisch geladen.'
+mapLoad: Karte laden
+mapNotice: Beim Laden der Karte werden Daten wie deine IP-Adresse an {recipient} übertragen.
+mapOpen: In {service} öffnen

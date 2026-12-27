@@ -54,3 +54,10 @@ carouselPrevious: Scroll back
 carouselNext: Scroll forward
 carouselPause: Pause carousel
 carouselPlay: Play carousel
+externalPrivacy: More in the privacy policy.
+externalAlways: Always load {service}
+externalRevoke: Stop loading {service} automatically
+externalRevoked: '{service} will no longer load automatically.'
+mapLoad: Load map
+mapNotice: Loading the map transfers data such as your IP address to {recipient}.
+mapOpen: Open in {service}

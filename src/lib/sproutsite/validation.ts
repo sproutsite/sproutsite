@@ -179,6 +179,8 @@ const galleryComponentImport =
     /^import\s*\{\s*(?:Gallery\s*,\s*GalleryImage|GalleryImage\s*,\s*Gallery)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const carouselComponentImport =
     /^import\s*\{\s*(?:Carousel\s*,\s*CarouselImage|CarouselImage\s*,\s*Carousel)\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
+const mapEmbedComponentImport =
+    /^import\s*\{\s*MapEmbed\s*\}\s*from\s*['"]sproutsite\/components['"];?$/;
 const localImageImport =
     /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
@@ -383,6 +385,7 @@ function validateMdxLayout(
                     !mockupComponentImport.test(importValue) &&
                     !galleryComponentImport.test(importValue) &&
                     !carouselComponentImport.test(importValue) &&
+                    !mapEmbedComponentImport.test(importValue) &&
                     !pricingComponentImport.test(importValue) &&
                     !formComponentImport.test(importValue)
                 )
@@ -671,6 +674,88 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'GalleryImage must be a direct child of Gallery without children, with a local image src expression, a non-empty alt and an optional non-empty caption.',
+                    );
+            } else if (mdxNode.name === 'MapEmbed') {
+                usedComponents.add('MapEmbed');
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const number = (name: string) => {
+                    const raw = value(name);
+                    if (raw === undefined) return undefined;
+                    return raw !== null &&
+                        typeof raw === 'object' &&
+                        /^-?\d+(?:\.\d+)?$/.test(raw.value?.trim() ?? '')
+                        ? Number(raw.value)
+                        : Number.NaN;
+                };
+                const text = (name: string) => {
+                    const raw = value(name);
+                    return (
+                        raw === undefined ||
+                        (typeof raw === 'string' && Boolean(raw.trim()))
+                    );
+                };
+                const provider = value('provider');
+                const title = value('title');
+                const address = value('address');
+                const aspect = value('aspect');
+                const image = value('image');
+                const privacyPolicy = value('privacyPolicy');
+                const lat = number('lat');
+                const lon = number('lon');
+                const zoom = number('zoom');
+                if (
+                    mdxNode.children?.length ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            ![
+                                'provider',
+                                'title',
+                                'address',
+                                'lat',
+                                'lon',
+                                'zoom',
+                                'aspect',
+                                'image',
+                                'privacyPolicy',
+                            ].includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    typeof provider !== 'string' ||
+                    !['openstreetmap', 'google'].includes(provider) ||
+                    typeof title !== 'string' ||
+                    !title.trim() ||
+                    !text('address') ||
+                    (lat === undefined) !== (lon === undefined) ||
+                    (lat !== undefined && !(lat >= -85 && lat <= 85)) ||
+                    (lon !== undefined && !(lon >= -180 && lon <= 180)) ||
+                    (zoom !== undefined &&
+                        !(Number.isInteger(zoom) && zoom >= 1 && zoom <= 19)) ||
+                    (provider === 'openstreetmap' && lat === undefined) ||
+                    (provider === 'google' &&
+                        lat === undefined &&
+                        address === undefined) ||
+                    (aspect !== undefined &&
+                        (typeof aspect !== 'string' ||
+                            !['landscape', 'square', 'portrait'].includes(
+                                aspect,
+                            ))) ||
+                    (image !== undefined &&
+                        (image === null ||
+                            typeof image !== 'object' ||
+                            !localImageImports.has(image.value ?? ''))) ||
+                    (privacyPolicy !== undefined &&
+                        (typeof privacyPolicy !== 'string' ||
+                            !/^\/(?:[a-z0-9-]+\/)*$/.test(privacyPolicy)))
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'MapEmbed needs provider="openstreetmap" or "google" and a non-empty title, and accepts address, lat={…} and lon={…} (both or neither), zoom={1} to {19}, aspect (landscape, square or portrait), a local image expression and a privacyPolicy path such as /privacy-policy/. OpenStreetMap needs lat and lon; Google Maps needs an address or lat and lon. It has no children.',
                     );
             } else if (mdxNode.name === 'Carousel') {
                 usedComponents.add('Carousel');

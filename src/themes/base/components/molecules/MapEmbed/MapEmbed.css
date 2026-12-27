@@ -1,0 +1,30 @@
+/* Title and address on the map placeholder. */
+@layer components {
+    .ss-map {
+        .ss-map__title {
+            display: inline-flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0;
+            text-align: start;
+
+            svg {
+                flex: none;
+                margin-top: 0.15em;
+                color: var(--color-primary);
+            }
+
+            .ss-map__address {
+                display: block;
+            }
+        }
+
+        .ss-map__missing-key {
+            margin: 0;
+            color: var(--color-error);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+    }
+}

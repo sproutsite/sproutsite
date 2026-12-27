@@ -1,0 +1,29 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details für die Umsetzung
+
+Die folgenden Beispiele dokumentieren jede Option für die Personen, die eine Website einrichten oder pflegen, und für Coding-Agenten. Jedes Beispiel beginnt mit einer Vorschau; der Tab „Code“ enthält das passende MDX mit den Imports.
+
+**So funktioniert die Karte:**
+
+- Bis jemand auf „Karte laden“ klickt, fragt die Seite nichts beim Kartendienst an. Der Platzhalter zeigt Titel, Adresse, einen Hinweis darauf, was beim Laden übertragen wird, einen Link zur Datenschutzerklärung und einen Link, der den Ort auf der Website des Kartendienstes öffnet.
+- „OpenStreetMap immer laden“ oder „Google Maps immer laden“ wird 180 Tage im Browser des Besuchers gespeichert (`localStorage`), getrennt für jeden Dienst. Danach laden alle Karten dieses Dienstes auf der Seite und bei späteren Besuchen sofort. Ein Link unter der geladenen Karte nimmt die Freigabe zurück.
+- Die Auswahl ist unabhängig vom Statistik-Banner. Websites ohne Statistik brauchen für Karten keinen Banner.
+- Nach dem Klick erhält die Karte den Tastaturfokus. Ohne JavaScript bleibt der Platzhalter stehen, und der Link zum Kartendienst funktioniert weiterhin.
+
+**Koordinaten:** OpenStreetMap braucht `lat` und `lon` der Markierung. Auf [openstreetmap.org](https://www.openstreetmap.org/) klickst du mit der rechten Maustaste auf den Ort und wählst „Adresse anzeigen“; die Koordinaten erscheinen links. Google Maps findet den Ort auch über `address`.
+
+**Datenschutzerklärung:** Nenne den Kartendienst in deiner Datenschutzerklärung, mit Anbieter und dem, was beim Laden einer Karte übertragen wird. Sproutsite liefert diesen Text nicht mit. `privacyPolicy` verlinkt den Hinweis mit dieser Seite; fehlt die Angabe, nutzt die Karte `statistics.privacyPolicy` aus der `site.yaml`, sofern gesetzt.
+
+**Atomic Design:** Molekül `MapEmbed`, aufgebaut auf dem internen Molekül `ExternalContent`, das spätere Einbettungen mitnutzen können.
+
+Komponentenpfade innerhalb von `src/themes/base/components/`: `molecules/MapEmbed/` und `molecules/ExternalContent/`.

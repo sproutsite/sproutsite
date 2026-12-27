@@ -1,0 +1,29 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+The following examples document every option for the people who set up or maintain a website, and for coding agents. Each example opens with a preview; the Code tab contains the matching MDX and imports.
+
+**How the map works:**
+
+- Until a visitor clicks “Load map”, the page requests nothing from the map service. The placeholder shows the title, the address, a notice on what loading transfers, a link to the privacy policy and a link that opens the location on the map service's website.
+- “Always load OpenStreetMap” or “Always load Google Maps” is stored in the visitor's browser (`localStorage`) for 180 days, separately for each service. It loads every map of that service on the page and on later visits. A link below the loaded map withdraws it.
+- The choice is independent of the statistics banner. Websites without statistics need no banner for maps.
+- After the click the map takes the keyboard focus. Without JavaScript the placeholder stays and the link to the map service still works.
+
+**Coordinates:** OpenStreetMap needs `lat` and `lon` of the marker. On [openstreetmap.org](https://www.openstreetmap.org/), right-click the place and choose “Show address”; the coordinates appear on the left. Google Maps also finds the place by `address`.
+
+**Privacy policy:** Mention the map service in your privacy policy, with the provider and what is transferred when a map is loaded. Sproutsite does not supply this text. `privacyPolicy` links the notice to that page; without it, the map uses `statistics.privacyPolicy` from `site.yaml`, if set.
+
+**Atomic Design:** Molecule `MapEmbed`, built on the internal molecule `ExternalContent`, which later embeds can share.
+
+Component paths within `src/themes/base/components/`: `molecules/MapEmbed/` and `molecules/ExternalContent/`.

@@ -1,0 +1,64 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { MapEmbed } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Put the map next to your contact details
+
+**When to use:** When the address, opening hours and the map belong together. A square map next to the text needs less height than a wide one.
+
+**Ask your agent:** “Show our address and opening hours on the left and a square map on the right.”
+
+<Tabs label="Put the map next to your contact details: Preview and code" variant="border">
+    <Tab title="Preview">
+        <Columns>
+            <Column span={5}>
+                ### Visit us
+
+                Ferncastle IT, Altmarkt, 01067 Dresden
+
+                Monday to Friday, 8 am to 5 pm. Parking is available in the underground car park below the square.
+            </Column>
+
+            <Column span={7}>
+                <MapEmbed provider="openstreetmap" title="Ferncastle IT in Dresden" lat={51.0504} lon={13.7384} zoom={15} aspect="square" privacyPolicy="/privacy-policy/" />
+            </Column>
+
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { MapEmbed } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={5}>
+                ### Visit us
+
+                Ferncastle IT, Altmarkt, 01067 Dresden
+
+                Monday to Friday, 8 am to 5 pm. Parking is available in the underground car park below the square.
+            </Column>
+
+            <Column span={7}>
+                <MapEmbed
+                    provider="openstreetmap"
+                    title="Ferncastle IT in Dresden"
+                    lat={51.0504}
+                    lon={13.7384}
+                    zoom={15}
+                    aspect="square"
+                    privacyPolicy="/privacy-policy/"
+                />
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

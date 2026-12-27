@@ -142,6 +142,10 @@ export const baseComponents = {
         '../themes/base/components/molecules/CarouselImage/CarouselImage.astro',
         import.meta.url,
     ),
+    MapEmbed: new URL(
+        '../themes/base/components/molecules/MapEmbed/MapEmbed.astro',
+        import.meta.url,
+    ),
     Pricing: new URL(
         '../themes/base/components/molecules/Pricing/Pricing.astro',
         import.meta.url,

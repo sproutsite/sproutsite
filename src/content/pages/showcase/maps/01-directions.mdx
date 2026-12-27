@@ -1,0 +1,36 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { MapEmbed } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Show the way to your office
+
+**When to use:** On the contact page or the page of a location, so that visitors find you without searching for the address themselves.
+
+**Ask your agent:** “Add an OpenStreetMap map of our office below the contact details. The address is Altmarkt, 01067 Dresden.”
+
+<Tabs label="Show the way to your office: Preview and code" variant="border">
+    <Tab title="Preview">
+        <MapEmbed provider="openstreetmap" title="Ferncastle IT in Dresden" address="Altmarkt, 01067 Dresden" lat={51.0504} lon={13.7384} privacyPolicy="/privacy-policy/" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { MapEmbed } from 'sproutsite/components';
+
+        <MapEmbed
+            provider="openstreetmap"
+            title="Ferncastle IT in Dresden"
+            address="Altmarkt, 01067 Dresden"
+            lat={51.0504}
+            lon={13.7384}
+            privacyPolicy="/privacy-policy/"
+        />
+        ```
+    </Tab>
+
+</Tabs>

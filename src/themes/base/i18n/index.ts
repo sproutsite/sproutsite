@@ -62,6 +62,13 @@ const messagesSchema = z
         carouselNext: z.string().trim().min(1),
         carouselPause: z.string().trim().min(1),
         carouselPlay: z.string().trim().min(1),
+        externalPrivacy: z.string().trim().min(1),
+        externalAlways: z.string().trim().min(1),
+        externalRevoke: z.string().trim().min(1),
+        externalRevoked: z.string().trim().min(1),
+        mapLoad: z.string().trim().min(1),
+        mapNotice: z.string().trim().min(1),
+        mapOpen: z.string().trim().min(1),
     })
     .strict();
 
