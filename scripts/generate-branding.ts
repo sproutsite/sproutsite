@@ -348,6 +348,34 @@ const small = svg(
     symbolSquare,
 );
 const full = svg(centeredSymbol('color'), symbolSquare, symbolSquare);
+
+/**
+ * The flat symbol drawn in pixel units with the central cross on the pixel
+ * grid. At 16 px the gaps are only about 0.9 px wide and would blur; here
+ * every module keeps its size and moves by at most half a pixel, so that its
+ * inner edges meet whole pixels and both gaps are exactly `gap` pixels wide.
+ */
+function pixelSymbol(px: number, gap: number): string {
+    const k = px / symbolSquare;
+    const x = (value: number) =>
+        (value - extent[0] + (symbolSquare - symbolWidth) / 2) * k;
+    const y = (value: number) =>
+        (value - extent[1] + (symbolSquare - symbolHeight) / 2) * k;
+    // Inner edges of the left and the top modules, rounded to whole pixels.
+    const left = Math.round(x(0));
+    const top = Math.round(y(0));
+    const parts = Object.entries(modules).map(([name, module]) => {
+        const [ax, ay] = module.anchor;
+        const tx = module.place[0] > 0 ? left + gap : left;
+        const ty = module.place[1] > 0 ? top + gap : top;
+        const own = module.transform ? ` transform="${module.transform}"` : '';
+        return `<g transform="translate(${tx} ${ty}) scale(${round(k * module.scale)}) translate(${-ax} ${-ay})"><path${own}${name === 'navy' ? ' class="ss-navy"' : ''} fill="${module.flat}" d="${module.path}"/></g>`;
+    });
+    return svg(parts.join(''), px, px);
+}
+const pixelFavicons: Partial<Record<number, string>> = {
+    16: pixelSymbol(16, 1),
+};
 const files: Record<string, string> = {
     'logo.svg': logo('horizontal', colorways.light),
     'logo-dark.svg': logo('horizontal', colorways.dark),
@@ -361,9 +389,10 @@ for (const [name, content] of Object.entries(files))
     await writeFile(new URL(name, output), content);
 const faviconPngs: Buffer[] = [];
 for (const size of [16, 32, 48]) {
-    const png = await sharp(Buffer.from(size < 48 ? small : full), {
-        density: 300,
-    })
+    const png = await sharp(
+        Buffer.from(pixelFavicons[size] ?? (size < 48 ? small : full)),
+        { density: 300 },
+    )
         .resize(size, size)
         .png()
         .toBuffer();

@@ -136,10 +136,6 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 - **More feed formats.** Atom or JSON Feed in addition to RSS; low priority, RSS covers the common readers.
 - **Image sitemap and IndexNow.** Low priority; evaluate the benefit for small websites first.
 
-## Branding
-
-- **Sharper 16 px favicon.** The gaps of the flat symbol are about 0.9 px wide at 16 × 16 and look soft. Snapping the module edges to the pixel grid in a dedicated 16 px variant would keep them crisp; it changes the geometry slightly, so it needs the maintainer's approval. Planned by the maintainer as the next step. (~1 h)
-
 ## Related projects
 
 - **Favicons with the new logo for mcp.sproutsite.dev and api.sproutsite.dev.** Both landing pages, https://mcp.sproutsite.dev/ and https://api.sproutsite.dev/, still need favicons derived from the current Sproutsite logo (faceted four-module symbol). Take the symbol from `src/themes/base/assets/branding/` or the output of `npm run branding:generate`, replace the favicon files in the `sproutsite-mcp` and `sproutsite-api` repositories, and check the bundled asset paths and Traefik routes there (the API routes exact asset paths). _Needs:_ the maintainer's approval to edit those repositories, then a release and deployment of each.
