@@ -131,10 +131,15 @@ if (
             <a
                 class="ss-feature__link"
                 href={contentHref(href, site)}
-                {...linkAttributes}
-                rel={secureLinkRel(linkAttributes.target, linkAttributes.rel)}
+                {...{
+                    ...linkAttributes,
+                    rel: secureLinkRel(
+                        linkAttributes.target,
+                        linkAttributes.rel,
+                    ),
+                }}
             >
-                {linkAttributes['data-external-link'] ? (
+                {'data-external-link' in linkAttributes ? (
                     linkLabel.trim()
                 ) : (
                     <>
