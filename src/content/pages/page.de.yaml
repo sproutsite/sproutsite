@@ -1,2 +1,2 @@
-title: Sproutsite – Statisches CMS mit Leitplanken für Coding-Agenten
-description: Sproutsite ist ein Open-Source-CMS für statische Websites. Dein Coding-Agent wie Claude Code oder Codex pflegt die Inhalte innerhalb deines Designs, und du brauchst keinen CMS-Server.
+title: Sproutsite – Das Agent-first Static CMS
+description: Sproutsite ist ein quelloffenes Agent-first Static CMS auf Basis von Astro. Coding-Agenten wie Claude Code oder Codex erstellen und pflegen deine Website innerhalb deines Designs, ganz ohne CMS-Server.

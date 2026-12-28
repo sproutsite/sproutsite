@@ -5,7 +5,7 @@ classes:
     - ss-hero--theme-1
     - ss-hero--wordmark
 titleHighlight: site
-eyebrow: Open-source CMS with guardrails for coding agents
+eyebrow: The agent-first static CMS
 tone: brand
 claim: Your agent. Your files. Your website.
 actions:
@@ -15,9 +15,9 @@ actions:
     - label: Common questions
       href: /faq/
       variant: secondary
-tagline: Public beta – ready to use, with changes possible before version 1.0.
+tagline: Open source under Apache 2.0 · Public beta – ready to use, with changes possible before version 1.0.
 ---
 
-Sproutsite lets you build and maintain websites with a **coding agent such as Claude Code or Codex**. You describe what you want in a prompt – from creating your new website to the next change.
+Sproutsite lets you build and maintain websites with a **coding agent such as Claude Code or Codex**. You describe what you want in a prompt – from the first version of your website to every change after it.
 
-Your agent uses the existing building blocks of the design you chose. Before anything is published, **the build checks the result automatically**. What you get is a fast static website with no CMS server to maintain.
+Guardrails keep your agent within the building blocks of your design, and **the build checks every change before it goes online**. What you get is a fast static website built on Astro, with no CMS server to maintain.

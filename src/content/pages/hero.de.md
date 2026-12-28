@@ -5,7 +5,7 @@ classes:
     - ss-hero--theme-1
     - ss-hero--wordmark
 titleHighlight: site
-eyebrow: Open-Source-CMS mit Leitplanken für Coding-Agenten
+eyebrow: Das Agent-first Static CMS
 tone: brand
 claim: Your agent. Your files. Your website.
 actions:
@@ -15,9 +15,9 @@ actions:
     - label: Häufige Fragen
       href: /faq/
       variant: secondary
-tagline: Public Beta – nutzbar, bis Version 1.0 sind noch Änderungen möglich.
+tagline: Open Source unter Apache 2.0 · Public Beta – nutzbar, bis Version 1.0 sind noch Änderungen möglich.
 ---
 
-Mit Sproutsite erstellst und pflegst du Websites mit einem **Coding-Agenten wie Claude Code oder Codex**. Du beschreibst in einem Prompt, was du möchtest – von der Erstellung deiner neuen Website bis zur nächsten Änderung.
+Mit Sproutsite erstellst und pflegst du Websites mit einem **Coding-Agenten wie Claude Code oder Codex**. Du beschreibst in einem Prompt, was du möchtest – von der ersten Version deiner Website bis zu jeder weiteren Änderung.
 
-Dein Agent nutzt die vorhandenen Bausteine des gewählten Designs. Vor der Veröffentlichung **prüft der Build das Ergebnis automatisch**. So entsteht eine schnelle statische Website, ganz ohne CMS-Server.
+Leitplanken halten deinen Agenten an die Bausteine deines Designs, und **der Build prüft jede Änderung, bevor sie online geht**. So entsteht eine schnelle statische Website auf Basis von Astro, ganz ohne CMS-Server.

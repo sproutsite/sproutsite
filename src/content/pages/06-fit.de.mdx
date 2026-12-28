@@ -10,37 +10,87 @@ import { Feature } from 'sproutsite/components';
 
 <Eyebrow>Vor dem Start</Eyebrow>
 
-## Passt Sproutsite zu dir?
+## Für wen Sproutsite gedacht ist
 
 <Columns>
-    <Column span={6}>
+    <Column span={4}>
         <Feature
-            icon="CircleCheck"
-            title="Gut geeignet"
+            icon="Store"
+            title="Selbstständige und kleine Unternehmen"
             layout="card"
             iconSize="lg"
             color="#527442"
         >
-            Websites, bei denen der Inhalt im Mittelpunkt steht: für ein
-            Unternehmen, ein Projekt, einen Verein oder einen Blog. Jemand mit
-            Erfahrung in der Webentwicklung richtet das Projekt einmal ein.
-            Danach pflegst du die Inhalte selbst oder mit einem Coding-Agenten.
-            Webdesigner stellen Farben, Schriften und Logo zentral ein und
-            gestalten mit einem eigenen Theme die ganze Website.
+            Öffnungszeiten, Preise oder ein neues Angebot änderst du mit einem
+            Prompt. Es gibt keinen Server abzusichern und keine Plugins zu
+            aktualisieren.
         </Feature>
     </Column>
-    <Column span={6}>
+    <Column span={4}>
         <Feature
-            icon="CircleMinus"
-            title="Weniger geeignet"
+            icon="CodeXml"
+            title="Entwickler und Freelancer"
             layout="card"
             iconSize="lg"
             color="#456E70"
         >
-            Sproutsite hat keinen Admin-Bereich im Browser und keine
-            Redaktions-Logins. Wenn mehrere Personen Seiten über eine
-            Weboberfläche bearbeiten sollen, ist ein klassisches CMS die bessere
-            Wahl.
+            Du richtest eine Kundenseite einmal mit Astro und TypeScript ein,
+            ergänzt eigene Komponenten und übergibst die laufende Pflege an den
+            Kunden und seinen Agenten.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Palette"
+            title="Webdesigner und Agenturen"
+            layout="card"
+            iconSize="lg"
+            color="#527B37"
+        >
+            Farben, Schriften und Logo stellst du zentral ein oder baust ein
+            eigenes Theme. Agenten arbeiten darin, sodass neue Seiten zum Design
+            passen.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Users"
+            title="Unternehmen und Teams"
+            layout="card"
+            iconSize="lg"
+            color="#456B43"
+        >
+            Jede Änderung ist ein lesbarer Eintrag in Git, den ihr prüfen,
+            besprechen und rückgängig machen könnt. Teams mit bestehendem
+            Review-Prozess binden das ein; für alle anderen entsteht der Verlauf
+            ab der ersten Änderung.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="BookOpen"
+            title="Produktseiten und Dokumentationen"
+            layout="card"
+            iconSize="lg"
+            color="#527442"
+        >
+            Seitensuche, Codeblöcke, zwei Sprachen und ein Blog mit RSS sind
+            enthalten. Diese Website samt Dokumentation wird mit Sproutsite
+            erstellt und gepflegt.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Info"
+            title="Gut zu wissen"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Jemand mit Erfahrung in der Webentwicklung richtet das Projekt
+            einmal ein. Es gibt keinen Admin-Bereich und keine Redaktions-Logins
+            im Browser. Wenn mehrere Personen Seiten über eine Weboberfläche
+            bearbeiten sollen, ist ein klassisches CMS die bessere Wahl.
         </Feature>
     </Column>
 </Columns>
