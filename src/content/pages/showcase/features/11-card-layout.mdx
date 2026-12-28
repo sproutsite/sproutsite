@@ -182,3 +182,108 @@ import { Column, Columns } from 'sproutsite/components';
     </Tab>
 
 </Tabs>
+
+### Features with a link
+
+`href` and `linkLabel` add a link below the description. Set both together. In card layout, the link sits at the bottom edge of the card, so the links of cards in one row line up even when the descriptions differ in length. Internal links show an arrow; external links get the usual external-link treatment. Use a distinct label for each card, such as “See the cards” instead of “Learn more”.
+
+<Tabs label="Features with a link" variant="border">
+    <Tab title="Preview">
+
+<Columns gap="md">
+    <Column span={4}>
+        <Feature
+            icon="LayoutGrid"
+            title="Cards"
+            layout="card"
+            color="primary"
+            headingLevel={4}
+            href="/showcase/cards/"
+            linkLabel="See the cards"
+        >
+            Larger content blocks with an image, text and actions.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Sparkles"
+            title="Icons"
+            layout="card"
+            color="secondary"
+            headingLevel={4}
+            href="/showcase/icons/"
+            linkLabel="Browse the icons"
+        >
+            Standalone symbols from the Lucide set, in several sizes and colors,
+            for lists, labels and short notes.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Columns3"
+            title="Layout"
+            layout="card"
+            color="success"
+            headingLevel={4}
+            href="/showcase/layout/"
+            linkLabel="See the layout"
+        >
+            Twelve columns that stack on phones.
+        </Feature>
+    </Column>
+</Columns>
+
+    </Tab>
+    <Tab title="Code">
+
+```mdx
+import { Feature } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+<Columns gap="md">
+    <Column span={4}>
+        <Feature
+            icon="LayoutGrid"
+            title="Cards"
+            layout="card"
+            color="primary"
+            headingLevel={4}
+            href="/showcase/cards/"
+            linkLabel="See the cards"
+        >
+            Larger content blocks with an image, text and actions.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Sparkles"
+            title="Icons"
+            layout="card"
+            color="secondary"
+            headingLevel={4}
+            href="/showcase/icons/"
+            linkLabel="Browse the icons"
+        >
+            Standalone symbols from the Lucide set, in several sizes and colors,
+            for lists, labels and short notes.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Columns3"
+            title="Layout"
+            layout="card"
+            color="success"
+            headingLevel={4}
+            href="/showcase/layout/"
+            linkLabel="See the layout"
+        >
+            Twelve columns that stack on phones.
+        </Feature>
+    </Column>
+</Columns>
+```
+
+    </Tab>
+
+</Tabs>

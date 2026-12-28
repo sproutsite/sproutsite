@@ -142,6 +142,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 
 ## Code quality
 
+- **Build Storybook without a Google Maps key.** `npm run build:storybook` stops at the `MapEmbed` story `GoogleMaps` when `.env` has no `GOOGLE_MAPS_EMBED_KEY`, because `loadGoogleMapsKey(import.meta.env.PROD)` requires the key in every production render (since 0.8.10). The story comment promises a placeholder. Decide how Storybook builds opt out, for example a flag set in `.storybook/main.ts`, similar to `SPROUTSITE_LEGAL_PLACEHOLDERS`.
 - **Guard component docs in the MCP export.** Extend `scripts/verify-mcp-export.ts` so every page mapped in `tools/mcp-export/snapshot.ts` must contain at least one code example with the component import; today the check only ensures that pages are exported.
 - **Split `validateMdxLayout`.** Step 1 (counters → set) is done. Next: generate the 16 import patterns from a table, then one validator per component.
 - **Further locales.** Step 1 (central `locales.ts`) is done. Next: derive file suffixes from `i18n.locales`, generalize validation, sitemap, error pages and theme messages, and test with a third locale fixture.

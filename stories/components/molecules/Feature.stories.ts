@@ -41,6 +41,15 @@ export default {
                 'Semantic theme color or CSS hex value. Hex colors use a soft background and ignore variant.',
         },
         headingLevel: { control: 'select', options: [2, 3, 4, 5, 6] },
+        href: {
+            control: 'text',
+            description:
+                'Link target below the description; requires linkLabel.',
+        },
+        linkLabel: {
+            control: 'text',
+            description: 'Visible link text; requires href.',
+        },
     },
 };
 
@@ -115,4 +124,13 @@ export const CardCustomBackground = {
 export const CardIgnoresVariant = {
     args: { layout: 'card', variant: 'solid', color: 'secondary' },
     parameters: CardLayout.parameters,
+};
+export const CardWithLink = {
+    args: {
+        layout: 'card',
+        color: '#527b37',
+        href: '/showcase/cards/',
+        linkLabel: 'See the cards',
+    },
+    parameters: { docs: { story: { height: '16rem' } } },
 };

@@ -1466,6 +1466,8 @@ function validateMdxLayout(
                 const color = value('color');
                 const backgroundColor = value('backgroundColor');
                 const heading = value('headingLevel');
+                const href = value('href');
+                const linkLabel = value('linkLabel');
                 const headingValue =
                     heading !== null && typeof heading === 'object'
                         ? heading.value
@@ -1483,10 +1485,19 @@ function validateMdxLayout(
                                 'color',
                                 'backgroundColor',
                                 'headingLevel',
+                                'href',
+                                'linkLabel',
                             ].includes(attribute.name ?? ''),
                     ) ||
                     new Set(attributes.map((attribute) => attribute.name))
                         .size !== attributes.length ||
+                    (href === undefined) !== (linkLabel === undefined) ||
+                    (href !== undefined &&
+                        (typeof href !== 'string' ||
+                            !href.trim() ||
+                            /^(?:javascript:|data:|\/\/)/i.test(href))) ||
+                    (linkLabel !== undefined &&
+                        (typeof linkLabel !== 'string' || !linkLabel.trim())) ||
                     typeof icon !== 'string' ||
                     !/^[A-Z][A-Za-z0-9]*$/.test(icon) ||
                     typeof title !== 'string' ||
@@ -1525,7 +1536,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'Feature requires a canonical PascalCase icon and non-empty title; layout is horizontal, vertical, or card, iconSize is xs, sm, md, lg, or xl, variant is soft, solid, or plain, color is a semantic theme color or valid CSS hex color, and headingLevel is a numeric literal from 2 to 6',
+                        'Feature requires a canonical PascalCase icon and non-empty title; layout is horizontal, vertical, or card, iconSize is xs, sm, md, lg, or xl, variant is soft, solid, or plain, color is a semantic theme color or valid CSS hex color, headingLevel is a numeric literal from 2 to 6, and href and linkLabel are non-empty strings given together',
                     );
             } else if (mdxNode.name === 'Icon') {
                 usedComponents.add('Icon');
@@ -2734,8 +2745,18 @@ export function validateSproutsiteContent(
                 // Numbered IDs from before 0.6.4 remain valid link targets.
                 seen.add(`${prefixes.legacy}-${slug}`);
             }
-            if (node.type === 'link') {
-                const href = node.url;
+            const featureHref =
+                node.type === 'mdxJsxFlowElement' ||
+                node.type === 'mdxJsxTextElement'
+                    ? (node as unknown as MdxNode).name === 'Feature'
+                        ? (node as unknown as MdxNode).attributes?.find(
+                              (attribute) => attribute.name === 'href',
+                          )?.value
+                        : undefined
+                    : undefined;
+            if (node.type === 'link' || typeof featureHref === 'string') {
+                const href =
+                    node.type === 'link' ? node.url : String(featureHref);
                 if (
                     /^(?:javascript:|data:)/i.test(href) ||
                     href.startsWith('//')

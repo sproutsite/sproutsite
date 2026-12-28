@@ -35,6 +35,8 @@ test('validates Feature content, variants, and heading levels without executable
             '<Feature icon="Zap" title="Hex" color="#abcf" />',
             '<Feature icon="Zap" title="Hex" color="#527B37" variant="solid" />',
             '<Feature icon="Zap" title="Hex" color="#527b37cc" variant="plain" />',
+            '<Feature icon="Zap" title="Linked" layout="card" href="/" linkLabel="Back to the start" />',
+            '<Feature icon="Zap" title="External" href="https://example.com/" linkLabel="Visit the example" />',
         ])
             assert.doesNotThrow(() => validate(component));
         for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
@@ -68,11 +70,32 @@ test('validates Feature content, variants, and heading levels without executable
             'icon="Zap" title="Test" headingLevel="4"',
             'icon="Zap" title="Test" style="color:red"',
             'icon="Zap" title="Test" {...props}',
+            'icon="Zap" title="Test" href="/"',
+            'icon="Zap" title="Test" linkLabel="Start"',
+            'icon="Zap" title="Test" href=" " linkLabel="Start"',
+            'icon="Zap" title="Test" href="/" linkLabel=" "',
+            'icon="Zap" title="Test" href="javascript:alert(1)" linkLabel="Start"',
+            'icon="Zap" title="Test" href="//example.com/" linkLabel="Start"',
+            'icon="Zap" title="Test" href={"/"} linkLabel="Start"',
         ])
             assert.throws(
                 () => validate(`<Feature ${props} />`),
                 /Feature requires/,
             );
+        assert.throws(
+            () =>
+                validate(
+                    '<Feature icon="Zap" title="Test" href="/missing/" linkLabel="Missing" />',
+                ),
+            /internal link target does not exist: \/missing\//,
+        );
+        assert.throws(
+            () =>
+                validate(
+                    '<Feature icon="Zap" title="Test" href="/#missing" linkLabel="Missing" />',
+                ),
+            /internal link fragment does not exist: \/#missing/,
+        );
     } finally {
         rmSync(directory, { recursive: true, force: true });
     }

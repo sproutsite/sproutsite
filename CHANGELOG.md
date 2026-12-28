@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- `Feature` accepts optional `href` and `linkLabel` for a link below the description; both must be set together. In `layout="card"` the link sits at the bottom of the card, so the links of cards in one row line up. Internal links show an arrow, external links follow the `links.external` settings. `npm run check` validates the target like any internal link. The Showcase example is at `/showcase/features/`.
+
 ### Fixed
 
 - Links in pages and sections may now point to the blog overview `/blog/` and to blog articles such as `/blog/project-foundation/`. `npm run check` previously rejected them with “internal link target does not exist”. Fragment links to blog pages are still not supported.

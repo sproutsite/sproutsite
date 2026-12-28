@@ -2,6 +2,13 @@
 import type { ComponentProps } from 'astro/types';
 import Icon from '#sproutsite/icon';
 import { isHexColor } from '../../../../../lib/sproutsite/colors.js';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import {
+    contentHref,
+    externalLinkAttributes,
+    secureLinkRel,
+} from '../../../../../lib/sproutsite/urls.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 
 /** A compact benefit with a decorative icon, heading, and Markdown description. */
 interface Props {
@@ -23,6 +30,10 @@ interface Props {
         | 'error'
         | `#${string}`;
     headingLevel?: 2 | 3 | 4 | 5 | 6;
+    /** Link target below the description; requires linkLabel. */
+    href?: string;
+    /** Visible link text; requires href. */
+    linkLabel?: string;
 }
 
 const {
@@ -34,7 +45,19 @@ const {
     color = 'primary',
     backgroundColor,
     headingLevel = 3,
+    href,
+    linkLabel,
 } = Astro.props;
+if ((href === undefined) !== (linkLabel === undefined))
+    throw new Error(
+        'Sproutsite Feature href and linkLabel must be set together.',
+    );
+if (href !== undefined && (!href.trim() || !linkLabel?.trim()))
+    throw new Error('Sproutsite Feature href and linkLabel must not be empty.');
+const site = loadSiteConfig(supportedLocale(Astro.currentLocale));
+const linkAttributes = href ? externalLinkAttributes(href, site) : {};
+// The arrow stays on the line of the last word when the label wraps.
+const linkWords = linkLabel?.trim().split(/\s+/) ?? [];
 if (backgroundColor !== undefined && !isHexColor(backgroundColor))
     throw new Error(
         'Sproutsite Feature backgroundColor must be a CSS hex color.',
@@ -104,5 +127,25 @@ if (
         <div class="ss-feature__description">
             <slot />
         </div>
+        {href && linkLabel && (
+            <a
+                class="ss-feature__link"
+                href={contentHref(href, site)}
+                {...linkAttributes}
+                rel={secureLinkRel(linkAttributes.target, linkAttributes.rel)}
+            >
+                {linkAttributes['data-external-link'] ? (
+                    linkLabel.trim()
+                ) : (
+                    <>
+                        {linkWords.slice(0, -1).join(' ')}{' '}
+                        <span class="ss-feature__link-end">
+                            {linkWords.at(-1)}
+                            <Icon name="ArrowRight" size={16} />
+                        </span>
+                    </>
+                )}
+            </a>
+        )}
     </div>
 </div>

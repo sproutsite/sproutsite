@@ -61,6 +61,24 @@
                     margin-bottom: 0;
                 }
             }
+
+            .ss-feature__link {
+                @apply font-semibold no-underline hover:underline;
+                display: inline-block;
+                margin-top: 0.75rem;
+                color: var(--ss-link-color, var(--color-primary));
+                font-size: 1rem;
+                line-height: 1.5;
+
+                /* The arrow follows the last word, also when the label wraps. */
+                .ss-feature__link-end {
+                    white-space: nowrap;
+
+                    .ss-icon {
+                        margin-inline-start: 0.25rem;
+                    }
+                }
+            }
         }
 
         &.ss-feature--icon-xs {
@@ -112,8 +130,21 @@
                 color: var(--ss-feature-color);
             }
 
+            /* The content fills the card, so links of cards in one row share
+               the bottom edge. */
+            grid-template-rows: auto 1fr;
+
             .ss-feature__content {
+                display: flex;
+                flex-direction: column;
+                align-self: stretch;
                 width: 100%;
+
+                .ss-feature__link {
+                    align-self: flex-start;
+                    margin-top: auto;
+                    padding-top: 0.75rem;
+                }
             }
         }
 

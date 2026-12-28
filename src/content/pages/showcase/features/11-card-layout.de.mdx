@@ -182,3 +182,108 @@ import { Column, Columns } from 'sproutsite/components';
     </Tab>
 
 </Tabs>
+
+### Features mit Link
+
+`href` und `linkLabel` setzen einen Link unter die Beschreibung. Gib beide gemeinsam an. Im Karten-Layout steht der Link am unteren Rand der Karte, sodass die Links einer Reihe auch bei unterschiedlich langen Beschreibungen auf einer Linie liegen. Interne Links zeigen einen Pfeil, externe Links erhalten die übliche Kennzeichnung. Wähle für jede Karte einen eigenen Linktext, etwa „Cards ansehen“ statt „Mehr erfahren“.
+
+<Tabs label="Features mit Link" variant="border">
+    <Tab title="Vorschau">
+
+<Columns gap="md">
+    <Column span={4}>
+        <Feature
+            icon="LayoutGrid"
+            title="Cards"
+            layout="card"
+            color="primary"
+            headingLevel={4}
+            href="/showcase/cards/"
+            linkLabel="Cards ansehen"
+        >
+            Größere Inhaltsblöcke mit Bild, Text und Aktionen.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Sparkles"
+            title="Icons"
+            layout="card"
+            color="secondary"
+            headingLevel={4}
+            href="/showcase/icons/"
+            linkLabel="Icons durchsehen"
+        >
+            Einzelne Symbole aus dem Lucide-Set in mehreren Größen und Farben,
+            für Listen, Labels und kurze Hinweise.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Columns3"
+            title="Layout"
+            layout="card"
+            color="success"
+            headingLevel={4}
+            href="/showcase/layout/"
+            linkLabel="Layout ansehen"
+        >
+            Zwölf Spalten, die auf dem Handy untereinander stehen.
+        </Feature>
+    </Column>
+</Columns>
+
+    </Tab>
+    <Tab title="Code">
+
+```mdx
+import { Feature } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+
+<Columns gap="md">
+    <Column span={4}>
+        <Feature
+            icon="LayoutGrid"
+            title="Cards"
+            layout="card"
+            color="primary"
+            headingLevel={4}
+            href="/showcase/cards/"
+            linkLabel="Cards ansehen"
+        >
+            Größere Inhaltsblöcke mit Bild, Text und Aktionen.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Sparkles"
+            title="Icons"
+            layout="card"
+            color="secondary"
+            headingLevel={4}
+            href="/showcase/icons/"
+            linkLabel="Icons durchsehen"
+        >
+            Einzelne Symbole aus dem Lucide-Set in mehreren Größen und Farben,
+            für Listen, Labels und kurze Hinweise.
+        </Feature>
+    </Column>
+    <Column span={4}>
+        <Feature
+            icon="Columns3"
+            title="Layout"
+            layout="card"
+            color="success"
+            headingLevel={4}
+            href="/showcase/layout/"
+            linkLabel="Layout ansehen"
+        >
+            Zwölf Spalten, die auf dem Handy untereinander stehen.
+        </Feature>
+    </Column>
+</Columns>
+```
+
+    </Tab>
+
+</Tabs>
