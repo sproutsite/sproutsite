@@ -31,11 +31,19 @@ redirects:
       to: /de/showcase/heroes/small/
     - from: /de/showcase/hero/small/
       to: /de/showcase/heroes/small/
+    - from: /showcase/example
+      to: /showcase/examples/
+    - from: /showcase/example/
+      to: /showcase/examples/
     - from: /showcase/example/services
-      to: /showcase/example/
+      to: /showcase/examples/
     - from: /showcase/example/services/
-      to: /showcase/example/
+      to: /showcase/examples/
+    - from: /de/showcase/beispiel
+      to: /de/showcase/beispiele/
+    - from: /de/showcase/beispiel/
+      to: /de/showcase/beispiele/
     - from: /de/showcase/beispiel/leistungen
-      to: /de/showcase/beispiel/
+      to: /de/showcase/beispiele/
     - from: /de/showcase/beispiel/leistungen/
-      to: /de/showcase/beispiel/
+      to: /de/showcase/beispiele/

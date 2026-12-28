@@ -10,7 +10,7 @@ tone: brand
 claim: Your agent. Your files. Your website.
 actions:
     - label: See the example websites
-      href: /showcase/example/
+      href: /showcase/examples/
       variant: primary
     - label: Common questions
       href: /faq/

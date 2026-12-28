@@ -4,7 +4,7 @@ eyebrow: Bausteine für deine Website
 tone: brand
 actions:
     - label: Beispiel-Websites ansehen
-      href: /showcase/beispiel/
+      href: /showcase/beispiele/
       variant: primary
 ---
 

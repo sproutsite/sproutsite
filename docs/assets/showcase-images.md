@@ -206,7 +206,7 @@ Create a new 16:9 Sproutsite Showcase card illustration for a content selector. 
 
 Screenshots, not generated illustrations. Taken on 2026-12-13 with Playwright (Chromium, viewport 1440 × 810, device scale factor 1, JPEG quality 85) from the homepages of the first-party theme demos at `https://demo-<theme>.sproutsite.dev/` (English) and `/de/` (German), built from `github.com/sproutsite/demos` 0.1.3 with Sproutsite 0.7.1. Retaken after Sproutsite 0.7.1 changed the Minimal and Immersive heroes. The demo backgrounds come from the Sproutsite starter; see `site/public/NOTICE.txt` in that repository.
 
-Outputs: `src/content/pages/showcase/example/_assets/theme-default.jpg`, `theme-minimal.jpg`, `theme-immersive.jpg` and their `.de.jpg` counterparts.
+Outputs: `src/content/pages/showcase/examples/_assets/theme-default.jpg`, `theme-minimal.jpg`, `theme-immersive.jpg` and their `.de.jpg` counterparts.
 
 `src/content/pages/showcase/_assets/themes.jpg` and `themes.de.jpg` combine the three existing screenshots for each language on a 1672 × 941 studio background. OpenAI's built-in ImageGen tool generated the background on 2026-12-13 from `src/content/pages/documentation/getting-started/your-website/_assets/hero.png`. The real screenshots were scaled proportionally and composited into matte white browser frames with Sharp, from back to front: Minimal at the top right, Default on the left, and Immersive at the bottom center. Retake the screenshots and recompose the overview cards when a theme or the demo homepage changes visibly.
 

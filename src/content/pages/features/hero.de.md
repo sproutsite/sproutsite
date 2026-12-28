@@ -4,7 +4,7 @@ eyebrow: Funktionen
 tone: brand
 actions:
     - label: Beispiel-Websites ansehen
-      href: /showcase/beispiel/
+      href: /showcase/beispiele/
       variant: primary
     - label: Zur Dokumentation
       href: /dokumentation/
