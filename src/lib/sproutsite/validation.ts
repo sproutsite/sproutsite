@@ -172,8 +172,9 @@ const mdxComponents = new Set([
     'TimelineItem',
 ]);
 const mdxComponentSource = 'sproutsite/components';
+// Relative images start with `./` or one or more `../`, like images in Markdown sections.
 const localImageImport =
-    /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\.\/|\.\/)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
+    /^import\s+([A-Za-z_$][\w$]*)\s+from\s+['"](?:\.\/|(?:\.\.\/)+)[a-z0-9_][a-z0-9._/-]*\.(?:avif|jpe?g|png|webp)['"];?$/i;
 const imageExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp']);
 
 interface MdxNode {

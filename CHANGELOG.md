@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Fixed
+
+- MDX sections accept relative image imports that go up more than one directory, such as `import team from '../../_assets/team.png';`. Before, only `./` or a single `../` passed the check, while Markdown sections already accepted such paths.
+
 ## [0.8.12] - 2026-12-28
 
 ### Added

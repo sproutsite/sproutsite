@@ -84,3 +84,40 @@ test('accepts documented components from sproutsite/components in any combinatio
         rmSync(directory, { recursive: true, force: true });
     }
 });
+
+test('accepts relative image imports with ./ or several ../ segments', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'sproutsite-mdx-images-'));
+    try {
+        writeFileSync(
+            join(directory, 'page.yaml'),
+            'title: Images\ndescription: Image import examples.\n',
+        );
+        const validate = (imports: string) => {
+            writeFileSync(
+                join(directory, '01-images.mdx'),
+                `import { Card, Column, Columns } from 'sproutsite/components';\n${imports}\n\n${body}`,
+            );
+            validateSproutsiteContent(directory);
+        };
+        for (const imports of [
+            "import team from './_assets/team.png';",
+            "import team from '../_assets/team.webp';",
+            "import team from '../../../../shared/images/team.jpg';",
+        ])
+            assert.doesNotThrow(() => validate(imports), imports);
+
+        for (const imports of [
+            "import team from '@agency/shared/images/team.png';",
+            "import team from '/images/team.png';",
+            "import team from '.../team.png';",
+            "import team from '../../shared/team.svg';",
+        ])
+            assert.throws(
+                () => validate(imports),
+                /may only import supported components/,
+                imports,
+            );
+    } finally {
+        rmSync(directory, { recursive: true, force: true });
+    }
+});
