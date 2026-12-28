@@ -135,6 +135,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 - **More structured data.** `Organization` or `LocalBusiness` JSON-LD from operator settings. Only from real data; do not invent values.
 - **More feed formats.** Atom or JSON Feed in addition to RSS; low priority, RSS covers the common readers.
 - **Image sitemap and IndexNow.** Low priority; evaluate the benefit for small websites first.
+- **`npx sproutsite audit` as the first CLI command.** Proposed 2026-12-28 after a comparison with vagejs.com (`npx vage check`, `npx vage audit`). Website projects can run `npm run check` and `npm run build`, but cannot check their built pages for accessibility; only this repository has `npm run test:a11y` (Playwright and axe-core). An `audit` command would build or read `dist/`, check every page and report violations per URL. Do not rename existing commands: `check` and `build` stay Astro's commands, and website scripts stay `npm run …`. _Needs the maintainer's decision_ to change the “no custom CLI” rule in `AGENTS.md`; also decide whether Playwright becomes an optional peer dependency or the command installs a browser on first use, and document the command in English and German for the MCP export.
 
 ## Related projects
 
