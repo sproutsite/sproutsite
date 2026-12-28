@@ -1,8 +1,5 @@
 <h1>
-    <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://sproutsite.dev/brand/sproutsite-logo-horizontal-dark.svg">
-        <img src="https://sproutsite.dev/brand/sproutsite-logo-horizontal-light.svg" alt="Sproutsite" height="64">
-    </picture>
+    <img src="https://sproutsite.dev/brand/sproutsite-readme-banner.svg" alt="Sproutsite" width="640">
 </h1>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/sproutsite/sproutsite/ci.yml?event=pull_request&label=CI&logo=githubactions&logoColor=white)](https://github.com/sproutsite/sproutsite/actions/workflows/ci.yml)
