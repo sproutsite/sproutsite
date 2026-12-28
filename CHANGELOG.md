@@ -7,9 +7,15 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.11] - 2026-12-28
+
 ### Added
 
 - `Feature` accepts optional `href` and `linkLabel` for a link below the description; both must be set together. In `layout="card"` the link sits at the bottom of the card, so the links of cards in one row line up. Internal links show an arrow, external links follow the `links.external` settings. `npm run check` validates the target like any internal link. The Showcase example is at `/showcase/features/`.
+
+### Changed
+
+- The Sproutsite icon in the footer's “Built with Sproutsite” note uses the final four-module logo design. Your own logo and favicons are unaffected.
 
 ### Fixed
 
