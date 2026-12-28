@@ -133,7 +133,6 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 - **Security header configuration.** Sproutsite cannot set headers in static output, but it could generate a configuration for administrators, like the redirect rules: Apache and Nginx snippets in `artifacts/` with HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and a Content Security Policy derived from what the website actually loads (Pagefind needs `'wasm-unsafe-eval'`, consent services need their hosts). Start with a documented baseline, then decide whether the CSP is generated.
 - **SEO report after the build.** A short summary of missing or duplicate titles and descriptions, overlong descriptions and pages without a sharing image.
 - **More structured data.** `Organization` or `LocalBusiness` JSON-LD from operator settings. Only from real data; do not invent values.
-- **Temporary redirects.** Allow `302`, `307` and `308` in `redirects.yaml` next to the current `301`.
 - **More feed formats.** Atom or JSON Feed in addition to RSS; low priority, RSS covers the common readers.
 - **Image sitemap and IndexNow.** Low priority; evaluate the benefit for small websites first.
 

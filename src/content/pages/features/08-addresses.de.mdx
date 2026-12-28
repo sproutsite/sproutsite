@@ -21,7 +21,7 @@ import { Column, Columns, Eyebrow } from 'sproutsite/components';
     </Column>
     <Column span={8}>
 
-        - **Weiterleitungen in einer Datei:** Verschobene Seiten trägst du in `redirects.yaml` als dauerhafte `301`-Weiterleitungen ein.
+        - **Weiterleitungen in einer Datei:** Verschobene Seiten trägst du in `redirects.yaml` als dauerhafte `301`-Weiterleitungen ein, kurzfristige Umwege wie Kampagnenadressen als temporäre `302`-Weiterleitungen.
         - **Server-Regeln inklusive:** Der Build schreibt passende Regeln für Apache und Nginx, und `npm run dev` folgt denselben Weiterleitungen.
         - **Vom Build geprüft:** Fehlende Ziele, Weiterleitungsketten und Überschneidungen mit bestehenden Seiten stoppen den Build.
         - **Stabile Anker:** Links auf einen Abschnitt funktionieren weiter, wenn du Abschnitte umsortierst. Ältere, nummerierte Anker funktionieren ebenfalls.

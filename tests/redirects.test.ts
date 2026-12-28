@@ -26,6 +26,34 @@ test('reads optional redirects and renders exact rules under the deployment base
     );
 });
 
+test('renders temporary and permanent statuses for nginx and Apache', (context) => {
+    const root = mkdtempSync(join(tmpdir(), 'sproutsite-redirects-'));
+    context.after(() => rmSync(root, { recursive: true, force: true }));
+    const file = pathToFileURL(join(root, 'redirects.yaml'));
+    writeFileSync(
+        file,
+        'redirects: [{ from: /sale, to: /, status: 302 }, { from: /a, to: /, status: 307 }, { from: /b, to: /, status: 308 }]',
+    );
+    const rules = loadRedirects(file)!;
+    assert.deepEqual(
+        rules.map((rule) => rule.status),
+        [302, 307, 308],
+    );
+    const { nginx, apache } = renderRedirects(rules, '/');
+    for (const [source, code] of [
+        ['/sale', 302],
+        ['/a', 307],
+        ['/b', 308],
+    ] as const) {
+        assert.ok(
+            nginx.includes(
+                `location = ${source} {\n    absolute_redirect off;\n    return ${code} /$is_args$args;\n}`,
+            ),
+        );
+        assert.ok(apache.includes(`RedirectMatch ${code} "^${source}$" "/"`));
+    }
+});
+
 test('rejects unsafe paths, duplicate sources, and redirects to redirects', (context) => {
     const root = mkdtempSync(join(tmpdir(), 'sproutsite-redirects-'));
     context.after(() => rmSync(root, { recursive: true, force: true }));
@@ -33,7 +61,11 @@ test('rejects unsafe paths, duplicate sources, and redirects to redirects', (con
     for (const [yaml, error] of [
         ['[{ from: //external.example, to: / }]', /redirects\.0\.from/],
         ['[{ from: /old, to: "/..\u002f" }]', /redirects\.0\.to/],
-        ['[{ from: /old, to: /, status: 302 }]', /redirects\.0\.status/],
+        [
+            '[{ from: /old, to: /, status: 303 }]',
+            /redirects\.0\.status: expected 301, 302, 307, 308/,
+        ],
+        ['[{ from: /old, to: /, status: "302" }]', /redirects\.0\.status/],
         ['[{ from: /old, to: / }, { from: /old, to: / }]', /duplicate source/],
         [
             '[{ from: /old, to: /new/ }, { from: /new, to: / }]',

@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Redirects in `src/content/redirects.yaml` accept an optional `status` of `302` or `307` for temporary redirects and `308` for permanent redirects that keep the request method, next to the default `301`. `npm run dev` and the generated Nginx and Apache rules use the chosen status. Other values stop the build with the list of allowed statuses.
 - Optional `noindex: true` in `page.yaml` keeps a page out of search results, for example a thank-you or campaign page. The page renders `<meta name="robots" content="noindex, follow">`, has no structured data, and is left out of `sitemap.xml` and of the language links of its translations. Set it in each language file; omitting it keeps the current behavior. Values other than `true` or `false` stop `npm run check`.
 
 ### Fixed

@@ -40,6 +40,18 @@ redirects:
       to: /
     - from: /de/redirect-test
       to: /de/
+    - from: /de/angebot
+      to: /de/kontakt/
+      status: 302
 ```
 
-Der Quellpfad muss exakt übereinstimmen, auch beim abschließenden Schrägstrich. Der voreingestellte und derzeit unterstützte Status ist `301`. Ziele müssen veröffentlichte Seiten sein. `npm run dev` wendet dieselben Regeln an. Ein Build mit dieser Datei erzeugt `artifacts/redirects/nginx.conf` und `artifacts/redirects/apache.conf`. Übertrage die passende Datei getrennt von `dist/` und binde sie in die Serverkonfiguration ein. Prüfe die alte URL mit `curl -I` auf den Status und das Ziel im `Location`-Header.
+Der Quellpfad muss exakt übereinstimmen, auch beim abschließenden Schrägstrich. Das optionale `status` wählt die Art der Weiterleitung; ohne Angabe ist sie eine dauerhafte `301`-Weiterleitung.
+
+| Status | Art       | Wofür                                                                                                                    |
+| ------ | --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `301`  | dauerhaft | Eine Seite ist endgültig umgezogen. Suchmaschinen ersetzen die alte Adresse durch die neue. Das ist der Standard.        |
+| `302`  | temporär  | Ein kurzfristiger Umweg, etwa eine Kampagnenadresse oder eine Seite in Wartung. Suchmaschinen behalten die alte Adresse. |
+| `307`  | temporär  | Wie `302`, aber Browser senden ein abgeschicktes Formular mit derselben Methode erneut, statt eine Seite aufzurufen.     |
+| `308`  | dauerhaft | Wie `301`, aber mit derselben Methode für abgeschickte Formulare.                                                        |
+
+Für normale Seiten genügen `301` und `302`. Nutze `307` oder `308` nur, wenn ein Formular an die alte Adresse sendet. Stelle eine temporäre Weiterleitung auf `301` um, sobald der Umzug endgültig ist, oder entferne sie, wenn der Umweg endet. Ziele müssen veröffentlichte Seiten sein. `npm run dev` wendet dieselben Regeln an. Ein Build mit dieser Datei erzeugt `artifacts/redirects/nginx.conf` und `artifacts/redirects/apache.conf`. Übertrage die passende Datei getrennt von `dist/` und binde sie in die Serverkonfiguration ein. Prüfe die alte URL mit `curl -I` auf den Status und das Ziel im `Location`-Header.

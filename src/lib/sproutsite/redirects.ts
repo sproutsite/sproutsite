@@ -13,12 +13,20 @@ const path = z
                 .some((segment) => segment === '.' || segment === '..'),
         'expected a root-relative path made of ASCII URL segments, without a query or fragment',
     );
+// 301 and 308 are permanent, 302 and 307 temporary. 307 and 308 keep the
+// request method, which matters only for forms that post to a moved address.
+export const redirectStatuses = [301, 302, 307, 308] as const;
+const status = z
+    .literal(redirectStatuses, {
+        message: `expected ${redirectStatuses.join(', ')}`,
+    })
+    .default(301);
 const schema = z.strictObject({
     redirects: z.array(
         z.strictObject({
             from: path,
             to: path,
-            status: z.literal(301).default(301),
+            status,
         }),
     ),
 });
