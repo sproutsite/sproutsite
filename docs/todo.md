@@ -142,6 +142,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 
 ## Code quality
 
+- **Allow content links to the blog overview.** Section links to `/blog/` (and blog articles) fail `internal link target does not exist`, because the content link check in `src/lib/sproutsite/validation.ts` only knows content pages and public files. The homepage feature card “A blog” therefore links to the blog guide instead of the blog. Add the generated blog routes to the known targets when a blog exists.
 - **Guard component docs in the MCP export.** Extend `scripts/verify-mcp-export.ts` so every page mapped in `tools/mcp-export/snapshot.ts` must contain at least one code example with the component import; today the check only ensures that pages are exported.
 - **Split `validateMdxLayout`.** Step 1 (counters → set) is done. Next: generate the 16 import patterns from a table, then one validator per component.
 - **Further locales.** Step 1 (central `locales.ts`) is done. Next: derive file suffixes from `i18n.locales`, generalize validation, sitemap, error pages and theme messages, and test with a third locale fixture.

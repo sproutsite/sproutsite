@@ -21,9 +21,22 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#527442"
         >
-            Ein MCP-Server gibt deinem Agenten die aktuelle Dokumentation und
-            Komponentenreferenz, damit er nachschlägt statt rät. Regeln und ein
-            Skill zum Bearbeiten von Seiten gehören dazu.
+            Ein MCP-Server gibt deinem Agenten die aktuelle Dokumentation und Komponentenreferenz, damit er nachschlägt statt rät. Regeln und ein Skill zum Bearbeiten von Seiten gehören dazu.
+
+            [MCP-Server verbinden](/dokumentation/einstieg/deine-website/coding-agenten/#mcp-server-den-sproutsite-mcp-server-verbinden)
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="ShieldCheck"
+            title="Prüfungen vor dem Veröffentlichen"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Der Build prüft Links und Anker, Pflichtfelder, Überschriften, Farbkontraste und Weiterleitungen und stoppt mit klarer Meldung.
+
+            [Vor dem Veröffentlichen prüfen](/dokumentation/einstieg/deine-website/pruefen-und-fehler-beheben/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -32,10 +45,11 @@ import { Feature } from 'sproutsite/components';
             title="Auf Basis von Astro"
             layout="card"
             iconSize="lg"
-            color="#456E70"
+            color="#527B37"
         >
-            Ein verbreitetes Web-Framework mit TypeScript. Entwickler erweitern
-            deine Website mit eigenen Astro-Komponenten und Themes.
+            Ein verbreitetes Web-Framework mit TypeScript. Entwickler erweitern deine Website mit eigenen Astro-Komponenten und Themes.
+
+            [Eigene Bausteine ergänzen](/dokumentation/einstieg/deine-website/eigene-bausteine/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -44,10 +58,50 @@ import { Feature } from 'sproutsite/components';
             title="Ein fertiges Design"
             layout="card"
             iconSize="lg"
+            color="#456B43"
+        >
+            Karten, Bilder, Spalten, Tabellen und weitere Bausteine sind sofort nutzbar und passen zusammen.
+
+            [Showcase ansehen](/showcase/)
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="Images"
+            title="Bilder und Galerien"
+            layout="card"
+            iconSize="lg"
+            color="#527442"
+        >
+            Optimierte Bilder, Galerien und Karussells. Ein Klick öffnet ein Bild vergrößert, mit Zoom auf dem Handy.
+
+            [Galerie ansehen](/showcase/galerie/)
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="PersonArmsSpread"
+            title="Barrierefreiheit"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Sprunglink, Tastaturbedienung, sichtbarer Fokus und geprüfte Kontraste, mit dem Ziel WCAG 2.2 AA. Ein automatischer Test prüft jede Seite dieser Website.
+
+            [Automatische Prüfungen ansehen](/dokumentation/pruefen/#tests-qualität-automatisiert-prüfen)
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="Mail"
+            title="Kontaktformulare"
+            layout="card"
+            iconSize="lg"
             color="#527B37"
         >
-            Karten, Bilder, Spalten, Tabellen und weitere Bausteine sind sofort
-            nutzbar und passen zusammen.
+            Kontaktformulare prüfen Eingaben im Browser und senden sie an einen Formular-Dienst deiner Wahl.
+
+            [Formulare ausprobieren](/showcase/formulare/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -58,8 +112,9 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#456B43"
         >
-            Beiträge mit Datum und Bild, eine Übersichtsseite und ein RSS-Feed
-            für jede Sprache.
+            Beiträge mit Datum und Bild, eine Übersichtsseite und ein RSS-Feed für jede Sprache.
+
+            [Blog einrichten](/dokumentation/einstieg/deine-website/blog/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -70,8 +125,8 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#527442"
         >
-            Volltextsuche über deine ganze Website, ohne Suchserver. Schalte sie
-            ein, wenn du sie brauchst.
+            Volltextsuche über deine ganze Website, ohne Suchserver. Probier sie
+            mit der Lupe oben auf dieser Seite aus.
         </Feature>
     </Column>
     <Column span={3}>
@@ -82,8 +137,9 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#456E70"
         >
-            Veröffentliche in einer Sprache oder in beiden, mit übersetzten URLs
-            und Sprachumschalter.
+            Veröffentliche in einer Sprache oder in beiden, mit übersetzten URLs und Sprachumschalter.
+
+            [Sprachen einrichten](/dokumentation/einstieg/deine-website/sprachen/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -94,8 +150,9 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#527B37"
         >
-            Titel, Sitemap, strukturierte Daten und Vorschauen beim Teilen
-            entstehen aus deinen Seitenangaben.
+            Titel, Sitemap, strukturierte Daten und Vorschauen beim Teilen entstehen aus deinen Seitenangaben.
+
+            [Auffindbarkeit verbessern](/dokumentation/einstieg/deine-website/auffindbarkeit/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -106,10 +163,12 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#456B43"
         >
-            Standardmäßig kein Tracking. Matomo oder Google Analytics laden erst
-            nach Zustimmung.
+            Standardmäßig kein Tracking. Matomo oder Google Analytics laden erst nach Zustimmung.
+
+            [Cookie-Banner einrichten](/dokumentation/einstieg/deine-website/cookie-banner/)
         </Feature>
     </Column>
+
 </Columns>
 
 [Alle Funktionen ansehen](/funktionen/)

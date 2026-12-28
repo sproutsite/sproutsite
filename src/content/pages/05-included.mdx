@@ -21,9 +21,22 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#527442"
         >
-            An MCP server gives your agent the current documentation and
-            component reference, so it looks things up instead of guessing.
-            Rules and a page-editing skill come with it.
+            An MCP server gives your agent the current documentation and component reference, so it looks things up instead of guessing. Rules and a page-editing skill come with it.
+
+            [Connect the MCP server](/documentation/getting-started/your-website/coding-agents/#mcp-server-connect-the-sproutsite-mcp-server)
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="ShieldCheck"
+            title="Checks before publishing"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            The build checks links and anchors, required fields, headings, color contrast and redirects, and stops with a clear message.
+
+            [Check before publishing](/documentation/getting-started/your-website/checks-and-troubleshooting/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -32,10 +45,11 @@ import { Feature } from 'sproutsite/components';
             title="Built on Astro"
             layout="card"
             iconSize="lg"
-            color="#456E70"
+            color="#527B37"
         >
-            A widely used web framework with TypeScript. Developers extend your
-            website with their own Astro components and themes.
+            A widely used web framework with TypeScript. Developers extend your website with their own Astro components and themes.
+
+            [Add your own components](/documentation/getting-started/your-website/custom-components/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -44,10 +58,50 @@ import { Feature } from 'sproutsite/components';
             title="A ready-made design"
             layout="card"
             iconSize="lg"
+            color="#456B43"
+        >
+            Cards, images, columns, tables and other building blocks are ready to use and fit together.
+
+            [Browse the Showcase](/showcase/)
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="Images"
+            title="Images and galleries"
+            layout="card"
+            iconSize="lg"
+            color="#527442"
+        >
+            Optimized images, galleries and carousels. A click opens a picture enlarged, with zoom on phones.
+
+            [See the gallery](/showcase/gallery/)
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="PersonArmsSpread"
+            title="Accessibility"
+            layout="card"
+            iconSize="lg"
+            color="#456E70"
+        >
+            Skip link, keyboard operation, visible focus and checked contrast, aiming for WCAG 2.2 AA. An automated test checks every page of this website.
+
+            [See the automated checks](/documentation/checks/#tests-automated-quality-checks)
+        </Feature>
+    </Column>
+    <Column span={3}>
+        <Feature
+            icon="Mail"
+            title="Contact forms"
+            layout="card"
+            iconSize="lg"
             color="#527B37"
         >
-            Cards, images, columns, tables and other building blocks are ready
-            to use and fit together.
+            Contact forms check entries in the browser and send them to a form service of your choice.
+
+            [Try the forms](/showcase/forms/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -58,8 +112,9 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#456B43"
         >
-            Articles with a date and an image, an overview page and an RSS feed
-            for each language.
+            Articles with a date and an image, an overview page and an RSS feed for each language.
+
+            [Set up the blog](/documentation/getting-started/your-website/blog/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -71,7 +126,7 @@ import { Feature } from 'sproutsite/components';
             color="#527442"
         >
             Full-text search across your whole website, without a search server.
-            Turn it on when you need it.
+            Try it with the magnifier at the top of this page.
         </Feature>
     </Column>
     <Column span={3}>
@@ -82,8 +137,9 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#456E70"
         >
-            Publish in one language or both, with translated URLs and a language
-            switcher.
+            Publish in one language or both, with translated URLs and a language switcher.
+
+            [Set up languages](/documentation/getting-started/your-website/languages/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -94,8 +150,9 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#527B37"
         >
-            Titles, sitemap, structured data and sharing previews come from your
-            page metadata.
+            Titles, sitemap, structured data and sharing previews come from your page metadata.
+
+            [Improve visibility](/documentation/getting-started/your-website/seo/)
         </Feature>
     </Column>
     <Column span={3}>
@@ -106,10 +163,12 @@ import { Feature } from 'sproutsite/components';
             iconSize="lg"
             color="#456B43"
         >
-            No tracking by default. Matomo or Google Analytics load only after
-            visitors agree.
+            No tracking by default. Matomo or Google Analytics load only after visitors agree.
+
+            [Set up the cookie banner](/documentation/getting-started/your-website/cookie-banner/)
         </Feature>
     </Column>
+
 </Columns>
 
 [See all features](/features/)
