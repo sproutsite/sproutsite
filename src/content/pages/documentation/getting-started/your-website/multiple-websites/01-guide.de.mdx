@@ -1,0 +1,183 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Deine Website</Eyebrow>
+
+## Mehrere Websites, ein Ordner
+
+Eine Agentur, die Websites für mehrere Kunden betreut, oder ein Unternehmen mit mehreren Marken kann alle Sproutsite-Websites in einem Repository verwalten. npm Workspaces verbinden sie: Du installierst einmal, aktualisierst Sproutsite für alle Websites gemeinsam und teilst Dateien wie ein Stylesheet, Fotos oder ein Logo.
+
+Jede Website bleibt eine vollständige Sproutsite-Website, erstellt mit `npm create sproutsite`. Sie behält eigene Inhalte, `site.yaml`, Produktionsadresse, `.env` und ihren Ordner `dist/`, und du veröffentlichst sie einzeln. Sproutsite hat keinen Multisite-Modus: Ein Build erzeugt immer genau eine Website.
+
+Getrennte Repositories sind die bessere Wahl, wenn verschiedene Teams oder Kunden eigene Zugänge, eine eigene Historie oder eigene Veröffentlichungstermine brauchen.
+
+### Aufbau
+
+```text
+agentur/
+├── package.json          # Workspaces und Befehle für alle Websites
+├── package-lock.json     # eine Lockfile für alle Websites
+├── shared/
+│   ├── package.json
+│   ├── styles/agentur.css
+│   ├── images/team.jpg
+│   ├── public/agentur/   # Dateien, die jede Website veröffentlicht, etwa ein Logo
+│   └── scripts/copy-public.ts
+└── sites/
+    ├── kunde-a/          # erstellt mit npm create sproutsite
+    └── kunde-b/
+```
+
+Die `package.json` im Hauptordner nennt die Workspaces und führt Befehle in allen Websites aus:
+
+```json
+{
+    "name": "agentur",
+    "private": true,
+    "workspaces": ["shared", "sites/*"],
+    "scripts": {
+        "check": "npm run check --workspaces --if-present",
+        "build": "npm run build --workspaces --if-present"
+    }
+}
+```
+
+`shared/package.json` braucht nur einen Namen, zum Beispiel `@agentur/shared`, sowie `"private": true` und `"type": "module"`.
+
+### Website hinzufügen
+
+Lege die Website in `sites/` an, ohne ihre Abhängigkeiten zu installieren, und installiere dann einmal im Hauptordner:
+
+```sh
+cd sites
+npm create sproutsite@latest kunde-c -- --language de --name "Kunde C" --no-install
+cd ..
+npm install
+```
+
+npm installiert `sproutsite`, Astro und die übrigen Pakete einmal in `node_modules/` des Hauptordners und hält sie in dessen `package-lock.json` fest. Jede Website behält die `.gitignore` des Generators, die ihren Ordner `dist/` und ihre `.env` ausschließt.
+
+### An einer Website arbeiten
+
+Führe die gewohnten Befehle für eine Website im Hauptordner mit `-w` und ihrem Ordnernamen aus:
+
+```sh
+npm run dev -w kunde-a
+npm run build -w kunde-b
+```
+
+`npm run check` und `npm run build` im Hauptordner prüfen und bauen alle Websites nacheinander. Hat eine Website einen Fehler, baut npm die übrigen trotzdem, zeigt die fehlerhafte Datei an und endet mit einem Fehlercode. So schlägt auch ein automatischer Build fehl.
+
+### Styles teilen
+
+Trage das gemeinsame Stylesheet in jeder `astro.config.ts` in die Liste `styles` ein. Die Pfade gelten relativ zum Ordner der Website:
+
+```ts
+const config = createSproutsiteConfig({
+    theme,
+    styles: [
+        './src/styles/backgrounds.css',
+        '../../shared/styles/agentur.css',
+        './src/styles/custom.css',
+    ],
+});
+```
+
+Die Reihenfolge entscheidet, welche Regel gilt: Die eigene `custom.css` der Website steht zuletzt und kann die gemeinsamen Styles überschreiben. Änderungen an der gemeinsamen Datei erscheinen in der laufenden Vorschau.
+
+### Bilder in Inhalten teilen
+
+Inhaltsdateien können Bilder aus `shared/` über einen relativen Pfad einbinden. Zähle ein `../` je Ordner von der Inhaltsdatei bis zum Hauptordner. Für `sites/kunde-a/src/content/pages/01-team.de.md` sind es fünf:
+
+```md
+![Unser Team beim Frühjahrsworkshop](../../../../../shared/images/team.jpg)
+```
+
+Derselbe Pfad funktioniert für Importe in `.mdx`-Abschnitten, etwa für ein Kartenbild:
+
+```mdx
+import team from '../../../../../shared/images/team.jpg';
+```
+
+Liegt die Inhaltsdatei in einem Unterseitenordner, braucht sie je Ordner ein weiteres `../`. Astro optimiert das Bild für jede Website, die es verwendet. Schreibe den Alternativtext in jeder Website selbst, denn dasselbe Foto kann auf verschiedenen Seiten etwas anderes bedeuten.
+
+### Öffentliche Dateien teilen
+
+Dateien im Ordner `public/` einer Website werden unverändert veröffentlicht, zum Beispiel ein Logo, ein Favicon oder ein PDF. Astro liest nur den eigenen `public/`-Ordner der Website. Kopiere die gemeinsamen Dateien deshalb vor jeder Vorschau und jedem Build hinein. Das erledigt `shared/scripts/copy-public.ts`:
+
+```ts
+import { cpSync, rmSync } from 'node:fs';
+
+// Kopiert die gemeinsamen öffentlichen Dateien in die Website, die dieses Skript ausführt.
+const target = 'public/shared';
+rmSync(target, { recursive: true, force: true });
+cpSync(new URL('../public/', import.meta.url), target, { recursive: true });
+```
+
+Rufe es in der `package.json` jeder Website vor `dev` und `build` auf:
+
+```json
+"scripts": {
+    "predev": "node ../../shared/scripts/copy-public.ts",
+    "prebuild": "node ../../shared/scripts/copy-public.ts",
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview"
+}
+```
+
+Trage `public/shared/` in die `.gitignore` der Website ein. Ein gemeinsames Logo ist dann unter `/shared/agentur/logo.svg` erreichbar, zum Beispiel als `branding.logo.src` in `site.yaml`.
+
+Ein symbolischer Link von `public/shared` auf `../../../shared/public` funktioniert ebenfalls und braucht kein Skript. Unter Windows legt Git symbolische Links aber nur mit Entwicklermodus oder `core.symlinks` an. Für ein Team ist das Skript deshalb die sicherere Wahl.
+
+### Rechtliche Angaben und Einstellungen je Website
+
+Jede Website hat ihre eigene `.env` in ihrem Ordner, zum Beispiel `sites/kunde-a/.env`, angelegt aus der `.env.dist` dieser Website. Astro liest nur die `.env` der Website, die es gerade baut. Die Angaben eines Kunden erscheinen deshalb nie auf der Website eines anderen. Solange die `.env` einer Website unvollständig ist, warnt ihr Build vor Beispieldaten in den rechtlichen Angaben.
+
+Produktionsadresse, Navigation, Farben und Theme legst du in der `site.yaml` jeder Website fest. Links auf eine andere Website des Repositorys sind externe Links mit vollständiger Adresse.
+
+### Veröffentlichen
+
+Nach dem Build hat jede Website ihren eigenen Ordner `dist/`. Lade jeden auf sein eigenes Hosting oder seine eigene Domain hoch, wie in [Deine Website veröffentlichen](/dokumentation/einstieg/deine-website/veroeffentlichen/) beschrieben. Gemeinsame Dateien werden in jeden Ordner `dist/` kopiert, sodass jede Website für sich funktioniert.
+
+Leitest du verschobene Seiten weiter, schreibt jede Website ihre eigenen Regeln in ihren Ordner `artifacts/redirects/`.
+
+### Sproutsite für alle Websites aktualisieren
+
+Prüfe und aktualisiere die installierte Version im Hauptordner für alle Websites zugleich:
+
+```sh
+npm outdated --workspaces
+npm update sproutsite
+npm run check
+npm run build
+```
+
+`npm update` bleibt innerhalb des Versionsbereichs in der `package.json` jeder Website, zum Beispiel `~0.8.12`. Für eine neue Minor-Version änderst du den Bereich in der `package.json` jeder Website und führst dann `npm install` im Hauptordner aus. Die [Anleitung zu Updates](/dokumentation/einstieg/deine-website/updates-und-sicherung/) erklärt, wie du vorher einen funktionierenden Stand sicherst.
+
+### Mit Coding Agents arbeiten
+
+Jede Website enthält ihre eigene `AGENTS.md` und `CLAUDE.md`. Starte den Agenten im Hauptordner und nenne die Website im Prompt:
+
+```text
+Arbeite in sites/kunde-b. Folge sites/kunde-b/AGENTS.md und nutze den Sproutsite-MCP-Server.
+Lege eine Seite /leistungen/ mit drei Karten für Hosting, Wartung und Support an.
+Nutze Bilder aus shared/images/ mit relativen Pfaden und ändere keine anderen Websites und nichts in shared/.
+Führe am Ende npm run build -w kunde-b aus.
+```
+
+Für eine Änderung an allen Websites nennst du die Ordner und sagst, was der Agent in `shared/` ändern darf.
+
+### Grenzen
+
+- Jede Website hat ihre eigene Sitemap, ihren eigenen Suchindex und ihre eigenen Weiterleitungen. Sproutsite führt sie nicht zusammen.
+- Der Build prüft interne Links nur innerhalb einer Website.
+- Jede Website registriert ihre Astro-Komponenten in ihrer eigenen `src/content-components.yaml`, wie in [Deine eigenen Bausteine](/dokumentation/einstieg/deine-website/eigene-bausteine/) beschrieben. Das Teilen von Komponenten zwischen Websites behandelt diese Anleitung nicht.
+
+[Zurück zum Einstieg und zu weiteren Themen](/dokumentation/einstieg/deine-website/)

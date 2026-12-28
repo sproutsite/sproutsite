@@ -1,0 +1,183 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Your website</Eyebrow>
+
+## Several websites, one folder
+
+An agency that looks after websites for several clients, or a company with several brands, can keep all its Sproutsite websites in one repository. npm workspaces connect them: you install once, update Sproutsite for every website together and share files such as a stylesheet, photos or a logo.
+
+Each website stays a complete Sproutsite website, created with `npm create sproutsite`. It keeps its own content, `site.yaml`, production URL, `.env` and `dist/` folder, and you publish it on its own. Sproutsite has no multisite mode: one build always produces one website.
+
+Separate repositories are the better choice when different teams or clients need their own access, history or release schedule.
+
+### Structure
+
+```text
+agency/
+├── package.json          # workspaces and commands for all websites
+├── package-lock.json     # one lockfile for every website
+├── shared/
+│   ├── package.json
+│   ├── styles/agency.css
+│   ├── images/team.jpg
+│   ├── public/agency/    # files every website publishes, such as a logo
+│   └── scripts/copy-public.ts
+└── sites/
+    ├── client-a/         # created with npm create sproutsite
+    └── client-b/
+```
+
+The root `package.json` lists the workspaces and runs a command in every website:
+
+```json
+{
+    "name": "agency",
+    "private": true,
+    "workspaces": ["shared", "sites/*"],
+    "scripts": {
+        "check": "npm run check --workspaces --if-present",
+        "build": "npm run build --workspaces --if-present"
+    }
+}
+```
+
+`shared/package.json` only needs a name, for example `@agency/shared`, `"private": true` and `"type": "module"`.
+
+### Add a website
+
+Create the website inside `sites/` without installing its dependencies, then install once in the root folder:
+
+```sh
+cd sites
+npm create sproutsite@latest client-c -- --language en --name "Client C" --no-install
+cd ..
+npm install
+```
+
+npm installs `sproutsite`, Astro and the other packages once in the root `node_modules/` and records them in the root `package-lock.json`. Every website keeps the `.gitignore` the generator created, which excludes its `dist/` and `.env`.
+
+### Work on one website
+
+Run the usual commands for one website with `-w` and its folder name from the root folder:
+
+```sh
+npm run dev -w client-a
+npm run build -w client-b
+```
+
+`npm run check` and `npm run build` in the root folder check and build every website one after another. If one website has an error, npm still builds the others, shows the file with the error and ends with an error code, so an automated build fails as well.
+
+### Share styles
+
+Add the shared stylesheet to the `styles` list in each website's `astro.config.ts`. The paths are relative to the website folder:
+
+```ts
+const config = createSproutsiteConfig({
+    theme,
+    styles: [
+        './src/styles/backgrounds.css',
+        '../../shared/styles/agency.css',
+        './src/styles/custom.css',
+    ],
+});
+```
+
+The order decides which rules win: the website's own `custom.css` comes last, so it can override the shared styles. Changes to the shared file appear in the running preview.
+
+### Share images in content
+
+Content files can use images from `shared/` through a relative path. Count one `../` per folder from the content file up to the root folder. For `sites/client-a/src/content/pages/01-team.md` that is five:
+
+```md
+![Our team at the spring workshop](../../../../../shared/images/team.jpg)
+```
+
+The same path works for imports in `.mdx` sections, for example for a card image:
+
+```mdx
+import team from '../../../../../shared/images/team.jpg';
+```
+
+Each content file needs one more `../` for every subpage folder it sits in. Astro optimizes the image for every website that uses it. Write the alternative text in each website, because the same photo can mean something different on different pages.
+
+### Share public files
+
+Files in a website's `public/` folder are published unchanged, for example a logo, favicon or PDF. Astro reads only the website's own `public/` folder, so copy the shared files into it before every preview and build. `shared/scripts/copy-public.ts` does this:
+
+```ts
+import { cpSync, rmSync } from 'node:fs';
+
+// Copies the shared public files into the website that runs this script.
+const target = 'public/shared';
+rmSync(target, { recursive: true, force: true });
+cpSync(new URL('../public/', import.meta.url), target, { recursive: true });
+```
+
+Run it in each website's `package.json` before `dev` and `build`:
+
+```json
+"scripts": {
+    "predev": "node ../../shared/scripts/copy-public.ts",
+    "prebuild": "node ../../shared/scripts/copy-public.ts",
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview"
+}
+```
+
+Add `public/shared/` to the website's `.gitignore`. A shared logo is then available at `/shared/agency/logo.svg`, for example as `branding.logo.src` in `site.yaml`.
+
+A symbolic link from `public/shared` to `../../../shared/public` works too and needs no script. On Windows, Git creates symbolic links only with developer mode or `core.symlinks` enabled, so the script is the safer choice for a team.
+
+### Legal details and settings per website
+
+Every website has its own `.env` in its folder, for example `sites/client-a/.env`, created from that website's `.env.dist`. Astro reads only the `.env` of the website it builds, so one client's details never appear on another client's website. Until a website's `.env` is complete, its build warns about example legal details.
+
+Set the production URL, navigation, colors and theme in each website's `site.yaml`. Links to another website of the repository are external links with its full address.
+
+### Publish
+
+Every website has its own `dist/` folder after the build. Upload each one to its own host or domain, as described in [Publish your website](/documentation/getting-started/your-website/deployment/). Shared files are copied into each `dist/` folder, so every website works on its own.
+
+If you redirect moved pages, every website writes its own rules to its `artifacts/redirects/` folder.
+
+### Update Sproutsite for every website
+
+In the root folder, check and update the installed version for all websites at once:
+
+```sh
+npm outdated --workspaces
+npm update sproutsite
+npm run check
+npm run build
+```
+
+`npm update` stays within the version range in each website's `package.json`, for example `~0.8.12`. For a new minor version, change the range in every website's `package.json`, then run `npm install` in the root folder. The [update guide](/documentation/getting-started/your-website/updates-and-backups/) explains how to save a working version first.
+
+### Work with coding agents
+
+Each website contains its own `AGENTS.md` and `CLAUDE.md`. Start the agent in the root folder and name the website in the prompt:
+
+```text
+Work in sites/client-b. Follow sites/client-b/AGENTS.md and use the Sproutsite MCP server.
+Add a page /services/ with three cards for hosting, maintenance and support.
+Use images from shared/images/ with relative paths, and do not change other websites or shared/.
+Run npm run build -w client-b at the end.
+```
+
+For a change to every website, list the folders and say what the agent may change in `shared/`.
+
+### Limits
+
+- Each website has its own sitemap, search index and redirects. Sproutsite does not combine them.
+- The build checks internal links only within one website.
+- Each website registers its own Astro components in its `src/content-components.yaml`, as described in [Your own components](/documentation/getting-started/your-website/custom-components/). This guide does not cover sharing components between websites.
+
+[Back to the quick start and more topics](/documentation/getting-started/your-website/)
