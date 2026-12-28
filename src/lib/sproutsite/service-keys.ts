@@ -8,6 +8,17 @@ export const googleMapsKeyVariable = 'GOOGLE_MAPS_EMBED_KEY';
 const keyPattern = /^[A-Za-z0-9_-]{20,}$/;
 
 /**
+ * Internal switch for builds that only show components, such as the Storybook
+ * build of the Sproutsite repository. Website builds never set it.
+ */
+export const serviceKeysVariable = 'SPROUTSITE_SERVICE_KEYS';
+
+/** Whether a render must stop on a missing service key. */
+export function requireServiceKeys(production: boolean): boolean {
+    return production && process.env[serviceKeysVariable] !== 'optional';
+}
+
+/**
  * Reads the Google Maps Embed API key from `.env` only, like the operator
  * details, without reading or changing process.env.
  */

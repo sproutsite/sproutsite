@@ -53,6 +53,8 @@ All commands run from the repository root.
 | `npm run dev:starter`     | Generates and previews a starter website; see [Starter templates](#starter-templates). |
 | `npm run build:starter`   | Generates and builds a starter website.                                                |
 
+Storybook does not need service keys. `.storybook/main.ts` sets the internal `SPROUTSITE_SERVICE_KEYS=optional`, so the Google Maps story shows its placeholder with a missing-key note when `.env` has no `GOOGLE_MAPS_EMBED_KEY`. Website builds never set this variable and still stop without the key.
+
 ### Checks and tests
 
 | Command                  | What it does                                                                                 |

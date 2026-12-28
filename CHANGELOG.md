@@ -13,6 +13,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- `MapEmbed` no longer stops component-only builds such as the Storybook build of this repository when `.env` has no `GOOGLE_MAPS_EMBED_KEY`; they show the placeholder instead. Website builds still require the key.
 - Links in pages and sections may now point to the blog overview `/blog/` and to blog articles such as `/blog/project-foundation/`. `npm run check` previously rejected them with “internal link target does not exist”. Fragment links to blog pages are still not supported.
 
 ## [0.8.10] - 2026-12-27

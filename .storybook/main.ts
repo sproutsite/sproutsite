@@ -1,6 +1,11 @@
 import type { StorybookConfig } from '@storybook-astro/framework';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
 import { formProxy } from '../tools/forms/proxy.js';
+import { serviceKeysVariable } from '../src/lib/sproutsite/service-keys.js';
+
+// Storybook shows components only: the Google Maps story renders its
+// placeholder when .env has no key instead of stopping the build.
+process.env[serviceKeysVariable] = 'optional';
 
 const config = {
     viteFinal(config, { configType }) {

@@ -10,7 +10,10 @@ import {
     mapProviders,
     type MapProvider,
 } from '../../../../../lib/sproutsite/maps.js';
-import { loadGoogleMapsKey } from '../../../../../lib/sproutsite/service-keys.js';
+import {
+    loadGoogleMapsKey,
+    requireServiceKeys,
+} from '../../../../../lib/sproutsite/service-keys.js';
 import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 import {
     contentHref,
@@ -70,7 +73,9 @@ const locale = supportedLocale(site.i18n.locale);
 const { service, name, recipient } = mapProviders[provider];
 // Builds stop without a key; the dev preview shows the placeholder only.
 const key =
-    provider === 'google' ? loadGoogleMapsKey(import.meta.env.PROD) : undefined;
+    provider === 'google'
+        ? loadGoogleMapsKey(requireServiceKeys(import.meta.env.PROD))
+        : undefined;
 const missingKey = provider === 'google' && !key;
 const policy = privacyPolicy ?? site.statistics?.privacyPolicy;
 const openUrl = mapOpenUrl(provider, location);

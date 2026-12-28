@@ -8,7 +8,11 @@ import {
     mapLocationError,
     mapOpenUrl,
 } from '../src/lib/sproutsite/maps.js';
-import { loadGoogleMapsKey } from '../src/lib/sproutsite/service-keys.js';
+import {
+    loadGoogleMapsKey,
+    requireServiceKeys,
+    serviceKeysVariable,
+} from '../src/lib/sproutsite/service-keys.js';
 import { validateSproutsiteContent } from '../src/lib/sproutsite/validation.js';
 
 function withPage(run: (validate: (body: string) => void) => void) {
@@ -133,5 +137,21 @@ test('reads the Google Maps key from .env only when needed', () => {
         assert.equal(loadGoogleMapsKey(true, directory), key);
     } finally {
         rmSync(directory, { recursive: true, force: true });
+    }
+});
+
+test('service keys are required in production unless a component-only build opts out', () => {
+    const previous = process.env[serviceKeysVariable];
+    try {
+        delete process.env[serviceKeysVariable];
+        assert.equal(requireServiceKeys(false), false);
+        assert.equal(requireServiceKeys(true), true);
+        process.env[serviceKeysVariable] = 'warn';
+        assert.equal(requireServiceKeys(true), true);
+        process.env[serviceKeysVariable] = 'optional';
+        assert.equal(requireServiceKeys(true), false);
+    } finally {
+        if (previous === undefined) delete process.env[serviceKeysVariable];
+        else process.env[serviceKeysVariable] = previous;
     }
 });
