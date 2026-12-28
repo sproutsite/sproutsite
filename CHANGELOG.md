@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.12] - 2026-12-28
+
 ### Added
 
 - Redirects in `src/content/redirects.yaml` accept an optional `status` of `302` or `307` for temporary redirects and `308` for permanent redirects that keep the request method, next to the default `301`. `npm run dev` and the generated Nginx and Apache rules use the chosen status. Other values stop the build with the list of allowed statuses.
