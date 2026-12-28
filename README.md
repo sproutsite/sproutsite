@@ -1,5 +1,5 @@
 <h1>
-    <img src="https://sproutsite.dev/brand/sproutsite-readme-banner.svg" alt="Sproutsite" width="640">
+    <img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-readme-banner.svg" alt="Sproutsite" width="640">
 </h1>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/sproutsite/sproutsite/ci.yml?event=pull_request&label=CI&logo=githubactions&logoColor=white)](https://github.com/sproutsite/sproutsite/actions/workflows/ci.yml)
