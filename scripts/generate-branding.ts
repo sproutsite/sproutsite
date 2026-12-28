@@ -196,7 +196,6 @@ if (!('layout' in sourceFont))
     throw new Error('Expected a single Figtree font.');
 const font = sourceFont.getVariation({ wght: 800 });
 const capHeight = font.capHeight / font.unitsPerEm;
-const descent = -font.descent / font.unitsPerEm;
 
 /** Outlined “Sproutsite” with its two-color split after “Sprout”. */
 function wordmark(
@@ -208,7 +207,7 @@ function wordmark(
     text = 'Sproutsite',
     split = 6,
     trackingEm = -0.012,
-): { paths: string; width: number } {
+): { paths: string; width: number; ascent: number; descent: number } {
     const run = font.layout(text);
     const scale = size / font.unitsPerEm;
     const tracking = trackingEm * size;
@@ -229,6 +228,11 @@ function wordmark(
             .map(([fill, paths]) => `<g fill="${fill}">${paths}</g>`)
             .join(''),
         width: cursor - tracking,
+        // Actual outline extent above and below the baseline; the dot of the
+        // “i” and the “t” rise above the cap height.
+        ascent: Math.max(...run.glyphs.map((glyph) => glyph.bbox.maxY)) * scale,
+        descent:
+            -Math.min(...run.glyphs.map((glyph) => glyph.bbox.minY)) * scale,
     };
 }
 
@@ -288,10 +292,15 @@ function logo(layout: Layout, colors: Colorway): string {
     }
     if (layout === 'wordmark') {
         const size = 200;
-        const top = size * capHeight;
-        const word = wordmark(size, 0, top, colors.sprout, colors.site);
-        // Room for the descender of “p”.
-        return svg(word.paths, word.width, top + size * descent * 0.85);
+        const probe = wordmark(size, 0, 0, colors.sprout, colors.site);
+        const word = wordmark(
+            size,
+            0,
+            probe.ascent,
+            colors.sprout,
+            colors.site,
+        );
+        return svg(word.paths, word.width, probe.ascent + probe.descent);
     }
     // Stacked: the wordmark is about 2.2 nominal symbol widths wide below the
     // symbol, which is centered by its outer bounds.
@@ -304,7 +313,7 @@ function logo(layout: Layout, colors: Colorway): string {
     return svg(
         `<g transform="translate(${round((width - symbolWidth) / 2)} 0)">${symbol(colors.symbol)}</g>${word.paths}`,
         width,
-        baseline + size * descent * 0.85,
+        baseline + word.descent,
     );
 }
 
