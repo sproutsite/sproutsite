@@ -582,25 +582,6 @@ for (const [name, markup, background] of variants) {
         .png()
         .toFile(fileURLToPath(new URL(`${name}.png`, previews)));
 }
-// The README shows one banner in every color mode: a light lockup would vanish
-// on GitHub's dark theme, a dark one on its light theme, and <picture> follows
-// the system setting rather than GitHub's.
-function readmeBanner(width: number, height: number): string {
-    const lockup = horizontalLockup(colorways.dark);
-    const scale = (height * 0.46) / lockup.height;
-    const x = (width - lockup.width * scale) / 2;
-    const y = (height - lockup.height * scale) / 2;
-    return svg(
-        `<rect width="${width}" height="${height}" rx="${round(height * 0.09)}" fill="${navy}"/><g transform="translate(${round(x)} ${round(y)}) scale(${round(scale)})">${lockup.body}</g>`,
-        width,
-        height,
-    );
-}
-await writeFile(
-    new URL('sproutsite-readme-banner.svg', downloads),
-    readmeBanner(1280, 320),
-);
-
 // The sproutsite.dev homepage hero shows the symbol before its title.
 await writeFile(
     new URL('../src/styles/images/sproutsite-symbol-dark.svg', import.meta.url),

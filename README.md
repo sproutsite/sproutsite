@@ -1,12 +1,19 @@
-<h1>
-    <img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-readme-banner.svg" alt="Sproutsite" width="640">
+<h1 align="center">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-dark.svg">
+        <img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-light.svg" alt="Sproutsite" width="400">
+    </picture>
 </h1>
+
+<div align="center">
 
 [![CI](https://img.shields.io/github/actions/workflow/status/sproutsite/sproutsite/ci.yml?event=pull_request&label=CI&logo=githubactions&logoColor=white)](https://github.com/sproutsite/sproutsite/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/sproutsite?label=npm&logo=npm&color=blue)](https://www.npmjs.com/package/sproutsite)
 [![Node.js version](https://img.shields.io/node/v/sproutsite?label=node&logo=nodedotjs&logoColor=white&color=5FA04E)](https://www.npmjs.com/package/sproutsite)
 [![License](https://img.shields.io/github/license/sproutsite/sproutsite?label=license&color=yellow)](https://github.com/sproutsite/sproutsite/blob/main/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-sproutsite.dev-0B1F3A)](https://sproutsite.dev/documentation/)
+
+</div>
 
 **Sproutsite — The Agent-first Static CMS**
 
