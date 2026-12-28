@@ -1,4 +1,9 @@
-# Sproutsite
+<h1>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://sproutsite.dev/brand/sproutsite-logo-horizontal-dark.svg">
+        <img src="https://sproutsite.dev/brand/sproutsite-logo-horizontal-light.svg" alt="Sproutsite" height="64">
+    </picture>
+</h1>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/sproutsite/sproutsite/ci.yml?event=pull_request&label=CI&logo=githubactions&logoColor=white)](https://github.com/sproutsite/sproutsite/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/sproutsite?label=npm&logo=npm&color=blue)](https://www.npmjs.com/package/sproutsite)
@@ -8,7 +13,13 @@
 
 **Sproutsite — The Agent-first Static CMS**
 
-Sproutsite turns Markdown files into a fast static website, and a coding agent such as Claude Code or Codex can maintain it for you. It is an npm package for [Astro](https://astro.build/) and TypeScript: it brings the content model, page assembly, a ready-made design and tested building blocks. Your content stays in plain files in your own Git repository.
+Coding agents such as Claude Code or Codex can build a website quickly. Sproutsite gives them the structure to maintain it over time:
+
+- Content files may only use the documented building blocks, so the design stays consistent.
+- The build stops on broken links, missing fields and weak contrast, and names the file and the field.
+- An MCP server gives the agent the current documentation and component reference.
+
+Sproutsite turns Markdown files into a fast static website. It is an npm package for [Astro](https://astro.build/) and TypeScript: it brings the content model, page assembly, a ready-made design and tested building blocks. Your content stays in plain files in your own Git repository.
 
 Sproutsite contains no AI agent and no admin backend. Astro builds static files that any web server can host.
 
@@ -97,7 +108,7 @@ Upload the complete `dist/` directory to your web server.
 
 ## Versions and updates
 
-New websites depend on Sproutsite with a tilde range such as `~0.7.5`. `npm update` then installs new patch versions (`0.7.x`) with fixes and optional features. Before version 1.0, a new minor version (`0.8.0`) may require changes in your project; the [changelog](https://github.com/sproutsite/sproutsite/blob/main/CHANGELOG.md) lists what to do for each breaking change.
+New websites depend on Sproutsite with a tilde range such as `~0.8.10`. `npm update` then installs new patch versions (`0.8.x`) with fixes and optional features. Before version 1.0, a new minor version (`0.9.0`) may require changes in your project; the [changelog](https://github.com/sproutsite/sproutsite/blob/main/CHANGELOG.md) lists what to do for each breaking change.
 
 ## Contributing
 
