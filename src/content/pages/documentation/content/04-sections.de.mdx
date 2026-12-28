@@ -26,3 +26,7 @@ Jede Überschrift erhält eine ID, über die man direkt zu dieser Stelle der Sei
 Externe Weblinks erhalten automatisch `target="_blank"` und `rel="noopener noreferrer"`. Das gilt auch für Referenzlinks in Markdown sowie für Links in Header und Footer. Maßgeblich ist die Produktionsadresse aus `site.yaml`: Weblinks zu einem anderen Ursprung öffnen in einem neuen Tab. Interne Links, Sprungziele sowie E-Mail- und Telefonlinks behalten ihr normales Verhalten.
 
 `npm run check` stoppt, wenn ein interner Link auf ein fehlendes Ziel zeigt. Gültige Ziele sind Seiten, Dateien in `public/` und, sobald die Website einen Artikel hat, die Blog-Übersicht `/blog/` und jeder Artikel wie `/blog/project-foundation/`. Sprungziele werden nur bei Links auf Seiten geprüft.
+
+### Was Inhaltsdateien enthalten dürfen
+
+Sections enthalten Markdown. Eine `.mdx`-Section darf zusätzlich die dokumentierten Sproutsite-Komponenten und die in `src/content-components.yaml` registrierten Komponenten importieren, mit festen Texten, Zahlen oder Wahrheitswerten als Props. `npm run check` stoppt bei rohem HTML, Inline-Styles, CSS-Klassen, Skripten und jedem anderen JSX-Element und nennt die Datei. Layout, Farben und Schriften bleiben so im Theme, und jede Seite nutzt dieselben Bausteine.

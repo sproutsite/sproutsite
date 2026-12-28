@@ -26,3 +26,7 @@ Every heading receives an ID for links to that spot on the page: the section nam
 External web links automatically receive `target="_blank"` and `rel="noopener noreferrer"`. This also applies to Markdown reference links and links in the header and footer. A link is external when its origin differs from the production URL in `site.yaml`. Internal links, fragments, email links, and telephone links retain their normal behavior.
 
 `npm run check` stops when an internal link points to a missing target. Valid targets are pages, files in `public/`, and, once the website has an article, the blog overview `/blog/` and each article such as `/blog/project-foundation/`. Fragments are checked only for links to pages.
+
+### What content files may contain
+
+Sections contain Markdown. A `.mdx` section may also import the documented Sproutsite components and the components registered in `src/content-components.yaml`, with literal text, numbers or booleans as props. `npm run check` stops on raw HTML, inline styles, CSS classes, scripts and any other JSX element, and names the file. Layout, colors and fonts therefore stay in the theme, and every page uses the same building blocks.
