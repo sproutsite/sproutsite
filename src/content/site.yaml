@@ -165,6 +165,9 @@ footer:
               - label: About Sproutsite
                 href: /info/
                 icon: Sprout
+              - label: Contribute
+                href: /documentation/getting-started/contributing/
+                icon: GitPullRequest
               - label: Logos & Downloads
                 href: /logos/
                 icon: Download
