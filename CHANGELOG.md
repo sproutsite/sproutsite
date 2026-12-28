@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- `MapEmbed provider="google"` without `GOOGLE_MAPS_EMBED_KEY` no longer offers a load button in the dev preview and in component-only builds such as Storybook. The placeholder previously loaded Google's error page, also when a visitor had chosen to always load Google Maps. It now shows only the title, the address, the note that the key is missing and the link to Google Maps, and requests nothing from Google. Website builds still stop without the key.
 - MDX sections may import any combination of Sproutsite components in one statement and in any order, for example `import { Card, CardActions, Column, Columns } from 'sproutsite/components';`. `npm run check` previously rejected combinations outside a few fixed groups with a generic error, although the same components in separate imports passed. Renamed imports, namespace imports and unknown names are still rejected; the message now lists the supported components.
 
 ## [0.8.11] - 2026-12-28

@@ -71,7 +71,8 @@ if (error) throw new Error(error);
 const site = loadSiteConfig(Astro.currentLocale);
 const locale = supportedLocale(site.i18n.locale);
 const { service, name, recipient } = mapProviders[provider];
-// Builds stop without a key; the dev preview shows the placeholder only.
+// Website builds stop without a key. The dev preview and component-only builds
+// such as Storybook show the placeholder without a load button instead.
 const key =
     provider === 'google'
         ? loadGoogleMapsKey(requireServiceKeys(import.meta.env.PROD))
@@ -92,6 +93,7 @@ const openUrl = mapOpenUrl(provider, location);
     aspect={aspect}
     image={image}
     class="ss-map"
+    unavailable={missingKey}
 >
     <p class="ss-map__title">
         <Icon name="MapPin" size={20} />
@@ -102,8 +104,8 @@ const openUrl = mapOpenUrl(provider, location);
     </p>
     {missingKey && (
         <p class="ss-map__missing-key">
-            GOOGLE_MAPS_EMBED_KEY is missing in .env. The build stops until it
-            is set.
+            GOOGLE_MAPS_EMBED_KEY is missing in .env, so this map cannot be
+            loaded. Website builds stop until the key is set.
         </p>
     )}
     <a slot="links" href={openUrl} {...externalLinkAttributes(openUrl, site)}>

@@ -32,6 +32,12 @@ interface Props {
     image?: ImageMetadata;
     /** Block class of the component using the placeholder, for example ss-map. */
     class?: string;
+    /**
+     * The content cannot be loaded, for example because a required key is
+     * missing. Shows only the slot and the links, without notice, load button
+     * or stored consent, and nothing is ever requested from the provider.
+     */
+    unavailable?: boolean;
 }
 const {
     service,
@@ -44,6 +50,7 @@ const {
     aspect = 'landscape',
     image,
     class: blockClass,
+    unavailable = false,
 } = Astro.props;
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(service))
     throw new Error('ExternalContent service must be a lowercase id.');
@@ -53,6 +60,15 @@ const site = loadSiteConfig(Astro.currentLocale);
 const locale = supportedLocale(site.i18n.locale);
 const message = (key: Parameters<typeof t>[1]) =>
     t(locale, key).replace('{service}', serviceName);
+// Without these attributes the browser script leaves the placeholder alone.
+const consentAttributes = unavailable
+    ? {}
+    : {
+          'data-ss-external': service,
+          'data-ss-external-src': src,
+          'data-ss-external-title': title,
+          'data-ss-external-base': site.base,
+      };
 ---
 
 <div
@@ -63,10 +79,7 @@ const message = (key: Parameters<typeof t>[1]) =>
         image && 'ss-external--image',
         blockClass,
     ]}
-    data-ss-external={service}
-    data-ss-external-src={src}
-    data-ss-external-title={title}
-    data-ss-external-base={site.base}
+    {...consentAttributes}
 >
     <div class="ss-external__frame" data-ss-external-frame>
         {image && (
@@ -84,51 +97,65 @@ const message = (key: Parameters<typeof t>[1]) =>
         )}
         <div class="ss-external__panel">
             <slot />
-            <p class="ss-external__notice">
-                {notice}
-                {privacyHref && (
-                    <>
-                        {' '}
-                        <a href={privacyHref}>{t(locale, 'externalPrivacy')}</a>
-                    </>
-                )}
-            </p>
-            <div class="ss-external__actions" data-ss-external-actions hidden>
-                <button
-                    class="btn btn-primary"
-                    type="button"
-                    data-ss-external-load
+            {!unavailable && (
+                <p class="ss-external__notice">
+                    {notice}
+                    {privacyHref && (
+                        <>
+                            {' '}
+                            <a href={privacyHref}>
+                                {t(locale, 'externalPrivacy')}
+                            </a>
+                        </>
+                    )}
+                </p>
+            )}
+            {!unavailable && (
+                <div
+                    class="ss-external__actions"
+                    data-ss-external-actions
+                    hidden
                 >
-                    {loadLabel}
-                </button>
-                <label class="ss-external__always">
-                    <input
-                        class="checkbox checkbox-sm"
-                        type="checkbox"
-                        data-ss-external-always
-                    />
-                    {message('externalAlways')}
-                </label>
-            </div>
+                    <button
+                        class="btn btn-primary"
+                        type="button"
+                        data-ss-external-load
+                    >
+                        {loadLabel}
+                    </button>
+                    <label class="ss-external__always">
+                        <input
+                            class="checkbox checkbox-sm"
+                            type="checkbox"
+                            data-ss-external-always
+                        />
+                        {message('externalAlways')}
+                    </label>
+                </div>
+            )}
         </div>
     </div>
     <div class="ss-external__footer">
         <slot name="links" />
-        <button
-            class="ss-external__revoke"
-            type="button"
-            data-ss-external-revoke
-            hidden
-        >
-            {message('externalRevoke')}
-        </button>
-        <span
-            class="ss-external__status"
-            role="status"
-            tabindex="-1"
-            data-ss-external-status
-            data-message={message('externalRevoked')}
-        ></span>
+        {!unavailable && (
+            <>
+                <button
+                    class="ss-external__revoke"
+                    type="button"
+                    data-ss-external-revoke
+                    hidden
+                >
+                    {message('externalRevoke')}
+                </button>
+                <span
+                    class="ss-external__status"
+                    role="status"
+                    tabindex="-1"
+                    data-ss-external-status
+                    data-message={message('externalRevoked')}
+                ></span>
+            </>
+        )}
     </div>
 </div>
 
