@@ -3,7 +3,7 @@ title: What Sproutsite does for your website
 eyebrow: Features
 tone: brand
 actions:
-    - label: See an example website
+    - label: See the example websites
       href: /showcase/example/
       variant: primary
     - label: Read the documentation

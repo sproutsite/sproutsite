@@ -31,3 +31,11 @@ redirects:
       to: /de/showcase/heroes/small/
     - from: /de/showcase/hero/small/
       to: /de/showcase/heroes/small/
+    - from: /showcase/example/services
+      to: /showcase/example/
+    - from: /showcase/example/services/
+      to: /showcase/example/
+    - from: /de/showcase/beispiel/leistungen
+      to: /de/showcase/beispiel/
+    - from: /de/showcase/beispiel/leistungen/
+      to: /de/showcase/beispiel/

@@ -9,7 +9,7 @@ eyebrow: Das Agent-first Static CMS
 tone: brand
 claim: Your agent. Your files. Your website.
 actions:
-    - label: Beispiel-Website ansehen
+    - label: Beispiel-Websites ansehen
       href: /showcase/beispiel/
       variant: primary
     - label: Häufige Fragen

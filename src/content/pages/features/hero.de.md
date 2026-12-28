@@ -3,7 +3,7 @@ title: Was Sproutsite für deine Website leistet
 eyebrow: Funktionen
 tone: brand
 actions:
-    - label: Beispiel-Website ansehen
+    - label: Beispiel-Websites ansehen
       href: /showcase/beispiel/
       variant: primary
     - label: Zur Dokumentation

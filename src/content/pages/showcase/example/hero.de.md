@@ -1,17 +1,8 @@
 ---
-title: Acme IT
-titleHighlight: IT
-type: big
-eyebrow: Beispiel-Website einer fiktiven Firma
+title: Beispiel-Websites
+eyebrow: Live ansehen
+type: small
 tone: brand
-claim: Wir kümmern uns um die IT in Ihrem Büro.
-actions:
-    - label: Erstgespräch vereinbaren
-      href: /showcase/beispiel/leistungen/
-      variant: primary
-    - label: Leistungen ansehen
-      href: /showcase/beispiel/leistungen/
-      variant: secondary
 ---
 
-Computer, Netzwerk, Datensicherung und Sicherheit für Büros mit bis zu 50 Personen. Die meisten Probleme lösen wir per Fernwartung, bei Hardware kommen wir vorbei.
+Drei Live-Demos zeigen eine vollständige Sproutsite-Website der fiktiven IT-Firma Ferncastle IT, mit mehreren Seiten, Blog und zwei Sprachen.

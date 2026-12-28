@@ -3,7 +3,7 @@ title: Sproutsite Showcase
 eyebrow: Building blocks for your website
 tone: brand
 actions:
-    - label: See an example website
+    - label: See the example websites
       href: /showcase/example/
       variant: primary
 ---
