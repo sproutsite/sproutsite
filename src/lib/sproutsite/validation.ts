@@ -25,7 +25,7 @@ import {
     badgeSizes,
     normalizeCardBadges,
 } from './badges.js';
-import { routeFromPageId } from './urls.js';
+import { blogRouteFromId, routeFromPageId } from './urls.js';
 import { isPublicFile } from './public-files.js';
 import { formVariants, isFormAction } from './forms.js';
 import {
@@ -2576,6 +2576,24 @@ export function validateSproutsiteContent(
         routes.add(route);
         headingsByRoute.set(route, new Set(['page-title']));
     }
+
+    // Links may point to the generated blog overview and its articles, which
+    // live next to the pages directory. Their headings are not collected
+    // here, so fragment links to them still fail.
+    const blogDirectory = resolve(contentRoot, '../blog');
+    const blogArticles = existsSync(blogDirectory)
+        ? readdirSync(blogDirectory, { withFileTypes: true }).filter(
+              (entry) =>
+                  entry.isDirectory() &&
+                  /^\d{4}-\d{2}-\d{2}\.[a-z0-9]+(?:-[a-z0-9]+)*$/.test(
+                      entry.name,
+                  ) &&
+                  existsSync(join(blogDirectory, entry.name, 'page.yaml')),
+          )
+        : [];
+    for (const article of blogArticles)
+        routes.add(blogRouteFromId(article.name));
+    if (blogArticles.length > 0) routes.add('/blog/');
 
     for (const path of allFiles) {
         if (localizedContentFile.test(path)) continue;

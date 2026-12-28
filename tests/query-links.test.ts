@@ -83,3 +83,40 @@ test('accepts fragments of headings in files that are validated later', () => {
         rmSync(directory, { recursive: true, force: true });
     }
 });
+
+test('accepts links to the generated blog overview and its articles', () => {
+    const root = mkdtempSync(join(tmpdir(), 'sproutsite-blog-links-'));
+    const directory = join(root, 'pages');
+    try {
+        mkdirSync(directory);
+        writeFileSync(
+            join(directory, 'page.yaml'),
+            'title: Start\ndescription: Link examples.\n',
+        );
+        const section = join(directory, '01-links.md');
+        writeFileSync(section, '## Links\n\n[Blog](/blog/)\n');
+        assert.throws(
+            () => validateSproutsiteContent(directory),
+            /internal link target does not exist: \/blog\//,
+        );
+        mkdirSync(join(root, 'blog/2026-11-08.first-post'), {
+            recursive: true,
+        });
+        writeFileSync(
+            join(root, 'blog/2026-11-08.first-post/page.yaml'),
+            'title: First post\n',
+        );
+        writeFileSync(
+            section,
+            '## Links\n\n[Blog](/blog/)\n\n[First post](/blog/first-post/)\n',
+        );
+        assert.doesNotThrow(() => validateSproutsiteContent(directory));
+        writeFileSync(section, '## Links\n\n[Missing post](/blog/other/)\n');
+        assert.throws(
+            () => validateSproutsiteContent(directory),
+            /internal link target does not exist: \/blog\/other\//,
+        );
+    } finally {
+        rmSync(root, { recursive: true, force: true });
+    }
+});

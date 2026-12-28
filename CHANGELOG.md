@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Fixed
+
+- Links in pages and sections may now point to the blog overview `/blog/` and to blog articles such as `/blog/project-foundation/`. `npm run check` previously rejected them with “internal link target does not exist”. Fragment links to blog pages are still not supported.
+
 ## [0.8.10] - 2026-12-27
 
 ### Added
