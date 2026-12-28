@@ -48,8 +48,11 @@
                 contain no-repeat;
         }
 
+        /* Solid like the logo; themes that dim the highlight, such as
+           Minimal, would otherwise drop it below 3:1 contrast. */
         .ss-hero__title-highlight {
             color: var(--color-brand-aqua);
+            opacity: 1;
         }
     }
 }
