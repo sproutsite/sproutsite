@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Optional `noindex: true` in `page.yaml` keeps a page out of search results, for example a thank-you or campaign page. The page renders `<meta name="robots" content="noindex, follow">`, has no structured data, and is left out of `sitemap.xml` and of the language links of its translations. Set it in each language file; omitting it keeps the current behavior. Values other than `true` or `false` stop `npm run check`.
+
 ### Fixed
 
 - `MapEmbed provider="google"` without `GOOGLE_MAPS_EMBED_KEY` no longer offers a load button in the dev preview and in component-only builds such as Storybook. The placeholder previously loaded Google's error page, also when a visitor had chosen to always load Google Maps. It now shows only the title, the address, the note that the key is missing and the link to Google Maps, and requests nothing from Google. Website builds still stop without the key.

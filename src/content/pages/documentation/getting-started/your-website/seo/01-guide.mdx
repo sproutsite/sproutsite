@@ -25,6 +25,8 @@ Set the real production `url` and `base` in your site configuration before build
 
 An optional page `url` changes its own single URL segment. Changing a published address can break existing links, so arrange redirects at your host. A sitemap helps describe your pages; it does not guarantee indexing or ranking.
 
+To keep a page out of search results, for example a thank-you page after a form, add `noindex: true` to its `page.yaml`. Sproutsite then marks it with a `noindex` robots tag and leaves it out of the sitemap; see [page metadata](/documentation/content/#page-metadata-page-metadata-and-urls).
+
 ### Reference the sitemap in robots.txt
 
 Help crawlers find the sitemap by listing its full production URL in robots.txt at the domain root. The Sproutsite demo generates this file through a native Astro endpoint. You can add the same entry to your website project as src/pages/robots.txt.ts:

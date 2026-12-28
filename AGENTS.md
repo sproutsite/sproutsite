@@ -229,6 +229,7 @@ url: energie
 - For a grouping directory without a page, set its segment in `site.yaml` under `i18n.directoryUrls.<locale>`, keyed by the relative source directory path. For example, `documentation/getting-started: einstieg` under `de` preserves `/de/dokumentation/einstieg/…` for its descendants without publishing a page for the directory. A page's own `url` takes precedence.
 - For pages without a hero, `title` is also the visible main heading.
 - `breadcrumb` is an optional short label (1–40 characters) for this page in its child pages' breadcrumbs; without it, `title` is used.
+- `noindex` is an optional Boolean (default `false`). With `true`, the page renders `noindex, follow`, has no structured data and is left out of the sitemap and its translations' language links. It applies per locale file and is not access control.
 
 - Explicit QR/advertising landing pages may set `layout: landing` in `page.yaml`. This omits the header and automatic H1 fallback; `hero.md` is disallowed. Exactly one visible `h1` must be supplied by the section content, which may begin with an image. Other pages keep the default layout and heading rules.
 

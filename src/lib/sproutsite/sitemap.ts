@@ -11,7 +11,7 @@ import { loadSiteConfig } from './site-config.js';
 interface MetadataEntry {
     id: string;
     file: string;
-    data: { url?: string };
+    data: { url?: string; noindex?: boolean };
 }
 
 function metadataFiles(directory: string): MetadataEntry[] {
@@ -27,8 +27,32 @@ function metadataFiles(directory: string): MetadataEntry[] {
             file: join(directory, file),
             data: parse(readFileSync(join(directory, file), 'utf8')) as {
                 url?: string;
+                noindex?: boolean;
             },
         }));
+}
+
+/**
+ * Absolute URLs of pages with `noindex: true` in their `page.yaml`. The sitemap
+ * filter leaves them out; their language versions do not link to them either.
+ */
+export function createSitemapExclusions(root = process.cwd()): Set<string> {
+    const site = loadSiteConfig(undefined, root);
+    const pages = metadataFiles(join(root, 'src/content/pages'));
+    const excluded = new Set<string>();
+    for (const locale of site.i18n.locales) {
+        const localizedSite = loadSiteConfig(locale, root);
+        for (const page of assemblePages(
+            pages.filter((entry) => localeOf(entry.id) === locale),
+            [],
+            undefined,
+            (entry) => logicalId(entry.id),
+            site.i18n.directoryUrls?.[locale],
+        ))
+            if (page.entry.data.noindex === true)
+                excluded.add(canonicalUrl(page.route, localizedSite));
+    }
+    return excluded;
 }
 
 /** Node-compatible metadata for the official sitemap serializer; no Astro runtime APIs. */
@@ -71,6 +95,7 @@ export function createSitemapMetadata(root = process.cwd()) {
             (entry) => logicalId(entry.id),
             site.i18n.directoryUrls?.[locale],
         )) {
+            if (page.entry.data.noindex === true) continue;
             entries.push({
                 key: `page:${logicalId(page.entry.id)}`,
                 locale,

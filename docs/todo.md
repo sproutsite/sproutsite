@@ -125,7 +125,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 
     Deliberately left out: modal, drawer, dock, toast, dropdown, countdown, rating, progress, loading, skeleton, swap, indicator, chat bubble and diff.
 
-- **`noindex` per page.** An optional `page.yaml` field that renders `<meta name="robots" content="noindex, follow">`, drops the canonical link and leaves the page out of the sitemap, for example for thank-you or campaign pages. Today only error pages are `noindex`.
+- **Leave `noindex` pages out of the site search.** Since 0.8.12, `noindex: true` in `page.yaml` removes a page from the sitemap, but the Pagefind integration in `starters/website/common/src/search/integration.ts` (and its copy in this website) still indexes it. Skip HTML files with a `noindex` robots meta tag there, update the starter guide, and verify every starter variant.
 - **Sharing image per page.** An optional `page.yaml` image that overrides `branding.sharingImage` for Open Graph and Twitter Cards; blog articles could fall back to their card image. Today only the website-wide image exists.
 - **Canonical override per page.** An optional absolute canonical URL for content that is also published elsewhere.
 - **Built-in `robots.txt`.** Generate `robots.txt` with the sitemap entry by default, with an opt-out and room for custom rules. Today the documentation provides an endpoint example.

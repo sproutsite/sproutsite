@@ -28,6 +28,7 @@ import { Column, Columns, Eyebrow } from 'sproutsite/components';
         - **Vorschau beim Teilen:** Open-Graph- und Twitter-Card-Angaben mit Vorschaubild, das je Sprache unterschiedlich sein kann.
         - **RSS-Erkennung:** Feedreader finden den Blog-Feed über einen Link im Seitenkopf.
         - **Fehlerseiten:** 404- und 500-Seiten sind mit `noindex` markiert und stehen nicht in der Sitemap.
+        - **Seiten ohne Indexierung:** `noindex: true` in der `page.yaml` einer Seite hält sie aus Suchergebnissen und der Sitemap heraus, etwa eine Danke-Seite nach einem Formular.
         - **robots.txt und llms.txt:** Die Dokumentation enthält fertige Beispiele für beide. Stellt deine Website eine `llms.txt` für Coding-Agenten bereit, kann Sproutsite sie im Kopf jeder Seite verlinken.
 
     </Column>

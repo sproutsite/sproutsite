@@ -68,6 +68,7 @@ export function createSproutsiteCollections(
             description: z.string().trim().min(1),
             layout: z.enum(['default', 'landing']).default('default'),
             breadcrumb: z.string().trim().min(1).max(40).optional(),
+            noindex: z.boolean().default(false),
             url: z
                 .string()
                 .trim()

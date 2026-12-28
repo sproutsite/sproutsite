@@ -25,6 +25,8 @@ Setze vor dem Build die echte Produktionsadresse `url` und den passenden `base` 
 
 Ein optionales `url` einer Seite ändert genau deren eigenes URL-Segment. Eine nachträgliche Änderung kann bestehende Links unterbrechen; richte dafür Weiterleitungen beim Hoster ein. Eine Sitemap beschreibt deine Seiten, garantiert aber keine Indexierung oder Platzierung.
 
+Soll eine Seite nicht in Suchergebnissen erscheinen, etwa eine Danke-Seite nach einem Formular, ergänze `noindex: true` in ihrer `page.yaml`. Sproutsite markiert sie dann mit einem `noindex`-Robots-Tag und lässt sie aus der Sitemap weg; siehe [Seitenmetadaten](/dokumentation/inhalte/#page-metadata-seitenmetadaten-und-urls).
+
 ### Die Sitemap in robots.txt angeben
 
 Damit Crawler die Sitemap finden, verweise in der robots.txt am Domain-Stamm auf ihre vollständige Produktionsadresse. Die Sproutsite-Demo erzeugt diese Datei mit einem normalen Astro-Endpunkt. Du kannst denselben Einstieg in deinem Website-Projekt als src/pages/robots.txt.ts anlegen:

@@ -37,6 +37,7 @@ const pageSchema = z.object({
     title: z.string().trim().min(1),
     description: z.string().trim().min(1),
     layout: z.enum(['default', 'landing']).default('default'),
+    noindex: z.boolean({ message: 'must be true or false' }).optional(),
     url: z
         .string()
         .trim()

@@ -23,3 +23,5 @@ url: inhalte
 `title` und `description` werden für den HTML-Titel und die Meta-Description verwendet. Ohne `hero.md` erscheint `title` zusätzlich als sichtbare H1.
 
 Das optionale Feld `breadcrumb` (1 bis 40 Zeichen) ist eine kurze Bezeichnung dieser Seite in den Breadcrumbs ihrer Unterseiten, zum Beispiel `breadcrumb: Leistungen` für eine Seite mit dem Titel „IT-Betreuung für kleine Büros“. Ohne das Feld nutzen die Breadcrumbs `title`. Es wirkt nur, wenn `breadcrumbs.enabled` in `site.yaml` gesetzt ist; siehe das [Breadcrumbs-Beispiel](/showcase/breadcrumbs/).
+
+Das optionale `noindex: true` bittet Suchmaschinen, diese Seite nicht zu indexieren, zum Beispiel eine Danke- oder Kampagnenseite. Die Seite erhält dann `<meta name="robots" content="noindex, follow">`, keine strukturierten Daten und fehlt in `sitemap.xml`. Ihre Übersetzungen führen sie deshalb nicht mehr als Sprachversion. Links auf der Seite werden weiter verfolgt, und über deine eigenen Links bleibt sie erreichbar. Setze das Feld in jeder Sprachdatei, die nicht indexiert werden soll; ohne Angabe gilt `false`. `noindex` ist kein Zugriffsschutz: Wer die Adresse kennt, kann die Seite öffnen.

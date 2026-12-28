@@ -166,6 +166,7 @@ test('MCP snapshot scopes content, follows localized parent URLs, pairs translat
                         title: directory,
                         description: 'Guide',
                         layout: 'default',
+                        noindex: false,
                         url,
                     },
                 });

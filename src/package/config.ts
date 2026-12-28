@@ -24,7 +24,10 @@ import {
     contentComponentPrefix,
     loadContentComponents,
 } from '../lib/sproutsite/content-components.js';
-import { createSitemapMetadata } from '../lib/sproutsite/sitemap.js';
+import {
+    createSitemapExclusions,
+    createSitemapMetadata,
+} from '../lib/sproutsite/sitemap.js';
 import { validateBrandingImages } from '../lib/sproutsite/branding.js';
 import { validatePublicBackgroundImage } from '../lib/sproutsite/hero-background.js';
 import { colorStyles } from '../themes/base/colors.js';
@@ -126,6 +129,7 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
             'Sproutsite: statisticsConsent in astro.config.ts is deprecated and will be removed in a future minor release. Move it to a statistics block in src/content/site.yaml with the same revision, privacyPolicy, description and services; for a service with entry, name the file src/site-scripts/consent/<id>.ts and leave out entry. See https://sproutsite.dev/documentation/getting-started/your-website/cookie-banner/',
         );
     let sitemapMetadata: ReturnType<typeof createSitemapMetadata> | undefined;
+    let sitemapExclusions: Set<string> | undefined;
 
     return {
         site: site.url,
@@ -167,10 +171,15 @@ export function createSproutsiteConfig(options: SproutsiteConfigOptions = {}) {
                         );
                     return { ...item, ...metadata };
                 },
-                filter: (page) =>
-                    !/\/(?:404|500)(?:-[a-z]{2})?(?:\.html|\/)?$/.test(
-                        new URL(page).pathname,
-                    ),
+                filter: (page) => {
+                    sitemapExclusions ??= createSitemapExclusions();
+                    return (
+                        !sitemapExclusions.has(page) &&
+                        !/\/(?:404|500)(?:-[a-z]{2})?(?:\.html|\/)?$/.test(
+                            new URL(page).pathname,
+                        )
+                    );
+                },
             }),
             {
                 name: 'sproutsite/default-routes',

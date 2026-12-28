@@ -10,7 +10,10 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { createSitemapMetadata } from '../src/lib/sproutsite/sitemap.js';
+import {
+    createSitemapExclusions,
+    createSitemapMetadata,
+} from '../src/lib/sproutsite/sitemap.js';
 
 function fixture(locales = ['en', 'de'], base = '/') {
     const root = mkdtempSync(join(tmpdir(), 'sproutsite-sitemap-'));
@@ -136,6 +139,29 @@ test('supports one language and stable Git dates while detecting local content e
         const metadata = createSitemapMetadata(root);
         assert.equal(metadata.get(url)?.lastmod, '2022-01-01T00:00:00.000Z');
         assert.ok([...metadata.keys()].every((url) => !url.includes('/de/')));
+    } finally {
+        rmSync(root, { recursive: true, force: true });
+    }
+});
+
+test('leaves noindex pages out of the sitemap and out of the language links of their translations', () => {
+    const { root, write } = fixture();
+    try {
+        write(
+            'pages/thanks/page.yaml',
+            'title: Thanks\ndescription: Thanks\nnoindex: true',
+        );
+        write(
+            'pages/thanks/page.de.yaml',
+            'title: Danke\ndescription: Danke\nurl: danke',
+        );
+        const metadata = createSitemapMetadata(root);
+        const excluded = createSitemapExclusions(root);
+        assert.deepEqual([...excluded], ['https://example.com/thanks/']);
+        assert.ok(!metadata.has('https://example.com/thanks/'));
+        assert.deepEqual(metadata.get('https://example.com/de/danke/')?.links, [
+            { lang: 'de', url: 'https://example.com/de/danke/' },
+        ]);
     } finally {
         rmSync(root, { recursive: true, force: true });
     }
