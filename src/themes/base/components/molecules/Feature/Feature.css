@@ -65,7 +65,7 @@
             .ss-feature__link {
                 @apply font-semibold no-underline hover:underline;
                 display: inline-block;
-                margin-top: 0.75rem;
+                margin-top: 1rem;
                 color: var(--ss-link-color, var(--color-primary));
                 font-size: 1rem;
                 line-height: 1.5;
@@ -143,7 +143,7 @@
                 .ss-feature__link {
                     align-self: flex-start;
                     margin-top: auto;
-                    padding-top: 0.75rem;
+                    padding-top: 1rem;
                 }
             }
         }
