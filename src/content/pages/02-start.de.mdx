@@ -482,6 +482,46 @@ import { Feature } from 'sproutsite/components';
 
                 </SelectPanelVariant>
             </SelectPanel>
+            <SelectPanel value="relaunch" label="Bestehende Website" icon="RefreshCw" frameless>
+                <SelectPanelVariant label="Mit eigenen Fotos">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Baue meine bestehende Website unter https://demo-default.sproutsite.dev/de/ mit Sproutsite neu auf (ersetze die Adresse durch deine eigene Website). Die Website gehört mir, ich darf ihre Texte und Bilder verwenden.
+
+                    Lies alle Seiten, die über die Navigation und den Footer erreichbar sind. Übernimm Seitenstruktur, Navigation und Texte möglichst vollständig. Bilde das Design mit den Sproutsite-Bausteinen und dem passenden Theme nach, statt das bisherige CSS zu kopieren, und stelle Farben und Schriften in den Website-Einstellungen so nah wie möglich am Original ein.
+
+                    Kopiere die Angaben aus Impressum und Datenschutzerklärung nicht in die Inhalte, sondern trage sie in die `.env` ein, wie es das Projekt vorsieht. Behalte die bisherigen Adressen der Seiten bei, wo es geht, und lege für jede geänderte Adresse eine Weiterleitung an.
+
+                    Übernimm die Bilder der Website: Lade sie herunter, lege sie im `_assets`-Ordner der jeweiligen Seite ab und gib jedem Bild einen aussagekräftigen Alternativtext.
+
+                    Liste mir am Ende auf, was du nicht übernehmen konntest, etwa Formulare, eingebettete Inhalte oder Funktionen ohne passenden Baustein. Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="Mit generierten Bildern">
+
+                    ```text wrap
+                    Erstelle eine Website mit Sproutsite. Lege das Projekt mit `npm create sproutsite@latest` an und nutze die Dokumentation unter https://sproutsite.dev/de/dokumentation/. Ist der Sproutsite-MCP-Server unter https://mcp.sproutsite.dev/mcp verfügbar, schlage die Dokumentation dort nach.
+
+                    Installiere Sproutsite von npm, nicht von GitHub. Ist ein Download oder Befehl blockiert, brich ab und sag mir, was ich freigeben soll.
+
+                    Baue meine bestehende Website unter https://demo-default.sproutsite.dev/de/ mit Sproutsite neu auf (ersetze die Adresse durch deine eigene Website). Die Website gehört mir, ich darf ihre Texte und Bilder verwenden.
+
+                    Lies alle Seiten, die über die Navigation und den Footer erreichbar sind. Übernimm Seitenstruktur, Navigation und Texte möglichst vollständig. Bilde das Design mit den Sproutsite-Bausteinen und dem passenden Theme nach, statt das bisherige CSS zu kopieren, und stelle Farben und Schriften in den Website-Einstellungen so nah wie möglich am Original ein.
+
+                    Kopiere die Angaben aus Impressum und Datenschutzerklärung nicht in die Inhalte, sondern trage sie in die `.env` ein, wie es das Projekt vorsieht. Behalte die bisherigen Adressen der Seiten bei, wo es geht, und lege für jede geänderte Adresse eine Weiterleitung an.
+
+                    Übernimm keine Bilder der Website. Erzeuge mit deinem Bildwerkzeug passende Bilder ohne Text und Logos für die Stellen, an denen die Website Bilder zeigt, speichere sie im `_assets`-Ordner der jeweiligen Seite und gib ihnen aussagekräftige Alternativtexte. Kannst du keine Bilder erzeugen, brich ab und sag mir Bescheid.
+
+                    Liste mir am Ende auf, was du nicht übernehmen konntest, etwa Formulare, eingebettete Inhalte oder Funktionen ohne passenden Baustein. Prüfe zum Schluss, dass `sproutsite` in package.json von npm kommt, und starte die Website lokal, damit ich sie direkt im Browser ansehen kann.
+                    ```
+
+                </SelectPanelVariant>
+            </SelectPanel>
         </SelectPanels>
     </Column>
 

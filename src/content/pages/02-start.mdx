@@ -482,6 +482,46 @@ import { Feature } from 'sproutsite/components';
 
                 </SelectPanelVariant>
             </SelectPanel>
+            <SelectPanel value="relaunch" label="Existing website" icon="RefreshCw" frameless>
+                <SelectPanelVariant label="With your own photos">
+
+                    ```text wrap
+                    Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/. If the Sproutsite MCP server at https://mcp.sproutsite.dev/mcp is available, use it to look up the documentation.
+
+                    Install Sproutsite from npm, not from GitHub. If a download or command is blocked, stop and tell me what to allow.
+
+                    Rebuild my existing website at https://demo-default.sproutsite.dev/ with Sproutsite (replace the address with your own website). The website is mine, and I may use its texts and images.
+
+                    Read every page that the navigation and the footer link to. Take over the page structure, navigation and texts as completely as possible. Recreate the design with Sproutsite building blocks and the most suitable theme instead of copying the old CSS, and set colors and fonts in the website settings as close to the original as possible.
+
+                    Do not copy the legal notice and privacy policy details into the content; put them into `.env` as the project expects. Keep the existing page addresses where possible, and add a redirect for every address that changes.
+
+                    Take over the images of the website: download them, store them in the `_assets` folder of each page and give every image a meaningful alt text.
+
+                    At the end, list what you could not take over, such as forms, embedded content or features without a matching building block. Finally, confirm that `sproutsite` in package.json comes from npm, and start the website locally so I can view it directly in my browser.
+                    ```
+
+                </SelectPanelVariant>
+                <SelectPanelVariant label="With generated images">
+
+                    ```text wrap
+                    Create a website with Sproutsite. Set up the project with `npm create sproutsite@latest` and follow the documentation at https://sproutsite.dev/documentation/. If the Sproutsite MCP server at https://mcp.sproutsite.dev/mcp is available, use it to look up the documentation.
+
+                    Install Sproutsite from npm, not from GitHub. If a download or command is blocked, stop and tell me what to allow.
+
+                    Rebuild my existing website at https://demo-default.sproutsite.dev/ with Sproutsite (replace the address with your own website). The website is mine, and I may use its texts and images.
+
+                    Read every page that the navigation and the footer link to. Take over the page structure, navigation and texts as completely as possible. Recreate the design with Sproutsite building blocks and the most suitable theme instead of copying the old CSS, and set colors and fonts in the website settings as close to the original as possible.
+
+                    Do not copy the legal notice and privacy policy details into the content; put them into `.env` as the project expects. Keep the existing page addresses where possible, and add a redirect for every address that changes.
+
+                    Do not take over images from the website. Generate suitable images without text or logos with your image generation tool for the places where the website shows images, save them in the `_assets` folder of each page and give them meaningful alt text. If you cannot generate images, stop and tell me.
+
+                    At the end, list what you could not take over, such as forms, embedded content or features without a matching building block. Finally, confirm that `sproutsite` in package.json comes from npm, and start the website locally so I can view it directly in my browser.
+                    ```
+
+                </SelectPanelVariant>
+            </SelectPanel>
         </SelectPanels>
     </Column>
 
