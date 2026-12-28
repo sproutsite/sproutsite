@@ -125,7 +125,6 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 
     Deliberately left out: modal, drawer, dock, toast, dropdown, countdown, rating, progress, loading, skeleton, swap, indicator, chat bubble and diff.
 
-- **Combined component imports in MDX.** The MDX validation in `src/lib/sproutsite/validation.ts` matches one regular expression per component group, so `import { Card, CardActions, Column, Columns } from 'sproutsite/components';` fails with a generic error while two separate imports pass. Found while writing the theme demos. Accept any combination of documented components in one import (ideally from the import's AST specifiers), or name the allowed groupings in the error message.
 - **`noindex` per page.** An optional `page.yaml` field that renders `<meta name="robots" content="noindex, follow">`, drops the canonical link and leaves the page out of the sitemap, for example for thank-you or campaign pages. Today only error pages are `noindex`.
 - **Sharing image per page.** An optional `page.yaml` image that overrides `branding.sharingImage` for Open Graph and Twitter Cards; blog articles could fall back to their card image. Today only the website-wide image exists.
 - **Canonical override per page.** An optional absolute canonical URL for content that is also published elsewhere.
@@ -145,7 +144,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 ## Code quality
 
 - **Guard component docs in the MCP export.** Extend `scripts/verify-mcp-export.ts` so every page mapped in `tools/mcp-export/snapshot.ts` must contain at least one code example with the component import; today the check only ensures that pages are exported.
-- **Split `validateMdxLayout`.** Step 1 (counters → set) is done. Next: generate the 16 import patterns from a table, then one validator per component.
+- **Split `validateMdxLayout`.** Step 1 (counters → set) is done. The import patterns are replaced by one list of importable components (`mdxComponents`). Next: one validator per component.
 - **Further locales.** Step 1 (central `locales.ts`) is done. Next: derive file suffixes from `i18n.locales`, generalize validation, sitemap, error pages and theme messages, and test with a third locale fixture.
 - **Unused dev dependencies.** `vitest` (only an optional Storybook peer) and `@playwright/test` are not imported; check `@storybook/builder-vite` with `npm run build:storybook` before removing anything.
 - **Split `scripts/test-a11y.ts`** (about 1,800 lines) into modules per check area without changing its output.

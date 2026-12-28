@@ -29,4 +29,4 @@ External web links automatically receive `target="_blank"` and `rel="noopener no
 
 ### What content files may contain
 
-Sections contain Markdown. A `.mdx` section may also import the documented Sproutsite components and the components registered in `src/content-components.yaml`, with literal text, numbers or booleans as props. `npm run check` stops on raw HTML, inline styles, CSS classes, scripts and any other JSX element, and names the file. Layout, colors and fonts therefore stay in the theme, and every page uses the same building blocks.
+Sections contain Markdown. A `.mdx` section may also import the documented Sproutsite components and the components registered in `src/content-components.yaml`, with literal text, numbers or booleans as props. Import Sproutsite components by name, in one statement or several and in any order, for example `import { Card, Column, Columns } from 'sproutsite/components';`. `npm run check` stops on raw HTML, inline styles, CSS classes, scripts and any other JSX element, and names the file. Layout, colors and fonts therefore stay in the theme, and every page uses the same building blocks.
