@@ -32,7 +32,7 @@ npm run build
 npm run dev
 ```
 
-Astro generates the HTML first. Pagefind then indexes the main content of your published pages and blog posts, excluding error pages. It writes the index and browser files to `dist/pagefind/`. The search dialog loads that bundle from your own site when someone searches. The integration connects the dialog to the bundle and accounts for the site’s base path, including deployments under a subpath such as `/demo/`.
+Astro generates the HTML first. Pagefind then indexes the main content of your published pages and blog posts, excluding error pages and pages with `noindex: true` in their `page.yaml`. It writes the index and browser files to `dist/pagefind/`. The search dialog loads that bundle from your own site when someone searches. The integration connects the dialog to the bundle and accounts for the site’s base path, including deployments under a subpath such as `/demo/`.
 
 Open the URL printed by the dev server and search for a phrase from one of your pages. The dev server reads the most recent built index, so rebuild and reload the page after editing searchable content. To check the exact files you will deploy, run `npm run preview` after the build.
 

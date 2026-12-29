@@ -83,6 +83,12 @@ export function verifyStarter(
         );
         for (const { page_count: count } of Object.values(manifest.languages))
             assert.equal(count, bilingual ? 5 : 4);
+        // The page counts above exclude the noindex page the test adds.
+        assert.match(
+            readFileSync(join(dist, 'thank-you', 'index.html'), 'utf8'),
+            /<meta name="robots" content="noindex, follow">/,
+            'The noindex test page is missing its robots meta tag.',
+        );
         assert.ok(existsSync(join(index, 'pagefind.js')));
         assert.ok(existsSync(join(index, 'licenses')));
     }

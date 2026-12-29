@@ -32,7 +32,7 @@ npm run build
 npm run dev
 ```
 
-Astro erzeugt zuerst die HTML-Seiten. Danach indexiert Pagefind den Hauptinhalt deiner veröffentlichten Seiten und Blogbeiträge. Fehlerseiten bleiben ausgenommen. Pagefind legt den Index und die Browserdateien in `dist/pagefind/` ab. Sobald jemand sucht, lädt der Dialog diese Dateien von deiner Website. Die Integration verbindet den Dialog mit dem Index und berücksichtigt dabei auch einen Unterpfad wie `/demo/`.
+Astro erzeugt zuerst die HTML-Seiten. Danach indexiert Pagefind den Hauptinhalt deiner veröffentlichten Seiten und Blogbeiträge. Fehlerseiten und Seiten mit `noindex: true` in ihrer `page.yaml` bleiben ausgenommen. Pagefind legt den Index und die Browserdateien in `dist/pagefind/` ab. Sobald jemand sucht, lädt der Dialog diese Dateien von deiner Website. Die Integration verbindet den Dialog mit dem Index und berücksichtigt dabei auch einen Unterpfad wie `/demo/`.
 
 Öffne die Adresse, die der Dev-Server ausgibt, und suche nach einem Begriff aus einer deiner Seiten. Der Dev-Server verwendet den Index aus dem letzten Build. Führe nach Änderungen an durchsuchbaren Inhalten erneut `npm run build` aus und lade die Seite neu. Mit `npm run preview` kannst du nach dem Build genau die Dateien testen, die du veröffentlichen wirst.
 

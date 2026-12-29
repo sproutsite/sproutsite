@@ -227,6 +227,18 @@ if (mode === 'test') {
                 const site = parseDocument(readFileSync(sitePath, 'utf8'));
                 site.setIn(['search', 'enabled'], true);
                 writeFileSync(sitePath, site.toString());
+                // A noindex page must be built but left out of the search index.
+                const hidden = join(project, 'src/content/pages/thank-you');
+                mkdirSync(hidden);
+                const suffix = language === 'de' ? '.de' : '';
+                writeFileSync(
+                    join(hidden, `page${suffix}.yaml`),
+                    'title: Thank you\ndescription: A page that search engines and the site search skip.\nnoindex: true\n',
+                );
+                writeFileSync(
+                    join(hidden, `01-thanks${suffix}.md`),
+                    '## Thanks\n\nSearchable words that must not appear in the index.\n',
+                );
             }
             const result = spawnSync(process.execPath, [astro, 'build'], {
                 cwd: project,
