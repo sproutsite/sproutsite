@@ -99,7 +99,6 @@ For the full analysis, read the current Google Search Central pages instead of r
 - **Features page maintenance.** Update `/features/` (`/de/funktionen/`) when a release adds or removes a user-visible feature.
 - **Prettier collapses lists inside components.** In the demos, `npx prettier --write` turned a Markdown list inside `PricingPlan` into one line of text once the opening tag wrapped over several lines: Prettier formats such blocks as JSX text. Blank lines after the opening tag and before the closing tag keep the list. Website projects that format their content hit the same problem. Mention the blank lines in the guide on formatting MDX content or in the component examples, and check whether the Showcase examples for `PricingPlan`, `Card` and `AccordionItem` survive formatting. (~1 h)
 
-- **Remove the old README banner after the next release.** The README published with `sproutsite@0.8.11` on npmjs.com still loads `public/brand/sproutsite-readme-banner.svg` from `main`, so the file stays in the repository (no longer generated) until a release with the new README is published. Then delete it.
 - **README images should not depend on deletable files on `main`.** npmjs.com shows each version's README with its absolute image URLs, so deleting or renaming a file on `main` breaks the logo of already published versions. Either keep README images stable on `main`, or point them at the release tag (`…/sproutsite/<version>/public/brand/…`) as part of the release step.
 
 ## Framework feature ideas
