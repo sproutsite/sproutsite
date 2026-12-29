@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.14] - 2026-12-29
+
 ### Fixed
 
 - The browser’s back button or gesture closes an enlarged picture of `ContentImage zoom`, `Gallery` or `Carousel` instead of leaving the page. Closing the picture with the close button, Esc or a swipe removes that step again, so the next back step still leaves the page.
