@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.15] - 2026-12-29
+
 ### Added
 
 - The `contact` variant of `Form` contains a hidden honeypot field named `website`. Visitors, keyboard users and screen readers never reach it; spam bots that fill it are answered as usual by the Sproutsite API, which then sends no email (sproutsite-api 0.1.11 or later). Other endpoints receive the field as an empty value and can ignore it.
