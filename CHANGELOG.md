@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.16] - 2026-12-30
+
 ### Added
 
 - `VideoEmbed` embeds a YouTube video in MDX: `<VideoEmbed provider="youtube" id="37aEF6uFIPs" title="…" image={poster} />`. Like `MapEmbed`, it shows a placeholder with your own local preview image, a notice and a link to YouTube; nothing is requested from YouTube until the visitor clicks “Play video”. The click loads the player from `youtube-nocookie.com` and starts the video. “Always load YouTube” is stored per website for 180 days and can be withdrawn below the video. `start={90}` starts at a given second. The Showcase page `/showcase/videos/` shows examples, and Storybook shows the component under Molecules/VideoEmbed.
