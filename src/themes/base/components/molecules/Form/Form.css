@@ -15,6 +15,15 @@
         }
     }
 
+    .ss-form__trap {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
     .ss-form__hint {
         margin: 0;
         font-size: 0.875rem;

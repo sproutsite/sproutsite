@@ -40,6 +40,7 @@ const text = german
           name: 'Name',
           email: 'E-Mail-Adresse',
           message: 'Nachricht',
+          trap: 'Dieses Feld leer lassen',
           image: 'Bilddatei',
           imageHint:
               'JPEG, PNG oder WebP. Höchstens 5 MiB am Sproutsite-Testendpunkt.',
@@ -58,6 +59,7 @@ const text = german
           name: 'Name',
           email: 'Email address',
           message: 'Message',
+          trap: 'Leave this field empty',
           image: 'Image file',
           imageHint:
               'JPEG, PNG, or WebP. Up to 5 MiB at the Sproutsite test endpoint.',
@@ -121,6 +123,18 @@ const submitLabel = multipart ? text.upload : text[variant];
                     required
                 ></textarea>
             </label>
+            {/* Honeypot: hidden from visitors and assistive technology. Bots that fill it are answered as usual, but the API sends no email. */}
+            <div class="ss-form__trap" aria-hidden="true">
+                <label>
+                    <span>{text.trap}</span>
+                    <input
+                        name="website"
+                        type="text"
+                        tabindex="-1"
+                        autocomplete="off"
+                    />
+                </label>
+            </div>
         </>
     )}
     {multipart && (

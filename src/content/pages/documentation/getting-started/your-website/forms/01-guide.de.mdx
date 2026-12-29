@@ -21,7 +21,7 @@ import { Form } from 'sproutsite/components';
 <Form variant="contact" />
 ```
 
-Das Default-Theme liefert die Beschriftungen und nutzt die Formularprüfung des Browsers. Diese Variante sendet `name`, `email`, `message` und `locale`. Als Ziel kannst du einen Pfad ab der Website-Wurzel oder eine vollständige HTTPS-URL angeben. Bei einem Pfad ergänzt Sproutsite den Basispfad der Veröffentlichung automatisch. Mit `action="/api/contact"` überschreibst du die Einstellung für ein einzelnes Formular.
+Das Default-Theme liefert die Beschriftungen und nutzt die Formularprüfung des Browsers. Diese Variante sendet `name`, `email`, `message` und `locale`. Dazu kommt ein Feld namens `website`, das Besucher und Screenreader nie sehen. Spam-Bots füllen oft jedes Feld aus, ein befülltes `website` verrät also einen Bot: Die Sproutsite API antwortet dann wie gewohnt, verschickt aber keine E-Mail. Nutzt du einen anderen Dienst als Ziel, verwirf solche Einsendungen dort oder ignoriere das Feld. Als Ziel kannst du einen Pfad ab der Website-Wurzel oder eine vollständige HTTPS-URL angeben. Bei einem Pfad ergänzt Sproutsite den Basispfad der Veröffentlichung automatisch. Mit `action="/api/contact"` überschreibst du die Einstellung für ein einzelnes Formular.
 
 ### Antwortseite und Zustellung festlegen
 

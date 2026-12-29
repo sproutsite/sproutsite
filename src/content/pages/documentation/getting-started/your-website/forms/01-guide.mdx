@@ -21,7 +21,7 @@ import { Form } from 'sproutsite/components';
 <Form variant="contact" />
 ```
 
-The default theme provides the labels and native browser validation. This preset submits `name`, `email`, `message`, and `locale`. An endpoint can be a website-root path or a full HTTPS URL. A website-root path includes your deployment base automatically. Set `action="/api/contact"` on an individual form to override its site setting.
+The default theme provides the labels and native browser validation. This preset submits `name`, `email`, `message`, and `locale`. It also contains a field named `website` that visitors and screen readers never see. Spam bots often fill every field, so a filled `website` marks a bot: the Sproutsite API then answers as usual but sends no email. If your endpoint is another service, discard such submissions there or ignore the field. An endpoint can be a website-root path or a full HTTPS URL. A website-root path includes your deployment base automatically. Set `action="/api/contact"` on an individual form to override its site setting.
 
 ### Choose the response and destination
 

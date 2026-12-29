@@ -124,6 +124,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 
     Deliberately left out: modal, drawer, dock, toast, dropdown, countdown, rating, progress, loading, skeleton, swap, indicator, chat bubble and diff.
 
+- **Time trap for contact forms.** Proposed 2026-12-29 with the `website` honeypot (Sproutsite 0.8.15, sproutsite-api 0.1.11). If spam still arrives, add a second silent check: the `contact` form records when the page was loaded, and the API discards submissions sent within about three seconds, with the same success response and a log line. Decide after watching the honeypot log lines (`Sproutsite contact honeypot for site …`) for a few weeks; the form needs a small script for the timestamp, so test it with JavaScript disabled too.
 - **Sharing image per page.** An optional `page.yaml` image that overrides `branding.sharingImage` for Open Graph and Twitter Cards; blog articles could fall back to their card image. Today only the website-wide image exists.
 - **Canonical override per page.** An optional absolute canonical URL for content that is also published elsewhere.
 - **Built-in `robots.txt`.** Generate `robots.txt` with the sitemap entry by default, with an opt-out and room for custom rules. Today the documentation provides an endpoint example.
