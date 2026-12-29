@@ -55,6 +55,7 @@ const componentPages: Record<string, string> = {
     Carousel: 'showcase/carousel',
     CarouselImage: 'showcase/carousel',
     MapEmbed: 'showcase/maps',
+    VideoEmbed: 'showcase/videos',
     Pricing: 'showcase/pricing',
     PricingPlan: 'showcase/pricing',
     Column: 'showcase/layout',

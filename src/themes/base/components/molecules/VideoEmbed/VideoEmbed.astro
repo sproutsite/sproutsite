@@ -1,0 +1,76 @@
+---
+import type { ImageMetadata } from 'astro';
+import ExternalContent from '../ExternalContent/ExternalContent.astro';
+import Icon from '../../atoms/Icon/Icon.astro';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+import {
+    contentHref,
+    externalLinkAttributes,
+} from '../../../../../lib/sproutsite/urls.js';
+import {
+    videoEmbedUrl,
+    videoOpenUrl,
+    videoProviders,
+    videoSourceError,
+    type VideoProvider,
+} from '../../../../../lib/sproutsite/videos.js';
+import { t } from '../../../i18n/index.js';
+
+const providers = Object.keys(videoProviders) as VideoProvider[];
+
+interface Props {
+    /** Video service; currently youtube. */
+    provider: VideoProvider;
+    /** The video ID, for example 37aEF6uFIPs from youtube.com/watch?v=37aEF6uFIPs. */
+    id: string;
+    /** What the video shows; shown on the placeholder and names the loaded player. */
+    title: string;
+    /** Optional second at which playback starts, for example 90. */
+    start?: number;
+    /** Local preview image behind the notice, for example the video's thumbnail. Never loaded from the video service. */
+    image?: ImageMetadata;
+    /** Website path of the privacy policy; defaults to statistics.privacyPolicy from site.yaml. */
+    privacyPolicy?: string;
+}
+const { provider, id, title, start, image, privacyPolicy } = Astro.props;
+if (!providers.includes(provider))
+    throw new Error('VideoEmbed provider must be youtube.');
+if (!title?.trim()) throw new Error('VideoEmbed requires a non-empty title.');
+if (privacyPolicy !== undefined && !/^\/(?:[a-z0-9-]+\/)*$/.test(privacyPolicy))
+    throw new Error(
+        'VideoEmbed privacyPolicy must be a website path such as /privacy-policy/.',
+    );
+const source = { id, start };
+const error = videoSourceError(provider, source);
+if (error) throw new Error(error);
+
+const site = loadSiteConfig(Astro.currentLocale);
+const locale = supportedLocale(site.i18n.locale);
+const { service, name, recipient } = videoProviders[provider];
+const policy = privacyPolicy ?? site.statistics?.privacyPolicy;
+const openUrl = videoOpenUrl(provider, source);
+---
+
+<ExternalContent
+    service={service}
+    serviceName={name}
+    src={videoEmbedUrl(provider, source, { language: locale })}
+    title={title}
+    notice={t(locale, 'videoNotice').replace('{recipient}', recipient)}
+    loadLabel={t(locale, 'videoLoad')}
+    privacyHref={policy ? contentHref(policy, site) : undefined}
+    aspect="video"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+    autoplay
+    image={image}
+    class="ss-video"
+>
+    <p class="ss-video__title">
+        <Icon name="Play" size={20} />
+        <strong>{title}</strong>
+    </p>
+    <a slot="links" href={openUrl} {...externalLinkAttributes(openUrl, site)}>
+        {t(locale, 'videoOpen').replace('{service}', name)}
+    </a>
+</ExternalContent>

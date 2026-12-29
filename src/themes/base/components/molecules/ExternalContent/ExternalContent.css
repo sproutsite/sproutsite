@@ -27,6 +27,10 @@
             --ss-external-aspect: 3 / 4;
         }
 
+        &.ss-external--video {
+            --ss-external-aspect: 16 / 9;
+        }
+
         .ss-external__frame {
             position: relative;
             display: grid;

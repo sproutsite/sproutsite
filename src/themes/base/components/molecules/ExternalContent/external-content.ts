@@ -51,12 +51,21 @@ function load(element: HTMLElement, options: { focus: boolean }) {
     const frame = element.querySelector<HTMLElement>(
         '[data-ss-external-frame]',
     );
-    const { ssExternalSrc: src, ssExternalTitle: title } = element.dataset;
+    const {
+        ssExternalSrc: src,
+        ssExternalTitle: title,
+        ssExternalAllow: allow,
+    } = element.dataset;
     if (!frame || !src || !title) return;
     const iframe = document.createElement('iframe');
     iframe.className = 'ss-external__iframe';
-    iframe.src = src;
+    // Only the clicked placeholder starts playing; “Always load” never does.
+    const url = new URL(src);
+    if (options.focus && element.hasAttribute('data-ss-external-autoplay'))
+        url.searchParams.set('autoplay', '1');
+    iframe.src = url.href;
     iframe.title = title;
+    if (allow) iframe.allow = allow;
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.replaceChildren(iframe);

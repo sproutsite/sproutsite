@@ -61,3 +61,6 @@ externalRevoked: '{service} wird nicht mehr automatisch geladen.'
 mapLoad: Karte laden
 mapNotice: Beim Laden der Karte werden Daten wie deine IP-Adresse an {recipient} übertragen.
 mapOpen: In {service} öffnen
+videoLoad: Video abspielen
+videoNotice: Beim Abspielen des Videos werden Daten wie deine IP-Adresse an {recipient} übertragen.
+videoOpen: Auf {service} ansehen

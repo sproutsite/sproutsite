@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import poster from './_assets/video-poster.png';
+import { VideoEmbed } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Deine Arbeit im Video zeigen
+
+**Wann nutzen:** Auf der Startseite, einer Über-uns-Seite oder einer Produktseite, wenn bewegte Bilder mehr erklären als Text, zum Beispiel ein kurzes Firmenporträt oder eine Vorführung.
+
+**Frag deinen Agenten:** „Füge unter der Einleitung unser YouTube-Video https://www.youtube.com/watch?v=37aEF6uFIPs ein, mit unserem Thumbnail als Vorschaubild.“
+
+<Tabs label="Deine Arbeit im Video zeigen: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <VideoEmbed provider="youtube" id="37aEF6uFIPs" title="Sproutsite-Logoanimation" image={poster} privacyPolicy="/datenschutz/" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import poster from './_assets/video-poster.png';
+        import { VideoEmbed } from 'sproutsite/components';
+
+        <VideoEmbed
+            provider="youtube"
+            id="37aEF6uFIPs"
+            title="Sproutsite-Logoanimation"
+            image={poster}
+            privacyPolicy="/datenschutz/"
+        />
+        ```
+    </Tab>
+
+</Tabs>

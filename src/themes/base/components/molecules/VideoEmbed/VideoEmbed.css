@@ -1,0 +1,19 @@
+/* Title on the video placeholder. */
+@layer components {
+    .ss-video {
+        .ss-video__title {
+            display: inline-flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0;
+            text-align: start;
+
+            svg {
+                flex: none;
+                margin-top: 0.15em;
+                color: var(--color-primary);
+            }
+        }
+    }
+}

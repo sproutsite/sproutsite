@@ -61,3 +61,6 @@ externalRevoked: '{service} will no longer load automatically.'
 mapLoad: Load map
 mapNotice: Loading the map transfers data such as your IP address to {recipient}.
 mapOpen: Open in {service}
+videoLoad: Play video
+videoNotice: Playing the video transfers data such as your IP address to {recipient}.
+videoOpen: Watch on {service}

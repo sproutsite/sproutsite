@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="VideoEmbed properties">
+
+| Property        | Default                    | Accepted values                                                                 |
+| --------------- | -------------------------- | ------------------------------------------------------------------------------- |
+| `provider`      | Required                   | `youtube`                                                                       |
+| `id`            | Required                   | The 11-character YouTube video ID, for example `37aEF6uFIPs`                    |
+| `title`         | Required                   | What the video shows; shown on the placeholder and names the loaded player      |
+| `start`         | None                       | Whole seconds from `{0}`, for example `{90}` for 1:30                           |
+| `image`         | None                       | Imported local image behind the notice, for example your video thumbnail        |
+| `privacyPolicy` | `statistics.privacyPolicy` | Website path such as `/privacy-policy/`; without either, the notice has no link |
+
+</ContentTable>
+
+The player is always 16:9. Use an image in the same format, for example a 1280 × 720 thumbnail; other formats are cropped. Only use a preview image you may publish, for example the thumbnail of your own video.
+
+Storybook shows the component under **Molecules/VideoEmbed**.

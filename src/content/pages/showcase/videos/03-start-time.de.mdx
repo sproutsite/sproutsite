@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { VideoEmbed } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## An einer bestimmten Stelle starten
+
+**Wann nutzen:** Wenn nur ein Teil eines längeren Videos zählt, zum Beispiel eine einzelne Antwort in einem aufgezeichneten Vortrag. `start` legt die Sekunde fest, ab der das Video läuft. Ohne `image` nutzt der Platzhalter eine schlichte Fläche.
+
+**Frag deinen Agenten:** „Bette die Logoanimation ab 0:02 ein, ohne Vorschaubild.“
+
+<Tabs label="An einer bestimmten Stelle starten: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <VideoEmbed provider="youtube" id="37aEF6uFIPs" title="Sproutsite-Logoanimation ab 0:02" start={2} privacyPolicy="/datenschutz/" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { VideoEmbed } from 'sproutsite/components';
+
+        <VideoEmbed
+            provider="youtube"
+            id="37aEF6uFIPs"
+            title="Sproutsite-Logoanimation ab 0:02"
+            start={2}
+            privacyPolicy="/datenschutz/"
+        />
+        ```
+    </Tab>
+
+</Tabs>

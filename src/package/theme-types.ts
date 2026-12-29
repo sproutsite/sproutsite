@@ -134,6 +134,9 @@ export interface ThemeComponentProps {
     MapEmbed: ComponentProps<
         typeof import('../themes/base/components/molecules/MapEmbed/MapEmbed.astro').default
     >;
+    VideoEmbed: ComponentProps<
+        typeof import('../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro').default
+    >;
     Pricing: ComponentProps<
         typeof import('../themes/base/components/molecules/Pricing/Pricing.astro').default
     >;

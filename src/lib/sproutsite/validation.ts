@@ -170,6 +170,7 @@ const mdxComponents = new Set([
     'Testimonial',
     'Timeline',
     'TimelineItem',
+    'VideoEmbed',
 ]);
 const mdxComponentSource = 'sproutsite/components';
 // Relative images start with `./` or one or more `../`, like images in Markdown sections.
@@ -742,6 +743,56 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'MapEmbed needs provider="openstreetmap" or "google" and a non-empty title, and accepts address, lat={…} and lon={…} (both or neither), zoom={1} to {19}, aspect (landscape, square or portrait), a local image expression and a privacyPolicy path such as /privacy-policy/. OpenStreetMap needs lat and lon; Google Maps needs an address or lat and lon. It has no children.',
+                    );
+            } else if (mdxNode.name === 'VideoEmbed') {
+                usedComponents.add('VideoEmbed');
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const provider = value('provider');
+                const id = value('id');
+                const title = value('title');
+                const start = value('start');
+                const image = value('image');
+                const privacyPolicy = value('privacyPolicy');
+                if (
+                    mdxNode.children?.length ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            ![
+                                'provider',
+                                'id',
+                                'title',
+                                'start',
+                                'image',
+                                'privacyPolicy',
+                            ].includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    provider !== 'youtube' ||
+                    typeof id !== 'string' ||
+                    !/^[A-Za-z0-9_-]{11}$/.test(id) ||
+                    typeof title !== 'string' ||
+                    !title.trim() ||
+                    (start !== undefined &&
+                        (start === null ||
+                            typeof start !== 'object' ||
+                            !/^\d+$/.test(start.value?.trim() ?? ''))) ||
+                    (image !== undefined &&
+                        (image === null ||
+                            typeof image !== 'object' ||
+                            !localImageImports.has(image.value ?? ''))) ||
+                    (privacyPolicy !== undefined &&
+                        (typeof privacyPolicy !== 'string' ||
+                            !/^\/(?:[a-z0-9-]+\/)*$/.test(privacyPolicy)))
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'VideoEmbed needs provider="youtube", the 11-character video id (for example id="37aEF6uFIPs" from youtube.com/watch?v=37aEF6uFIPs) and a non-empty title, and accepts start={…} in whole seconds, a local image expression and a privacyPolicy path such as /privacy-policy/. It has no children.',
                     );
             } else if (mdxNode.name === 'Carousel') {
                 usedComponents.add('Carousel');

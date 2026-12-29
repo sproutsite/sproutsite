@@ -9,9 +9,10 @@ import { t } from '../../../i18n/index.js';
  * Placeholder for content from another provider, for example a map. Nothing
  * is requested from the provider until the visitor clicks the load button.
  * “Always load” is stored in the browser for this one service only, and can
- * be withdrawn below the loaded content. Used by MapEmbed; not an MDX component.
+ * be withdrawn below the loaded content. Used by MapEmbed and VideoEmbed;
+ * not an MDX component.
  */
-const aspects = ['landscape', 'square', 'portrait'] as const;
+const aspects = ['landscape', 'square', 'portrait', 'video'] as const;
 interface Props {
     /** Stable id the consent is stored under, for example google-maps. */
     service: string;
@@ -27,7 +28,15 @@ interface Props {
     loadLabel: string;
     /** Website path of the privacy policy, already with the base path. */
     privacyHref?: string;
+    /** landscape is 4:3 on phones and 16:9 from 48rem; video is always 16:9. */
     aspect?: (typeof aspects)[number];
+    /** Permissions for the iframe, for example autoplay; fullscreen is always allowed. */
+    allow?: string;
+    /**
+     * Start playback when the visitor clicks the load button. Content loaded
+     * through “Always load” never starts by itself.
+     */
+    autoplay?: boolean;
     /** Optional local preview image; decorative, because the slot names the content. */
     image?: ImageMetadata;
     /** Block class of the component using the placeholder, for example ss-map. */
@@ -48,6 +57,8 @@ const {
     loadLabel,
     privacyHref,
     aspect = 'landscape',
+    allow,
+    autoplay = false,
     image,
     class: blockClass,
     unavailable = false,
@@ -68,6 +79,8 @@ const consentAttributes = unavailable
           'data-ss-external-src': src,
           'data-ss-external-title': title,
           'data-ss-external-base': site.base,
+          'data-ss-external-allow': allow,
+          'data-ss-external-autoplay': autoplay ? '' : undefined,
       };
 ---
 

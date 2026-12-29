@@ -69,6 +69,9 @@ const messagesSchema = z
         mapLoad: z.string().trim().min(1),
         mapNotice: z.string().trim().min(1),
         mapOpen: z.string().trim().min(1),
+        videoLoad: z.string().trim().min(1),
+        videoNotice: z.string().trim().min(1),
+        videoOpen: z.string().trim().min(1),
     })
     .strict();
 

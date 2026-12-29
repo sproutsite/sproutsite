@@ -421,6 +421,12 @@ export function normalizeMarkdown(
                           ]
                         : [];
                 }
+                if (node.name === 'VideoEmbed') {
+                    const title = attribute(node, 'title');
+                    return typeof title === 'string'
+                        ? [paragraph(`Video: ${title}`)]
+                        : [];
+                }
                 if (node.name === 'Button') {
                     const href = attribute(node, 'href');
                     if (typeof href === 'string')

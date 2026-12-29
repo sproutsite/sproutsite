@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { VideoEmbed } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Start at a specific moment
+
+**When to use:** When only one part of a longer video matters, for example a single answer in a recorded talk. `start` sets the second at which playback begins. Without `image`, the placeholder uses a plain surface.
+
+**Ask your agent:** “Embed the logo animation from 0:02 on, without a preview image.”
+
+<Tabs label="Start at a specific moment: Preview and code" variant="border">
+    <Tab title="Preview">
+        <VideoEmbed provider="youtube" id="37aEF6uFIPs" title="Sproutsite logo animation from 0:02" start={2} privacyPolicy="/privacy-policy/" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { VideoEmbed } from 'sproutsite/components';
+
+        <VideoEmbed
+            provider="youtube"
+            id="37aEF6uFIPs"
+            title="Sproutsite logo animation from 0:02"
+            start={2}
+            privacyPolicy="/privacy-policy/"
+        />
+        ```
+    </Tab>
+
+</Tabs>

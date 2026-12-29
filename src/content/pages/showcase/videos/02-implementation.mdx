@@ -1,0 +1,31 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+The following examples document every option for the people who set up or maintain a website, and for coding agents. Each example opens with a preview; the Code tab contains the matching MDX and imports.
+
+**How the video works:**
+
+- Until a visitor clicks “Play video”, the page requests nothing from YouTube. The placeholder shows the title, a notice on what playing transfers, a link to the privacy policy and a link that opens the video on youtube.com.
+- The click loads the player from `youtube-nocookie.com`, YouTube's privacy-enhanced domain, and starts the video right away. Suggestions at the end come only from the same channel.
+- “Always load YouTube” is stored in the visitor's browser (`localStorage`) for 180 days. It loads every YouTube video on the page and on later visits, without starting them. A link below the loaded video withdraws it. Maps and videos are stored separately.
+- The choice is independent of the statistics banner. After the click the player takes the keyboard focus. Without JavaScript the placeholder stays and the link to YouTube still works.
+
+**Video ID:** The `id` is the part after `v=` in the YouTube address, for example `37aEF6uFIPs` in `https://www.youtube.com/watch?v=37aEF6uFIPs`. In a short link such as `https://youtu.be/37aEF6uFIPs` it is the part after the slash.
+
+**Preview image:** Pass your own thumbnail as `image`; the page never loads the preview from YouTube. The image is decorative, because the title names the video. Without `image`, the placeholder shows the title and the notice on a plain surface.
+
+**Privacy policy:** Mention YouTube in your privacy policy, with the provider and what is transferred when a video is played. Sproutsite does not supply this text. `privacyPolicy` links the notice to that page; without it, the video uses `statistics.privacyPolicy` from `site.yaml`, if set.
+
+**Atomic Design:** Molecule `VideoEmbed`, built on the internal molecule `ExternalContent`, which `MapEmbed` uses too.
+
+Component paths within `src/themes/base/components/`: `molecules/VideoEmbed/` and `molecules/ExternalContent/`.
