@@ -1,0 +1,27 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Embedded content</Eyebrow>
+
+## Maps and videos from external providers
+
+Some Showcase pages contain a map from OpenStreetMap or a video from YouTube. When the page opens, they show only a placeholder with a notice and, for videos, a preview image from our own server. Nothing is loaded from the provider at this point.
+
+Only when you select **Load map** or **Play video** does your browser connect to the provider. It then transfers at least your IP address, the address of the page and information about your browser. The provider may also store information on your device.
+
+### OpenStreetMap
+
+Maps are loaded from `www.openstreetmap.org`, operated by the OpenStreetMap Foundation in the United Kingdom. Processing there is governed by the [OpenStreetMap Foundation privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
+
+### YouTube
+
+Videos are loaded from `www.youtube-nocookie.com`, YouTube's privacy-enhanced mode. The service is provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Data may also be transferred to Google LLC in the United States. Processing there is governed by [Google's privacy policy](https://policies.google.com/privacy).
+
+### Consent and withdrawal
+
+Your click is your consent for this one map or video under Article 6(1)(a) GDPR and, where the provider accesses your device, under Section 25(1) TDDDG. If you also select **Always load OpenStreetMap** or **Always load YouTube**, the website stores this choice per service in your browser's local storage for up to 180 days. Maps or videos from that service then load without a further click, and videos do not start by themselves. You can withdraw this choice with **Stop loading … automatically** below a map or video from that service. Content that is already loaded stays visible until you reload the page.
