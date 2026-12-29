@@ -65,8 +65,50 @@ function enhance(group: HTMLElement) {
             },
         });
     });
+    closeOnBack(lightbox);
     lightbox.init();
     group.dataset.ssLightboxEnhanced = 'true';
+}
+
+/**
+ * The back button or gesture closes an open picture instead of leaving the page.
+ * Opening adds a history entry for the same address; closing it any other way
+ * removes that entry again, so the next back step still leaves the page.
+ */
+function closeOnBack(lightbox: PhotoSwipeLightbox) {
+    let entryAdded = false;
+    let ownBackStep = false;
+    // Capture runs before Astro's router, which must not treat these steps as navigations.
+    window.addEventListener(
+        'popstate',
+        (event) => {
+            if (ownBackStep) {
+                ownBackStep = false;
+                event.stopImmediatePropagation();
+            } else if (entryAdded) {
+                entryAdded = false;
+                event.stopImmediatePropagation();
+                const pswp = lightbox.pswp;
+                // PhotoSwipe ignores close() while the opening animation runs.
+                if (pswp?.opener.isOpening)
+                    pswp.on('openingAnimationEnd', () => pswp.close());
+                else pswp?.close();
+            }
+        },
+        { capture: true },
+    );
+    lightbox.on('afterInit', () => {
+        history.pushState({ ...history.state, ssLightbox: true }, '');
+        entryAdded = true;
+    });
+    lightbox.on('close', () => {
+        if (!entryAdded) return;
+        entryAdded = false;
+        if (history.state?.ssLightbox) {
+            ownBackStep = true;
+            history.back();
+        }
+    });
 }
 
 function initializeLightboxes() {
