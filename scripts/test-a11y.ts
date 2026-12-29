@@ -528,7 +528,8 @@ try {
                 await checkFullscreenHero(page);
             if (route.endsWith('/showcase/features/')) {
                 const cards = implementation.locator('.ss-feature--card');
-                assert.equal(await cards.count(), 5);
+                // Five plain cards and three cards with a link (`href`).
+                assert.equal(await cards.count(), 8);
                 const surfaces = await cards.evaluateAll((features) =>
                     features.map((feature) => {
                         const icon =
