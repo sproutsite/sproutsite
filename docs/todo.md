@@ -140,7 +140,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 
 ## Related projects
 
-- **Favicons with the new logo for mcp.sproutsite.dev and api.sproutsite.dev.** Both landing pages, https://mcp.sproutsite.dev/ and https://api.sproutsite.dev/, still need favicons derived from the current Sproutsite logo (faceted four-module symbol). Take the symbol from `src/themes/base/assets/branding/` or the output of `npm run branding:generate`, replace the favicon files in the `sproutsite-mcp` and `sproutsite-api` repositories, and check the bundled asset paths and Traefik routes there (the API routes exact asset paths). _Needs:_ the maintainer's approval to edit those repositories, then a release and deployment of each.
+- **Example repository with several websites.** Create a small public repository, for example `sproutsite/example-agency`, that follows the guide `documentation/getting-started/your-website/multiple-websites/` (`/de/dokumentation/einstieg/deine-website/mehrere-websites/`): an npm workspace with two genuinely different starter websites in `sites/`, shared CSS and images in `shared/` (one MDX image imported with several `../`), the copy script for shared public files, and CI that runs `npm run check` and `npm run build` for every website. Link it from the guide. Keep it separate from `sproutsite/demos`: the theme demos are one website built in three themes, and splitting them into three copies of the same content would duplicate every text and prove the opposite of the guide. _Needs:_ the maintainer's approval to create the repository and its content.
 
 ## Code quality
 
