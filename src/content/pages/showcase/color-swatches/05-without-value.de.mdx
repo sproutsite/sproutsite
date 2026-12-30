@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ColorSwatch } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Farben ohne Hex-Wert
+
+**Wann nutzen:** Wenn es Besuchern um die Farbe geht, nicht um ihren Wert, zum Beispiel bei den Farben, in denen es ein Produkt gibt. `hideValue` blendet den Hex-Wert aus; ohne Label bleibt nur der Punkt.
+
+**So sagst du es deinem Agenten:** „Zeig die drei Rahmenfarben des Stadtrads als Farbpunkte hinter dem Preis, ohne Hex-Werte.“
+
+<Tabs label="Farben ohne Hex-Wert: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        Stadtrad, 649 € – erhältlich in <ColorSwatch color="#a63d24" hideValue /> <ColorSwatch color="#566b2c" hideValue /> <ColorSwatch color="#3d2a20" hideValue />
+
+        <ColorSwatch color="#a63d24" label="Ziegelrot" fill hideValue /> <ColorSwatch color="#566b2c" label="Oliv" fill hideValue /> <ColorSwatch color="#3d2a20" label="Espresso" fill hideValue />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch } from 'sproutsite/components';
+
+        Stadtrad, 649 € – erhältlich in <ColorSwatch color="#a63d24" hideValue /> <ColorSwatch color="#566b2c" hideValue /> <ColorSwatch color="#3d2a20" hideValue />
+
+        <ColorSwatch color="#a63d24" label="Ziegelrot" fill hideValue /> <ColorSwatch color="#566b2c" label="Oliv" fill hideValue /> <ColorSwatch color="#3d2a20" label="Espresso" fill hideValue />
+        ```
+    </Tab>
+
+</Tabs>
+
+Screenreader lesen den Hex-Wert weiterhin vor, und ein Tooltip zeigt ihn beim Überfahren mit der Maus. Bei Punkten ohne Label nenne die Farben im Text, wenn Besucher sie unterscheiden sollen, zum Beispiel „in Ziegelrot, Oliv oder Espresso“.

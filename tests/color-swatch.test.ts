@@ -23,6 +23,9 @@ test('validates ColorSwatch inline, in tables and as a block', () => {
             'Navy <ColorSwatch color="#134b70" /> is the primary color.',
             '<ColorSwatch color="#FFF" label="White" />',
             '<ColorSwatch color="#a63d24" label="Brick red" fill />',
+            '<ColorSwatch color="#a63d24" hideValue />',
+            '<ColorSwatch color="#a63d24" label="Brick red" hideValue />',
+            '<ColorSwatch color="#a63d24" label="Brick red" fill hideValue />',
             '| Theme | Primary |\n| --- | --- |\n| Warm | Brick red <ColorSwatch color="#a63d24" /> |',
         ])
             validate(body);
@@ -32,6 +35,8 @@ test('validates ColorSwatch inline, in tables and as a block', () => {
             '<ColorSwatch color="#134b70cc" />',
             '<ColorSwatch color="#134b70" label="" />',
             '<ColorSwatch color="#134b70" fill={false} />',
+            '<ColorSwatch color="#134b70" hideValue={true} />',
+            '<ColorSwatch color="#134b70" fill hideValue />',
             '<ColorSwatch color="#134b70" size="lg" />',
             '<ColorSwatch color="#134b70">Navy</ColorSwatch>',
         ])

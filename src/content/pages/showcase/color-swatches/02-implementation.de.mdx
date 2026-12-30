@@ -19,7 +19,8 @@ Die folgenden Beispiele dokumentieren jede Option für alle, die eine Website ei
 - Ohne `fill` steht ein kleiner Punkt in der Farbe vor dem Hex-Wert. Ein feiner Ring hält sehr helle Farben wie Creme auf hellen Flächen sichtbar.
 - Mit `fill` nimmt das ganze Label die Farbe an. Der Text wird schwarz oder weiß, je nachdem, was auf dieser Farbe mehr Kontrast hat.
 - `label` stellt dem Hex-Wert einen Namen voran, zum Beispiel `Ziegelrot #a63d24`. Ohne `label` steht nur der Hex-Wert da.
-- Der Hex-Wert bleibt immer als Text sichtbar, die Farbe ist also nie die einzige Information. Screenreader lesen Namen und Wert vor; der Punkt selbst ist dekorativ.
+- `hideValue` blendet den Hex-Wert sichtbar aus. Ohne `label` bleibt nur der Punkt; mit `fill` ist `label` Pflicht, damit das farbige Label seinen Text behält.
+- Der Hex-Wert geht nie verloren: Mit `hideValue` bleibt er als Text für Screenreader erhalten und erscheint beim Überfahren als Tooltip. Screenreader lesen Namen und Wert vor; der Punkt selbst ist dekorativ.
 
 **Atomic Design:** Atom `ColorSwatch`.
 

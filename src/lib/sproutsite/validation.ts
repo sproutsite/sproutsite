@@ -2284,11 +2284,14 @@ function validateMdxLayout(
                 const fill = attributes.find(
                     (attribute) => attribute.name === 'fill',
                 );
+                const hideValue = attributes.find(
+                    (attribute) => attribute.name === 'hideValue',
+                );
                 if (
                     attributes.some(
                         (attribute) =>
                             attribute.type !== 'mdxJsxAttribute' ||
-                            !['color', 'label', 'fill'].includes(
+                            !['color', 'label', 'fill', 'hideValue'].includes(
                                 attribute.name ?? '',
                             ),
                     ) ||
@@ -2300,12 +2303,14 @@ function validateMdxLayout(
                         (typeof label.value !== 'string' ||
                             !label.value.trim())) ||
                     (fill && fill.value !== null) ||
+                    (hideValue && hideValue.value !== null) ||
+                    (fill && hideValue && !label) ||
                     (mdxNode.children?.length ?? 0) > 0
                 )
                     fail(
                         contentRoot,
                         path,
-                        'ColorSwatch requires an opaque hex color such as color="#134b70"; label is optional non-empty text and fill is a boolean flag. It has no children: write <ColorSwatch color="#134b70" />',
+                        'ColorSwatch requires an opaque hex color such as color="#134b70"; label is optional non-empty text, fill and hideValue are boolean flags, and fill with hideValue needs a label. It has no children: write <ColorSwatch color="#134b70" />',
                     );
             } else if (mdxNode.name === 'ContactCard') {
                 usedComponents.add('ContactCard');

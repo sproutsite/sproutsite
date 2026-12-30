@@ -19,7 +19,8 @@ The following examples document every option for the people who set up or mainta
 - Without `fill`, a small dot in the color stands before the hex value. A thin ring keeps very light colors such as cream visible on light surfaces.
 - With `fill`, the whole label takes the color. The text turns black or white, whichever has more contrast on that color.
 - `label` adds a name before the hex value, for example `Brick red #a63d24`. Without it, only the hex value is shown.
-- The hex value always stays visible as text, so the color is never the only information. Screen readers read the name and the value; the dot itself is decorative.
+- `hideValue` hides the hex value visually. Without `label` only the dot remains; with `fill`, `label` is required so the filled swatch keeps its text.
+- The hex value is never lost: with `hideValue` it stays as text for screen readers and appears as a tooltip on hover. Screen readers read the name and the value; the dot itself is decorative.
 
 **Atomic Design:** Atom `ColorSwatch`.
 

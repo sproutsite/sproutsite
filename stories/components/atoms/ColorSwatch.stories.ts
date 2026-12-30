@@ -16,6 +16,7 @@ export default {
         color: { control: 'color' },
         label: { control: 'text' },
         fill: { control: 'boolean' },
+        hideValue: { control: 'boolean' },
     },
 };
 
@@ -37,6 +38,22 @@ export const Fill = {
         color: '#a63d24',
         label: 'Brick red',
         fill: true,
+    },
+};
+
+export const DotOnly = {
+    args: {
+        color: '#566b2c',
+        hideValue: true,
+    },
+};
+
+export const FillWithoutValue = {
+    args: {
+        color: '#566b2c',
+        label: 'Olive',
+        fill: true,
+        hideValue: true,
     },
 };
 

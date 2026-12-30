@@ -1,0 +1,29 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="ColorSwatch properties">
+
+| Property    | Default  | Accepted values                                                                                                      |
+| ----------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
+| `color`     | Required | Opaque hex color with three or six digits, for example `#134b70` or `#fff`                                           |
+| `label`     | None     | Name shown before the hex value, for example `Navy`                                                                  |
+| `fill`      | Off      | Boolean flag: write `fill` to show the whole label in the color instead of a dot                                     |
+| `hideValue` | Off      | Boolean flag: hides the hex value visually; screen readers and the tooltip keep it. With `fill`, `label` is required |
+| Content     | None     | No children; place the swatch inside text, a list item or a table cell                                               |
+
+</ContentTable>
+
+Use the dot for lists and tables with several colors; it keeps the text calm and readable. Use `fill` for a few colors that should stand out. Swatches show colors you name in your content; the colors of your website itself are set in `site.yaml`, see [colors](/documentation/getting-started/your-website/colors/).
+
+Storybook shows the component under **Atoms/ColorSwatch**.

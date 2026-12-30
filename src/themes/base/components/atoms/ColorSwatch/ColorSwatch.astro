@@ -3,27 +3,32 @@ import { contrastRatio } from '../../../../../lib/sproutsite/colors.js';
 
 /**
  * An inline color sample: a dot before the hex value, or with `fill` a small
- * label in the color itself. The hex value stays visible as text, so the color
- * is never the only information.
+ * label in the color itself. With `hideValue` the hex value is hidden visually
+ * but stays available to screen readers and as a tooltip, so the color is
+ * never the only information.
  */
 interface Props {
     /** Opaque hex color, for example `#134b70`. */
     color: string;
     /** Optional name shown before the hex value, for example `Navy`. */
     label?: string;
-    /** Shows the whole label in the color instead of a dot. */
+    /** Shows the whole label in the color instead of a dot; needs `label` with `hideValue`. */
     fill?: boolean;
+    /** Hides the hex value visually; without `label` only the dot remains. */
+    hideValue?: boolean;
 }
 
-const { color, label, fill = false } = Astro.props;
+const { color, label, fill = false, hideValue = false } = Astro.props;
 if (
     typeof color !== 'string' ||
     !/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(color) ||
     (label !== undefined && (typeof label !== 'string' || !label.trim())) ||
-    typeof fill !== 'boolean'
+    typeof fill !== 'boolean' ||
+    typeof hideValue !== 'boolean' ||
+    (fill && hideValue && label === undefined)
 )
     throw new Error(
-        'ColorSwatch requires an opaque hex color such as color="#134b70"; label is optional non-empty text and fill is a boolean flag.',
+        'ColorSwatch requires an opaque hex color such as color="#134b70"; label is optional non-empty text, fill and hideValue are boolean flags, and fill with hideValue needs a label.',
     );
 
 // Black or white text, whichever has more contrast on the filled color.
@@ -37,8 +42,11 @@ const content =
 <span
     class:list={['ss-color-swatch', fill && 'ss-color-swatch--fill']}
     style={`--ss-color-swatch: ${color};${fill ? ` --ss-color-swatch-content: ${content};` : ''}`}
+    title={hideValue ? color : undefined}
 >
     {!fill && <span class="ss-color-swatch__dot" aria-hidden="true" />}
     {label && <span class="ss-color-swatch__label">{label}</span>}
-    <span class="ss-color-swatch__value">{color}</span>
+    <span class:list={['ss-color-swatch__value', hideValue && 'sr-only']}>
+        {color}
+    </span>
 </span>

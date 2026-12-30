@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ColorSwatch } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Colors without the hex value
+
+**When to use:** When visitors care about the color, not its value, for example the colors a product is available in. `hideValue` hides the hex value; without a label only the dot remains.
+
+**Ask your agent:** “Show the three frame colors of the city bike as color dots after the price, without hex values.”
+
+<Tabs label="Colors without the hex value: Preview and code" variant="border">
+    <Tab title="Preview">
+        City bike, 649 € – available in <ColorSwatch color="#a63d24" hideValue /> <ColorSwatch color="#566b2c" hideValue /> <ColorSwatch color="#3d2a20" hideValue />
+
+        <ColorSwatch color="#a63d24" label="Brick red" fill hideValue /> <ColorSwatch color="#566b2c" label="Olive" fill hideValue /> <ColorSwatch color="#3d2a20" label="Espresso" fill hideValue />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch } from 'sproutsite/components';
+
+        City bike, 649 € – available in <ColorSwatch color="#a63d24" hideValue /> <ColorSwatch color="#566b2c" hideValue /> <ColorSwatch color="#3d2a20" hideValue />
+
+        <ColorSwatch color="#a63d24" label="Brick red" fill hideValue /> <ColorSwatch color="#566b2c" label="Olive" fill hideValue /> <ColorSwatch color="#3d2a20" label="Espresso" fill hideValue />
+        ```
+    </Tab>
+
+</Tabs>
+
+Screen readers still read the hex value, and a tooltip shows it on hover. For dots without a label, name the colors in the text if visitors need to tell them apart, for example “in brick red, olive or espresso”.
