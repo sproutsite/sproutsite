@@ -2,10 +2,11 @@
  * Minimal theme stylesheet entry point.
  *
  * Loads after the shared base (src/themes/base/styles/base.css). Minimal keeps
- * every surface light: a solid header above the content instead of a header
- * over a dark hero, centered heroes, a warm off-white footer, system fonts,
- * flat cards and more white space. Decorative hero and footer background images from
- * site.yaml or hero.md are not shown; content images are. Website styles load
+ * the page light: a solid header above the content instead of a header over a
+ * dark hero, centered heroes, system fonts, flat cards and more white space.
+ * The footer takes the sage green of the hero. Decorative hero and footer
+ * background images from site.yaml or hero.md are not shown; content images
+ * are. Website styles load
  * after this file and take precedence.
  */
 
@@ -73,12 +74,10 @@
 
 @layer components {
     /*
-     * Header, its mobile dialog and a footer without background image use
-     * light surfaces. Remapping the brand tokens locally keeps the shared
-     * component CSS unchanged.
+     * The header and its mobile dialog use light surfaces. Remapping the
+     * brand tokens locally keeps the shared component CSS unchanged.
      */
-    .ss-header,
-    .ss-footer {
+    .ss-header {
         --color-brand-content: var(--color-base-content);
         --color-hero-navy: var(--color-base-100);
         --color-hero-midnight: var(--color-base-100);
@@ -121,13 +120,9 @@
         --ss-header-anchor-offset: 6rem;
     }
 
-    /* The warm paper of muted sections sets the footer apart from the page;
-     * the top border keeps it apart from a muted section before it. */
+    /* The footer keeps the shared sage-green gradient of the hero colors and
+     * leaves out the decorative background image. */
     .ss-footer {
-        border-top-color: var(--color-base-300);
-        background-image: none;
-        background-color: var(--color-base-200);
-
         .ss-footer__background {
             display: none;
         }

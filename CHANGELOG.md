@@ -9,7 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
-- Minimal: the footer uses the theme's warm off-white (`base-200`, `#f7f5f0`) instead of white, so it stands apart from the page. The top border stays and separates it from a muted section before it.
+- Minimal: the footer is sage green like the hero instead of white, with light text and the logo's on-dark variant (`srcOnDark`). The decorative footer image stays hidden.
 
 ## [0.8.19] - 2026-12-30
 
