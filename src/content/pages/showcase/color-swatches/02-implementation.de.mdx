@@ -1,0 +1,26 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details für die Umsetzung
+
+Die folgenden Beispiele dokumentieren jede Option für alle, die eine Website einrichten oder pflegen, und für Coding-Agenten. Jedes Beispiel öffnet mit einer Vorschau; der Tab „Code“ enthält das passende MDX mit Imports.
+
+**So ist das Farbmuster aufgebaut:**
+
+- `ColorSwatch` ist eine Inline-Komponente: Setze sie in einen Satz, einen Listenpunkt oder eine Tabellenzelle, ohne Kinder. Sie zeigt die `color` genau so, wie du sie schreibst, in jedem Theme gleich.
+- Ohne `fill` steht ein kleiner Punkt in der Farbe vor dem Hex-Wert. Ein feiner Ring hält sehr helle Farben wie Creme auf hellen Flächen sichtbar.
+- Mit `fill` nimmt das ganze Label die Farbe an. Der Text wird schwarz oder weiß, je nachdem, was auf dieser Farbe mehr Kontrast hat.
+- `label` stellt dem Hex-Wert einen Namen voran, zum Beispiel `Ziegelrot #a63d24`. Ohne `label` steht nur der Hex-Wert da.
+- Der Hex-Wert bleibt immer als Text sichtbar, die Farbe ist also nie die einzige Information. Screenreader lesen Namen und Wert vor; der Punkt selbst ist dekorativ.
+
+**Atomic Design:** Atom `ColorSwatch`.
+
+Komponentenpfad innerhalb von `src/themes/base/components/`: `atoms/ColorSwatch/`.

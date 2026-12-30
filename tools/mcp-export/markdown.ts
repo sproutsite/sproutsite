@@ -337,6 +337,22 @@ export function normalizeMarkdown(
                     const label = attribute(node, 'label');
                     return typeof label === 'string' ? [paragraph(label)] : [];
                 }
+                // Inline in text and tables: the name and hex value as text.
+                if (node.name === 'ColorSwatch') {
+                    const color = attribute(node, 'color');
+                    const label = attribute(node, 'label');
+                    return typeof color === 'string'
+                        ? [
+                              {
+                                  type: 'text',
+                                  value:
+                                      typeof label === 'string'
+                                          ? `${label} ${color}`
+                                          : color,
+                              } as RootContent,
+                          ]
+                        : [];
+                }
                 if (node.name === 'ContactCard') {
                     const details = ['title', 'address', 'phone', 'email']
                         .map((name) => attribute(node, name))

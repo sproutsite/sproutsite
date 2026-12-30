@@ -6,7 +6,7 @@ tone:
 
 import { Eyebrow } from 'sproutsite/components';
 import { Alert } from 'sproutsite/components';
-import { ContentTable } from 'sproutsite/components';
+import { ColorSwatch, ContentTable } from 'sproutsite/components';
 
 <Eyebrow>Deine Website</Eyebrow>
 
@@ -65,23 +65,26 @@ Die vier Themes stellen dieselben Komponenten dar. Jeder Baustein, etwa Galerie,
 
 <ContentTable caption="Vergleich der offiziellen Themes" variant="striped" density="compact">
 
-| Merkmal                    | Default                                          | Minimal                         | Immersive                                    | Warm                                              |
-| -------------------------- | ------------------------------------------------ | ------------------------------- | -------------------------------------------- | ------------------------------------------------- |
-| Geeignet für               | Produkt- und Projekt-Websites                    | Ruhige, textreiche Websites     | Bildbetonte Websites                         | Handwerk und lokale Betriebe                      |
-| Primärfarbe                | Navy `#134b70`                                   | Salbeigrün `#2f6b5a`            | Petrol `#0e6670`                             | Ziegelrot `#a63d24`                               |
-| Weitere Farben             | Blau, Türkis, etwas Grün                         | Terrakotta auf warmem Off-White | Koralle und Pfirsich                         | Oliv und Ocker auf Creme                          |
-| Überschriften              | EB Garamond (Serifen), Gewicht 500               | Systemschrift, Gewicht 600      | Nunito, Gewicht 800                          | Nunito, Gewicht 800                               |
-| Eyebrow                    | Serifen mit Linie davor                          | Gesperrt, ohne Linie            | Mit vorangestelltem `//`                     | Kleine Pille                                      |
-| Header                     | Transparent über dem Hero                        | Weiß, über dem Inhalt           | Transparent über dem Hero                    | Transparent über dem Hero                         |
-| Hero                       | Linksbündig; Navy-Verlauf mit `ss-hero--theme-1` | Zentriert und hell              | Hoch, Text unten; Verlauf auch ohne Bild     | Linksbündig; Ziegelverlauf mit `ss-hero--theme-1` |
-| Bilder in Hero und Footer  | Unverändert                                      | Nicht angezeigt                 | In der Palette getönt                        | Fotos in Ziegeltönen getönt                       |
-| Section-Abstände           | Basisabstände                                    | Etwas kleiner                   | Größer                                       | Basisabstände                                     |
-| Ecken (Karten, Felder)     | 12 px, 8 px                                      | 6 px, 4 px                      | 20 px, pillenförmig                          | 20 px, 12 px                                      |
-| Buttons und Formularfelder | Basisgröße                                       | Basisgröße                      | Pillenförmig                                 | Etwa 20 % größer, fette Beschriftung              |
-| Karten                     | Dünner Rand, ohne Schatten                       | Flach, nur Rand                 | Ohne Rand, kräftiger Schatten, höhere Bilder | Warmer Rand, leichter Schatten                    |
-| Feature-Icons              | Abgerundetes Quadrat                             | Fast eckig                      | Kreis                                        | Abgerundetes Quadrat                              |
-| Code-Blöcke                | Petrol                                           | Petrol                          | Petrol                                       | Dunkelbraun                                       |
-| Footer                     | Dunkel, mit Wellenbild                           | Hell, ohne Bild                 | Dunkel, mit mehr Abstand                     | Dunkel, Bild getönt                               |
+| Merkmal                    | Default                                          | Minimal                                    | Immersive                                     | Warm                                              |
+| -------------------------- | ------------------------------------------------ | ------------------------------------------ | --------------------------------------------- | ------------------------------------------------- |
+| Geeignet für               | Produkt- und Projekt-Websites                    | Ruhige, textreiche Websites                | Bildbetonte Websites                          | Handwerk und lokale Betriebe                      |
+| Primärfarbe                | Navy <ColorSwatch color="#134b70" />             | Salbeigrün <ColorSwatch color="#2f6b5a" /> | Petrol <ColorSwatch color="#0e6670" />        | Ziegelrot <ColorSwatch color="#a63d24" />         |
+| Sekundärfarbe              | Türkis <ColorSwatch color="#0f766e" />           | Schiefer <ColorSwatch color="#5b6470" />   | Koralle <ColorSwatch color="#b73a26" />       | Oliv <ColorSwatch color="#566b2c" />              |
+| Akzentfarbe                | Bernstein <ColorSwatch color="#b45309" />        | Terrakotta <ColorSwatch color="#b4532a" /> | Bernstein <ColorSwatch color="#a16207" />     | Ocker <ColorSwatch color="#8f5a0a" />             |
+| Seitenhintergrund          | Weiß <ColorSwatch color="#ffffff" />             | Weiß <ColorSwatch color="#ffffff" />       | Weiß <ColorSwatch color="#ffffff" />          | Creme <ColorSwatch color="#fffaf4" />             |
+| Markenfläche               | Mitternacht <ColorSwatch color="#071a36" />      | Salbeigrün <ColorSwatch color="#2f6b5a" /> | Tiefes Petrol <ColorSwatch color="#0a2a30" /> | Espresso <ColorSwatch color="#4a1f14" />          |
+| Überschriften              | EB Garamond (Serifen), Gewicht 500               | Systemschrift, Gewicht 600                 | Nunito, Gewicht 800                           | Nunito, Gewicht 800                               |
+| Eyebrow                    | Serifen mit Linie davor                          | Gesperrt, ohne Linie                       | Mit vorangestelltem `//`                      | Kleine Pille                                      |
+| Header                     | Transparent über dem Hero                        | Weiß, über dem Inhalt                      | Transparent über dem Hero                     | Transparent über dem Hero                         |
+| Hero                       | Linksbündig; Navy-Verlauf mit `ss-hero--theme-1` | Zentriert und hell                         | Hoch, Text unten; Verlauf auch ohne Bild      | Linksbündig; Ziegelverlauf mit `ss-hero--theme-1` |
+| Bilder in Hero und Footer  | Unverändert                                      | Nicht angezeigt                            | In der Palette getönt                         | Fotos in Ziegeltönen getönt                       |
+| Section-Abstände           | Basisabstände                                    | Etwas kleiner                              | Größer                                        | Basisabstände                                     |
+| Ecken (Karten, Felder)     | 12 px, 8 px                                      | 6 px, 4 px                                 | 20 px, pillenförmig                           | 20 px, 12 px                                      |
+| Buttons und Formularfelder | Basisgröße                                       | Basisgröße                                 | Pillenförmig                                  | Etwa 20 % größer, fette Beschriftung              |
+| Karten                     | Dünner Rand, ohne Schatten                       | Flach, nur Rand                            | Ohne Rand, kräftiger Schatten, höhere Bilder  | Warmer Rand, leichter Schatten                    |
+| Feature-Icons              | Abgerundetes Quadrat                             | Fast eckig                                 | Kreis                                         | Abgerundetes Quadrat                              |
+| Code-Blöcke                | Petrol                                           | Petrol                                     | Petrol                                        | Dunkelbraun                                       |
+| Footer                     | Dunkel, mit Wellenbild                           | Hell, ohne Bild                            | Dunkel, mit mehr Abstand                      | Dunkel, Bild getönt                               |
 
 </ContentTable>
 
@@ -191,7 +194,7 @@ Erforderliche Einträge für ein unabhängiges Theme:
 
 Optionale Einträge für ein unabhängiges Theme:
 
-`SelectPanels, SelectPanel, SelectPanelVariant, VideoEmbed, EmbedConsent, ContactCard, OpeningTime`
+`SelectPanels, SelectPanel, SelectPanelVariant, VideoEmbed, EmbedConsent, ColorSwatch, ContactCard, OpeningTime`
 
 Lässt dein Theme einen optionalen Eintrag weg, nutzt Sproutsite die Basis-Version ohne Styles, und der Build nennt die Namen in einer Warnung. Bausteine, die in einer Patch-Version dazukommen, sind immer optional. Ein vollständiges Theme baut also auch nach `npm update` weiter. Pflicht werden sie frühestens mit der nächsten Minor-Version (ab 1.0.0 mit der nächsten Major-Version), und der Changelog nennt sie dann als Breaking Change. Ergänze sie in deinem Theme, sobald du sie in deinen Inhalten verwendest.
 

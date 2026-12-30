@@ -1,0 +1,45 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ColorSwatch, ContentTable } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Colors in a table
+
+**When to use:** When you compare colors, for example the paint colors of several rooms or the palettes of different designs.
+
+**Ask your agent:** “Show the paint colors per room in a table, with a color swatch before each value.”
+
+<Tabs label="Colors in a table: Preview and code" variant="border">
+    <Tab title="Preview">
+        <ContentTable caption="Paint colors per room" variant="striped">
+
+        | Room        | Walls                                   | Trim                                    |
+        | ----------- | --------------------------------------- | --------------------------------------- |
+        | Living room | Sand <ColorSwatch color="#f6ede1" />    | Olive <ColorSwatch color="#566b2c" />   |
+        | Kitchen     | Ochre <ColorSwatch color="#e0b46a" />   | Brown <ColorSwatch color="#3d2a20" />   |
+        | Hallway     | Cream <ColorSwatch color="#fffaf4" />   | Brick red <ColorSwatch color="#a63d24" /> |
+
+        </ContentTable>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch, ContentTable } from 'sproutsite/components';
+
+        <ContentTable caption="Paint colors per room" variant="striped">
+
+        | Room        | Walls                                 | Trim                                      |
+        | ----------- | ------------------------------------- | ----------------------------------------- |
+        | Living room | Sand <ColorSwatch color="#f6ede1" />  | Olive <ColorSwatch color="#566b2c" />     |
+        | Kitchen     | Ochre <ColorSwatch color="#e0b46a" /> | Brown <ColorSwatch color="#3d2a20" />     |
+        | Hallway     | Cream <ColorSwatch color="#fffaf4" /> | Brick red <ColorSwatch color="#a63d24" /> |
+
+        </ContentTable>
+        ```
+    </Tab>
+
+</Tabs>

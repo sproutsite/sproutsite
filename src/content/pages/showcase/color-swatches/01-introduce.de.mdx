@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ColorSwatch } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Farben neben ihren Werten
+
+**Wann nutzen:** Überall, wo du Farben nennst: die Rahmenfarben eines Fahrrads, die Wandfarben einer Renovierung oder die Markenfarben deines Betriebs.
+
+**So sagst du es deinem Agenten:** „Liste unsere drei Rahmenfarben auf, mit einem Farbmuster vor jedem Wert.“
+
+<Tabs label="Farben neben ihren Werten: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        - <ColorSwatch color="#a63d24" label="Ziegelrot" />
+        - <ColorSwatch color="#566b2c" label="Oliv" />
+        - <ColorSwatch color="#f6ede1" label="Sand" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch } from 'sproutsite/components';
+
+        - <ColorSwatch color="#a63d24" label="Ziegelrot" />
+        - <ColorSwatch color="#566b2c" label="Oliv" />
+        - <ColorSwatch color="#f6ede1" label="Sand" />
+        ```
+    </Tab>
+
+</Tabs>

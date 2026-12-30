@@ -1,0 +1,45 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ColorSwatch, ContentTable } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Farben in einer Tabelle
+
+**Wann nutzen:** Wenn du Farben vergleichst, zum Beispiel die Wandfarben mehrerer Räume oder die Paletten verschiedener Designs.
+
+**So sagst du es deinem Agenten:** „Zeig die Wandfarben pro Raum in einer Tabelle, mit einem Farbmuster vor jedem Wert.“
+
+<Tabs label="Farben in einer Tabelle: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <ContentTable caption="Wandfarben pro Raum" variant="striped">
+
+        | Raum         | Wände                                  | Leisten                                   |
+        | ------------ | -------------------------------------- | ----------------------------------------- |
+        | Wohnzimmer   | Sand <ColorSwatch color="#f6ede1" />   | Oliv <ColorSwatch color="#566b2c" />      |
+        | Küche        | Ocker <ColorSwatch color="#e0b46a" />  | Braun <ColorSwatch color="#3d2a20" />     |
+        | Flur         | Creme <ColorSwatch color="#fffaf4" />  | Ziegelrot <ColorSwatch color="#a63d24" /> |
+
+        </ContentTable>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch, ContentTable } from 'sproutsite/components';
+
+        <ContentTable caption="Wandfarben pro Raum" variant="striped">
+
+        | Raum       | Wände                                 | Leisten                                   |
+        | ---------- | ------------------------------------- | ----------------------------------------- |
+        | Wohnzimmer | Sand <ColorSwatch color="#f6ede1" />  | Oliv <ColorSwatch color="#566b2c" />      |
+        | Küche      | Ocker <ColorSwatch color="#e0b46a" /> | Braun <ColorSwatch color="#3d2a20" />     |
+        | Flur       | Creme <ColorSwatch color="#fffaf4" /> | Ziegelrot <ColorSwatch color="#a63d24" /> |
+
+        </ContentTable>
+        ```
+    </Tab>
+
+</Tabs>

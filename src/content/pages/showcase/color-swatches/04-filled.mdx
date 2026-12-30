@@ -1,0 +1,29 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ColorSwatch } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Filled labels
+
+**When to use:** When the color itself is the point, for example the colors of a product range or the palette of a brand. The text turns black or white automatically, so it stays readable on dark and light colors.
+
+**Ask your agent:** “Show our four brand colors as filled color labels in one line.”
+
+<Tabs label="Filled labels: Preview and code" variant="border">
+    <Tab title="Preview">
+        <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill /> <ColorSwatch color="#566b2c" label="Olive" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch } from 'sproutsite/components';
+
+        <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill /> <ColorSwatch color="#566b2c" label="Olive" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+        ```
+    </Tab>
+
+</Tabs>

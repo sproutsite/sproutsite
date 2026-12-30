@@ -29,6 +29,7 @@
 @import '../components/atoms/Avatar/Avatar.css';
 @import '../components/atoms/Badge/Badge.css';
 @import '../components/atoms/Button/Button.css';
+@import '../components/atoms/ColorSwatch/ColorSwatch.css';
 @import '../components/atoms/ContentImage/ContentImage.css';
 @import 'photoswipe/style.css' layer(components);
 @import '../components/atoms/Lightbox/Lightbox.css';

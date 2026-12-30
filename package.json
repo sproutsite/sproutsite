@@ -98,6 +98,7 @@
         "#sproutsite/carouselimage": "./src/themes/base/components/molecules/CarouselImage/CarouselImage.astro",
         "#sproutsite/mapembed": "./src/themes/base/components/molecules/MapEmbed/MapEmbed.astro",
         "#sproutsite/videoembed": "./src/themes/base/components/molecules/VideoEmbed/VideoEmbed.astro",
+        "#sproutsite/colorswatch": "./src/themes/base/components/atoms/ColorSwatch/ColorSwatch.astro",
         "#sproutsite/contactcard": "./src/themes/base/components/molecules/ContactCard/ContactCard.astro",
         "#sproutsite/openingtime": "./src/themes/base/components/molecules/OpeningTime/OpeningTime.astro",
         "#sproutsite/embedconsent": "./src/themes/base/components/molecules/EmbedConsent/EmbedConsent.astro",

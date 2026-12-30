@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ColorSwatch } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Colors next to their values
+
+**When to use:** Wherever you name colors: the frame colors of a bike, the paint colors of a renovation or the brand colors of your business.
+
+**Ask your agent:** “List our three frame colors with a color swatch in front of each value.”
+
+<Tabs label="Colors next to their values: Preview and code" variant="border">
+    <Tab title="Preview">
+        - <ColorSwatch color="#a63d24" label="Brick red" />
+        - <ColorSwatch color="#566b2c" label="Olive" />
+        - <ColorSwatch color="#f6ede1" label="Sand" />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch } from 'sproutsite/components';
+
+        - <ColorSwatch color="#a63d24" label="Brick red" />
+        - <ColorSwatch color="#566b2c" label="Olive" />
+        - <ColorSwatch color="#f6ede1" label="Sand" />
+        ```
+    </Tab>
+
+</Tabs>

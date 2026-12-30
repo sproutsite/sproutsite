@@ -107,6 +107,7 @@ const optionalThemeComponents = [
     'SelectPanelVariant',
     'VideoEmbed',
     'EmbedConsent',
+    'ColorSwatch',
     'ContactCard',
     'OpeningTime',
 ] as const;

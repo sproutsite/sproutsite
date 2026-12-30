@@ -57,6 +57,7 @@ const componentPages: Record<string, string> = {
     MapEmbed: 'showcase/maps',
     VideoEmbed: 'showcase/videos',
     EmbedConsent: 'documentation/content',
+    ColorSwatch: 'showcase/color-swatches',
     ContactCard: 'showcase/contact-cards',
     OpeningTime: 'showcase/contact-cards',
     Pricing: 'showcase/pricing',

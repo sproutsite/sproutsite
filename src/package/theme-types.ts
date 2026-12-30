@@ -137,6 +137,9 @@ export interface ThemeComponentProps {
     VideoEmbed: ComponentProps<
         typeof import('../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro').default
     >;
+    ColorSwatch: ComponentProps<
+        typeof import('../themes/base/components/atoms/ColorSwatch/ColorSwatch.astro').default
+    >;
     ContactCard: ComponentProps<
         typeof import('../themes/base/components/molecules/ContactCard/ContactCard.astro').default
     >;

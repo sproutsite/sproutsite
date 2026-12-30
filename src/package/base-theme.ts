@@ -150,6 +150,10 @@ export const baseComponents = {
         '../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro',
         import.meta.url,
     ),
+    ColorSwatch: new URL(
+        '../themes/base/components/atoms/ColorSwatch/ColorSwatch.astro',
+        import.meta.url,
+    ),
     ContactCard: new URL(
         '../themes/base/components/molecules/ContactCard/ContactCard.astro',
         import.meta.url,

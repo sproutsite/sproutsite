@@ -140,6 +140,7 @@ const mdxComponents = new Set([
     'CardActions',
     'Carousel',
     'CarouselImage',
+    'ColorSwatch',
     'Column',
     'Columns',
     'ContactCard',
@@ -2270,6 +2271,41 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'Badge accepts optional variant, style (solid, outline, soft, dash), and size props',
+                    );
+            } else if (mdxNode.name === 'ColorSwatch') {
+                usedComponents.add('ColorSwatch');
+                const attributes = mdxNode.attributes ?? [];
+                const color = attributes.find(
+                    (attribute) => attribute.name === 'color',
+                );
+                const label = attributes.find(
+                    (attribute) => attribute.name === 'label',
+                );
+                const fill = attributes.find(
+                    (attribute) => attribute.name === 'fill',
+                );
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['color', 'label', 'fill'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    typeof color?.value !== 'string' ||
+                    !/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(color.value) ||
+                    (label &&
+                        (typeof label.value !== 'string' ||
+                            !label.value.trim())) ||
+                    (fill && fill.value !== null) ||
+                    (mdxNode.children?.length ?? 0) > 0
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'ColorSwatch requires an opaque hex color such as color="#134b70"; label is optional non-empty text and fill is a boolean flag. It has no children: write <ColorSwatch color="#134b70" />',
                     );
             } else if (mdxNode.name === 'ContactCard') {
                 usedComponents.add('ContactCard');

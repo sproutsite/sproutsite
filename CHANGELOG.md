@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- `ColorSwatch` shows a color next to its hex value inside text, list items and table cells: a small dot by default, or with `fill` a label in the color itself with black or white text, whichever has more contrast. An optional `label` adds a name such as `Navy`. Independent themes without the component fall back to the base version.
 - Warm, a fourth official theme for crafts and local businesses: brick red and olive on cream, rounded Nunito headings, larger buttons and form fields, eyebrows shown as small pills, soft rounded cards and photos in the hero and footer tinted in the palette. Select it with `theme: warm` in `src/content/site.yaml` or import `warmTheme` from `sproutsite/themes`. Its default palette passes the same contrast checks as the other themes.
 
 ## [0.8.18] - 2026-12-30

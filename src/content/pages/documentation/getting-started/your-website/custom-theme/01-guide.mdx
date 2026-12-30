@@ -6,7 +6,7 @@ tone:
 
 import { Eyebrow } from 'sproutsite/components';
 import { Alert } from 'sproutsite/components';
-import { ContentTable } from 'sproutsite/components';
+import { ColorSwatch, ContentTable } from 'sproutsite/components';
 
 <Eyebrow>Your website</Eyebrow>
 
@@ -65,23 +65,26 @@ The four themes render the same components. Every building block, such as galler
 
 <ContentTable caption="Comparison of the official themes" variant="striped" density="compact">
 
-| Feature                 | Default                                             | Minimal                      | Immersive                                                | Warm                                                 |
-| ----------------------- | --------------------------------------------------- | ---------------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
-| Suited for              | Product and project websites                        | Calm, text-heavy websites    | Image-led websites                                       | Crafts and local businesses                          |
-| Primary color           | Navy `#134b70`                                      | Sage green `#2f6b5a`         | Petrol `#0e6670`                                         | Brick red `#a63d24`                                  |
-| Other colors            | Blue, teal, a little green                          | Terracotta on warm off-white | Coral and peach                                          | Olive and ochre on cream                             |
-| Headings                | EB Garamond (serif), weight 500                     | System font, weight 600      | Nunito, weight 800                                       | Nunito, weight 800                                   |
-| Eyebrow                 | Serif with a leading rule                           | Letter-spaced, no rule       | Starts with `//`                                         | Small pill                                           |
-| Header                  | Transparent over the hero                           | White, above the content     | Transparent over the hero                                | Transparent over the hero                            |
-| Hero                    | Left-aligned; navy gradient with `ss-hero--theme-1` | Centered and light           | Tall, text at the bottom; gradient also without an image | Left-aligned; brick gradient with `ss-hero--theme-1` |
-| Hero and footer images  | Shown as they are                                   | Not shown                    | Tinted in the palette                                    | Photos tinted in brick tones                         |
-| Section spacing         | Base spacing                                        | Slightly smaller             | Larger                                                   | Base spacing                                         |
-| Corners (cards, fields) | 12 px, 8 px                                         | 6 px, 4 px                   | 20 px, pill-shaped                                       | 20 px, 12 px                                         |
-| Buttons and form fields | Base size                                           | Base size                    | Pill-shaped                                              | About 20 % larger, bold labels                       |
-| Cards                   | Thin border, no shadow                              | Flat, border only            | No border, strong shadow, taller images                  | Warm border, soft shadow                             |
-| Feature icons           | Rounded square                                      | Nearly square                | Circle                                                   | Rounded square                                       |
-| Code blocks             | Petrol                                              | Petrol                       | Petrol                                                   | Dark brown                                           |
-| Footer                  | Dark, with the wave image                           | Light, without an image      | Dark, with more space                                    | Dark, image tinted                                   |
+| Feature                 | Default                                             | Minimal                                    | Immersive                                                | Warm                                                 |
+| ----------------------- | --------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------- | ---------------------------------------------------- |
+| Suited for              | Product and project websites                        | Calm, text-heavy websites                  | Image-led websites                                       | Crafts and local businesses                          |
+| Primary color           | Navy <ColorSwatch color="#134b70" />                | Sage green <ColorSwatch color="#2f6b5a" /> | Petrol <ColorSwatch color="#0e6670" />                   | Brick red <ColorSwatch color="#a63d24" />            |
+| Secondary color         | Teal <ColorSwatch color="#0f766e" />                | Slate <ColorSwatch color="#5b6470" />      | Coral <ColorSwatch color="#b73a26" />                    | Olive <ColorSwatch color="#566b2c" />                |
+| Accent color            | Amber <ColorSwatch color="#b45309" />               | Terracotta <ColorSwatch color="#b4532a" /> | Amber <ColorSwatch color="#a16207" />                    | Ochre <ColorSwatch color="#8f5a0a" />                |
+| Page background         | White <ColorSwatch color="#ffffff" />               | White <ColorSwatch color="#ffffff" />      | White <ColorSwatch color="#ffffff" />                    | Cream <ColorSwatch color="#fffaf4" />                |
+| Brand surface           | Midnight <ColorSwatch color="#071a36" />            | Sage green <ColorSwatch color="#2f6b5a" /> | Deep petrol <ColorSwatch color="#0a2a30" />              | Espresso <ColorSwatch color="#4a1f14" />             |
+| Headings                | EB Garamond (serif), weight 500                     | System font, weight 600                    | Nunito, weight 800                                       | Nunito, weight 800                                   |
+| Eyebrow                 | Serif with a leading rule                           | Letter-spaced, no rule                     | Starts with `//`                                         | Small pill                                           |
+| Header                  | Transparent over the hero                           | White, above the content                   | Transparent over the hero                                | Transparent over the hero                            |
+| Hero                    | Left-aligned; navy gradient with `ss-hero--theme-1` | Centered and light                         | Tall, text at the bottom; gradient also without an image | Left-aligned; brick gradient with `ss-hero--theme-1` |
+| Hero and footer images  | Shown as they are                                   | Not shown                                  | Tinted in the palette                                    | Photos tinted in brick tones                         |
+| Section spacing         | Base spacing                                        | Slightly smaller                           | Larger                                                   | Base spacing                                         |
+| Corners (cards, fields) | 12 px, 8 px                                         | 6 px, 4 px                                 | 20 px, pill-shaped                                       | 20 px, 12 px                                         |
+| Buttons and form fields | Base size                                           | Base size                                  | Pill-shaped                                              | About 20 % larger, bold labels                       |
+| Cards                   | Thin border, no shadow                              | Flat, border only                          | No border, strong shadow, taller images                  | Warm border, soft shadow                             |
+| Feature icons           | Rounded square                                      | Nearly square                              | Circle                                                   | Rounded square                                       |
+| Code blocks             | Petrol                                              | Petrol                                     | Petrol                                                   | Dark brown                                           |
+| Footer                  | Dark, with the wave image                           | Light, without an image                    | Dark, with more space                                    | Dark, image tinted                                   |
 
 </ContentTable>
 
@@ -191,7 +194,7 @@ Required entries for an independent theme:
 
 Optional entries for an independent theme:
 
-`SelectPanels, SelectPanel, SelectPanelVariant, VideoEmbed, EmbedConsent, ContactCard, OpeningTime`
+`SelectPanels, SelectPanel, SelectPanelVariant, VideoEmbed, EmbedConsent, ColorSwatch, ContactCard, OpeningTime`
 
 If your theme leaves out an optional entry, Sproutsite uses the base version without styles, and the build warns with the names. Components added in a patch release are always optional, so a theme that was complete keeps building after `npm update`. They become required only with the next minor release (major from 1.0.0), and the changelog lists them as a breaking change. Add them to your theme when you use them in your content.
 

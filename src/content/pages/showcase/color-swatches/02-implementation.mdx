@@ -1,0 +1,26 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+The following examples document every option for the people who set up or maintain a website, and for coding agents. Each example opens with a preview; the Code tab contains the matching MDX and imports.
+
+**How the swatch is built:**
+
+- `ColorSwatch` is an inline component: place it inside a sentence, a list item or a table cell, without children. It shows the `color` exactly as written, in every theme the same.
+- Without `fill`, a small dot in the color stands before the hex value. A thin ring keeps very light colors such as cream visible on light surfaces.
+- With `fill`, the whole label takes the color. The text turns black or white, whichever has more contrast on that color.
+- `label` adds a name before the hex value, for example `Brick red #a63d24`. Without it, only the hex value is shown.
+- The hex value always stays visible as text, so the color is never the only information. Screen readers read the name and the value; the dot itself is decorative.
+
+**Atomic Design:** Atom `ColorSwatch`.
+
+Component path within `src/themes/base/components/`: `atoms/ColorSwatch/`.

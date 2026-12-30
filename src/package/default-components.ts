@@ -35,6 +35,7 @@ export { default as Carousel } from '../themes/base/components/molecules/Carouse
 export { default as CarouselImage } from '../themes/base/components/molecules/CarouselImage/CarouselImage.astro';
 export { default as MapEmbed } from '../themes/base/components/molecules/MapEmbed/MapEmbed.astro';
 export { default as VideoEmbed } from '../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro';
+export { default as ColorSwatch } from '../themes/base/components/atoms/ColorSwatch/ColorSwatch.astro';
 export { default as ContactCard } from '../themes/base/components/molecules/ContactCard/ContactCard.astro';
 export { default as OpeningTime } from '../themes/base/components/molecules/OpeningTime/OpeningTime.astro';
 export { default as EmbedConsent } from '../themes/base/components/molecules/EmbedConsent/EmbedConsent.astro';

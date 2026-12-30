@@ -1,0 +1,29 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ColorSwatch } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Farbige Labels
+
+**Wann nutzen:** Wenn die Farbe selbst im Mittelpunkt steht, zum Beispiel die Farben einer Produktreihe oder die Palette einer Marke. Der Text wird automatisch schwarz oder weiß und bleibt so auf dunklen wie hellen Farben lesbar.
+
+**So sagst du es deinem Agenten:** „Zeig unsere vier Markenfarben als farbige Labels in einer Zeile.“
+
+<Tabs label="Farbige Labels: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill /> <ColorSwatch color="#566b2c" label="Oliv" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch } from 'sproutsite/components';
+
+        <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill /> <ColorSwatch color="#566b2c" label="Oliv" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+        ```
+    </Tab>
+
+</Tabs>
