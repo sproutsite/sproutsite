@@ -10,19 +10,27 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Farbige Labels
 
-**Wann nutzen:** Wenn die Farbe selbst im Mittelpunkt steht, zum Beispiel die Farben einer Produktreihe oder die Palette einer Marke. Der Text wird automatisch schwarz oder weiß und bleibt so auf dunklen wie hellen Farben lesbar.
+**Wann nutzen:** Wenn die Farbe selbst im Mittelpunkt steht, zum Beispiel die Farben einer Produktreihe oder die Palette einer Marke. Der Text wird automatisch schwarz oder weiß, je nachdem, was mehr Kontrast hat: Dunkle Farben bekommen weiße Schrift, helle Farben schwarze.
 
 **So sagst du es deinem Agenten:** „Zeig unsere vier Markenfarben als farbige Labels in einer Zeile.“
 
 <Tabs label="Farbige Labels: Vorschau und Code" variant="border">
     <Tab title="Vorschau">
-        <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill /> <ColorSwatch color="#566b2c" label="Oliv" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+        Markenfarben: <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill /> <ColorSwatch color="#566b2c" label="Oliv" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+
+        Dunkel: <ColorSwatch color="#071a36" label="Mitternacht" fill /> <ColorSwatch color="#134b70" label="Navy" fill /> <ColorSwatch color="#0a2a30" label="Tiefes Petrol" fill /> <ColorSwatch color="#1f2937" label="Graphit" fill />
+
+        Hell: <ColorSwatch color="#fffaf4" label="Creme" fill /> <ColorSwatch color="#c9dd7a" label="Limette" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#d9e3eb" label="Nebel" fill />
     </Tab>
     <Tab title="Code">
         ```mdx
         import { ColorSwatch } from 'sproutsite/components';
 
-        <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill /> <ColorSwatch color="#566b2c" label="Oliv" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+        Markenfarben: <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill /> <ColorSwatch color="#566b2c" label="Oliv" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+
+        Dunkel: <ColorSwatch color="#071a36" label="Mitternacht" fill /> <ColorSwatch color="#134b70" label="Navy" fill /> <ColorSwatch color="#0a2a30" label="Tiefes Petrol" fill /> <ColorSwatch color="#1f2937" label="Graphit" fill />
+
+        Hell: <ColorSwatch color="#fffaf4" label="Creme" fill /> <ColorSwatch color="#c9dd7a" label="Limette" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#d9e3eb" label="Nebel" fill />
         ```
     </Tab>
 

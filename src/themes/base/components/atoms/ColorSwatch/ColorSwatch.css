@@ -30,6 +30,8 @@
     }
 
     .ss-color-swatch--fill {
+        /* Keeps wrapped rows of labels apart. */
+        margin-block: 0.125em;
         padding: 0.125em 0.5em;
         border-radius: var(--radius-selector);
         color: var(--ss-color-swatch-content);

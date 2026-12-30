@@ -1,0 +1,32 @@
+---
+tone: brand
+fullWidth: true
+---
+
+import { ColorSwatch } from 'sproutsite/components';
+
+## Colors on a dark surface
+
+**When to use:** In a dark section, for example a brand-colored area on the homepage. Dots take the light text color of the section, and their thin ring keeps even very dark colors visible.
+
+**Ask your agent:** “Show our three product colors in the dark section as color dots with their names.”
+
+The examples sit directly on the dark section, without a preview box:
+
+- <ColorSwatch color="#071a36" label="Midnight" />
+- <ColorSwatch color="#a63d24" label="Brick red" />
+- <ColorSwatch color="#fffaf4" label="Cream" />
+
+Filled: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Lime" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill />
+
+```mdx
+import { ColorSwatch } from 'sproutsite/components';
+
+- <ColorSwatch color="#071a36" label="Midnight" />
+- <ColorSwatch color="#a63d24" label="Brick red" />
+- <ColorSwatch color="#fffaf4" label="Cream" />
+
+Filled: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Lime" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill />
+```
+
+On a dark surface, filled labels in light or medium colors stand out best. A very dark filled label hardly differs from the background; use a dot for such colors.

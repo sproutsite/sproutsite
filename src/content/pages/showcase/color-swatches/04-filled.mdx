@@ -10,19 +10,27 @@ import { Tabs, Tab } from 'sproutsite/components';
 
 ## Filled labels
 
-**When to use:** When the color itself is the point, for example the colors of a product range or the palette of a brand. The text turns black or white automatically, so it stays readable on dark and light colors.
+**When to use:** When the color itself is the point, for example the colors of a product range or the palette of a brand. The text turns black or white automatically, whichever has more contrast: dark colors get white text, light colors black text.
 
 **Ask your agent:** “Show our four brand colors as filled color labels in one line.”
 
 <Tabs label="Filled labels: Preview and code" variant="border">
     <Tab title="Preview">
-        <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill /> <ColorSwatch color="#566b2c" label="Olive" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+        Brand colors: <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill /> <ColorSwatch color="#566b2c" label="Olive" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+
+        Dark: <ColorSwatch color="#071a36" label="Midnight" fill /> <ColorSwatch color="#134b70" label="Navy" fill /> <ColorSwatch color="#0a2a30" label="Deep petrol" fill /> <ColorSwatch color="#1f2937" label="Graphite" fill />
+
+        Light: <ColorSwatch color="#fffaf4" label="Cream" fill /> <ColorSwatch color="#c9dd7a" label="Lime" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#d9e3eb" label="Mist" fill />
     </Tab>
     <Tab title="Code">
         ```mdx
         import { ColorSwatch } from 'sproutsite/components';
 
-        <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill /> <ColorSwatch color="#566b2c" label="Olive" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+        Brand colors: <ColorSwatch color="#4a1f14" label="Espresso" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill /> <ColorSwatch color="#566b2c" label="Olive" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill />
+
+        Dark: <ColorSwatch color="#071a36" label="Midnight" fill /> <ColorSwatch color="#134b70" label="Navy" fill /> <ColorSwatch color="#0a2a30" label="Deep petrol" fill /> <ColorSwatch color="#1f2937" label="Graphite" fill />
+
+        Light: <ColorSwatch color="#fffaf4" label="Cream" fill /> <ColorSwatch color="#c9dd7a" label="Lime" fill /> <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#d9e3eb" label="Mist" fill />
         ```
     </Tab>
 
