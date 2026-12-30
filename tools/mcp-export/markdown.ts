@@ -337,6 +337,24 @@ export function normalizeMarkdown(
                     const label = attribute(node, 'label');
                     return typeof label === 'string' ? [paragraph(label)] : [];
                 }
+                if (node.name === 'ContactCard') {
+                    const details = ['title', 'address', 'phone', 'email']
+                        .map((name) => attribute(node, name))
+                        .filter((value) => typeof value === 'string');
+                    const note = attribute(node, 'note');
+                    return [
+                        paragraph(`Contact: ${details.join(', ')}`),
+                        ...children,
+                        ...(typeof note === 'string' ? [paragraph(note)] : []),
+                    ];
+                }
+                if (node.name === 'OpeningTime') {
+                    const days = attribute(node, 'days');
+                    const hours = attribute(node, 'hours');
+                    return typeof days === 'string' && typeof hours === 'string'
+                        ? [paragraph(`${days}: ${hours}`)]
+                        : [];
+                }
                 if (node.name === 'PricingPlan') {
                     const name = attribute(node, 'name');
                     const price = attribute(node, 'price');

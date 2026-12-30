@@ -137,6 +137,12 @@ export interface ThemeComponentProps {
     VideoEmbed: ComponentProps<
         typeof import('../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro').default
     >;
+    ContactCard: ComponentProps<
+        typeof import('../themes/base/components/molecules/ContactCard/ContactCard.astro').default
+    >;
+    OpeningTime: ComponentProps<
+        typeof import('../themes/base/components/molecules/OpeningTime/OpeningTime.astro').default
+    >;
     EmbedConsent: ComponentProps<
         typeof import('../themes/base/components/molecules/EmbedConsent/EmbedConsent.astro').default
     >;

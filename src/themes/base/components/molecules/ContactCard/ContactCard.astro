@@ -1,0 +1,123 @@
+---
+import Icon from '#sproutsite/icon';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+import { t } from '../../../i18n/index.js';
+
+/**
+ * Address, phone, email and opening hours of a business in one card. The
+ * opening hours are OpeningTime children, one row each. A comma in the
+ * address starts a new line. At least one detail or opening time is needed.
+ */
+interface Props {
+    /** Name shown as the card heading, for example the business name. */
+    title: string;
+    /** Postal address; each comma starts a new line. */
+    address?: string;
+    /** Phone number as written, for example +49 351 1234567. */
+    phone?: string;
+    /** Email address. */
+    email?: string;
+    /** Optional short line below the opening hours, for example on holidays. */
+    note?: string;
+    /** Heading level of the title. Default 3. */
+    headingLevel?: 2 | 3 | 4 | 5 | 6;
+}
+const { title, address, phone, email, note, headingLevel = 3 } = Astro.props;
+if (!title?.trim()) throw new Error('ContactCard requires a non-empty title.');
+for (const [key, value] of [
+    ['address', address],
+    ['phone', phone],
+    ['email', email],
+    ['note', note],
+] as const)
+    if (value !== undefined && !value.trim())
+        throw new Error(`ContactCard ${key} must not be empty.`);
+if (phone !== undefined && !/^\+?[0-9(][0-9 ()/-]*[0-9]$/.test(phone.trim()))
+    throw new Error(
+        'ContactCard phone may only contain digits, spaces, (, ), / and -, with an optional leading +.',
+    );
+if (email !== undefined && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+    throw new Error(
+        'ContactCard email must be an address such as info@example.com.',
+    );
+if (![2, 3, 4, 5, 6].includes(headingLevel))
+    throw new Error('ContactCard headingLevel must be 2, 3, 4, 5, or 6.');
+const hasHours = Astro.slots.has('default');
+if (!address && !phone && !email && !hasHours)
+    throw new Error(
+        'ContactCard needs an address, phone, email or OpeningTime children.',
+    );
+const site = loadSiteConfig(Astro.currentLocale);
+const locale = supportedLocale(site.i18n.locale);
+const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+const addressLines = address
+    ?.split(',')
+    .map((line) => line.trim())
+    .filter(Boolean);
+const phoneHref = phone && `tel:${phone.replace(/[^+0-9]/g, '')}`;
+---
+
+<div class="ss-contact-card not-prose">
+    <Heading class="ss-contact-card__title">{title}</Heading>
+    <div class="ss-contact-card__body">
+        {(address || phone || email) && (
+            <dl class="ss-contact-card__details">
+                {addressLines && (
+                    <div class="ss-contact-card__detail">
+                        <dt>
+                            <Icon name="MapPin" size={18} />
+                            {t(locale, 'contactAddress')}
+                        </dt>
+                        <dd>
+                            <address>
+                                {addressLines.map((line, index) => (
+                                    <>
+                                        {index > 0 && <br />}
+                                        {line}
+                                    </>
+                                ))}
+                            </address>
+                        </dd>
+                    </div>
+                )}
+                {phone && (
+                    <div class="ss-contact-card__detail">
+                        <dt>
+                            <Icon name="Phone" size={18} />
+                            {t(locale, 'contactPhone')}
+                        </dt>
+                        <dd>
+                            <a href={phoneHref}>{phone.trim()}</a>
+                        </dd>
+                    </div>
+                )}
+                {email && (
+                    <div class="ss-contact-card__detail">
+                        <dt>
+                            <Icon name="Mail" size={18} />
+                            {t(locale, 'contactEmail')}
+                        </dt>
+                        <dd>
+                            <a href={`mailto:${email.trim()}`}>
+                                {email.trim()}
+                            </a>
+                        </dd>
+                    </div>
+                )}
+            </dl>
+        )}
+        {hasHours && (
+            <div class="ss-contact-card__hours">
+                <p class="ss-contact-card__label">
+                    <Icon name="Clock" size={18} />
+                    {t(locale, 'contactHours')}
+                </p>
+                <dl class="ss-contact-card__times">
+                    <slot />
+                </dl>
+                {note && <p class="ss-contact-card__note">{note}</p>}
+            </div>
+        )}
+    </div>
+</div>

@@ -64,6 +64,10 @@ mapOpen: Open in {service}
 videoLoad: Play video
 videoNotice: Playing the video transfers data such as your IP address to {recipient}.
 videoOpen: Watch on {service}
+contactAddress: Address
+contactPhone: Phone
+contactEmail: Email
+contactHours: Opening hours
 embedConsentScript: Turn on JavaScript to see which maps and videos load automatically in this browser.
 embedConsentEmpty: No map or video service loads automatically in this browser.
 embedConsentList: 'These services load automatically in this browser:'

@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="ContactCard properties">
+
+| Property       | Default  | Accepted values                                                                  |
+| -------------- | -------- | -------------------------------------------------------------------------------- |
+| `title`        | Required | Heading of the card, for example your business name                              |
+| `address`      | None     | Postal address; each comma starts a new line                                     |
+| `phone`        | None     | Digits, spaces, `(`, `)`, `/` and `-`, with an optional leading `+`              |
+| `email`        | None     | An email address such as `hello@example.com`                                     |
+| `note`         | None     | Short line below the opening hours; needs at least one `OpeningTime`             |
+| `headingLevel` | `{3}`    | `{2}` to `{6}`, to fit the card heading into the page outline                    |
+| Content        | None     | Only `OpeningTime` rows; the card needs at least one detail or one `OpeningTime` |
+
+</ContentTable>
+
+<ContentTable caption="OpeningTime properties">
+
+| Property | Default  | Accepted values                                                |
+| -------- | -------- | -------------------------------------------------------------- |
+| `days`   | Required | Days of the row, for example `Monday to Friday`                |
+| `hours`  | Required | Opening hours as written, for example `8:00–17:00` or `Closed` |
+
+</ContentTable>
+
+Keep opening hours short: one row per group of days with the same hours. Seasonal changes or holidays fit into `note`.
+
+Storybook shows the components under **Molecules/ContactCard**.

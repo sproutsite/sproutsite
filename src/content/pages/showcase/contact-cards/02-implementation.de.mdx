@@ -1,0 +1,28 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details für die Umsetzung
+
+Die folgenden Beispiele dokumentieren jede Option für alle, die eine Website einrichten oder pflegen, und für Coding-Agenten. Jedes Beispiel öffnet mit einer Vorschau; der Tab „Code“ enthält das passende MDX mit Imports.
+
+**So ist die Karte aufgebaut:**
+
+- `ContactCard` zeigt `title` als Überschrift (standardmäßig Ebene 3) und die Angaben als Beschreibungsliste mit sichtbaren Bezeichnungen: Adresse, Telefon und E-Mail. Die Bezeichnungen folgen der Sprache der Seite.
+- Jedes Komma in `address` beginnt eine neue Zeile. `Altmarkt 1, 01067 Dresden` zeigt Straße und Ort also in zwei Zeilen. Die Adresse ist als `<address>` ausgezeichnet.
+- `phone` wird zu einem `tel:`-Link, `email` zu einem `mailto:`-Link. Die Telefonnummer erscheint so, wie du sie schreibst; der Link enthält nur Ziffern und ein führendes `+`.
+- Jedes `OpeningTime` ist eine Zeile der Öffnungszeiten, links `days`, rechts `hours`. Schreib beides so, wie Besucher es lesen sollen, zum Beispiel `Montag bis Freitag` und `8:00–17:00 Uhr` oder `Geschlossen`. `note` fügt eine kurze Zeile unter den Öffnungszeiten hinzu und braucht mindestens ein `OpeningTime`.
+- Außer `title` ist alles optional, die Karte braucht aber mindestens eine Angabe oder eine Öffnungszeit. Auf breiten Bildschirmen stehen Kontaktangaben und Öffnungszeiten nebeneinander, auf dem Handy untereinander.
+
+**Deine Angaben:** Die Karte zeigt genau, was du schreibst. Nutze also deine öffentlichen geschäftlichen Kontaktdaten. Die Betreiberangaben für das Impressum kommen dagegen über `LegalIdentity` aus der `.env`; siehe [Kontakt und Betreiberangaben](/dokumentation/einstieg/deine-website/kontakt-und-betreiberangaben/).
+
+**Atomic Design:** Moleküle `ContactCard` und `OpeningTime`; `OpeningTime` wird nur innerhalb von `ContactCard` verwendet.
+
+Komponentenpfade innerhalb von `src/themes/base/components/`: `molecules/ContactCard/` und `molecules/OpeningTime/`.

@@ -1,0 +1,43 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ContactCard, OpeningTime } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Address, phone and opening hours at a glance
+
+**When to use:** On the contact page, in the footer area of the homepage or on a landing page, wherever visitors should reach you or come by.
+
+**Ask your agent:** “Add a contact card with our address, phone number, email and opening hours to the contact page. On public holidays we are closed.”
+
+<Tabs label="Address, phone and opening hours at a glance: Preview and code" variant="border">
+    <Tab title="Preview">
+        <ContactCard title="Ferncastle IT" address="Altmarkt 1, 01067 Dresden" phone="+49 351 1234567" email="hello@example.com" note="Closed on public holidays.">
+            <OpeningTime days="Monday to Friday" hours="8:00–17:00" />
+            <OpeningTime days="Saturday" hours="9:00–12:00" />
+            <OpeningTime days="Sunday" hours="Closed" />
+        </ContactCard>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ContactCard, OpeningTime } from 'sproutsite/components';
+
+        <ContactCard
+            title="Ferncastle IT"
+            address="Altmarkt 1, 01067 Dresden"
+            phone="+49 351 1234567"
+            email="hello@example.com"
+            note="Closed on public holidays."
+        >
+            <OpeningTime days="Monday to Friday" hours="8:00–17:00" />
+            <OpeningTime days="Saturday" hours="9:00–12:00" />
+            <OpeningTime days="Sunday" hours="Closed" />
+        </ContactCard>
+        ```
+    </Tab>
+
+</Tabs>

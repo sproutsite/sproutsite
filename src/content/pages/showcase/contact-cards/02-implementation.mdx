@@ -1,0 +1,28 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+The following examples document every option for the people who set up or maintain a website, and for coding agents. Each example opens with a preview; the Code tab contains the matching MDX and imports.
+
+**How the card is built:**
+
+- `ContactCard` shows the `title` as a heading (level 3 by default) and the details as a description list with visible labels: address, phone and email. The labels follow the page language.
+- Each comma in `address` starts a new line, so `Altmarkt 1, 01067 Dresden` shows street and town on separate lines. The address is marked up as `<address>`.
+- `phone` becomes a `tel:` link, `email` a `mailto:` link. The phone number is shown as written; the link keeps only digits and a leading `+`.
+- Each `OpeningTime` is one row of the opening hours, with `days` on the left and `hours` on the right. Write both as visitors should read them, for example `Monday to Friday` and `8:00–17:00`, or `Closed`. `note` adds a short line below the rows and needs at least one `OpeningTime`.
+- Every part is optional except `title`, but the card needs at least one detail or opening time. On wide screens contact details and opening hours sit side by side; on phones they stack.
+
+**Your details:** The card shows exactly what you write, so use your public business contact details. Operator details for the legal notice come from `.env` through `LegalIdentity` instead; see [contact and operator details](/documentation/getting-started/your-website/contact-and-legal/).
+
+**Atomic Design:** Molecules `ContactCard` and `OpeningTime`; `OpeningTime` is used only inside `ContactCard`.
+
+Component paths within `src/themes/base/components/`: `molecules/ContactCard/` and `molecules/OpeningTime/`.

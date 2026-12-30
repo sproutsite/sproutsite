@@ -1,0 +1,64 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ContactCard, MapEmbed, OpeningTime } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Kontaktkarte neben einer Karte
+
+**Wann nutzen:** Wenn Besucher persönlich zu dir kommen. Die Kontaktkarte nennt die Angaben, die Landkarte zeigt den Weg.
+
+**Frag deinen Agenten:** „Setz unsere Kontaktkarte nach links und rechts daneben eine quadratische OpenStreetMap-Karte mit unserer Adresse.“
+
+<Tabs label="Kontaktkarte neben einer Karte: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Columns>
+            <Column span={5}>
+                <ContactCard title="Ferncastle IT" address="Altmarkt 1, 01067 Dresden" phone="+49 351 1234567">
+                    <OpeningTime days="Montag bis Freitag" hours="8:00–17:00 Uhr" />
+                </ContactCard>
+            </Column>
+
+            <Column span={7}>
+                <MapEmbed provider="openstreetmap" title="Ferncastle IT in Dresden" lat={51.0504} lon={13.7384} zoom={15} aspect="square" privacyPolicy="/datenschutz/" />
+            </Column>
+
+        </Columns>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ContactCard, MapEmbed, OpeningTime } from 'sproutsite/components';
+        import { Column, Columns } from 'sproutsite/components';
+
+        <Columns>
+            <Column span={5}>
+                <ContactCard
+                    title="Ferncastle IT"
+                    address="Altmarkt 1, 01067 Dresden"
+                    phone="+49 351 1234567"
+                >
+                    <OpeningTime days="Montag bis Freitag" hours="8:00–17:00 Uhr" />
+                </ContactCard>
+            </Column>
+
+            <Column span={7}>
+                <MapEmbed
+                    provider="openstreetmap"
+                    title="Ferncastle IT in Dresden"
+                    lat={51.0504}
+                    lon={13.7384}
+                    zoom={15}
+                    aspect="square"
+                    privacyPolicy="/datenschutz/"
+                />
+            </Column>
+        </Columns>
+        ```
+    </Tab>
+
+</Tabs>

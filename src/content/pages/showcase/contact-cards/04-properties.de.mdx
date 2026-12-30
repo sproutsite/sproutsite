@@ -1,0 +1,40 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Jeden Teil konfigurieren</Eyebrow>
+
+## Eigenschaften und passende Einsätze
+
+<ContentTable caption="Eigenschaften von ContactCard">
+
+| Eigenschaft    | Standard | Erlaubte Werte                                                                            |
+| -------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `title`        | Pflicht  | Überschrift der Karte, zum Beispiel dein Firmenname                                       |
+| `address`      | Keiner   | Postanschrift; jedes Komma beginnt eine neue Zeile                                        |
+| `phone`        | Keiner   | Ziffern, Leerzeichen, `(`, `)`, `/` und `-`, optional mit führendem `+`                   |
+| `email`        | Keiner   | Eine E-Mail-Adresse wie `hallo@example.com`                                               |
+| `note`         | Keiner   | Kurze Zeile unter den Öffnungszeiten; braucht mindestens ein `OpeningTime`                |
+| `headingLevel` | `{3}`    | `{2}` bis `{6}`, damit die Überschrift in die Gliederung der Seite passt                  |
+| Inhalt         | Keiner   | Nur `OpeningTime`-Zeilen; die Karte braucht mindestens eine Angabe oder ein `OpeningTime` |
+
+</ContentTable>
+
+<ContentTable caption="Eigenschaften von OpeningTime">
+
+| Eigenschaft | Standard | Erlaubte Werte                                                                   |
+| ----------- | -------- | -------------------------------------------------------------------------------- |
+| `days`      | Pflicht  | Tage der Zeile, zum Beispiel `Montag bis Freitag`                                |
+| `hours`     | Pflicht  | Öffnungszeiten wie geschrieben, zum Beispiel `8:00–17:00 Uhr` oder `Geschlossen` |
+
+</ContentTable>
+
+Halte die Öffnungszeiten kurz: eine Zeile je Gruppe von Tagen mit denselben Zeiten. Saisonale Änderungen oder Feiertage passen in `note`.
+
+Storybook zeigt die Bausteine unter **Molecules/ContactCard**.

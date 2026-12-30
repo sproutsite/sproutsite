@@ -1,0 +1,24 @@
+/* One row of opening hours: days on the left, hours on the right. */
+@layer components {
+    .ss-opening-time {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        padding-block: 0.5rem;
+        border-block-end: 1px solid var(--color-base-300);
+
+        &:last-child {
+            border-block-end: 0;
+        }
+
+        dt {
+            font-weight: 600;
+        }
+
+        dd {
+            margin: 0;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+}

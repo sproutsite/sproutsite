@@ -64,6 +64,10 @@ mapOpen: In {service} öffnen
 videoLoad: Video abspielen
 videoNotice: Beim Abspielen des Videos werden Daten wie deine IP-Adresse an {recipient} übertragen.
 videoOpen: Auf {service} ansehen
+contactAddress: Adresse
+contactPhone: Telefon
+contactEmail: E-Mail
+contactHours: Öffnungszeiten
 embedConsentScript: Aktiviere JavaScript, um zu sehen, welche Karten und Videos in diesem Browser automatisch laden.
 embedConsentEmpty: In diesem Browser lädt kein Karten- oder Videodienst automatisch.
 embedConsentList: 'Diese Dienste laden in diesem Browser automatisch:'

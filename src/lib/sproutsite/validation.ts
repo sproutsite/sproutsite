@@ -142,6 +142,7 @@ const mdxComponents = new Set([
     'CarouselImage',
     'Column',
     'Columns',
+    'ContactCard',
     'ContentImage',
     'ContentTable',
     'EmbedConsent',
@@ -155,6 +156,7 @@ const mdxComponents = new Set([
     'LegalIdentity',
     'MapEmbed',
     'Mockup',
+    'OpeningTime',
     'Pricing',
     'PricingPlan',
     'PrivacyInfrastructure',
@@ -300,6 +302,7 @@ function validateMdxLayout(
     const validatedCarouselImages = new Set<MdxNode>();
     const validatedStats = new Set<MdxNode>();
     const validatedPricingPlans = new Set<MdxNode>();
+    const validatedOpeningTimes = new Set<MdxNode>();
     const validatedTimelineItems = new Set<MdxNode>();
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
@@ -2267,6 +2270,103 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'Badge accepts optional variant, style (solid, outline, soft, dash), and size props',
+                    );
+            } else if (mdxNode.name === 'ContactCard') {
+                usedComponents.add('ContactCard');
+                const attributes = mdxNode.attributes ?? [];
+                const children = mdxNode.children ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const optionalText = (name: string) => {
+                    const entry = value(name);
+                    return (
+                        entry === undefined ||
+                        (typeof entry === 'string' && entry.trim() !== '')
+                    );
+                };
+                const times = children.filter(
+                    (child) =>
+                        child.type === 'mdxJsxFlowElement' &&
+                        child.name === 'OpeningTime',
+                );
+                const headingLevel = value('headingLevel');
+                const level =
+                    headingLevel !== null &&
+                    typeof headingLevel === 'object' &&
+                    typeof headingLevel?.value === 'string'
+                        ? Number(headingLevel.value)
+                        : undefined;
+                const phone = value('phone');
+                const email = value('email');
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            ![
+                                'title',
+                                'address',
+                                'phone',
+                                'email',
+                                'note',
+                                'headingLevel',
+                            ].includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    typeof value('title') !== 'string' ||
+                    !String(value('title')).trim() ||
+                    !optionalText('address') ||
+                    !optionalText('phone') ||
+                    !optionalText('email') ||
+                    !optionalText('note') ||
+                    (typeof phone === 'string' &&
+                        !/^\+?[0-9(][0-9 ()/-]*[0-9]$/.test(phone.trim())) ||
+                    (typeof email === 'string' &&
+                        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) ||
+                    (headingLevel !== undefined &&
+                        (level === undefined ||
+                            ![2, 3, 4, 5, 6].includes(level))) ||
+                    (value('note') !== undefined && times.length === 0) ||
+                    (value('address') === undefined &&
+                        phone === undefined &&
+                        email === undefined &&
+                        times.length === 0) ||
+                    children.some(
+                        (child) =>
+                            !times.includes(child) &&
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'ContactCard requires a non-empty title and accepts address, phone (digits, spaces, (, ), / and -, optional leading +), email, note (only with opening times) and headingLevel={2} to {6}. Its only children are OpeningTime rows; it needs at least one detail or opening time.',
+                    );
+                times.forEach((time) => validatedOpeningTimes.add(time));
+            } else if (mdxNode.name === 'OpeningTime') {
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                if (
+                    !validatedOpeningTimes.has(mdxNode) ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['days', 'hours'].includes(attribute.name ?? ''),
+                    ) ||
+                    attributes.length !== 2 ||
+                    typeof value('days') !== 'string' ||
+                    !String(value('days')).trim() ||
+                    typeof value('hours') !== 'string' ||
+                    !String(value('hours')).trim() ||
+                    (mdxNode.children?.length ?? 0) > 0
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'OpeningTime must be a direct child of ContactCard and requires non-empty days and hours, for example days="Monday to Friday" hours="9:00–17:00". It has no children.',
                     );
             } else if (mdxNode.name === 'EmbedConsent') {
                 usedComponents.add('EmbedConsent');

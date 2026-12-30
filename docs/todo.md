@@ -118,8 +118,11 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
     4. **Charts** (Chart.js or similar). These are needed only now and then. Prefer static SVG generated at build time over browser JavaScript. Always include the data as a table alternative for accessibility.
     5. **Smaller sections:**
         - a logo strip for customers or partners;
-        - a prominent call-to-action banner;
-        - an opening hours and contact card.
+        - a prominent call-to-action banner.
+    6. **More DaisyUI-based components** (proposed 2026-12-30, not yet decided):
+        - **Pagination** for long lists, for example the blog overview once it has many articles. Needs a decision on static pages per list page (`/blog/2/`) and their sitemap and canonical rules.
+        - **`Kbd`** for keyboard shortcuts in documentation and blog articles, for example <kbd>Ctrl</kbd> + <kbd>K</kbd> for search. An inline component, so check how MDX validation handles inline components first.
+        - **Single form fields** beyond the fixed `Form` variants, for example a select or a date field. Only useful together with a form endpoint that accepts them; decide after the next form request from a real website.
 
     Deliberately left out: modal, drawer, dock, toast, dropdown, countdown, rating, progress, loading, skeleton, swap, indicator, chat bubble and diff.
 

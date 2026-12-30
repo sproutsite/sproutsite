@@ -150,6 +150,14 @@ export const baseComponents = {
         '../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro',
         import.meta.url,
     ),
+    ContactCard: new URL(
+        '../themes/base/components/molecules/ContactCard/ContactCard.astro',
+        import.meta.url,
+    ),
+    OpeningTime: new URL(
+        '../themes/base/components/molecules/OpeningTime/OpeningTime.astro',
+        import.meta.url,
+    ),
     EmbedConsent: new URL(
         '../themes/base/components/molecules/EmbedConsent/EmbedConsent.astro',
         import.meta.url,

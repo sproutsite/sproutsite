@@ -1,0 +1,17 @@
+---
+/** One row of opening hours inside ContactCard, for example Monday to Friday, 9:00–17:00. */
+interface Props {
+    /** Days the row applies to, for example Monday to Friday. */
+    days: string;
+    /** Opening hours as written, for example 9:00–17:00 or Closed. */
+    hours: string;
+}
+const { days, hours } = Astro.props;
+if (!days?.trim() || !hours?.trim())
+    throw new Error('OpeningTime requires non-empty days and hours.');
+---
+
+<div class="ss-opening-time">
+    <dt>{days.trim()}</dt>
+    <dd>{hours.trim()}</dd>
+</div>

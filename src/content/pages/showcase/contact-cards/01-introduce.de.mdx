@@ -1,0 +1,43 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { ContactCard, OpeningTime } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Adresse, Telefon und Öffnungszeiten auf einen Blick
+
+**Wann nutzen:** Auf der Kontaktseite, am Ende der Startseite oder auf einer Landingpage, überall dort, wo Besucher dich erreichen oder vorbeikommen sollen.
+
+**Frag deinen Agenten:** „Füge auf der Kontaktseite eine Kontaktkarte mit unserer Adresse, Telefonnummer, E-Mail und den Öffnungszeiten ein. An Feiertagen haben wir geschlossen.“
+
+<Tabs label="Adresse, Telefon und Öffnungszeiten auf einen Blick: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <ContactCard title="Ferncastle IT" address="Altmarkt 1, 01067 Dresden" phone="+49 351 1234567" email="hallo@example.com" note="An Feiertagen geschlossen.">
+            <OpeningTime days="Montag bis Freitag" hours="8:00–17:00 Uhr" />
+            <OpeningTime days="Samstag" hours="9:00–12:00 Uhr" />
+            <OpeningTime days="Sonntag" hours="Geschlossen" />
+        </ContactCard>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ContactCard, OpeningTime } from 'sproutsite/components';
+
+        <ContactCard
+            title="Ferncastle IT"
+            address="Altmarkt 1, 01067 Dresden"
+            phone="+49 351 1234567"
+            email="hallo@example.com"
+            note="An Feiertagen geschlossen."
+        >
+            <OpeningTime days="Montag bis Freitag" hours="8:00–17:00 Uhr" />
+            <OpeningTime days="Samstag" hours="9:00–12:00 Uhr" />
+            <OpeningTime days="Sonntag" hours="Geschlossen" />
+        </ContactCard>
+        ```
+    </Tab>
+
+</Tabs>
