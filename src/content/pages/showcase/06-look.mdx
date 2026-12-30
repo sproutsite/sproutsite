@@ -5,6 +5,10 @@ tone:
 fullWidth: true
 ---
 
+import typographyImage from './_assets/typography.png';
+import listsImage from './_assets/lists.png';
+import navigationImage from './_assets/navigation.png';
+import breadcrumbsImage from './_assets/breadcrumbs.png';
 import sectionsImage from './_assets/sections.png';
 import foundationsImage from './_assets/foundations.png';
 import iconsImage from './_assets/icons.png';
@@ -15,11 +19,59 @@ import { Eyebrow } from 'sproutsite/components';
 
 <Eyebrow>Design</Eyebrow>
 
-## Look and feel
+## Page structure and design
 
-See the colors, surfaces and details of the design.
+Text, navigation and the colors, surfaces and details of the design.
 
 <Columns>
+    <Column span={3}>
+        <Card image={typographyImage} imageAlt="Three-dimensional typography board with letterforms, headings, text lines and a list.">
+            ### Text and headings
+
+            Headings, paragraphs, links and quotes that are easy to read.
+
+            <CardActions>
+                [View typography](/showcase/typography/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={listsImage} imageAlt="White panel with three bullet points.">
+            ### Lists
+
+            Bulleted and numbered lists, and lists with an icon in front of each item.
+
+            <CardActions>
+                [View lists](/showcase/lists/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={navigationImage} imageAlt="Three-dimensional website navigation with an active menu item, globe and dropdown.">
+            ### Navigation
+
+            The menu, the active page and links between your pages.
+
+            <CardActions>
+                [View navigation](/showcase/navigation/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={breadcrumbsImage} imageAlt="A home icon followed by two page markers, separated by chevrons.">
+            ### Breadcrumbs
+
+            Show where a page sits and lead back to the overview.
+
+            <CardActions>
+                [View breadcrumbs](/showcase/breadcrumbs/)
+            </CardActions>
+        </Card>
+    </Column>
+
     <Column span={3}>
         <Card image={sectionsImage} imageAlt="Three-dimensional page sections with alternating pale and navy surfaces.">
             ### Sections and surfaces

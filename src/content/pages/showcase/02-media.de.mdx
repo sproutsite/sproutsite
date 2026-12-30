@@ -1,0 +1,71 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import imagesImage from './_assets/images.png';
+import galleryImage from './_assets/gallery.png';
+import carouselImage from './_assets/carousel.png';
+import videosImage from './_assets/videos.png';
+import { Card, CardActions } from 'sproutsite/components';
+import { Column, Columns } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Bilder</Eyebrow>
+
+## Bilder und Videos
+
+Zeig deine Arbeit, deine Räume oder deine Produkte in Bildern und Videos.
+
+<Columns>
+    <Column span={3}>
+        <Card image={imagesImage} imageAlt="Dreidimensionale Bildrahmen mit Landschaftsmotiven in breitem, quadratischem und hohem Format.">
+            ### Bilder
+
+            Fotos und Grafiken im Breit-, Quadrat- oder Hochformat, automatisch optimiert.
+
+            <CardActions>
+                [Bilder ansehen](/showcase/images/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={galleryImage} imageAlt="Sechs Landschaftsbilder in zwei Reihen mit einer Lupe auf dem letzten Bild.">
+            ### Galerie
+
+            Mehrere Fotos in einem kompakten Raster. Jedes öffnet sich groß, mit Zoom auf dem Handy.
+
+            <CardActions>
+                [Galerie ansehen](/showcase/galerie/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={carouselImage} imageAlt="Drei Landschaftsbilder mit Pfeilen zum Blättern und drei Punkten zur Positionsanzeige.">
+            ### Karussell
+
+            Bilder in einer Reihe zum Durchwischen. Jedes öffnet sich groß, wie in der Galerie.
+
+            <CardActions>
+                [Karussell ansehen](/showcase/karussell/)
+            </CardActions>
+        </Card>
+    </Column>
+
+    <Column span={3}>
+        <Card image={videosImage} imageAlt="Videovorschau eines Bergsees mit Wiedergabetaste und Fortschrittsbalken.">
+            ### Videos
+
+            Ein YouTube-Video mit deinem eigenen Vorschaubild. Es lädt erst nach einem Klick.
+
+            <CardActions>
+                [Videos ansehen](/showcase/videos/)
+            </CardActions>
+        </Card>
+    </Column>
+
+</Columns>
