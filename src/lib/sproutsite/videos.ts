@@ -4,6 +4,9 @@ export const videoProviders = {
         service: 'youtube',
         name: 'YouTube',
         recipient: 'Google',
+        // Privacy-enhanced domain: it sets no cookies before playback.
+        embedUrl: 'https://www.youtube-nocookie.com/embed/',
+        watchUrl: 'https://www.youtube.com/watch',
     },
 } as const;
 
@@ -27,16 +30,13 @@ export function videoSourceError(
         return 'VideoEmbed start must be a whole number of seconds, 0 or more.';
 }
 
-/**
- * Address of the player, loaded only after consent. YouTube uses its
- * privacy-enhanced domain, which sets no cookies before playback.
- */
+/** Address of the player, loaded only after consent. */
 export function videoEmbedUrl(
     provider: VideoProvider,
     { id, start }: VideoSource,
     options: { language: string },
 ): string {
-    const url = new URL(`https://www.youtube-nocookie.com/embed/${id}`);
+    const url = new URL(id, videoProviders[provider].embedUrl);
     // Suggestions at the end come only from the same channel.
     url.searchParams.set('rel', '0');
     url.searchParams.set('hl', options.language);
@@ -49,7 +49,7 @@ export function videoOpenUrl(
     provider: VideoProvider,
     { id, start }: VideoSource,
 ): string {
-    const url = new URL('https://www.youtube.com/watch');
+    const url = new URL(videoProviders[provider].watchUrl);
     url.searchParams.set('v', id);
     if (start) url.searchParams.set('t', `${start}s`);
     return url.href;
