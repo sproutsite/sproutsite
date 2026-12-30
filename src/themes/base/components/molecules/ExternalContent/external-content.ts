@@ -2,38 +2,21 @@
 // JavaScript the placeholder stays, and the provider link below it still works.
 // “Always load” is stored per service in localStorage for 180 days; it then
 // loads every placeholder of that service, on this page and on later visits.
-// A module, so its helper names stay local.
-export {};
+import { consentExpiry, storeConsent } from './consent-storage';
 
-const lifetime = 180 * 24 * 60 * 60 * 1000;
-
-function storageKey(element: HTMLElement) {
-    return `sproutsite:external-content:${element.dataset.ssExternalBase ?? '/'}:${element.dataset.ssExternal}`;
+function base(element: HTMLElement) {
+    return element.dataset.ssExternalBase ?? '/';
 }
 
 function remembered(element: HTMLElement): boolean {
-    try {
-        const saved = JSON.parse(
-            localStorage.getItem(storageKey(element)) ?? 'null',
-        ) as { expires?: unknown } | null;
-        return typeof saved?.expires === 'number' && saved.expires > Date.now();
-    } catch {
-        // Unavailable storage is treated as no saved choice.
-        return false;
-    }
+    return (
+        consentExpiry(base(element), element.dataset.ssExternal ?? '') !==
+        undefined
+    );
 }
 
 function remember(element: HTMLElement, allow: boolean) {
-    try {
-        if (allow)
-            localStorage.setItem(
-                storageKey(element),
-                JSON.stringify({ expires: Date.now() + lifetime }),
-            );
-        else localStorage.removeItem(storageKey(element));
-    } catch {
-        // Without storage the content still loads for this page view.
-    }
+    storeConsent(base(element), element.dataset.ssExternal ?? '', allow);
 }
 
 function sameService(element: HTMLElement) {

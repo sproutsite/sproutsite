@@ -16,7 +16,7 @@ Die folgenden Beispiele dokumentieren jede Option für die Personen, die eine We
 **So funktioniert die Karte:**
 
 - Bis jemand auf „Karte laden“ klickt, fragt die Seite nichts beim Kartendienst an. Der Platzhalter zeigt Titel, Adresse, einen Hinweis darauf, was beim Laden übertragen wird, einen Link zur Datenschutzerklärung und einen Link, der den Ort auf der Website des Kartendienstes öffnet.
-- „OpenStreetMap immer laden“ oder „Google Maps immer laden“ wird 180 Tage im Browser des Besuchers gespeichert (`localStorage`), getrennt für jeden Dienst. Danach laden alle Karten dieses Dienstes auf der Seite und bei späteren Besuchen sofort. Ein Link unter der geladenen Karte nimmt die Freigabe zurück.
+- „OpenStreetMap immer laden“ oder „Google Maps immer laden“ wird 180 Tage im Browser des Besuchers gespeichert (`localStorage`), getrennt für jeden Dienst. Danach laden alle Karten dieses Dienstes auf der Seite und bei späteren Besuchen sofort. Ein Link unter der geladenen Karte nimmt die Freigabe zurück. [`EmbedConsent`](/dokumentation/inhalte/#site-config-gespeicherte-freigaben-für-karten-und-videos-widerrufen) in deiner Datenschutzerklärung widerruft alle Dienste auf einmal.
 - Die Auswahl ist unabhängig vom Statistik-Banner. Websites ohne Statistik brauchen für Karten keinen Banner.
 - Nach dem Klick erhält die Karte den Tastaturfokus. Ohne JavaScript bleibt der Platzhalter stehen, und der Link zum Kartendienst funktioniert weiterhin.
 

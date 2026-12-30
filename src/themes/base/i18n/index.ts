@@ -72,6 +72,12 @@ const messagesSchema = z
         videoLoad: z.string().trim().min(1),
         videoNotice: z.string().trim().min(1),
         videoOpen: z.string().trim().min(1),
+        embedConsentScript: z.string().trim().min(1),
+        embedConsentEmpty: z.string().trim().min(1),
+        embedConsentList: z.string().trim().min(1),
+        embedConsentUntil: z.string().trim().min(1),
+        embedConsentRevoke: z.string().trim().min(1),
+        embedConsentRevoked: z.string().trim().min(1),
     })
     .strict();
 

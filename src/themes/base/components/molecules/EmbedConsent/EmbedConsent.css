@@ -1,0 +1,38 @@
+/* Stored map and video choices on the privacy policy. */
+@layer components {
+    .ss-embed-consent {
+        display: grid;
+        gap: 0.75rem;
+        justify-items: start;
+        margin-block: 1.25rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-box);
+        background: var(--color-base-100);
+        color: var(--color-base-content);
+
+        p {
+            margin: 0;
+        }
+
+        [data-ss-embed-consent-stored]:not([hidden]) {
+            display: grid;
+            gap: 0.75rem;
+            justify-items: start;
+        }
+
+        .ss-embed-consent__list {
+            margin: 0;
+            padding-inline-start: 1.25rem;
+            list-style: disc;
+        }
+
+        .ss-embed-consent__status:empty {
+            display: none;
+        }
+
+        .ss-embed-consent__status:focus {
+            outline: none;
+        }
+    }
+}

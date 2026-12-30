@@ -35,6 +35,7 @@ export { default as Carousel } from '../themes/base/components/molecules/Carouse
 export { default as CarouselImage } from '../themes/base/components/molecules/CarouselImage/CarouselImage.astro';
 export { default as MapEmbed } from '../themes/base/components/molecules/MapEmbed/MapEmbed.astro';
 export { default as VideoEmbed } from '../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro';
+export { default as EmbedConsent } from '../themes/base/components/molecules/EmbedConsent/EmbedConsent.astro';
 export { default as Pricing } from '../themes/base/components/molecules/Pricing/Pricing.astro';
 export { default as PricingPlan } from '../themes/base/components/molecules/PricingPlan/PricingPlan.astro';
 export { default as Column } from '../themes/base/components/layout/Column/Column.astro';

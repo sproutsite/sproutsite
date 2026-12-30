@@ -17,7 +17,7 @@ The following examples document every option for the people who set up or mainta
 
 - Until a visitor clicks “Play video”, the page requests nothing from YouTube. The placeholder shows the title, a notice on what playing transfers, a link to the privacy policy and a link that opens the video on youtube.com.
 - The click loads the player from `youtube-nocookie.com`, YouTube's privacy-enhanced domain, and starts the video right away. Suggestions at the end come only from the same channel.
-- “Always load YouTube” is stored in the visitor's browser (`localStorage`) for 180 days. It loads every YouTube video on the page and on later visits, without starting them. A link below the loaded video withdraws it. Maps and videos are stored separately.
+- “Always load YouTube” is stored in the visitor's browser (`localStorage`) for 180 days. It loads every YouTube video on the page and on later visits, without starting them. A link below the loaded video withdraws it. [`EmbedConsent`](/documentation/content/#site-config-withdraw-stored-map-and-video-choices) in your privacy policy withdraws all services at once. Maps and videos are stored separately.
 - The choice is independent of the statistics banner. After the click the player takes the keyboard focus. Without JavaScript the placeholder stays and the link to YouTube still works.
 
 **Video ID:** The `id` is the part after `v=` in the YouTube address, for example `37aEF6uFIPs` in `https://www.youtube.com/watch?v=37aEF6uFIPs`. In a short link such as `https://youtu.be/37aEF6uFIPs` it is the part after the slash.

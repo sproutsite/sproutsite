@@ -421,6 +421,12 @@ export function normalizeMarkdown(
                           ]
                         : [];
                 }
+                if (node.name === 'EmbedConsent')
+                    return [
+                        paragraph(
+                            'Stored map and video choices, with a button that withdraws them.',
+                        ),
+                    ];
                 if (node.name === 'VideoEmbed') {
                     const title = attribute(node, 'title');
                     return typeof title === 'string'

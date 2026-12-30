@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- `EmbedConsent` lists the map and video services a visitor's browser loads automatically after “Always load”, with the date each choice expires, and withdraws all of them with one button. Place `<EmbedConsent />` in your privacy policy where you describe embedded content; it has no props.
+
 ## [0.8.16] - 2026-12-30
 
 ### Added

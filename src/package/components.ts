@@ -35,6 +35,7 @@ export { default as Carousel } from '#sproutsite/carousel';
 export { default as CarouselImage } from '#sproutsite/carouselimage';
 export { default as MapEmbed } from '#sproutsite/mapembed';
 export { default as VideoEmbed } from '#sproutsite/videoembed';
+export { default as EmbedConsent } from '#sproutsite/embedconsent';
 export { default as Pricing } from '#sproutsite/pricing';
 export { default as PricingPlan } from '#sproutsite/pricing-plan';
 export { default as Column } from '#sproutsite/column';

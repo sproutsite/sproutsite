@@ -150,6 +150,10 @@ export const baseComponents = {
         '../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro',
         import.meta.url,
     ),
+    EmbedConsent: new URL(
+        '../themes/base/components/molecules/EmbedConsent/EmbedConsent.astro',
+        import.meta.url,
+    ),
     Pricing: new URL(
         '../themes/base/components/molecules/Pricing/Pricing.astro',
         import.meta.url,

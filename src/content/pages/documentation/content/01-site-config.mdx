@@ -259,6 +259,22 @@ Leave `PRIVACY_LOG_RETENTION_DAYS` empty until a time-based policy is implemente
 
 `PRIVACY_EMAIL_RETENTION_MONTHS` records the chosen maximum for completed ordinary inquiries in the active mailbox. Copies and backups require separate verification. These variables change the published text; they do not configure the server or mailbox or delete data.
 
+### Withdraw stored map and video choices
+
+`MapEmbed` and `VideoEmbed` offer **Always load …** per service. `EmbedConsent` lists the services this browser currently loads automatically, each with the date the choice expires, and withdraws all of them with one button. Place it in your privacy policy where you describe embedded content. It has no props:
+
+```mdx
+import { EmbedConsent } from 'sproutsite/components';
+
+### Consent and withdrawal
+
+You can withdraw this choice below a map or video, or for all services here.
+
+<EmbedConsent />
+```
+
+It knows OpenStreetMap, Google Maps and YouTube and reads the choices stored for your website's `base`. Without stored choices it says that no service loads automatically. Without JavaScript nothing is stored, and it asks the visitor to turn JavaScript on. Content that is already loaded stays until the page is reloaded.
+
 ### Keys for embedded services
 
 `MapEmbed provider="google"` reads `GOOGLE_MAPS_EMBED_KEY` from the same `.env`: the key of the Maps Embed API, restricted in the Google Cloud console to your domain and to that API. Builds of pages with a Google map stop without a valid key; the dev preview shows a note on the placeholder. OpenStreetMap needs no key. The [maps Showcase](/showcase/maps/) explains how to create the key.

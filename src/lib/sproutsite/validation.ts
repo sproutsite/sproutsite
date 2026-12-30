@@ -144,6 +144,7 @@ const mdxComponents = new Set([
     'Columns',
     'ContentImage',
     'ContentTable',
+    'EmbedConsent',
     'Eyebrow',
     'Feature',
     'Form',
@@ -2266,6 +2267,17 @@ function validateMdxLayout(
                         contentRoot,
                         path,
                         'Badge accepts optional variant, style (solid, outline, soft, dash), and size props',
+                    );
+            } else if (mdxNode.name === 'EmbedConsent') {
+                usedComponents.add('EmbedConsent');
+                if (
+                    (mdxNode.attributes?.length ?? 0) > 0 ||
+                    (mdxNode.children?.length ?? 0) > 0
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'EmbedConsent has no props and no children: write <EmbedConsent />',
                     );
             } else if (mdxNode.name === 'PrivacyInfrastructure') {
                 usedComponents.add('PrivacyInfrastructure');

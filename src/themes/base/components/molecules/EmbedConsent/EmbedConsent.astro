@@ -1,0 +1,64 @@
+---
+import { mapProviders } from '../../../../../lib/sproutsite/maps.js';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+import { videoProviders } from '../../../../../lib/sproutsite/videos.js';
+import { t } from '../../../i18n/index.js';
+
+/**
+ * Lists the map and video services this browser loads automatically after
+ * “Always load” in MapEmbed or VideoEmbed, and withdraws all of them with one
+ * button. Meant for the privacy policy; it has no props. Without JavaScript
+ * nothing is stored, so it only asks the visitor to turn it on.
+ */
+const site = loadSiteConfig(Astro.currentLocale);
+const locale = supportedLocale(site.i18n.locale);
+const services = [
+    ...Object.values(mapProviders),
+    ...Object.values(videoProviders),
+].map(({ service, name }) => ({ service, name }));
+---
+
+<div
+    class="ss-embed-consent not-prose"
+    data-ss-embed-consent
+    data-ss-embed-consent-base={site.base}
+    data-ss-embed-consent-locale={locale}
+>
+    <p data-ss-embed-consent-script>{t(locale, 'embedConsentScript')}</p>
+    <p data-ss-embed-consent-empty hidden>
+        {t(locale, 'embedConsentEmpty')}
+    </p>
+    <div data-ss-embed-consent-stored hidden>
+        <p>{t(locale, 'embedConsentList')}</p>
+        <ul class="ss-embed-consent__list">
+            {services.map(({ service, name }) => (
+                <li data-ss-embed-consent-service={service} hidden>
+                    <strong>{name}</strong>{' '}
+                    <span
+                        data-ss-embed-consent-until
+                        data-template={t(locale, 'embedConsentUntil')}
+                    ></span>
+                </li>
+            ))}
+        </ul>
+        <button
+            class="btn btn-primary btn-sm"
+            type="button"
+            data-ss-embed-consent-revoke
+        >
+            {t(locale, 'embedConsentRevoke')}
+        </button>
+    </div>
+    <p
+        class="ss-embed-consent__status"
+        role="status"
+        tabindex="-1"
+        data-ss-embed-consent-status
+        data-message={t(locale, 'embedConsentRevoked')}
+    ></p>
+</div>
+
+<script>
+    import './embed-consent';
+</script>

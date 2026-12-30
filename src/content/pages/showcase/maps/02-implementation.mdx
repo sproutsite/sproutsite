@@ -16,7 +16,7 @@ The following examples document every option for the people who set up or mainta
 **How the map works:**
 
 - Until a visitor clicks “Load map”, the page requests nothing from the map service. The placeholder shows the title, the address, a notice on what loading transfers, a link to the privacy policy and a link that opens the location on the map service's website.
-- “Always load OpenStreetMap” or “Always load Google Maps” is stored in the visitor's browser (`localStorage`) for 180 days, separately for each service. It loads every map of that service on the page and on later visits. A link below the loaded map withdraws it.
+- “Always load OpenStreetMap” or “Always load Google Maps” is stored in the visitor's browser (`localStorage`) for 180 days, separately for each service. It loads every map of that service on the page and on later visits. A link below the loaded map withdraws it. [`EmbedConsent`](/documentation/content/#site-config-withdraw-stored-map-and-video-choices) in your privacy policy withdraws all services at once.
 - The choice is independent of the statistics banner. Websites without statistics need no banner for maps.
 - After the click the map takes the keyboard focus. Without JavaScript the placeholder stays and the link to the map service still works.
 

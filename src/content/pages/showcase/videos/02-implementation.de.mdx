@@ -17,7 +17,7 @@ Die folgenden Beispiele dokumentieren jede Option für die Personen, die eine We
 
 - Bis jemand auf „Video abspielen“ klickt, fragt die Seite nichts bei YouTube an. Der Platzhalter zeigt den Titel, einen Hinweis darauf, was beim Abspielen übertragen wird, einen Link zur Datenschutzerklärung und einen Link, der das Video auf youtube.com öffnet.
 - Der Klick lädt den Player von `youtube-nocookie.com`, der datenschutzfreundlicheren Domain von YouTube, und startet das Video sofort. Vorschläge am Ende stammen nur aus demselben Kanal.
-- „YouTube immer laden“ wird 180 Tage im Browser des Besuchers gespeichert (`localStorage`). Danach laden alle YouTube-Videos auf der Seite und bei späteren Besuchen sofort, ohne von selbst zu starten. Ein Link unter dem geladenen Video nimmt die Freigabe zurück. Karten und Videos werden getrennt gespeichert.
+- „YouTube immer laden“ wird 180 Tage im Browser des Besuchers gespeichert (`localStorage`). Danach laden alle YouTube-Videos auf der Seite und bei späteren Besuchen sofort, ohne von selbst zu starten. Ein Link unter dem geladenen Video nimmt die Freigabe zurück. [`EmbedConsent`](/dokumentation/inhalte/#site-config-gespeicherte-freigaben-für-karten-und-videos-widerrufen) in deiner Datenschutzerklärung widerruft alle Dienste auf einmal. Karten und Videos werden getrennt gespeichert.
 - Die Auswahl ist unabhängig vom Statistik-Banner. Nach dem Klick erhält der Player den Tastaturfokus. Ohne JavaScript bleibt der Platzhalter stehen, und der Link zu YouTube funktioniert weiterhin.
 
 **Video-ID:** Die `id` ist der Teil nach `v=` in der YouTube-Adresse, zum Beispiel `37aEF6uFIPs` in `https://www.youtube.com/watch?v=37aEF6uFIPs`. In einem Kurzlink wie `https://youtu.be/37aEF6uFIPs` ist es der Teil nach dem Schrägstrich.

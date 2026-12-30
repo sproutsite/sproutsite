@@ -69,6 +69,7 @@
 @import '../components/molecules/ExternalContent/ExternalContent.css';
 @import '../components/molecules/MapEmbed/MapEmbed.css';
 @import '../components/molecules/VideoEmbed/VideoEmbed.css';
+@import '../components/molecules/EmbedConsent/EmbedConsent.css';
 @import '../components/organisms/Header/Header.css';
 @import '../components/organisms/Footer/Footer.css';
 @import '../components/organisms/Hero/Hero.css';
