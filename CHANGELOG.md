@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.20] - 2026-12-30
+
 ### Changed
 
 - Minimal: the footer is sage green like the hero instead of white, with light text and the logo's on-dark variant (`srcOnDark`). The decorative footer image stays hidden.
