@@ -150,6 +150,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 
 ## Code quality
 
+- **ContentTable label in English.** `ContentTable.astro` sets `aria-label` to the fixed German text `Tabellenbereich: {caption}`, so screen readers announce German on English pages. Move the prefix into the theme messages (`src/themes/base/i18n/`, en and de) and add a test. A fix, so a patch release. (~30 min)
 - **Guard component docs in the MCP export.** Extend `scripts/verify-mcp-export.ts` so every page mapped in `tools/mcp-export/snapshot.ts` must contain at least one code example with the component import; today the check only ensures that pages are exported.
 - **Split `validateMdxLayout`.** Step 1 (counters → set) is done. The import patterns are replaced by one list of importable components (`mdxComponents`). Next: one validator per component.
 - **Further locales.** Step 1 (central `locales.ts`) is done. Next: derive file suffixes from `i18n.locales`, generalize validation, sitemap, error pages and theme messages, and test with a third locale fixture.
