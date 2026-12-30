@@ -16,7 +16,7 @@ Keep your content files and change how your website looks. For color and typogra
 
 ### Choose an official theme
 
-Sproutsite includes four themes. They render the same content with the same components, so you can switch at any time without editing pages.
+Sproutsite includes five themes. They render the same content with the same components, so you can switch at any time without editing pages.
 
 | Theme                                               | Descriptor       | Look                                                                                                                                                                                                                                                                                                                    |
 | --------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -24,10 +24,11 @@ Sproutsite includes four themes. They render the same content with the same comp
 | [Minimal](https://demo-minimal.sproutsite.dev/)     | `minimalTheme`   | Light and quiet: a white header above the content, centered heroes, system fonts, flat cards and more white space. Sage green on warm off-white with a terracotta accent. Decorative background images in the hero and footer are not shown.                                                                            |
 | [Immersive](https://demo-immersive.sproutsite.dev/) | `immersiveTheme` | Image-led: tall heroes with the text at the bottom, bold Nunito headings, eyebrows that start with `//` and rounded cards. Deep-sea petrol with coral and peach accents; background images are tinted in these colors. A hero without a background image gets a gradient in your brand colors instead.                  |
 | Warm                                                | `warmTheme`      | For crafts and local businesses: rounded Nunito headings, larger buttons and form fields, eyebrows shown as small pills and soft rounded cards. Brick red and olive on cream with an ochre accent; photos in the hero and footer are tinted in these colors. A hero with `ss-hero--theme-1` gets a deep brick gradient. |
+| Studio                                              | `studioTheme`    | For architecture, agencies and creative work: a light hero with a dot grid and a vermilion glow, a very large and tight title, the hero photo as a large image below the title, square corners, and lines instead of boxes and shadows. Near black on white with a vermilion accent.                                    |
 
-Each linked theme name opens its live demo: the same complete website, built with that theme, so you can compare them page by page. Warm has no live demo yet; preview it in your own website with `SPROUTSITE_THEME=warm npm run dev`.
+Each linked theme name opens its live demo: the same complete website, built with that theme, so you can compare them page by page. Studio has no live demo yet; preview it in your own website with `SPROUTSITE_THEME=studio npm run dev`.
 
-For a new website, choose the theme when you create it, for example `npm create sproutsite@latest my-website -- --theme minimal`. The generator does not offer Warm yet; set it in `site.yaml` afterwards. To switch later, set `theme` in `src/content/site.yaml`:
+For a new website, choose the theme when you create it, for example `npm create sproutsite@latest my-website -- --theme minimal`. The generator does not offer Warm and Studio yet; set them in `site.yaml` afterwards. To switch later, set `theme` in `src/content/site.yaml`:
 
 ```yaml
 theme: minimal
@@ -55,40 +56,40 @@ Restart `npm run dev` after the change; the dev server reminds you when `theme` 
 - **Content, URLs and metadata** do not change. Search engines see the same pages.
 - **Settings in `site.yaml`** apply in every theme: colors, logo, navigation and footer. Each theme brings its own colors; the colors you set under `colors` replace only those roles, and the rest comes from the selected theme. Fonts set under `typography` override the theme's fonts; omit them to use the theme's choice.
 - **Your CSS** in `src/styles/custom.css` and other files listed under `styles` still loads last and wins. Review rules you wrote for the previous theme, for example for the dark Default header.
-- **Hero classes** such as `ss-hero--theme-1` belong to the theme that defines them. Default draws its navy gradient with it and Warm a brick gradient; Minimal and Immersive ignore it.
+- **Hero classes** such as `ss-hero--theme-1` belong to the theme that defines them. Default draws its navy gradient with it and Warm a brick gradient; Minimal, Immersive and Studio ignore it.
 
 Styles load in a fixed order: the shared base of the official themes, the selected theme, your own theme files, and finally the files listed under `styles` in `astro.config.ts`. The shared base is internal; it cannot be selected on its own.
 
 ### Compare the official themes
 
-The four themes render the same components. Every building block, such as galleries, carousels, pricing tables, maps and forms, works in each of them; only the presentation differs.
+The five themes render the same components. Every building block, such as galleries, carousels, pricing tables, maps and forms, works in each of them; only the presentation differs.
 
 <ContentTable caption="Comparison of the official themes" variant="striped" density="compact">
 
-| Feature                 | Default                                             | Minimal                                    | Immersive                                                | Warm                                                 |
-| ----------------------- | --------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------- | ---------------------------------------------------- |
-| Suited for              | Product and project websites                        | Calm, text-heavy websites                  | Image-led websites                                       | Crafts and local businesses                          |
-| Primary color           | Navy <ColorSwatch color="#134b70" />                | Sage green <ColorSwatch color="#2f6b5a" /> | Petrol <ColorSwatch color="#0e6670" />                   | Brick red <ColorSwatch color="#a63d24" />            |
-| Secondary color         | Teal <ColorSwatch color="#0f766e" />                | Slate <ColorSwatch color="#5b6470" />      | Coral <ColorSwatch color="#b73a26" />                    | Olive <ColorSwatch color="#566b2c" />                |
-| Accent color            | Amber <ColorSwatch color="#b45309" />               | Terracotta <ColorSwatch color="#b4532a" /> | Amber <ColorSwatch color="#a16207" />                    | Ochre <ColorSwatch color="#8f5a0a" />                |
-| Page background         | White <ColorSwatch color="#ffffff" />               | White <ColorSwatch color="#ffffff" />      | White <ColorSwatch color="#ffffff" />                    | Cream <ColorSwatch color="#fffaf4" />                |
-| Brand surface           | Midnight <ColorSwatch color="#071a36" />            | Sage green <ColorSwatch color="#2f6b5a" /> | Deep petrol <ColorSwatch color="#0a2a30" />              | Espresso <ColorSwatch color="#4a1f14" />             |
-| Headings                | EB Garamond (serif), weight 500                     | System font, weight 600                    | Nunito, weight 800                                       | Nunito, weight 800                                   |
-| Eyebrow                 | Serif with a leading rule                           | Letter-spaced, no rule                     | Starts with `//`                                         | Small pill                                           |
-| Header                  | Transparent over the hero                           | White, above the content                   | Transparent over the hero                                | Transparent over the hero                            |
-| Hero                    | Left-aligned; navy gradient with `ss-hero--theme-1` | Centered and light                         | Tall, text at the bottom; gradient also without an image | Left-aligned; brick gradient with `ss-hero--theme-1` |
-| Hero and footer images  | Shown as they are                                   | Not shown                                  | Tinted in the palette                                    | Photos tinted in brick tones                         |
-| Section spacing         | Base spacing                                        | Slightly smaller                           | Larger                                                   | Base spacing                                         |
-| Corners (cards, fields) | 12 px, 8 px                                         | 6 px, 4 px                                 | 20 px, pill-shaped                                       | 20 px, 12 px                                         |
-| Buttons and form fields | Base size                                           | Base size                                  | Pill-shaped                                              | About 20 % larger, bold labels                       |
-| Cards                   | Thin border, no shadow                              | Flat, border only                          | No border, strong shadow, taller images                  | Warm border, soft shadow                             |
-| Feature icons           | Rounded square                                      | Nearly square                              | Circle                                                   | Rounded square                                       |
-| Code blocks             | Petrol                                              | Petrol                                     | Petrol                                                   | Dark brown                                           |
-| Footer                  | Dark, with the wave image                           | Sage green, without an image               | Dark, with more space                                    | Dark, image tinted                                   |
+| Feature                 | Default                                             | Minimal                                    | Immersive                                                | Warm                                                 | Studio                                                                       |
+| ----------------------- | --------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Suited for              | Product and project websites                        | Calm, text-heavy websites                  | Image-led websites                                       | Crafts and local businesses                          | Architecture, agencies and creative work                                     |
+| Primary color           | Navy <ColorSwatch color="#134b70" />                | Sage green <ColorSwatch color="#2f6b5a" /> | Petrol <ColorSwatch color="#0e6670" />                   | Brick red <ColorSwatch color="#a63d24" />            | Near black <ColorSwatch color="#141414" />                                   |
+| Secondary color         | Teal <ColorSwatch color="#0f766e" />                | Slate <ColorSwatch color="#5b6470" />      | Coral <ColorSwatch color="#b73a26" />                    | Olive <ColorSwatch color="#566b2c" />                | Stone gray <ColorSwatch color="#5c5a55" />                                   |
+| Accent color            | Amber <ColorSwatch color="#b45309" />               | Terracotta <ColorSwatch color="#b4532a" /> | Amber <ColorSwatch color="#a16207" />                    | Ochre <ColorSwatch color="#8f5a0a" />                | Vermilion <ColorSwatch color="#c4381c" />                                    |
+| Page background         | White <ColorSwatch color="#ffffff" />               | White <ColorSwatch color="#ffffff" />      | White <ColorSwatch color="#ffffff" />                    | Cream <ColorSwatch color="#fffaf4" />                | White <ColorSwatch color="#ffffff" />                                        |
+| Brand surface           | Midnight <ColorSwatch color="#071a36" />            | Sage green <ColorSwatch color="#2f6b5a" /> | Deep petrol <ColorSwatch color="#0a2a30" />              | Espresso <ColorSwatch color="#4a1f14" />             | Near black <ColorSwatch color="#141414" />                                   |
+| Headings                | EB Garamond (serif), weight 500                     | System font, weight 600                    | Nunito, weight 800                                       | Nunito, weight 800                                   | System font, weight 600, very large and tight                                |
+| Eyebrow                 | Serif with a leading rule                           | Letter-spaced, no rule                     | Starts with `//`                                         | Small pill                                           | Small capitals after a short line                                            |
+| Header                  | Transparent over the hero                           | White, above the content                   | Transparent over the hero                                | Transparent over the hero                            | White with a black line, navigation in small capitals                        |
+| Hero                    | Left-aligned; navy gradient with `ss-hero--theme-1` | Centered and light                         | Tall, text at the bottom; gradient also without an image | Left-aligned; brick gradient with `ss-hero--theme-1` | Always light: a dot grid with a vermilion glow and a very large title        |
+| Hero and footer images  | Shown as they are                                   | Not shown                                  | Tinted in the palette                                    | Photos tinted in brick tones                         | Hero photo as a large image below the title; SVGs and footer image not shown |
+| Section spacing         | Base spacing                                        | Slightly smaller                           | Larger                                                   | Base spacing                                         | Much larger                                                                  |
+| Corners (cards, fields) | 12 px, 8 px                                         | 6 px, 4 px                                 | 20 px, pill-shaped                                       | 20 px, 12 px                                         | Square                                                                       |
+| Buttons and form fields | Base size                                           | Base size                                  | Pill-shaped                                              | About 20 % larger, bold labels                       | Square; the second hero button is underlined text                            |
+| Cards                   | Thin border, no shadow                              | Flat, border only                          | No border, strong shadow, taller images                  | Warm border, soft shadow                             | No box: a black line on top, no shadow                                       |
+| Feature icons           | Rounded square                                      | Nearly square                              | Circle                                                   | Rounded square                                       | Square                                                                       |
+| Code blocks             | Petrol                                              | Petrol                                     | Petrol                                                   | Dark brown                                           | Near black                                                                   |
+| Footer                  | Dark, with the wave image                           | Sage green, without an image               | Dark, with more space                                    | Dark, image tinted                                   | Near black, without an image                                                 |
 
 </ContentTable>
 
-Colors and fonts set in `site.yaml` take precedence in every theme. Status colors for info, success, warning and error are the same in all four.
+Colors and fonts set in `site.yaml` take precedence in every theme. Status colors for info, success, warning and error are the same in all five.
 
 ### Select a local theme
 

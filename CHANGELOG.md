@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Studio, a fifth official theme for architecture offices, agencies and creative work: near black on white with a vermilion accent, a light hero with a dot grid and a soft vermilion glow, very large and tightly set titles, the hero photo shown as a large image below the title, square corners, cards made of a line instead of a box, and more space between sections. Select it with `theme: studio` in `site.yaml` or `SPROUTSITE_THEME=studio`.
+
 ## [0.8.20] - 2026-12-30
 
 ### Changed

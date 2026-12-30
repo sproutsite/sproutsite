@@ -14,15 +14,16 @@ This guide is for Sproutsite contributors editing `src/themes/`. Use the [websit
 
 ### Base and themes
 
-The official themes Default, Minimal, Immersive and Warm share an internal base in `src/themes/base/`. It holds every Astro component, the page layouts, the palette mapping and the shared CSS. Each theme adds one stylesheet with its own identity:
+The official themes Default, Minimal, Immersive, Warm and Studio share an internal base in `src/themes/base/`. It holds every Astro component, the page layouts, the palette mapping and the shared CSS. Each theme adds one stylesheet with its own identity:
 
-| Directory               | Contains                                                                                                          |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `src/themes/base/`      | Components, layouts, foundations, tones, fonts and branding assets; style entry `styles/base.css`.                |
-| `src/themes/default/`   | The Sproutsite look; style entry `styles/theme.css`, theme-specific component CSS in `styles/components/`.        |
-| `src/themes/minimal/`   | Light surfaces, system fonts, flat components; style entry `styles/theme.css`.                                    |
-| `src/themes/immersive/` | Tall image-led heroes, bold display type, rounded cards; style entry `styles/theme.css`.                          |
-| `src/themes/warm/`      | Brick and olive on cream, rounded Nunito headings, larger buttons, pill eyebrows; style entry `styles/theme.css`. |
+| Directory               | Contains                                                                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/themes/base/`      | Components, layouts, foundations, tones, fonts and branding assets; style entry `styles/base.css`.                                                    |
+| `src/themes/default/`   | The Sproutsite look; style entry `styles/theme.css`, theme-specific component CSS in `styles/components/`.                                            |
+| `src/themes/minimal/`   | Light surfaces, system fonts, flat components; style entry `styles/theme.css`.                                                                        |
+| `src/themes/immersive/` | Tall image-led heroes, bold display type, rounded cards; style entry `styles/theme.css`.                                                              |
+| `src/themes/warm/`      | Brick and olive on cream, rounded Nunito headings, larger buttons, pill eyebrows; style entry `styles/theme.css`.                                     |
+| `src/themes/studio/`    | Near black on white with a vermilion accent, a light dotted hero with very large type, square corners and line cards; style entry `styles/theme.css`. |
 
 The descriptors live in `src/package/themes.ts`; the internal `baseTheme` lives in `src/package/base-theme.ts` and is not exported. Every official theme extends it, so styles load as base, theme, then website styles.
 
@@ -36,11 +37,11 @@ Global foundations live in `src/themes/base/styles/foundation/`; semantic sectio
 
 ### Preview another theme
 
-To compare all four official themes, run `npm run preview:themes`. It builds the demo in Default, Minimal, Immersive and Warm one after another, which takes about three minutes, and then serves them at `http://localhost:4331/` to `http://localhost:4334/`. There is no live reload: run the command again after a change, or limit it to the themes you need, for example `npm run preview:themes -- minimal immersive`. Ctrl+C stops the servers. To start a single theme, use `SPROUTSITE_THEME=minimal npm run dev` or `SPROUTSITE_THEME=immersive npm run dev`. The starter preview takes `--theme`, for example `npm run dev:starter -- --language en --theme immersive`. The starter content shows the themes more clearly, because the demo fixes its fonts and hero background in `site.yaml`.
+To compare all five official themes, run `npm run preview:themes`. It builds the demo in Default, Minimal, Immersive, Warm and Studio one after another, which takes about four minutes, and then serves them at `http://localhost:4331/` to `http://localhost:4335/`. There is no live reload: run the command again after a change, or limit it to the themes you need, for example `npm run preview:themes -- minimal immersive`. Ctrl+C stops the servers. To start a single theme, use `SPROUTSITE_THEME=minimal npm run dev` or `SPROUTSITE_THEME=immersive npm run dev`. The starter preview takes `--theme`, for example `npm run dev:starter -- --language en --theme immersive`. The starter content shows the themes more clearly, because the demo fixes its fonts and hero background in `site.yaml`.
 
 ### Reuse the existing design
 
-Each official theme has its own default palette in `src/themes/base/colors.ts`, selected by the descriptor's `colors` field: Default uses navy, blue, teal and a restrained green; Minimal, Immersive and Warm set their palettes in their `theme.css`. Change a palette in both places; `npm test` reports any drift. Status colors (info, success, warning, error) are shared. Preserve the shared `site-shell` edge, typography hierarchy and responsive behavior. Read the active tokens and theme mappings before adding another color or spacing value.
+Each official theme has its own default palette in `src/themes/base/colors.ts`, selected by the descriptor's `colors` field: Default uses navy, blue, teal and a restrained green; Minimal, Immersive, Warm and Studio set their palettes in their `theme.css`. Change a palette in both places; `npm test` reports any drift. Status colors (info, success, warning, error) are shared. Preserve the shared `site-shell` edge, typography hierarchy and responsive behavior. Read the active tokens and theme mappings before adding another color or spacing value.
 
 Theme classes use `ss-` and native CSS nesting. Scope elements and modifiers inside their component block. Content files do not take arbitrary styling classes or inline styles.
 
