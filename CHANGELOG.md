@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Warm, a fourth official theme for crafts and local businesses: brick red and olive on cream, rounded Nunito headings, larger buttons and form fields, eyebrows shown as small pills, soft rounded cards and photos in the hero and footer tinted in the palette. Select it with `theme: warm` in `src/content/site.yaml` or import `warmTheme` from `sproutsite/themes`. Its default palette passes the same contrast checks as the other themes.
+
 ## [0.8.18] - 2026-12-30
 
 ### Added

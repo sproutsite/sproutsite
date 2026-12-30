@@ -13,7 +13,12 @@ import { siteColorsSchema } from './site-colors.js';
 import { formVariants, isFormAction } from './forms.js';
 
 /** Official themes that `theme` in site.yaml can select. */
-export const officialThemeNames = ['default', 'minimal', 'immersive'] as const;
+export const officialThemeNames = [
+    'default',
+    'minimal',
+    'immersive',
+    'warm',
+] as const;
 
 const linkSchema = z.object({
     label: z.string().trim().min(1),

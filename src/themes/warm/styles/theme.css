@@ -1,0 +1,179 @@
+/*
+ * Warm theme stylesheet entry point.
+ *
+ * Loads after the shared base (src/themes/base/styles/base.css). Warm is made
+ * for crafts and local businesses: brick red, olive and cream instead of navy,
+ * the rounded Nunito typeface for headings, larger buttons and form fields,
+ * generous rounding, soft warm cards and eyebrows shown as small pills. Heroes
+ * with ss-hero--theme-1 get a deep brick gradient with a sand glow. Website
+ * styles load after this file and take precedence.
+ */
+
+/* Warm palette: brick red and olive on cream with an ochre accent.
+ * Mirrors warmColors in src/themes/base/colors.ts, which checks contrast
+ * for site.yaml overrides; keep both in sync. Status colors stay shared. */
+/* :root raises specificity above DaisyUI's theme block, which follows in
+ * the same layer; unlayered website CSS such as custom.css still wins. */
+@layer base {
+    :root[data-theme='sproutsite'] {
+        --color-base-100: #fffaf4;
+        --color-base-200: #f6ede1;
+        --color-base-300: #e6d6c2;
+        --color-base-content: #2f221b;
+        --color-primary: #a63d24;
+        --color-primary-content: #ffffff;
+        --color-secondary: #566b2c;
+        --color-secondary-content: #ffffff;
+        --color-accent: #8f5a0a;
+        --color-accent-content: #ffffff;
+        --color-neutral: #3d2a20;
+        --color-neutral-content: #ffffff;
+        /* Larger buttons and form fields, easier to tap on phones. */
+        --size-field: 0.3rem;
+        --radius-selector: 0.75rem;
+        --radius-field: 0.75rem;
+        --radius-box: 1.25rem;
+    }
+}
+
+@theme {
+    --color-brand-content: #ffffff;
+    --color-hero-navy: #4a1f14;
+    --color-hero-midnight: #6b2a1a;
+    --color-hero-ocean: #a63d24;
+    --color-hero-cyan: #f7d9a8;
+    --color-hero-green: #c9dd7a;
+}
+
+/* Typography: rounded Nunito for headings and eyebrows. site.yaml typography
+ * still overrides the fonts. */
+@theme {
+    --font-heading: var(--font-heading-sans);
+    --font-eyebrow: var(--font-heading-sans);
+    /* Warm, low shadows in the brown of the text color. */
+    --shadow-soft: 0 1px 3px rgb(61 42 32 / 8%);
+    --shadow-raised:
+        0 2px 6px rgb(61 42 32 / 8%), 0 12px 28px rgb(61 42 32 / 8%);
+}
+
+:root {
+    --ss-heading-weight: 800;
+    --ss-eyebrow-weight: 700;
+}
+
+@layer base {
+    :is(h1, h2, h3, h4, h5, h6) {
+        letter-spacing: -0.01em;
+    }
+}
+
+@layer components {
+    /* Deep brick hero with a sand glow, like Default's navy stage. */
+    .ss-hero--theme-1 {
+        --ss-hero-content: var(--color-brand-content);
+        --ss-tone-content: var(--color-brand-content);
+        --ss-eyebrow-color: var(--color-hero-cyan);
+        color: var(--color-brand-content);
+        background-color: var(--color-hero-navy);
+        background-image:
+            radial-gradient(
+                ellipse 55% 70% at 88% 10%,
+                color-mix(in srgb, var(--color-hero-cyan) 28%, transparent),
+                transparent 70%
+            ),
+            radial-gradient(
+                ellipse 60% 80% at 5% 100%,
+                color-mix(in srgb, var(--color-hero-ocean) 55%, transparent),
+                transparent 70%
+            ),
+            linear-gradient(
+                150deg,
+                var(--color-hero-navy) 30%,
+                var(--color-hero-midnight)
+            );
+    }
+
+    .ss-hero {
+        .ss-hero__inner {
+            .ss-hero__title {
+                letter-spacing: -0.02em;
+            }
+        }
+    }
+
+    /* Background photos in the hero and footer take on the brick hue; their
+     * light and dark areas stay, so photos remain recognizable. Hero SVGs keep
+     * their own colors. */
+    .ss-hero.ss-hero--has-background-image:not(.ss-hero--background-svg)::after,
+    .ss-footer .ss-footer__background::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+            160deg,
+            var(--color-hero-ocean),
+            var(--color-hero-navy)
+        );
+        mix-blend-mode: color;
+        opacity: 0.8;
+    }
+
+    .ss-hero.ss-hero--has-background-image:not(
+            .ss-hero--background-svg
+        )::after {
+        z-index: 1;
+    }
+
+    /* Eyebrows are small pills tinted with their own color, so they work on
+     * light, muted and brand surfaces alike. */
+    .ss-eyebrow {
+        width: fit-content;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        background-color: color-mix(in srgb, currentColor 12%, transparent);
+        letter-spacing: 0.06em;
+
+        &::before {
+            display: none;
+        }
+    }
+
+    /* Rounded cards with a warm border and a soft shadow. */
+    .ss-card {
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-box);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .ss-button {
+        font-weight: 700;
+    }
+
+    .tone-brand {
+        background-image: linear-gradient(
+            135deg,
+            var(--color-hero-midnight),
+            var(--color-hero-navy)
+        );
+    }
+}
+
+/*
+ * Code blocks: a dark brown instead of the shared petrol. Darker than the
+ * shared background, so every token color of the high-contrast code theme
+ * keeps at least its tested contrast. Expressive Code's styles are unlayered,
+ * so this override is unlayered too, with a higher specificity.
+ */
+:root[data-theme='sproutsite'] .expressive-code {
+    --ec-brdCol: #33201a;
+    --ec-codeBg: #33201a;
+    --ec-frm-edBg: #33201a;
+    --ec-frm-edActTabBg: #33201a;
+    --ec-frm-trmBg: #33201a;
+    --ec-frm-edTabBarBg: #281812;
+    --ec-frm-edTabBarBrdBtmCol: #281812;
+    --ec-frm-trmTtbBg: #281812;
+    --ec-frm-trmTtbBrdBtmCol: #281812;
+    --ec-frm-edActTabIndTopCol: #f7d9a8;
+}

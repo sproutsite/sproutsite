@@ -15,17 +15,18 @@ Keep your content files and change how your website looks. For color and typogra
 
 ### Choose an official theme
 
-Sproutsite includes three themes. They render the same content with the same components, so you can switch at any time without editing pages.
+Sproutsite includes four themes. They render the same content with the same components, so you can switch at any time without editing pages.
 
-| Theme                                               | Descriptor       | Look                                                                                                                                                                                                                                                                                                   |
-| --------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Default](https://demo-default.sproutsite.dev/)     | `defaultTheme`   | The Sproutsite look: a transparent header over a dark hero, EB Garamond headings and a dark footer. Navy and blue colors.                                                                                                                                                                              |
-| [Minimal](https://demo-minimal.sproutsite.dev/)     | `minimalTheme`   | Light and quiet: a white header above the content, centered heroes, system fonts, flat cards and more white space. Sage green on warm off-white with a terracotta accent. Decorative background images in the hero and footer are not shown.                                                           |
-| [Immersive](https://demo-immersive.sproutsite.dev/) | `immersiveTheme` | Image-led: tall heroes with the text at the bottom, bold Nunito headings, eyebrows that start with `//` and rounded cards. Deep-sea petrol with coral and peach accents; background images are tinted in these colors. A hero without a background image gets a gradient in your brand colors instead. |
+| Theme                                               | Descriptor       | Look                                                                                                                                                                                                                                                                                                                    |
+| --------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Default](https://demo-default.sproutsite.dev/)     | `defaultTheme`   | The Sproutsite look: a transparent header over a dark hero, EB Garamond headings and a dark footer. Navy and blue colors.                                                                                                                                                                                               |
+| [Minimal](https://demo-minimal.sproutsite.dev/)     | `minimalTheme`   | Light and quiet: a white header above the content, centered heroes, system fonts, flat cards and more white space. Sage green on warm off-white with a terracotta accent. Decorative background images in the hero and footer are not shown.                                                                            |
+| [Immersive](https://demo-immersive.sproutsite.dev/) | `immersiveTheme` | Image-led: tall heroes with the text at the bottom, bold Nunito headings, eyebrows that start with `//` and rounded cards. Deep-sea petrol with coral and peach accents; background images are tinted in these colors. A hero without a background image gets a gradient in your brand colors instead.                  |
+| Warm                                                | `warmTheme`      | For crafts and local businesses: rounded Nunito headings, larger buttons and form fields, eyebrows shown as small pills and soft rounded cards. Brick red and olive on cream with an ochre accent; photos in the hero and footer are tinted in these colors. A hero with `ss-hero--theme-1` gets a deep brick gradient. |
 
-Each theme name links to its live demo: the same complete website, built with that theme, so you can compare them page by page.
+Each linked theme name opens its live demo: the same complete website, built with that theme, so you can compare them page by page. Warm has no live demo yet; preview it in your own website with `SPROUTSITE_THEME=warm npm run dev`.
 
-For a new website, choose the theme when you create it, for example `npm create sproutsite@latest my-website -- --theme minimal`. To switch later, set `theme` in `src/content/site.yaml`:
+For a new website, choose the theme when you create it, for example `npm create sproutsite@latest my-website -- --theme minimal`. The generator does not offer Warm yet; set it in `site.yaml` afterwards. To switch later, set `theme` in `src/content/site.yaml`:
 
 ```yaml
 theme: minimal
@@ -53,7 +54,7 @@ Restart `npm run dev` after the change; the dev server reminds you when `theme` 
 - **Content, URLs and metadata** do not change. Search engines see the same pages.
 - **Settings in `site.yaml`** apply in every theme: colors, logo, navigation and footer. Each theme brings its own colors; the colors you set under `colors` replace only those roles, and the rest comes from the selected theme. Fonts set under `typography` override the theme's fonts; omit them to use the theme's choice.
 - **Your CSS** in `src/styles/custom.css` and other files listed under `styles` still loads last and wins. Review rules you wrote for the previous theme, for example for the dark Default header.
-- **Hero classes** such as `ss-hero--theme-1` belong to the theme that defines them. Default draws its navy gradient with it; Minimal and Immersive ignore it.
+- **Hero classes** such as `ss-hero--theme-1` belong to the theme that defines them. Default draws its navy gradient with it and Warm a brick gradient; Minimal and Immersive ignore it.
 
 Styles load in a fixed order: the shared base of the official themes, the selected theme, your own theme files, and finally the files listed under `styles` in `astro.config.ts`. The shared base is internal; it cannot be selected on its own.
 
@@ -78,7 +79,7 @@ Omit `theme` to use the supplied default theme. Theme selection is technical con
 
 ### Extend a supplied theme
 
-In `src/themes/website/theme.ts`, extend `defaultTheme`, `minimalTheme` or `immersiveTheme`:
+In `src/themes/website/theme.ts`, extend `defaultTheme`, `minimalTheme`, `immersiveTheme` or `warmTheme`:
 
 ```ts
 import { defaultTheme, type SproutsiteTheme } from 'sproutsite/themes';

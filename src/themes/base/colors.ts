@@ -83,11 +83,39 @@ export const immersiveColors = {
     },
 } satisfies SiteColors;
 
+/** Warm: brick red and olive on cream with an ochre accent. */
+export const warmColors = {
+    surfaces: {
+        default: '#fffaf4',
+        muted: '#f6ede1',
+        border: '#e6d6c2',
+        text: '#2f221b',
+    },
+    primary: { color: '#a63d24', content: '#ffffff' },
+    secondary: { color: '#566b2c', content: '#ffffff' },
+    accent: { color: '#8f5a0a', content: '#ffffff' },
+    neutral: { color: '#3d2a20', content: '#ffffff' },
+    // Status colors are shared by every official theme.
+    info: defaultColors.info,
+    success: defaultColors.success,
+    warning: defaultColors.warning,
+    error: defaultColors.error,
+    brand: {
+        background: '#4a1f14',
+        backgroundEnd: '#6b2a1a',
+        gradient: '#a63d24',
+        content: '#ffffff',
+        highlight: '#f7d9a8',
+        accent: '#c9dd7a',
+    },
+} satisfies SiteColors;
+
 /** Default palette of each official theme, selected by the theme's `colors`. */
 export const palettes = {
     default: defaultColors,
     minimal: minimalColors,
     immersive: immersiveColors,
+    warm: warmColors,
 };
 export type PaletteName = keyof typeof palettes;
 

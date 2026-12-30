@@ -15,17 +15,18 @@ Die Inhaltsdateien bleiben erhalten, während du die Darstellung deiner Website 
 
 ### Ein offizielles Theme wählen
 
-Sproutsite bringt drei Themes mit. Sie stellen dieselben Inhalte mit denselben Komponenten dar. Du kannst also jederzeit wechseln, ohne Seiten zu bearbeiten.
+Sproutsite bringt vier Themes mit. Sie stellen dieselben Inhalte mit denselben Komponenten dar. Du kannst also jederzeit wechseln, ohne Seiten zu bearbeiten.
 
-| Theme                                                  | Deskriptor       | Aussehen                                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Default](https://demo-default.sproutsite.dev/de/)     | `defaultTheme`   | Das Sproutsite-Design: ein transparenter Header über einem dunklen Hero, Überschriften in EB Garamond und ein dunkler Footer. Farben in Navy und Blau.                                                                                                                                                                             |
-| [Minimal](https://demo-minimal.sproutsite.dev/de/)     | `minimalTheme`   | Hell und ruhig: ein weißer Header über dem Inhalt, zentrierte Heros, Systemschriften, flache Karten und mehr Weißraum. Salbeigrün auf warmem Off-White mit einem Akzent in Terrakotta. Dekorative Hintergrundbilder in Hero und Footer werden nicht angezeigt.                                                                     |
-| [Immersive](https://demo-immersive.sproutsite.dev/de/) | `immersiveTheme` | Bildbetont: hohe Heros mit dem Text am unteren Rand, kräftige Überschriften in Nunito, Eyebrows mit vorangestelltem `//` und abgerundete Karten. Tiefes Petrol mit Akzenten in Koralle und Pfirsich; Hintergrundbilder werden in diesen Farben getönt. Ein Hero ohne Hintergrundbild bekommt einen Verlauf in deinen Markenfarben. |
+| Theme                                                  | Deskriptor       | Aussehen                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Default](https://demo-default.sproutsite.dev/de/)     | `defaultTheme`   | Das Sproutsite-Design: ein transparenter Header über einem dunklen Hero, Überschriften in EB Garamond und ein dunkler Footer. Farben in Navy und Blau.                                                                                                                                                                                             |
+| [Minimal](https://demo-minimal.sproutsite.dev/de/)     | `minimalTheme`   | Hell und ruhig: ein weißer Header über dem Inhalt, zentrierte Heros, Systemschriften, flache Karten und mehr Weißraum. Salbeigrün auf warmem Off-White mit einem Akzent in Terrakotta. Dekorative Hintergrundbilder in Hero und Footer werden nicht angezeigt.                                                                                     |
+| [Immersive](https://demo-immersive.sproutsite.dev/de/) | `immersiveTheme` | Bildbetont: hohe Heros mit dem Text am unteren Rand, kräftige Überschriften in Nunito, Eyebrows mit vorangestelltem `//` und abgerundete Karten. Tiefes Petrol mit Akzenten in Koralle und Pfirsich; Hintergrundbilder werden in diesen Farben getönt. Ein Hero ohne Hintergrundbild bekommt einen Verlauf in deinen Markenfarben.                 |
+| Warm                                                   | `warmTheme`      | Für Handwerk und lokale Betriebe: runde Überschriften in Nunito, größere Buttons und Formularfelder, Eyebrows als kleine Pillen und weich abgerundete Karten. Ziegelrot und Oliv auf Creme mit einem Akzent in Ocker; Fotos in Hero und Footer werden in diesen Farben getönt. Ein Hero mit `ss-hero--theme-1` bekommt einen tiefen Ziegelverlauf. |
 
-Jeder Theme-Name führt zu seiner Live-Demo: dieselbe vollständige Website, gebaut mit dem jeweiligen Theme. So kannst du die Themes Seite für Seite vergleichen.
+Jeder verlinkte Theme-Name führt zu seiner Live-Demo: dieselbe vollständige Website, gebaut mit dem jeweiligen Theme. So kannst du die Themes Seite für Seite vergleichen. Für Warm gibt es noch keine Live-Demo; sieh es dir in deiner eigenen Website mit `SPROUTSITE_THEME=warm npm run dev` an.
 
-Bei einer neuen Website wählst du das Theme gleich beim Anlegen, zum Beispiel mit `npm create sproutsite@latest meine-website -- --theme minimal`. Später wechselst du über `theme` in `src/content/site.yaml`:
+Bei einer neuen Website wählst du das Theme gleich beim Anlegen, zum Beispiel mit `npm create sproutsite@latest meine-website -- --theme minimal`. Warm bietet der Generator noch nicht an; trag es danach in `site.yaml` ein. Später wechselst du über `theme` in `src/content/site.yaml`:
 
 ```yaml
 theme: minimal
@@ -53,7 +54,7 @@ Starte `npm run dev` danach neu; der Dev-Server erinnert dich daran, wenn sich `
 - **Inhalte, URLs und Metadaten** ändern sich nicht. Suchmaschinen sehen dieselben Seiten.
 - **Einstellungen in `site.yaml`** gelten in jedem Theme: Farben, Logo, Navigation und Footer. Schriften unter `typography` haben Vorrang vor den Schriften des Themes; lässt du sie weg, entscheidet das Theme.
 - **Dein CSS** in `src/styles/custom.css` und weiteren Dateien unter `styles` wird weiterhin zuletzt geladen und gewinnt. Prüfe Regeln, die du für das vorherige Theme geschrieben hast, zum Beispiel für den dunklen Default-Header.
-- **Hero-Klassen** wie `ss-hero--theme-1` gehören zu dem Theme, das sie definiert. Default zeichnet damit seinen Navy-Verlauf; Minimal und Immersive ignorieren sie.
+- **Hero-Klassen** wie `ss-hero--theme-1` gehören zu dem Theme, das sie definiert. Default zeichnet damit seinen Navy-Verlauf und Warm einen Ziegelverlauf; Minimal und Immersive ignorieren sie.
 
 Die Styles werden in fester Reihenfolge geladen: die gemeinsame Basis der offiziellen Themes, das gewählte Theme, deine eigenen Theme-Dateien und zuletzt die Dateien unter `styles` in `astro.config.ts`. Die gemeinsame Basis ist intern und lässt sich nicht allein auswählen.
 
@@ -78,7 +79,7 @@ Ohne `theme` wird das mitgelieferte Default-Theme verwendet. Die Auswahl ist tec
 
 ### Von einem mitgelieferten Theme ableiten
 
-Leite in `src/themes/website/theme.ts` von `defaultTheme`, `minimalTheme` oder `immersiveTheme` ab:
+Leite in `src/themes/website/theme.ts` von `defaultTheme`, `minimalTheme`, `immersiveTheme` oder `warmTheme` ab:
 
 ```ts
 import { defaultTheme, type SproutsiteTheme } from 'sproutsite/themes';

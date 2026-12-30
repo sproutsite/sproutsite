@@ -16,7 +16,12 @@ import { fileURLToPath } from 'node:url';
  *
  * Usage: npm run preview:themes [-- minimal immersive]
  */
-const ports = { default: 4331, minimal: 4332, immersive: 4333 } as const;
+const ports = {
+    default: 4331,
+    minimal: 4332,
+    immersive: 4333,
+    warm: 4334,
+} as const;
 type Theme = keyof typeof ports;
 const themes = Object.keys(ports) as Theme[];
 

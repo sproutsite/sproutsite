@@ -12,6 +12,7 @@ export const themePalettes = [
     'default',
     'minimal',
     'immersive',
+    'warm',
     'none',
 ] as const;
 export type ThemePalette = (typeof themePalettes)[number];
@@ -66,6 +67,15 @@ export const immersiveTheme = {
     components: baseComponents,
 } satisfies SproutsiteTheme;
 
+/** Crafts and local businesses: brick red, olive and cream, rounded Nunito headings and larger buttons. */
+export const warmTheme = {
+    name: 'warm',
+    extends: baseTheme,
+    styles: [new URL('../themes/warm/styles/theme.css', import.meta.url)],
+    colors: 'warm',
+    components: baseComponents,
+} satisfies SproutsiteTheme;
+
 export { officialThemeNames };
 export type OfficialThemeName = (typeof officialThemeNames)[number];
 
@@ -73,6 +83,7 @@ const officialThemes: Record<OfficialThemeName, SproutsiteTheme> = {
     default: defaultTheme,
     minimal: minimalTheme,
     immersive: immersiveTheme,
+    warm: warmTheme,
 };
 
 /**

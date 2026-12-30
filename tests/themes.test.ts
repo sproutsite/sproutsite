@@ -8,6 +8,7 @@ import * as publicThemes from '../src/package/themes.js';
 import {
     defaultTheme,
     immersiveTheme,
+    warmTheme,
     minimalTheme,
     resolveTheme,
     themeAliases,
@@ -179,6 +180,7 @@ test('official themes share the internal base and add one stylesheet each', () =
         [defaultTheme, 'default'],
         [minimalTheme, 'minimal'],
         [immersiveTheme, 'immersive'],
+        [warmTheme, 'warm'],
     ] as const) {
         const resolved = resolveTheme(theme);
         assert.equal(resolved.name, directory);

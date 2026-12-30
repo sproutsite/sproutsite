@@ -41,8 +41,8 @@ test('validates partial opaque palettes and rejects unknown fields or CSS expres
         assert.equal(siteColorsSchema.safeParse(invalid).success, false);
 });
 
-test('Minimal and Immersive palettes match their theme CSS and pass the contrast rules', () => {
-    for (const name of ['minimal', 'immersive'] as const) {
+test('Minimal, Immersive and Warm palettes match their theme CSS and pass the contrast rules', () => {
+    for (const name of ['minimal', 'immersive', 'warm'] as const) {
         const css =
             readFileSync(`src/themes/${name}/styles/theme.css`, 'utf8') +
             readFileSync('src/themes/base/styles/base.css', 'utf8');
