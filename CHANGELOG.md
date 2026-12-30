@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.18] - 2026-12-30
+
 ### Added
 
 - `ContactCard` shows a business's address, phone number, email and opening hours in one card: `<ContactCard title="…" address="Street 1, 01067 Town" phone="+49 351 1234567" email="hello@example.com">` with one `<OpeningTime days="Monday to Friday" hours="8:00–17:00" />` per row. Commas in the address start new lines, phone and email become `tel:` and `mailto:` links, and an optional `note` adds a line below the opening hours. The Showcase page `/showcase/contact-cards/` shows examples, including a card next to a map, and Storybook shows the components under Molecules/ContactCard.
