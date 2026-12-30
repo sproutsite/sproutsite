@@ -153,11 +153,13 @@ export default {
 
 Ohne `extends` wird kein Default-CSS automatisch geladen. `...defaultTheme.components` ist eine bewusste Wiederverwendung, keine Vererbung: Gestalte dieses HTML mit eigenen Styles oder ersetze es. Für eine vollständig eigenständige Implementierung entfernst du den Spread und hinterlegst jeden erforderlichen Eintrag mit einer eigenen lokalen Datei-URL. Fehlende Komponenten werden gemeldet und nicht stillschweigend aus dem Default-Theme ergänzt.
 
-Erforderliche Einträge:
+Diese Listen gelten nur für ein unabhängiges Theme. Willst du nur einzelne Teile ändern, leite stattdessen von einem Theme ab und gib nur diese Bausteine an; siehe [Von einem mitgelieferten Theme ableiten](#guide-von-einem-mitgelieferten-theme-ableiten).
+
+Erforderliche Einträge für ein unabhängiges Theme:
 
 `Layout, Header, Footer, Hero, PageTitle, Section, BlogIndex, BlogPost, ErrorPage, BrandLogo, HeroBackground, LanguageSwitcher, Alert, ContentTable, FoundationSample, Tabs, Tab, Card, CardActions, ContentImage, Eyebrow, Badge, Button, Icon, Feature, LegalIdentity, PrivacyInfrastructure, Accordion, AccordionItem, Steps, Step, Stats, Stat, Timeline, TimelineItem, Avatar, TeamMember, Testimonial, Mockup, Gallery, GalleryImage, Carousel, CarouselImage, MapEmbed, Pricing, PricingPlan, Column, Columns`
 
-Optionale Einträge:
+Optionale Einträge für ein unabhängiges Theme:
 
 `SelectPanels, SelectPanel, SelectPanelVariant, VideoEmbed, EmbedConsent, ContactCard, OpeningTime`
 

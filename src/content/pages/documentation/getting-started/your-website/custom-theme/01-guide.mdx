@@ -153,11 +153,13 @@ export default {
 
 There is no implicit default CSS when `extends` is absent. `...defaultTheme.components` is explicit reuse, not inheritance: supply styles for that markup or replace it. For a completely independent implementation, remove the spread and supply every required component with your own local file URL. Sproutsite reports missing entries instead of silently filling them from the default theme.
 
-Required entries:
+These lists apply only to an independent theme. To change only some parts, extend a theme instead and list just those components; see [Extend a supplied theme](#guide-extend-a-supplied-theme).
+
+Required entries for an independent theme:
 
 `Layout, Header, Footer, Hero, PageTitle, Section, BlogIndex, BlogPost, ErrorPage, BrandLogo, HeroBackground, LanguageSwitcher, Alert, ContentTable, FoundationSample, Tabs, Tab, Card, CardActions, ContentImage, Eyebrow, Badge, Button, Icon, Feature, LegalIdentity, PrivacyInfrastructure, Accordion, AccordionItem, Steps, Step, Stats, Stat, Timeline, TimelineItem, Avatar, TeamMember, Testimonial, Mockup, Gallery, GalleryImage, Carousel, CarouselImage, MapEmbed, Pricing, PricingPlan, Column, Columns`
 
-Optional entries:
+Optional entries for an independent theme:
 
 `SelectPanels, SelectPanel, SelectPanelVariant, VideoEmbed, EmbedConsent, ContactCard, OpeningTime`
 
