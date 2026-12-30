@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parseDocument } from 'yaml';
 import { verifyStarter } from './verify-starter.js';
+import { applyThemeBranding } from './theme-branding.js';
 import starterAssets from '../src/package/starter-assets/manifest.json' with { type: 'json' };
 
 const [mode, ...args] = process.argv.slice(2);
@@ -276,6 +277,9 @@ if (mode === 'test') {
         throw new Error('Use --language en or --language de.');
 
     const project = prepareStarter(language, bilingual);
+    // Previews show the Sproutsite symbol in the theme's color, like the
+    // theme demos; test:starter keeps checking the neutral template branding.
+    await applyThemeBranding(project, theme as (typeof officialThemes)[number]);
     const variant = bilingual
         ? `${language}-${language === 'en' ? 'de' : 'en'}`
         : language;
