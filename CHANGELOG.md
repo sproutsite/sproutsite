@@ -7,11 +7,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.19] - 2026-12-30
+
 ### Added
 
-- `Tabs` accepts `surface="inherit"`: the tab group drops its light box in brand sections and takes the section's background and text color, including tab labels, the active marker, the focus ring and the panel border. The default `surface="box"` keeps the current look.
-- `ColorSwatch` shows a color next to its hex value inside text, list items and table cells: a small dot by default, or with `fill` a label in the color itself with black or white text, whichever has more contrast. An optional `label` adds a name such as `Navy`; `hideValue` hides the hex value visually, keeping it for screen readers and as a tooltip, so a dot can stand alone, and a filled swatch then needs a `label`. Independent themes without the component fall back to the base version.
 - Warm, a fourth official theme for crafts and local businesses: brick red and olive on cream, rounded Nunito headings, larger buttons and form fields, eyebrows shown as small pills, soft rounded cards and photos in the hero and footer tinted in the palette. Select it with `theme: warm` in `src/content/site.yaml` or import `warmTheme` from `sproutsite/themes`. Its default palette passes the same contrast checks as the other themes.
+- `ColorSwatch` shows a color next to its hex value inside text, list items and table cells: a small dot by default, or with `fill` a label in the color itself with black or white text, whichever has more contrast. An optional `label` adds a name such as `Navy`; `hideValue` hides the hex value visually, keeping it for screen readers and as a tooltip, so a dot can stand alone, and a filled swatch then needs a `label`. Independent themes without the component fall back to the base version.
+- `Tabs` accepts `surface="inherit"`: the tab group drops its light box in brand sections and takes the section's background and text color, including tab labels, the active marker, the focus ring and the panel border. The default `surface="box"` keeps the current look.
 
 ## [0.8.18] - 2026-12-30
 
