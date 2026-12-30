@@ -83,8 +83,29 @@ const officialThemes: Record<OfficialThemeName, SproutsiteTheme> = {
  */
 export const siteTheme: SproutsiteTheme = { name: 'site' };
 
-type OptionalThemeComponent =
-    'SelectPanels' | 'SelectPanel' | 'SelectPanelVariant';
+/**
+ * Components an independent theme may leave out. Sproutsite then uses the
+ * base version through the package `imports`, without styles, and the build
+ * warns. Slots added in a patch release belong here, so updating never breaks
+ * a theme that was complete before; they may become required only with the
+ * next minor release (major from 1.0.0), documented as a breaking change.
+ */
+const optionalThemeComponents = [
+    'SelectPanels',
+    'SelectPanel',
+    'SelectPanelVariant',
+    'VideoEmbed',
+    'EmbedConsent',
+    'ContactCard',
+    'OpeningTime',
+] as const;
+type OptionalThemeComponent = (typeof optionalThemeComponents)[number];
+const isOptionalThemeComponent = (
+    name: string,
+): name is OptionalThemeComponent =>
+    (optionalThemeComponents as readonly string[]).includes(name);
+// Each theme is resolved more than once per build; warn only once.
+const reportedMissing = new Set<string>();
 
 export interface ResolvedTheme {
     name: string;
@@ -208,22 +229,36 @@ export function resolveTheme(
             }
         }
     }
+    const missingOptional: string[] = [];
     for (const name of Object.keys(
         baseComponents,
-    ) as (keyof ThemeComponentProps)[])
-        if (
-            name !== 'SelectPanels' &&
-            name !== 'SelectPanel' &&
-            name !== 'SelectPanelVariant' &&
-            !components[name]
-        )
-            throw new Error(
-                'Theme ' +
-                    theme.name +
-                    ' is missing component ' +
-                    name +
-                    '. Provide it or extend a complete theme.',
-            );
+    ) as (keyof ThemeComponentProps)[]) {
+        if (components[name]) continue;
+        if (isOptionalThemeComponent(name)) {
+            missingOptional.push(name);
+            continue;
+        }
+        throw new Error(
+            'Theme ' +
+                theme.name +
+                ' is missing component ' +
+                name +
+                '. Provide it or extend a complete theme.',
+        );
+    }
+    const report = theme.name + ':' + missingOptional.join(',');
+    if (missingOptional.length && !reportedMissing.has(report)) {
+        reportedMissing.add(report);
+        console.warn(
+            'Theme ' +
+                theme.name +
+                ' does not provide ' +
+                missingOptional.join(', ') +
+                '. Sproutsite uses the base version without styles; add your own to style ' +
+                (missingOptional.length === 1 ? 'it' : 'them') +
+                '.',
+        );
+    }
     return {
         name: chain.at(-1)?.name ?? theme.name,
         usesSiteTheme,

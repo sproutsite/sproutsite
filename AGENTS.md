@@ -405,6 +405,7 @@ A change is **breaking** when website projects may need to act: content, `site.y
 
 - A README-only change is shipped with the next release; it does not justify its own.
 - Metadata-only changes in `package.json` (such as keywords or links) do not justify a release unless a directory or registry listing depends on them.
+- A new theme component slot is a required entry for independent themes, and a missing required entry stops their build. Add new slots in a patch release only as optional entries (`optionalThemeComponents` in `src/package/themes.ts`, listed as optional in the custom-theme guide); make them required only in a breaking release and say so in `CHANGELOG.md`.
 - The highest-ranked change determines the step. When unsure whether a change is breaking, treat it as breaking and say why.
 - Document every breaking change in `CHANGELOG.md` with the action website projects must take.
 - After a release that changes the minor version before 1.0.0 (or the major version from 1.0.0), the `create-sproutsite` starters must raise their dependency range; remind the user, but do not edit the separate repository unasked.

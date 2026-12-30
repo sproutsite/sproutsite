@@ -11,6 +11,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - `ContactCard` shows a business's address, phone number, email and opening hours in one card: `<ContactCard title="…" address="Street 1, 01067 Town" phone="+49 351 1234567" email="hello@example.com">` with one `<OpeningTime days="Monday to Friday" hours="8:00–17:00" />` per row. Commas in the address start new lines, phone and email become `tel:` and `mailto:` links, and an optional `note` adds a line below the opening hours. The Showcase page `/showcase/contact-cards/` shows examples, including a card next to a map, and Storybook shows the components under Molecules/ContactCard.
 
+### Fixed
+
+- Independent themes (without `extends` and without `...defaultTheme.components`) that were complete before 0.8.16 build again. Since 0.8.16 they stopped with “Theme … is missing component VideoEmbed” and, since 0.8.17, `EmbedConsent`, even when the website used neither. `VideoEmbed`, `EmbedConsent`, `ContactCard` and `OpeningTime` are now optional theme entries, like `SelectPanels`: when a theme leaves one out, Sproutsite uses the base version without styles and the build warns with the names. Components added in patch releases stay optional from now on; the custom-theme guide lists required and optional entries separately.
+
 ## [0.8.17] - 2026-12-30
 
 ### Added

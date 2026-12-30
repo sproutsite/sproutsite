@@ -74,6 +74,48 @@ test('themes inherit components individually and append CSS base to child to web
     }
 });
 
+test('independent themes may omit components added in patch releases', (context) => {
+    const warnings: string[] = [];
+    context.mock.method(console, 'warn', (message: string) =>
+        warnings.push(message),
+    );
+    // The component set of an independent theme that was complete in 0.8.14.
+    const {
+        VideoEmbed,
+        EmbedConsent,
+        ContactCard,
+        OpeningTime,
+        ...components
+    } = defaultTheme.components;
+    assert.ok(VideoEmbed && EmbedConsent && ContactCard && OpeningTime);
+    const theme = { name: 'independent-0814', components };
+    const result = resolveTheme(theme);
+    assert.equal(result.components.VideoEmbed, undefined);
+    assert.equal(result.components.ContactCard, undefined);
+    assert.ok(
+        !themeAliases(result).some(
+            ({ find }) => find === '#sproutsite/videoembed',
+        ),
+        'Missing optional components fall back to the package imports.',
+    );
+    resolveTheme(theme);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0] ?? '', /independent-0814 does not provide /);
+    for (const name of [
+        'VideoEmbed',
+        'EmbedConsent',
+        'ContactCard',
+        'OpeningTime',
+    ])
+        assert.ok(warnings[0]?.includes(name), name);
+    const { Hero, ...withoutHero } = components;
+    assert.ok(Hero);
+    assert.throws(
+        () => resolveTheme({ name: 'no-hero', components: withoutHero }),
+        /missing component Hero/,
+    );
+});
+
 test('independent themes have no implicit CSS or palette and must supply every component', () => {
     const result = resolveTheme({
         name: 'independent',
