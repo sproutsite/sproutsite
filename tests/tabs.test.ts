@@ -35,10 +35,21 @@ test('accepts independent Tabs groups and all documented variants', () => {
     }
 });
 
+test('accepts both Tabs surfaces', () => {
+    for (const surface of ['box', 'inherit'])
+        assert.doesNotThrow(() =>
+            validate(
+                `<Tabs label="Example" surface="${surface}">\n${panels}\n</Tabs>`,
+            ),
+        );
+});
+
 test('rejects invalid Tabs props and child relationships', () => {
     for (const props of [
         'label=""',
         'label="Example" variant="unknown"',
+        'label="Example" surface="dark"',
+        'label="Example" surface="#134b70"',
         'label="Example" initial={0}',
         'label="Example" initial={3}',
         'label="Example" initial={1.5}',

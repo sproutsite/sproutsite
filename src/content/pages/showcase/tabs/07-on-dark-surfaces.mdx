@@ -1,0 +1,53 @@
+---
+tone: brand
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Matching the section</Eyebrow>
+
+## On a dark surface
+
+In a brand section, tabs normally sit in a light box, so any content inside stays readable. With `surface="inherit"` they drop the box and take the section's background and text color instead: tab labels, the active marker, the focus ring and the panel border turn light on dark. This preview and code group uses it too.
+
+<Tabs label="On a dark surface: Preview and code" variant="border" surface="inherit">
+    <Tab title="Preview">
+        <Tabs label="Opening hours and contact" surface="inherit">
+            <Tab title="Opening hours">
+                ### Open six days a week
+
+                Monday to Friday from 8:00 to 18:00, Saturday from 9:00 to 13:00.
+            </Tab>
+            <Tab title="Contact">
+                ### Call or write to us
+
+                Use the [contact form](/contact/) or call us during opening hours.
+            </Tab>
+
+        </Tabs>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Tabs, Tab } from 'sproutsite/components';
+
+        <Tabs label="Opening hours and contact" surface="inherit">
+            <Tab title="Opening hours">
+                ### Open six days a week
+
+                Monday to Friday from 8:00 to 18:00, Saturday from 9:00 to 13:00.
+            </Tab>
+            <Tab title="Contact">
+                ### Call or write to us
+
+                Use the [contact form](/contact/) or call us during opening hours.
+            </Tab>
+
+        </Tabs>
+        ````
+    </Tab>
+
+</Tabs>
+
+Use `inherit` when the panels contain text, lists, links or code blocks. Keep the default box for content made for light surfaces, such as cards, tables or forms.

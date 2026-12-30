@@ -4,6 +4,7 @@ fullWidth: true
 ---
 
 import { ColorSwatch } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
 
 ## Farben auf dunkler Fläche
 
@@ -11,22 +12,26 @@ import { ColorSwatch } from 'sproutsite/components';
 
 **So sagst du es deinem Agenten:** „Zeig unsere drei Produktfarben in der dunklen Section als Farbpunkte mit ihren Namen.“
 
-Die Beispiele stehen direkt auf der dunklen Section, ohne Vorschau-Kasten:
+<Tabs label="Farben auf dunkler Fläche: Vorschau und Code" variant="border" surface="inherit">
+    <Tab title="Vorschau">
+        - <ColorSwatch color="#071a36" label="Mitternacht" />
+        - <ColorSwatch color="#a63d24" label="Ziegelrot" />
+        - <ColorSwatch color="#fffaf4" label="Creme" />
 
-- <ColorSwatch color="#071a36" label="Mitternacht" />
-- <ColorSwatch color="#a63d24" label="Ziegelrot" />
-- <ColorSwatch color="#fffaf4" label="Creme" />
+        Farbig: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Limette" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch } from 'sproutsite/components';
 
-Farbig: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Limette" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill />
+        - <ColorSwatch color="#071a36" label="Mitternacht" />
+        - <ColorSwatch color="#a63d24" label="Ziegelrot" />
+        - <ColorSwatch color="#fffaf4" label="Creme" />
 
-```mdx
-import { ColorSwatch } from 'sproutsite/components';
+        Farbig: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Limette" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill />
+        ```
+    </Tab>
 
-- <ColorSwatch color="#071a36" label="Mitternacht" />
-- <ColorSwatch color="#a63d24" label="Ziegelrot" />
-- <ColorSwatch color="#fffaf4" label="Creme" />
-
-Farbig: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Limette" fill /> <ColorSwatch color="#a63d24" label="Ziegelrot" fill />
-```
+</Tabs>
 
 Auf dunkler Fläche heben sich farbige Labels in hellen oder mittleren Farben am besten ab. Ein sehr dunkles farbiges Label unterscheidet sich kaum vom Hintergrund; nimm für solche Farben den Punkt.

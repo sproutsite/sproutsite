@@ -1,0 +1,34 @@
+---
+tone:
+    odd: muted
+    even: default
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Jeden Teil konfigurieren</Eyebrow>
+
+## Eigenschaften und passende Einsätze
+
+<ContentTable caption="Eigenschaften von Tabs">
+
+| Eigenschaft | Standard   | Erlaubte Werte                                                                                               |
+| ----------- | ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `label`     | Pflicht    | Zugänglicher Name der Tab-Gruppe, zum Beispiel `Öffnungszeiten und Kontakt`                                  |
+| `variant`   | `"border"` | `"border"`, `"box"` oder `"lift"`                                                                            |
+| `initial`   | `{1}`      | Nummer des Tabs, der zuerst geöffnet ist, von `{1}` bis zur Anzahl der Tabs                                  |
+| `surface`   | `"box"`    | `"box"` behält in Brand-Sections einen hellen Kasten; `"inherit"` übernimmt Fläche und Textfarbe der Section |
+| Inhalt      | Pflicht    | Ein oder mehrere `Tab`-Kinder                                                                                |
+
+</ContentTable>
+
+<ContentTable caption="Eigenschaften von Tab">
+
+| Eigenschaft | Standard | Erlaubte Werte                                       |
+| ----------- | -------- | ---------------------------------------------------- |
+| `title`     | Pflicht  | Beschriftung des Tab-Buttons, zum Beispiel `Kontakt` |
+| Inhalt      | Keiner   | Markdown und dokumentierte Komponenten               |
+
+</ContentTable>

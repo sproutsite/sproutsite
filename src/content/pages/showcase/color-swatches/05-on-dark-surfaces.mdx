@@ -4,6 +4,7 @@ fullWidth: true
 ---
 
 import { ColorSwatch } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
 
 ## Colors on a dark surface
 
@@ -11,22 +12,26 @@ import { ColorSwatch } from 'sproutsite/components';
 
 **Ask your agent:** “Show our three product colors in the dark section as color dots with their names.”
 
-The examples sit directly on the dark section, without a preview box:
+<Tabs label="Colors on a dark surface: Preview and code" variant="border" surface="inherit">
+    <Tab title="Preview">
+        - <ColorSwatch color="#071a36" label="Midnight" />
+        - <ColorSwatch color="#a63d24" label="Brick red" />
+        - <ColorSwatch color="#fffaf4" label="Cream" />
 
-- <ColorSwatch color="#071a36" label="Midnight" />
-- <ColorSwatch color="#a63d24" label="Brick red" />
-- <ColorSwatch color="#fffaf4" label="Cream" />
+        Filled: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Lime" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill />
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { ColorSwatch } from 'sproutsite/components';
 
-Filled: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Lime" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill />
+        - <ColorSwatch color="#071a36" label="Midnight" />
+        - <ColorSwatch color="#a63d24" label="Brick red" />
+        - <ColorSwatch color="#fffaf4" label="Cream" />
 
-```mdx
-import { ColorSwatch } from 'sproutsite/components';
+        Filled: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Lime" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill />
+        ```
+    </Tab>
 
-- <ColorSwatch color="#071a36" label="Midnight" />
-- <ColorSwatch color="#a63d24" label="Brick red" />
-- <ColorSwatch color="#fffaf4" label="Cream" />
-
-Filled: <ColorSwatch color="#f7d9a8" label="Sand" fill /> <ColorSwatch color="#c9dd7a" label="Lime" fill /> <ColorSwatch color="#a63d24" label="Brick red" fill />
-```
+</Tabs>
 
 On a dark surface, filled labels in light or medium colors stand out best. A very dark filled label hardly differs from the background; use a dot for such colors.

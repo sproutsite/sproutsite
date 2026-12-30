@@ -19,16 +19,20 @@
 
         .content-prose {
             &,
-            :where(h2, h3, h4, p, li, strong, code):not(:where(.ss-tabs *)) {
+            /* Tabs keep a light box unless they use surface="inherit". */
+            :where(h2, h3, h4, p, li, strong, code):not(
+                    :where(.ss-tabs:not([data-surface='inherit']) *)
+                ) {
                 color: var(--ss-tone-content, var(--color-primary-content));
             }
 
-            a:not(:where(.ss-tabs *)) {
+            a:not(:where(.ss-tabs:not([data-surface='inherit']) *)) {
                 @apply decoration-current;
                 color: var(--ss-tone-content, var(--color-primary-content));
             }
 
-            :not(pre) > code:not(:where(.ss-tabs *)) {
+            :not(pre)
+                > code:not(:where(.ss-tabs:not([data-surface='inherit']) *)) {
                 @apply bg-base-100 text-base-content;
             }
         }

@@ -1,13 +1,16 @@
 ---
 type TabsVariant = 'border' | 'box' | 'lift';
+type TabsSurface = 'box' | 'inherit';
 
 interface Props {
     label: string;
     variant?: TabsVariant;
     initial?: number;
+    /** `box` keeps a light panel in brand sections; `inherit` uses the section's surface and text color. */
+    surface?: TabsSurface;
 }
 
-const { label, variant = 'border', initial = 1 } = Astro.props;
+const { label, variant = 'border', initial = 1, surface = 'box' } = Astro.props;
 const variants: Record<TabsVariant, string> = {
     border: 'tabs-border',
     box: 'tabs-box',
@@ -15,11 +18,18 @@ const variants: Record<TabsVariant, string> = {
 };
 if (!label?.trim() || !Object.hasOwn(variants, variant))
     throw new Error('Tabs requires a label and variant border, box, or lift.');
+if (surface !== 'box' && surface !== 'inherit')
+    throw new Error('Tabs surface must be box or inherit.');
 if (!Number.isInteger(initial) || initial < 1)
     throw new Error('Tabs initial must be a positive, one-based integer.');
 ---
 
-<div class="ss-tabs" data-initial={initial} data-variant={variant}>
+<div
+    class="ss-tabs"
+    data-initial={initial}
+    data-variant={variant}
+    data-surface={surface}
+>
     <div
         class:list={['ss-tabs__list', 'tabs', variants[variant]]}
         data-label={label}

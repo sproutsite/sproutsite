@@ -1765,6 +1765,9 @@ function validateMdxLayout(
                 const initial = attributes.find(
                     (attribute) => attribute.name === 'initial',
                 );
+                const surface = attributes.find(
+                    (attribute) => attribute.name === 'surface',
+                );
                 const initialValue = initial?.value;
                 const initialNumber = initial
                     ? Number(
@@ -1783,9 +1786,12 @@ function validateMdxLayout(
                     attributes.some(
                         (attribute) =>
                             attribute.type !== 'mdxJsxAttribute' ||
-                            !['label', 'variant', 'initial'].includes(
-                                attribute.name ?? '',
-                            ),
+                            ![
+                                'label',
+                                'variant',
+                                'initial',
+                                'surface',
+                            ].includes(attribute.name ?? ''),
                     ) ||
                     new Set(attributes.map((attribute) => attribute.name))
                         .size !== attributes.length ||
@@ -1795,6 +1801,8 @@ function validateMdxLayout(
                         !['border', 'box', 'lift'].includes(
                             String(variant.value),
                         )) ||
+                    (surface &&
+                        !['box', 'inherit'].includes(String(surface.value))) ||
                     tabs.length < 1 ||
                     children.some(
                         (child) =>
@@ -1811,7 +1819,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'Tabs requires a non-empty label, direct Tab children, optional variant border, box, or lift, and an initial index from 1 to the number of tabs',
+                        'Tabs requires a non-empty label, direct Tab children, optional variant border, box, or lift, optional surface box or inherit, and an initial index from 1 to the number of tabs',
                     );
                 tabs.forEach((tab) => validatedTabs.add(tab));
             } else if (mdxNode.name === 'Tab') {

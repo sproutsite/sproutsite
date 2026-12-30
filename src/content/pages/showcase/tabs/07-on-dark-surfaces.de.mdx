@@ -1,0 +1,53 @@
+---
+tone: brand
+fullWidth: true
+---
+
+import { Tabs, Tab } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Passend zur Section</Eyebrow>
+
+## Auf dunkler Fläche
+
+In einer Brand-Section stehen Tabs normalerweise in einem hellen Kasten, damit jeder Inhalt darin lesbar bleibt. Mit `surface="inherit"` entfällt der Kasten, und sie übernehmen Hintergrund und Textfarbe der Section: Tab-Beschriftungen, die Markierung des aktiven Tabs, der Fokusrahmen und der Panelrand werden auf Dunkel hell. Auch diese Gruppe aus Vorschau und Code nutzt es.
+
+<Tabs label="Auf dunkler Fläche: Vorschau und Code" variant="border" surface="inherit">
+    <Tab title="Vorschau">
+        <Tabs label="Öffnungszeiten und Kontakt" surface="inherit">
+            <Tab title="Öffnungszeiten">
+                ### Sechs Tage die Woche geöffnet
+
+                Montag bis Freitag von 8:00 bis 18:00 Uhr, Samstag von 9:00 bis 13:00 Uhr.
+            </Tab>
+            <Tab title="Kontakt">
+                ### Ruf an oder schreib uns
+
+                Nutze das [Kontaktformular](/kontakt/) oder ruf während der Öffnungszeiten an.
+            </Tab>
+
+        </Tabs>
+    </Tab>
+    <Tab title="Code">
+        ````mdx
+        import { Tabs, Tab } from 'sproutsite/components';
+
+        <Tabs label="Öffnungszeiten und Kontakt" surface="inherit">
+            <Tab title="Öffnungszeiten">
+                ### Sechs Tage die Woche geöffnet
+
+                Montag bis Freitag von 8:00 bis 18:00 Uhr, Samstag von 9:00 bis 13:00 Uhr.
+            </Tab>
+            <Tab title="Kontakt">
+                ### Ruf an oder schreib uns
+
+                Nutze das [Kontaktformular](/kontakt/) oder ruf während der Öffnungszeiten an.
+            </Tab>
+
+        </Tabs>
+        ````
+    </Tab>
+
+</Tabs>
+
+Nimm `inherit`, wenn die Panels Text, Listen, Links oder Code-Blöcke enthalten. Behalte den Standard-Kasten für Inhalte, die für helle Flächen gebaut sind, etwa Karten, Tabellen oder Formulare.

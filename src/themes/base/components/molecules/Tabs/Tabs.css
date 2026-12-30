@@ -24,6 +24,40 @@
             }
         }
 
+        /* surface="inherit": no light box; the tabs take the section's
+           surface and text color, also in brand sections. */
+        &[data-surface='inherit'] {
+            @apply p-0;
+            color: inherit;
+            background: none;
+
+            .ss-tabs__list .ss-tabs__button {
+                color: inherit !important;
+
+                &:focus-visible {
+                    outline-color: currentColor !important;
+                }
+            }
+
+            /* Box puts the whole tab list on a light surface, lift only the
+               active tab, so those labels keep the regular text color. */
+            &[data-variant='box'] .ss-tabs__list .ss-tabs__button,
+            &[data-variant='lift']
+                .ss-tabs__list
+                .ss-tabs__button[aria-selected='true'] {
+                color: var(--color-base-content) !important;
+
+                &:focus-visible {
+                    outline-color: var(--color-primary) !important;
+                }
+            }
+
+            > .ss-tab {
+                border-color: color-mix(in srgb, currentColor 25%, transparent);
+                background-color: transparent;
+            }
+        }
+
         &[data-variant='lift'][data-enhanced='true'] {
             .ss-tabs__list {
                 @apply relative z-10;
