@@ -29,7 +29,13 @@ const { values } = parseArgs({
     },
 });
 const { language, bilingual, port, theme } = values;
-const officialThemes = ['default', 'minimal', 'immersive', 'warm'] as const;
+const officialThemes = [
+    'default',
+    'minimal',
+    'immersive',
+    'warm',
+    'studio',
+] as const;
 if (!officialThemes.includes(theme as (typeof officialThemes)[number]))
     throw new Error(
         `--theme must be one of ${officialThemes.join(', ')}; received ${theme}.`,

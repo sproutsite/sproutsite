@@ -13,6 +13,7 @@ export const themePalettes = [
     'minimal',
     'immersive',
     'warm',
+    'studio',
     'none',
 ] as const;
 export type ThemePalette = (typeof themePalettes)[number];
@@ -76,6 +77,15 @@ export const warmTheme = {
     components: baseComponents,
 } satisfies SproutsiteTheme;
 
+/** Architecture, agencies and creative work: near black on white, one vermilion accent, very large type, lines instead of boxes. */
+export const studioTheme = {
+    name: 'studio',
+    extends: baseTheme,
+    styles: [new URL('../themes/studio/styles/theme.css', import.meta.url)],
+    colors: 'studio',
+    components: baseComponents,
+} satisfies SproutsiteTheme;
+
 export { officialThemeNames };
 export type OfficialThemeName = (typeof officialThemeNames)[number];
 
@@ -84,6 +94,7 @@ const officialThemes: Record<OfficialThemeName, SproutsiteTheme> = {
     minimal: minimalTheme,
     immersive: immersiveTheme,
     warm: warmTheme,
+    studio: studioTheme,
 };
 
 /**

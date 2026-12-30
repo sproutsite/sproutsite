@@ -21,6 +21,7 @@ const ports = {
     minimal: 4332,
     immersive: 4333,
     warm: 4334,
+    studio: 4335,
 } as const;
 type Theme = keyof typeof ports;
 const themes = Object.keys(ports) as Theme[];

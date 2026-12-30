@@ -9,6 +9,7 @@ import {
     defaultTheme,
     immersiveTheme,
     warmTheme,
+    studioTheme,
     minimalTheme,
     resolveTheme,
     themeAliases,
@@ -181,6 +182,7 @@ test('official themes share the internal base and add one stylesheet each', () =
         [minimalTheme, 'minimal'],
         [immersiveTheme, 'immersive'],
         [warmTheme, 'warm'],
+        [studioTheme, 'studio'],
     ] as const) {
         const resolved = resolveTheme(theme);
         assert.equal(resolved.name, directory);

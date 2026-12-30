@@ -110,12 +110,40 @@ export const warmColors = {
     },
 } satisfies SiteColors;
 
+/** Studio: near black on white with a vermilion accent. */
+export const studioColors = {
+    surfaces: {
+        default: '#ffffff',
+        muted: '#f3f2ef',
+        border: '#dcdad4',
+        text: '#141414',
+    },
+    primary: { color: '#141414', content: '#ffffff' },
+    secondary: { color: '#5c5a55', content: '#ffffff' },
+    accent: { color: '#c4381c', content: '#ffffff' },
+    neutral: { color: '#2a2a2a', content: '#ffffff' },
+    // Status colors are shared by every official theme.
+    info: defaultColors.info,
+    success: defaultColors.success,
+    warning: defaultColors.warning,
+    error: defaultColors.error,
+    brand: {
+        background: '#141414',
+        backgroundEnd: '#1f1f1f',
+        gradient: '#2a2a2a',
+        content: '#ffffff',
+        highlight: '#ff7a59',
+        accent: '#ff7a59',
+    },
+} satisfies SiteColors;
+
 /** Default palette of each official theme, selected by the theme's `colors`. */
 export const palettes = {
     default: defaultColors,
     minimal: minimalColors,
     immersive: immersiveColors,
     warm: warmColors,
+    studio: studioColors,
 };
 export type PaletteName = keyof typeof palettes;
 

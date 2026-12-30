@@ -1,0 +1,326 @@
+/*
+ * Studio theme stylesheet entry point.
+ *
+ * Loads after the shared base (src/themes/base/styles/base.css). Studio is made
+ * for architecture offices, agencies and creative work: near black on white
+ * with a single vermilion accent, a white hero led by very large, tightly set
+ * type, a hero photo shown as a large image below the title instead of behind
+ * it, square corners everywhere, and lines instead of boxes and shadows.
+ * Website styles load after this file and take precedence.
+ */
+
+/* Studio palette: near black on white with a vermilion accent.
+ * Mirrors studioColors in src/themes/base/colors.ts, which checks contrast
+ * for site.yaml overrides; keep both in sync. Status colors stay shared. */
+/* :root raises specificity above DaisyUI's theme block, which follows in
+ * the same layer; unlayered website CSS such as custom.css still wins. */
+@layer base {
+    :root[data-theme='sproutsite'] {
+        --color-base-100: #ffffff;
+        --color-base-200: #f3f2ef;
+        --color-base-300: #dcdad4;
+        --color-base-content: #141414;
+        --color-primary: #141414;
+        --color-primary-content: #ffffff;
+        --color-secondary: #5c5a55;
+        --color-secondary-content: #ffffff;
+        --color-accent: #c4381c;
+        --color-accent-content: #ffffff;
+        --color-neutral: #2a2a2a;
+        --color-neutral-content: #ffffff;
+        /* Square corners on every button, field and box. */
+        --radius-selector: 0;
+        --radius-field: 0;
+        --radius-box: 0;
+    }
+}
+
+@theme {
+    --color-brand-content: #ffffff;
+    --color-hero-navy: #141414;
+    --color-hero-midnight: #1f1f1f;
+    --color-hero-ocean: #2a2a2a;
+    --color-hero-cyan: #ff7a59;
+    --color-hero-green: #ff7a59;
+}
+
+/* Typography: system sans-serif throughout, set large and tight. More space
+ * between sections. site.yaml typography still overrides the fonts. */
+@theme {
+    --font-heading: var(--font-sans);
+    --font-eyebrow: var(--font-sans);
+    --spacing-section: clamp(4rem, 9vw, 9rem);
+    --spacing-section-hero: clamp(4rem, 8vw, 7rem);
+    --spacing-section-hero-bottom: clamp(3rem, 6vw, 5rem);
+    --shadow-soft: none;
+    --shadow-raised: none;
+}
+
+/* The header sits above the hero, so heroes need no extra top space. */
+:root {
+    --spacing-header-overlay: 0rem;
+    --ss-heading-weight: 600;
+    --ss-eyebrow-weight: 600;
+}
+
+@layer base {
+    :is(h1, h2, h3, h4, h5, h6) {
+        letter-spacing: -0.03em;
+    }
+}
+
+@layer components {
+    /*
+     * A white header with a fine line above the content. Remapping the brand
+     * tokens locally keeps the shared component CSS unchanged.
+     */
+    .ss-header {
+        --color-brand-content: var(--color-base-content);
+        --color-hero-navy: var(--color-base-100);
+        --color-hero-midnight: var(--color-base-100);
+        --color-hero-ocean: var(--color-base-300);
+        --color-hero-cyan: var(--color-accent);
+        --color-hero-green: var(--color-accent);
+        --ss-logo-light-visibility: visible;
+        --ss-logo-dark-visibility: hidden;
+        --ss-header-active-underline: var(--color-accent);
+        --ss-brand-highlight: var(--color-accent);
+        --ss-language-hover: var(--color-accent);
+        --ss-language-focus: var(--color-base-content);
+
+        &,
+        &.ss-header--scrolled {
+            position: sticky;
+            top: 0;
+            border-bottom-color: var(--color-base-content);
+            background-color: var(--color-base-100);
+            box-shadow: none;
+            backdrop-filter: none;
+        }
+
+        .ss-header__inner,
+        &.ss-header--scrolled .ss-header__inner {
+            padding-block: 1rem;
+        }
+
+        /* Small capitals with wide spacing, like a studio's letterhead. The
+         * shared header sets the size with !important. */
+        .ss-header__links .ss-header__link {
+            font-size: 0.8125rem !important;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .ss-header__dialog {
+            --ss-logo-light-visibility: visible;
+            --ss-logo-dark-visibility: hidden;
+            background: var(--color-base-100);
+        }
+    }
+
+    html:has(.ss-header) {
+        --ss-header-anchor-offset: 6rem;
+    }
+
+    /*
+     * The hero is always light, also with the brand tone or a hero photo,
+     * whose shared rules would otherwise turn it dark: a dot grid like
+     * drafting paper on the muted surface with a soft vermilion glow, a very
+     * large title over the full content width, and a hero photo as a large
+     * image below it. Decorative SVG backgrounds are left out.
+     */
+    .ss-hero,
+    .ss-hero.tone-brand,
+    .ss-hero.ss-hero--has-background-image {
+        --ss-hero-content: var(--color-base-content);
+        --ss-tone-content: var(--color-base-content);
+        --ss-eyebrow-color: var(--color-base-content);
+        --ss-button-outline-content: var(--color-base-content);
+        display: flex;
+        flex-direction: column;
+        border-bottom: 1px solid var(--color-base-content);
+        color: var(--color-base-content);
+        background-color: var(--color-base-200);
+        background-image:
+            radial-gradient(
+                ellipse 50% 70% at 95% 0%,
+                color-mix(in srgb, var(--color-accent) 24%, transparent),
+                transparent 70%
+            ),
+            radial-gradient(
+                circle at 1px 1px,
+                color-mix(in srgb, var(--color-base-content) 22%, transparent)
+                    1px,
+                transparent 1.5px
+            );
+        background-size:
+            auto,
+            1.5rem 1.5rem;
+    }
+
+    /* The shared overlay over hero photos, with its own selectors. */
+    .ss-hero.ss-hero--has-background-image:not(
+            .ss-hero--background-svg
+        )::before,
+    .ss-hero.ss-hero--has-background-image.ss-hero--background-svg:not(
+            .ss-hero--theme-1
+        )::before {
+        content: none;
+    }
+
+    .ss-hero {
+        .ss-hero-background {
+            position: static;
+            order: 1;
+            width: calc(min(100%, 72rem) - 2 * var(--spacing-gutter));
+            height: auto;
+            margin: clamp(2.5rem, 5vw, 4.5rem) auto 0;
+            aspect-ratio: 21 / 9;
+
+            @media (width < 48rem) {
+                aspect-ratio: 4 / 3;
+            }
+
+            &.ss-hero-background--svg {
+                display: none;
+            }
+        }
+
+        .ss-hero__inner {
+            width: 100%;
+
+            .ss-hero__title {
+                max-width: none;
+                font-size: clamp(3rem, 9vw, 7.5rem);
+                line-height: 0.95;
+                letter-spacing: -0.045em;
+
+                .ss-hero__title-highlight {
+                    color: var(--color-accent);
+                }
+            }
+
+            .ss-hero__claim {
+                max-width: 36rem;
+                font-size: clamp(1.25rem, 2vw, 1.625rem);
+                font-weight: 500;
+                letter-spacing: -0.01em;
+            }
+
+            .ss-hero__content {
+                color: color-mix(
+                    in srgb,
+                    var(--color-base-content) 78%,
+                    transparent
+                );
+            }
+
+            .ss-hero__tagline {
+                font-style: normal;
+            }
+        }
+
+        /* Hero buttons: a black filled action and an underlined text link.
+         * DaisyUI's button variables live in a later layer, hence
+         * !important, as in links.css. */
+        .ss-hero__actions .ss-button.btn-outline {
+            --btn-border: transparent !important;
+            --btn-bg: transparent !important;
+            --btn-shadow: none !important;
+            padding-inline: 0.25rem;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.3em;
+
+            &:hover {
+                --btn-fg: var(--color-accent) !important;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    /* A fullscreen hero fills the viewport below the solid header. The
+     * header script sets --ss-fullscreen-header-height on the hero. */
+    .ss-hero.ss-hero--fullscreen {
+        min-block-size: calc(100vh - var(--ss-fullscreen-header-height, 0px));
+        min-block-size: calc(100svh - var(--ss-fullscreen-header-height, 0px));
+        padding-block-start: var(--spacing-section-hero);
+    }
+
+    /* Small capitals after a short line. */
+    .ss-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+
+        &::before {
+            width: 2rem;
+            height: 1px;
+        }
+    }
+
+    /* Running-text links in the accent color; buttons and card actions
+     * keep their own colors. */
+    .content-prose a:not(.ss-button, :where(.ss-card-actions *)) {
+        color: var(--color-accent);
+    }
+
+    .tone-brand .content-prose a:not(.ss-button, :where(.ss-card-actions *)) {
+        color: var(--color-hero-cyan);
+    }
+
+    /* Cards without a box: a black line on top, square images, no shadow.
+     * The shadow and body padding come from utilities and DaisyUI in later
+     * layers, hence !important. */
+    .ss-card {
+        border: 0;
+        border-top: 1px solid var(--color-base-content);
+        border-radius: 0;
+        background: transparent !important;
+        box-shadow: none !important;
+
+        .ss-card__figure {
+            border-radius: 0;
+            margin-block-start: 1.25rem;
+        }
+
+        .ss-card__body {
+            padding-inline: 0 !important;
+        }
+    }
+
+    .ss-feature .ss-feature__icon {
+        border-radius: 0;
+    }
+
+    .ss-button {
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .ss-footer {
+        border-top: 0;
+
+        .ss-footer__background {
+            display: none;
+        }
+    }
+}
+
+/*
+ * Code blocks: near black instead of the shared petrol. Darker than the
+ * shared background, so every token color of the high-contrast code theme
+ * keeps at least its tested contrast. Expressive Code's styles are unlayered,
+ * so this override is unlayered too, with a higher specificity.
+ */
+:root[data-theme='sproutsite'] .expressive-code {
+    --ec-brdCol: #161616;
+    --ec-codeBg: #161616;
+    --ec-frm-edBg: #161616;
+    --ec-frm-edActTabBg: #161616;
+    --ec-frm-trmBg: #161616;
+    --ec-frm-edTabBarBg: #0d0d0d;
+    --ec-frm-edTabBarBrdBtmCol: #0d0d0d;
+    --ec-frm-trmTtbBg: #0d0d0d;
+    --ec-frm-trmTtbBrdBtmCol: #0d0d0d;
+    --ec-frm-edActTabIndTopCol: #ff7a59;
+}
