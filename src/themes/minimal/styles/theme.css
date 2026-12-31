@@ -173,6 +173,16 @@
             .ss-hero__claim {
                 font-size: clamp(1.375rem, 2vw, 1.75rem);
             }
+
+            /* The shared 72% tint stays below 4.5:1 on the sage-green hero;
+             * 85% reaches about 5:1 and stays clearly lighter than the copy. */
+            .ss-hero__tagline {
+                color: color-mix(
+                    in srgb,
+                    var(--ss-hero-content, var(--color-primary-content)) 85%,
+                    transparent
+                );
+            }
         }
     }
 
