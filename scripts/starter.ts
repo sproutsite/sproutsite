@@ -36,6 +36,7 @@ const officialThemes = [
     'immersive',
     'warm',
     'studio',
+    'tech',
 ] as const;
 if (!officialThemes.includes(theme as (typeof officialThemes)[number]))
     throw new Error(

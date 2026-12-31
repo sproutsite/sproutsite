@@ -14,6 +14,7 @@ export const themePalettes = [
     'immersive',
     'warm',
     'studio',
+    'tech',
     'none',
 ] as const;
 export type ThemePalette = (typeof themePalettes)[number];
@@ -86,6 +87,15 @@ export const studioTheme = {
     components: baseComponents,
 } satisfies SproutsiteTheme;
 
+/** Software, SaaS and open source: the only dark theme, violet and cyan on near black, a line-grid hero and monospace figures. */
+export const techTheme = {
+    name: 'tech',
+    extends: baseTheme,
+    styles: [new URL('../themes/tech/styles/theme.css', import.meta.url)],
+    colors: 'tech',
+    components: baseComponents,
+} satisfies SproutsiteTheme;
+
 export { officialThemeNames };
 export type OfficialThemeName = (typeof officialThemeNames)[number];
 
@@ -95,6 +105,7 @@ const officialThemes: Record<OfficialThemeName, SproutsiteTheme> = {
     immersive: immersiveTheme,
     warm: warmTheme,
     studio: studioTheme,
+    tech: techTheme,
 };
 
 /**

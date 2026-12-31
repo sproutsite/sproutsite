@@ -19,6 +19,7 @@ export const officialThemeNames = [
     'immersive',
     'warm',
     'studio',
+    'tech',
 ] as const;
 
 const linkSchema = z.object({

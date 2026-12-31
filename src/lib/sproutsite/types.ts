@@ -104,7 +104,7 @@ export interface SiteConfig {
         services: Record<string, unknown>[];
     };
     /** Official theme that `siteTheme` resolves to; Default when omitted. */
-    theme?: 'default' | 'minimal' | 'immersive' | 'warm' | 'studio';
+    theme?: 'default' | 'minimal' | 'immersive' | 'warm' | 'studio' | 'tech';
     forms?: Partial<Record<FormVariant, string>>;
     footer: BackgroundPositionSettings & {
         text: string;

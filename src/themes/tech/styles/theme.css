@@ -1,0 +1,432 @@
+/*
+ * Tech theme stylesheet entry point.
+ *
+ * Loads after the shared base (src/themes/base/styles/base.css). Tech is made
+ * for software companies, SaaS products and open-source projects: the only
+ * official theme with a dark page, violet and cyan on near black, a hero with
+ * a fine line grid and two soft glows, a centered title with a gradient
+ * highlight, monospace eyebrows and figures, small radii, and thin light
+ * borders instead of shadows. Website styles load after this file and take
+ * precedence.
+ */
+
+/* Tech palette: light text on near black, violet primary, cyan accent.
+ * Mirrors techColors in src/themes/base/colors.ts, which checks contrast
+ * for site.yaml overrides; keep both in sync. Unlike the other themes, Tech
+ * has its own lighter status colors with dark text: the shared ones are made
+ * for light pages and too dark as text on the dark surfaces. */
+/* :root raises specificity above DaisyUI's theme block, which follows in
+ * the same layer; unlayered website CSS such as custom.css still wins. */
+@layer base {
+    :root[data-theme='sproutsite'] {
+        color-scheme: dark;
+        --color-base-100: #0b0d14;
+        --color-base-200: #12151f;
+        --color-base-300: #272c3b;
+        --color-base-content: #e6e8f0;
+        --color-primary: #a78bfa;
+        --color-primary-content: #0b0d14;
+        --color-secondary: #94a3b8;
+        --color-secondary-content: #0b0d14;
+        --color-accent: #22d3ee;
+        --color-accent-content: #0b0d14;
+        --color-neutral: #d4d8e4;
+        --color-neutral-content: #0b0d14;
+        --color-info: #60a5fa;
+        --color-info-content: #0b0d14;
+        --color-success: #34d399;
+        --color-success-content: #0b0d14;
+        --color-warning: #fbbf24;
+        --color-warning-content: #0b0d14;
+        --color-error: #f87171;
+        --color-error-content: #0b0d14;
+        /* Small radii: sharper than the other themes, not square. */
+        --radius-selector: 0.375rem;
+        --radius-field: 0.375rem;
+        --radius-box: 0.5rem;
+    }
+}
+
+/* Brand surfaces, the footer and brand-tone sections: deep indigo. */
+@theme {
+    --color-brand-content: #ffffff;
+    --color-hero-navy: #120f2e;
+    --color-hero-midnight: #1a1545;
+    --color-hero-ocean: #2b2266;
+    --color-hero-cyan: #67e8f9;
+    --color-hero-green: #a78bfa;
+}
+
+/* Typography: system sans-serif headings, monospace eyebrows and figures.
+ * site.yaml typography still overrides the fonts. */
+@theme {
+    --font-heading: var(--font-sans);
+    --font-eyebrow: var(--font-mono);
+    --spacing-section: clamp(3.5rem, 7vw, 6rem);
+    /* Menus, dialogs and tooltips: a dark shadow that stays visible on the
+     * dark page; cards use borders instead. */
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-raised: 0 8px 24px rgb(0 0 0 / 50%);
+}
+
+:root {
+    --ss-heading-weight: 700;
+    --ss-eyebrow-weight: 500;
+    /* Text and links on light surfaces that content sets explicitly, such
+     * as Feature cards with backgroundColor. */
+    --ss-text-on-light-surface: #0b0d14;
+    --ss-link-on-light-surface: #5b21b6;
+}
+
+@layer base {
+    :is(h1, h2, h3, h4, h5, h6) {
+        letter-spacing: -0.025em;
+    }
+}
+
+@layer components {
+    /* The transparent header over the hero turns into a dark glass bar on
+     * scroll, as base-100 is dark; it keeps the logo for dark surfaces. */
+    .ss-header,
+    .ss-header.ss-header--scrolled,
+    .ss-header .ss-header__dialog {
+        --ss-logo-light-visibility: hidden;
+        --ss-logo-dark-visibility: visible;
+    }
+
+    .ss-header.ss-header--scrolled {
+        --ss-header-active-underline: var(--color-primary);
+        border-bottom-color: var(--color-base-300);
+        background-color: color-mix(
+            in srgb,
+            var(--color-base-100) 80%,
+            transparent
+        );
+    }
+
+    /*
+     * Every hero is the dark page itself, also with the brand tone or a hero
+     * photo: a fine line grid that fades out towards the edges, a violet and
+     * a cyan glow at the top, a centered title and the hero photo below it
+     * in a dark window frame. Decorative SVG backgrounds are left out.
+     */
+    .ss-hero,
+    .ss-hero.tone-brand,
+    .ss-hero.ss-hero--has-background-image {
+        --ss-hero-content: var(--color-base-content);
+        --ss-tone-content: var(--color-base-content);
+        --ss-eyebrow-color: var(--color-base-content);
+        --ss-button-outline-content: var(--color-base-content);
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        border-bottom: 1px solid var(--color-base-300);
+        color: var(--color-base-content);
+        background-color: var(--color-base-100);
+        background-image:
+            radial-gradient(
+                ellipse 45% 55% at 35% 0%,
+                color-mix(in srgb, var(--color-primary) 26%, transparent),
+                transparent 70%
+            ),
+            radial-gradient(
+                ellipse 40% 50% at 70% 0%,
+                color-mix(in srgb, var(--color-accent) 16%, transparent),
+                transparent 70%
+            );
+
+        /* The line grid, faded out with a mask so the text stays calm. */
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(
+                    to right,
+                    color-mix(
+                            in srgb,
+                            var(--color-base-content) 7%,
+                            transparent
+                        )
+                        1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    to bottom,
+                    color-mix(
+                            in srgb,
+                            var(--color-base-content) 7%,
+                            transparent
+                        )
+                        1px,
+                    transparent 1px
+                );
+            background-size: 3rem 3rem;
+            background-position: center top;
+            mask-image: radial-gradient(
+                ellipse 70% 80% at 50% 0%,
+                #000 40%,
+                transparent 100%
+            );
+        }
+    }
+
+    /* The shared overlay over hero photos, with its own selectors. */
+    .ss-hero.ss-hero--has-background-image:not(
+            .ss-hero--background-svg
+        )::before,
+    .ss-hero.ss-hero--has-background-image.ss-hero--background-svg:not(
+            .ss-hero--theme-1
+        )::before {
+        content: none;
+    }
+
+    .ss-hero {
+        /* The hero photo as a product screenshot: a window frame with three
+         * dots in its title bar. The photo is the image element itself, so
+         * the title bar is its top padding, painted by its background. */
+        .ss-hero-background {
+            position: relative;
+            order: 1;
+            box-sizing: border-box;
+            width: calc(min(100%, 64rem) - 2 * var(--spacing-gutter));
+            height: auto;
+            margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+            padding-top: 2rem;
+            aspect-ratio: 16 / 9;
+            border: 1px solid var(--color-base-300);
+            border-radius: var(--radius-box);
+            box-shadow:
+                0 0 0 1px
+                    color-mix(in srgb, var(--color-primary) 18%, transparent),
+                0 24px 64px
+                    color-mix(in srgb, var(--color-primary) 18%, transparent);
+            background:
+                radial-gradient(
+                        circle at 1.125rem 1rem,
+                        #f87171 0.25rem,
+                        transparent 0.27rem
+                    )
+                    no-repeat,
+                radial-gradient(
+                        circle at 2.125rem 1rem,
+                        #fbbf24 0.25rem,
+                        transparent 0.27rem
+                    )
+                    no-repeat,
+                radial-gradient(
+                        circle at 3.125rem 1rem,
+                        #34d399 0.25rem,
+                        transparent 0.27rem
+                    )
+                    no-repeat,
+                var(--color-base-300);
+
+            @media (width < 48rem) {
+                aspect-ratio: 4 / 3;
+            }
+
+            &.ss-hero-background--svg {
+                display: none;
+            }
+        }
+
+        .ss-hero__inner {
+            width: 100%;
+            align-items: center;
+            text-align: center;
+
+            .ss-eyebrow {
+                width: fit-content;
+                margin-inline: auto;
+                padding: 0.25rem 0.75rem;
+                border: 1px solid var(--color-base-300);
+                border-radius: 999px;
+                background: color-mix(
+                    in srgb,
+                    var(--color-base-200) 70%,
+                    transparent
+                );
+            }
+
+            .ss-hero__title {
+                max-width: 20ch;
+                margin-inline: auto;
+                font-size: clamp(2.75rem, 7vw, 5.5rem);
+                line-height: 1.02;
+                letter-spacing: -0.04em;
+
+                .ss-hero__title-highlight {
+                    color: var(--color-primary);
+                    background: linear-gradient(
+                        90deg,
+                        var(--color-primary),
+                        var(--color-accent)
+                    );
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                }
+            }
+
+            .ss-hero__claim,
+            .ss-hero__content {
+                max-width: 40rem;
+                margin-inline: auto;
+            }
+
+            .ss-hero__content {
+                color: color-mix(
+                    in srgb,
+                    var(--color-base-content) 78%,
+                    transparent
+                );
+            }
+
+            .ss-hero__actions {
+                justify-content: center;
+            }
+        }
+    }
+
+    /* A small dot instead of the line before every eyebrow. */
+    .ss-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+
+        &::before {
+            flex-basis: 0.4rem;
+            height: 0.4rem;
+            background: var(--color-accent);
+        }
+    }
+
+    /* Brand-tone sections: deep indigo with white text instead of a light
+     * violet surface. The shared tone rules read --ss-tone-content. */
+    .ss-section.tone-brand {
+        --ss-tone-content: var(--color-brand-content);
+        --ss-eyebrow-color: var(--color-hero-cyan);
+        color: var(--color-brand-content);
+        background-color: var(--color-hero-navy);
+        background-image: linear-gradient(
+            160deg,
+            var(--color-hero-navy) 40%,
+            var(--color-hero-ocean)
+        );
+    }
+
+    /* Primary buttons with a violet-to-cyan gradient; outline buttons with
+     * a thin light border. DaisyUI's button variables live in a later
+     * layer, hence !important, as in links.css. */
+    .ss-button {
+        font-weight: 600;
+
+        &.btn-primary:not(.btn-outline, .btn-soft, .btn-ghost, .btn-link) {
+            --btn-border: transparent !important;
+            background-image: linear-gradient(
+                90deg,
+                var(--color-primary),
+                var(--color-accent)
+            ) !important;
+        }
+
+        &.btn-outline {
+            --btn-border: var(--color-base-300) !important;
+        }
+    }
+
+    /* Cards: dark surfaces with a thin border instead of a shadow; the
+     * border lights up in violet on hover. The shadow comes from a utility
+     * in a later layer, hence !important. */
+    .ss-card {
+        border: 1px solid var(--color-base-300);
+        background: var(--color-base-200) !important;
+        box-shadow: none !important;
+        transition: border-color 150ms;
+
+        &:hover {
+            border-color: color-mix(
+                in srgb,
+                var(--color-primary) 60%,
+                var(--color-base-300)
+            );
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    /* Figures in monospace, like readings on a dashboard. */
+    .ss-stat .ss-stat__value,
+    .ss-pricing-plan .ss-pricing-plan__amount {
+        font-family: var(--font-mono);
+        letter-spacing: -0.02em;
+    }
+
+    /* Accordion answers on explicit light surfaces: Markdown text and links
+     * follow the surface, not the dark page. */
+    .ss-accordion-item:is(
+            .ss-accordion-item--surface-light:not([open]),
+            .ss-accordion-item--open-surface-light[open]
+        )
+        .content-prose {
+        --tw-prose-body: var(--ss-text-on-light-surface);
+        --tw-prose-headings: var(--ss-text-on-light-surface);
+        --tw-prose-bold: var(--ss-text-on-light-surface);
+
+        a {
+            color: var(--ss-link-on-light-surface);
+        }
+    }
+
+    .ss-pricing-plan.ss-pricing-plan--featured {
+        border-color: var(--color-primary);
+    }
+
+    .ss-footer {
+        border-top-color: var(--color-base-300);
+
+        .ss-footer__background {
+            display: none;
+        }
+    }
+}
+
+/* Dates in a custom Timeline color: lightened towards the text color, since
+ * content colors are usually chosen for light pages. The shared Timeline
+ * lives in the utilities layer, so this override does too. */
+@layer utilities {
+    .ss-timeline
+        .ss-timeline__list
+        > .ss-timeline-item
+        > .ss-timeline-item__date {
+        color: color-mix(
+            in srgb,
+            var(--ss-timeline-color, var(--color-primary)) 55%,
+            var(--color-base-content)
+        );
+    }
+}
+
+/*
+ * Code blocks: darker than the page with a thin border, so they stand out as
+ * the centerpiece. Every token color of the high-contrast code theme keeps
+ * at least its tested contrast on the darker background. Expressive Code's
+ * styles are unlayered, so this override is unlayered too, with a higher
+ * specificity.
+ */
+:root[data-theme='sproutsite'] .expressive-code {
+    --ec-brdCol: #272c3b;
+    --ec-codeBg: #07080d;
+    --ec-frm-edBg: #07080d;
+    --ec-frm-edActTabBg: #07080d;
+    --ec-frm-trmBg: #07080d;
+    --ec-frm-edTabBarBg: #12151f;
+    --ec-frm-edTabBarBrdBtmCol: #272c3b;
+    --ec-frm-trmTtbBg: #12151f;
+    --ec-frm-trmTtbBrdBtmCol: #272c3b;
+    --ec-frm-edActTabIndTopCol: #22d3ee;
+}

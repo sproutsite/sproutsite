@@ -137,6 +137,34 @@ export const studioColors = {
     },
 } satisfies SiteColors;
 
+/** Tech: light text on near black with a violet primary and cyan accent. */
+export const techColors = {
+    surfaces: {
+        default: '#0b0d14',
+        muted: '#12151f',
+        border: '#272c3b',
+        text: '#e6e8f0',
+    },
+    primary: { color: '#a78bfa', content: '#0b0d14' },
+    secondary: { color: '#94a3b8', content: '#0b0d14' },
+    accent: { color: '#22d3ee', content: '#0b0d14' },
+    neutral: { color: '#d4d8e4', content: '#0b0d14' },
+    // The only theme with its own status colors: the shared ones are made
+    // for light pages and are too dark as text on Tech's dark surfaces.
+    info: { color: '#60a5fa', content: '#0b0d14' },
+    success: { color: '#34d399', content: '#0b0d14' },
+    warning: { color: '#fbbf24', content: '#0b0d14' },
+    error: { color: '#f87171', content: '#0b0d14' },
+    brand: {
+        background: '#120f2e',
+        backgroundEnd: '#1a1545',
+        gradient: '#2b2266',
+        content: '#ffffff',
+        highlight: '#67e8f9',
+        accent: '#a78bfa',
+    },
+} satisfies SiteColors;
+
 /** Default palette of each official theme, selected by the theme's `colors`. */
 export const palettes = {
     default: defaultColors,
@@ -144,6 +172,7 @@ export const palettes = {
     immersive: immersiveColors,
     warm: warmColors,
     studio: studioColors,
+    tech: techColors,
 };
 export type PaletteName = keyof typeof palettes;
 
