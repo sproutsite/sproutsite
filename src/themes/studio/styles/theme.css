@@ -52,8 +52,10 @@
     --spacing-section: clamp(4rem, 9vw, 9rem);
     --spacing-section-hero: clamp(4rem, 8vw, 7rem);
     --spacing-section-hero-bottom: clamp(3rem, 6vw, 5rem);
-    --shadow-soft: none;
-    --shadow-raised: none;
+    /* Barely visible elevation for menus, dialogs and tooltips; cards stay
+     * without a shadow. */
+    --shadow-soft: 0 1px 2px rgb(20 20 20 / 6%);
+    --shadow-raised: 0 2px 8px rgb(20 20 20 / 10%);
 }
 
 /* The header sits above the hero, so heroes need no extra top space. */
@@ -79,13 +81,16 @@
         --color-hero-navy: var(--color-base-100);
         --color-hero-midnight: var(--color-base-100);
         --color-hero-ocean: var(--color-base-300);
-        --color-hero-cyan: var(--color-accent);
+        /* Text in the header stays near black: the accent on the light
+         * hover and active surfaces of the menus falls below 4.5:1. The
+         * accent marks only lines, such as the active link's underline. */
+        --color-hero-cyan: var(--color-base-content);
         --color-hero-green: var(--color-accent);
         --ss-logo-light-visibility: visible;
         --ss-logo-dark-visibility: hidden;
         --ss-header-active-underline: var(--color-accent);
         --ss-brand-highlight: var(--color-accent);
-        --ss-language-hover: var(--color-accent);
+        --ss-language-hover: var(--color-base-content);
         --ss-language-focus: var(--color-base-content);
 
         &,
@@ -98,8 +103,12 @@
             backdrop-filter: none;
         }
 
+        /* The same height before and after scrolling, also on narrow
+         * screens, where the shared header sets its own padding; a sticky
+         * header that changes height makes the page jump. */
         .ss-header__inner,
-        &.ss-header--scrolled .ss-header__inner {
+        &.ss-header--scrolled .ss-header__inner,
+        &[data-mobile-enhanced] .ss-header__inner {
             padding-block: 1rem;
         }
 
@@ -264,7 +273,15 @@
         color: var(--color-accent);
     }
 
-    .tone-brand .content-prose a:not(.ss-button, :where(.ss-card-actions *)) {
+    /* On brand surfaces, as in the base, Tabs keep a light box unless they
+     * use surface="inherit"; their links keep the accent. */
+    .tone-brand
+        .content-prose
+        a:not(
+            .ss-button,
+            :where(.ss-card-actions *),
+            :where(.ss-tabs:not([data-surface='inherit']) *)
+        ) {
         color: var(--color-hero-cyan);
     }
 

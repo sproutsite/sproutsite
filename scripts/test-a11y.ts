@@ -77,10 +77,12 @@ const routes = (await readdir(distDirectory, { recursive: true }))
     )
     .sort();
 const requestedRoutes = process.env.SPROUTSITE_A11Y_ROUTES?.split(',');
-// Default and Immersive lay a transparent header over the hero that turns into
-// a fixed glass bar on scroll; Minimal keeps a solid sticky header instead.
-// SPROUTSITE_THEME overrides theme in src/content/site.yaml for the demo build.
-const overlayHeader = process.env.SPROUTSITE_THEME !== 'minimal';
+// Default, Immersive and Warm lay a transparent header over the hero that
+// turns into a fixed glass bar on scroll; Minimal and Studio keep a solid
+// sticky header instead. SPROUTSITE_THEME overrides theme in
+// src/content/site.yaml for the demo build.
+const builtTheme = process.env.SPROUTSITE_THEME ?? 'default';
+const overlayHeader = !['minimal', 'studio'].includes(builtTheme);
 if (requestedRoutes) {
     for (const route of requestedRoutes)
         assert.ok(routes.includes(route), `Unknown test route: ${route}`);
@@ -563,7 +565,13 @@ try {
                 );
                 for (const surface of surfaces) {
                     assert.ok(['start', 'left'].includes(surface.alignment));
-                    assert.ok(surface.padding > 0 && surface.radius > 0);
+                    assert.ok(surface.padding > 0);
+                    // Studio keeps every corner square.
+                    assert.ok(
+                        builtTheme === 'studio'
+                            ? surface.radius === 0
+                            : surface.radius > 0,
+                    );
                     assert.ok(Math.abs(surface.left - surface.padding) < 1);
                     assert.ok(Math.abs(surface.textLeft - surface.padding) < 1);
                     assert.equal(surface.below, true);
@@ -1363,15 +1371,27 @@ try {
                 const examples = implementation.locator(
                     '.content-prose > .ss-tabs',
                 );
-                assert.equal(await examples.count(), 3);
+                // Border, box and lifted, then the dark-surface example.
+                assert.equal(await examples.count(), 4);
                 assert.equal(
                     await implementation.locator('.ss-tabs').count(),
-                    6,
+                    8,
                 );
                 const groups = examples.locator(
                     ':scope > .ss-tab > .ss-tab__content > .ss-tabs',
                 );
-                assert.equal(await groups.count(), 3);
+                assert.equal(await groups.count(), 4);
+                const inherited = groups.nth(3);
+                assert.equal(
+                    await inherited.getAttribute('data-surface'),
+                    'inherit',
+                );
+                assert.equal(
+                    await inherited
+                        .locator(':scope > .ss-tabs__list > [role="tab"]')
+                        .count(),
+                    2,
+                );
                 for (let index = 0; index < 3; index += 1) {
                     const example = examples.nth(index);
                     const outerTabs = example
@@ -1666,17 +1686,18 @@ try {
                                 ),
                             );
                         // Values differ per theme: the first sample is square,
-                        // the field and box samples are rounded.
+                        // the field and box samples are rounded, except in
+                        // Studio, which keeps every corner square.
                         const sizes = radii.map((radius) => parseFloat(radius));
                         assert.equal(sizes[0], 0);
-                        assert.ok(
-                            sizes.slice(1).every((size) => size > 0),
-                            `Expected rounded samples: ${radii.join(', ')}`,
-                        );
-                        if (
-                            (process.env.SPROUTSITE_THEME ?? 'default') ===
-                            'default'
-                        )
+                        if (builtTheme === 'studio')
+                            assert.deepEqual(radii, ['0px', '0px', '0px']);
+                        else
+                            assert.ok(
+                                sizes.slice(1).every((size) => size > 0),
+                                `Expected rounded samples: ${radii.join(', ')}`,
+                            );
+                        if (builtTheme === 'default')
                             assert.deepEqual(radii, ['0px', '8px', '12px']);
                     }
                     if (index === 4) {
@@ -2029,11 +2050,11 @@ try {
     );
     assert.equal(
         await staticTabExamples.locator('.ss-tab:visible').count(),
-        15,
+        19,
     );
     assert.equal(
         await staticTabExamples.locator('.ss-tab__label:visible').count(),
-        15,
+        19,
     );
     assert.equal(await staticPage.locator('.ss-tabs__list:visible').count(), 0);
     await staticPage.goto(`${baseUrl}/showcase/select-panels/`);
