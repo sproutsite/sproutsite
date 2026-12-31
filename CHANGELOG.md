@@ -13,6 +13,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- Inline code in a `ContentTable`, such as a descriptor or prop name, stays on one line instead of breaking in the middle of a word. The table scrolls sideways on narrow screens instead.
 - Feature cards (`layout="card"`) with `backgroundColor` and Accordion items with `surfaceColor` or `openSurfaceColor` choose readable text for that surface: dark text on light colors, white text on dark colors. Before, text and Markdown answers kept the page's text color, which was unreadable on dark surfaces. Light surfaces in the existing themes look unchanged.
 
 ## [0.8.21] - 2026-12-31
