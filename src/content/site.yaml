@@ -19,8 +19,8 @@ branding:
     logo:
         src: /branding/logo.svg
         srcOnDark: /branding/logo-light.svg
-        width: 183
-        height: 40
+        width: 178
+        height: 39
         showName: false
     footerLogo:
         src: /branding/logo.svg
