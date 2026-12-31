@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.23] - 2026-12-31
+
+### Fixed
+
+- Minimal: the hero tagline below the buttons reaches about 5:1 contrast on the sage-green hero instead of 4.1:1, so it passes WCAG AA. The other themes are unchanged.
+
 ## [0.8.22] - 2026-12-31
 
 ### Added
