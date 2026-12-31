@@ -2,7 +2,10 @@
 import type { ComponentProps } from 'astro/types';
 import Icon from '#sproutsite/icon';
 import type Feature from '#sproutsite/feature';
-import { isHexColor } from '../../../../../lib/sproutsite/colors.js';
+import {
+    isHexColor,
+    surfaceTone,
+} from '../../../../../lib/sproutsite/colors.js';
 
 interface Props {
     title: string;
@@ -68,6 +71,10 @@ const style = [
         'ss-accordion-item',
         'collapse',
         { 'ss-accordion-item--icon': Boolean(icon) },
+        surfaceColor &&
+            `ss-accordion-item--surface-${surfaceTone(surfaceColor)}`,
+        openSurfaceColor &&
+            `ss-accordion-item--open-surface-${surfaceTone(openSurfaceColor)}`,
     ]}
     open={open}
     style={style}

@@ -109,6 +109,22 @@
             }
         }
 
+        /* Text on an explicit card background follows the surface, not the
+           page: themes set --ss-text-on-light-surface where their own text
+           color is light. Without it, light themes keep their text color. */
+        &.ss-feature--surface-light {
+            color: var(--ss-text-on-light-surface, inherit);
+            --ss-link-color: var(
+                --ss-link-on-light-surface,
+                var(--color-primary)
+            );
+        }
+
+        &.ss-feature--surface-dark {
+            color: var(--ss-text-on-dark-surface, #ffffff);
+            --ss-link-color: var(--ss-link-on-dark-surface, currentColor);
+        }
+
         &.ss-feature--card {
             flex: 1;
             grid-template-columns: minmax(0, 1fr);

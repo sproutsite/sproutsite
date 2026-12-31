@@ -11,7 +11,11 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { stringify } from 'yaml';
 import { siteColorsSchema } from '../src/lib/sproutsite/site-colors.js';
-import { contrastRatio, mixWithBlack } from '../src/lib/sproutsite/colors.js';
+import {
+    contrastRatio,
+    mixWithBlack,
+    surfaceTone,
+} from '../src/lib/sproutsite/colors.js';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
 import {
     colorStyles,
@@ -41,8 +45,14 @@ test('validates partial opaque palettes and rejects unknown fields or CSS expres
         assert.equal(siteColorsSchema.safeParse(invalid).success, false);
 });
 
-test('Minimal, Immersive, Warm and Studio palettes match their theme CSS and pass the contrast rules', () => {
-    for (const name of ['minimal', 'immersive', 'warm', 'studio'] as const) {
+test('Minimal, Immersive, Warm, Studio and Tech palettes match their theme CSS and pass the contrast rules', () => {
+    for (const name of [
+        'minimal',
+        'immersive',
+        'warm',
+        'studio',
+        'tech',
+    ] as const) {
         const css =
             readFileSync(`src/themes/${name}/styles/theme.css`, 'utf8') +
             readFileSync('src/themes/base/styles/base.css', 'utf8');
@@ -293,4 +303,12 @@ test('filled button hover keeps at least 4.5:1 for configured palettes', () => {
                     assert.ok(contrastRatio(content, background) >= 4.5);
             }
     }
+});
+
+test('explicit surfaces pick the text side with more contrast', () => {
+    // Light content surfaces from the Showcase, also short and with alpha.
+    for (const light of ['#e9efdf', '#f2f6ed', '#fff', '#ffffffcc'] as const)
+        assert.equal(surfaceTone(light), 'light');
+    for (const dark of ['#0b1f3a', '#134b70', '#000', '#2f6b5a80'] as const)
+        assert.equal(surfaceTone(dark), 'dark');
 });

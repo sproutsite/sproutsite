@@ -1,7 +1,10 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import Icon from '#sproutsite/icon';
-import { isHexColor } from '../../../../../lib/sproutsite/colors.js';
+import {
+    isHexColor,
+    surfaceTone,
+} from '../../../../../lib/sproutsite/colors.js';
 import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import {
     contentHref,
@@ -109,6 +112,9 @@ if (
             : layout !== 'card' && `ss-feature--${variant}`,
         !customColor && `ss-feature--${color}`,
         backgroundColor && layout !== 'card' && 'ss-feature--custom-background',
+        backgroundColor &&
+            layout === 'card' &&
+            `ss-feature--surface-${surfaceTone(backgroundColor)}`,
     ]}
     style={
         [

@@ -8,6 +8,29 @@
         color: var(--color-base-content);
         overflow-wrap: anywhere;
 
+        /* Text on explicit surfaces follows the surface, not the page; see
+           Feature. Without the theme tokens, light themes keep their text
+           color. */
+        &.ss-accordion-item--surface-light:not([open]),
+        &.ss-accordion-item--open-surface-light[open] {
+            color: var(--ss-text-on-light-surface, var(--color-base-content));
+        }
+
+        &.ss-accordion-item--surface-dark:not([open]),
+        &.ss-accordion-item--open-surface-dark[open] {
+            color: var(--ss-text-on-dark-surface, #ffffff);
+
+            .content-prose {
+                --tw-prose-body: currentColor;
+                --tw-prose-headings: currentColor;
+                --tw-prose-bold: currentColor;
+
+                a {
+                    color: inherit;
+                }
+            }
+        }
+
         > .ss-accordion-item__summary {
             display: grid;
             grid-template-columns: minmax(0, 1fr) auto;
@@ -58,8 +81,9 @@
             padding: 0 1.25rem;
             cursor: pointer;
 
+            /* The item's text color, which follows explicit surfaces. */
             > .content-prose {
-                color: var(--color-base-content);
+                color: inherit;
                 font-size: 1rem;
                 line-height: 1.6;
 

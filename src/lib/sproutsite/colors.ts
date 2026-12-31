@@ -30,6 +30,21 @@ export function contrastRatio(first: string, second: string): number {
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+/**
+ * Whether dark or light text reads better on a validated hex surface: the
+ * side with the higher contrast against black or white. Alpha is ignored.
+ */
+export function surfaceTone(hex: `#${string}`): 'light' | 'dark' {
+    const digits = hex.slice(1);
+    const opaque =
+        digits.length <= 4
+            ? `#${[...digits.slice(0, 3)].map((digit) => digit + digit).join('')}`
+            : `#${digits.slice(0, 6)}`;
+    return contrastRatio(opaque, '#000000') >= contrastRatio(opaque, '#ffffff')
+        ? 'light'
+        : 'dark';
+}
+
 function toLinear(channel: number): number {
     return channel <= 0.04045
         ? channel / 12.92
