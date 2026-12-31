@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.22] - 2026-12-31
+
 ### Added
 
 - Tech, a sixth official theme for software, SaaS products and open-source projects, and the only one with a dark page: violet and cyan on near black, a centered hero with a fading line grid and a violet and a cyan glow, a gradient on the highlighted title word, the hero photo in a window frame, monospace eyebrows and figures, violet-to-cyan buttons and dark cards with thin borders. It brings its own lighter status colors for info, success, warning and error, so alerts stay readable on the dark page. Select it with `theme: tech` in `site.yaml`, `SPROUTSITE_THEME=tech` or `techTheme` from `sproutsite/themes`. This is its first version, and later releases may refine how components look on Tech websites.
