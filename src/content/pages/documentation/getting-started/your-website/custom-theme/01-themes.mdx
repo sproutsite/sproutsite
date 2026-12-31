@@ -1,0 +1,24 @@
+---
+tone:
+    odd: default
+    even: muted
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Your website</Eyebrow>
+
+## The official themes
+
+Sproutsite includes six themes. They render the same content with the same components, so you can switch at any time without editing pages.
+
+| Theme                                               | Descriptor       | Look                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Default](https://demo-default.sproutsite.dev/)     | `defaultTheme`   | The Sproutsite look: a transparent header over a dark hero, EB Garamond headings and a dark footer. Navy and blue colors.                                                                                                                                                                                                                                                                        |
+| [Minimal](https://demo-minimal.sproutsite.dev/)     | `minimalTheme`   | Light and quiet: a white header above the content, centered heroes, system fonts, flat cards and more white space. Sage green on warm off-white with a terracotta accent. Decorative background images in the hero and footer are not shown.                                                                                                                                                     |
+| [Immersive](https://demo-immersive.sproutsite.dev/) | `immersiveTheme` | Image-led: tall heroes with the text at the bottom, bold Nunito headings, eyebrows that start with `//` and rounded cards. Deep-sea petrol with coral and peach accents; background images are tinted in these colors. A hero without a background image gets a gradient in your brand colors instead.                                                                                           |
+| [Warm](https://demo-warm.sproutsite.dev/)           | `warmTheme`      | For crafts and local businesses: rounded Nunito headings, larger buttons and form fields, eyebrows shown as small pills and soft rounded cards. Brick red and olive on cream with an ochre accent; photos in the hero and footer are tinted in these colors. A hero with `ss-hero--theme-1` gets a deep brick gradient.                                                                          |
+| [Studio](https://demo-studio.sproutsite.dev/)       | `studioTheme`    | For architecture, agencies and creative work: a light hero with a dot grid and a vermilion glow, a very large and tight title, the hero photo as a large image below the title, square corners, and lines instead of boxes and shadows. Near black on white with a vermilion accent.                                                                                                             |
+| Tech                                                | `techTheme`      | For software, SaaS products and open-source projects: the only theme with a dark page. A hero with a fading line grid and a violet and a cyan glow, a centered title with a gradient on the highlighted word, the hero photo in a window frame, monospace eyebrows and figures, gradient buttons and cards with thin borders. Violet and cyan on near black, with its own lighter status colors. |
+
+Each linked theme name opens its live demo: the same complete website, built with that theme, so you can compare the themes page by page. Tech has no live demo yet; preview it in your own website with `SPROUTSITE_THEME=tech npm run dev`.
