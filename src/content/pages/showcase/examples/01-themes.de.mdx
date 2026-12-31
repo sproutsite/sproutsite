@@ -8,14 +8,16 @@ fullWidth: true
 import defaultImage from './_assets/theme-default.de.jpg';
 import minimalImage from './_assets/theme-minimal.de.jpg';
 import immersiveImage from './_assets/theme-immersive.de.jpg';
+import warmImage from './_assets/theme-warm.de.jpg';
+import studioImage from './_assets/theme-studio.de.jpg';
 import { Card, CardActions } from 'sproutsite/components';
 import { Column, Columns, Eyebrow } from 'sproutsite/components';
 
 <Eyebrow>Themes</Eyebrow>
 
-## Dieselbe Website in drei Themes
+## Dieselbe Website in fünf Themes
 
-Sproutsite bringt drei Themes mit. Seiten, Texte und Einstellungen sind in allen drei Demos gleich; nur das Theme wechselt.
+Sproutsite bringt fünf Themes mit. Seiten, Texte und Einstellungen sind in allen fünf Demos gleich; nur das Theme wechselt.
 
 <Columns>
     <Column span={4}>
@@ -48,6 +50,28 @@ Sproutsite bringt drei Themes mit. Seiten, Texte und Einstellungen sind in allen
 
             <CardActions>
                 [Immersive-Demo öffnen](https://demo-immersive.sproutsite.dev/de/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card image={warmImage} imageAlt="Startseite der Ferncastle-IT-Demo im Theme Warm: ein dunkler ziegelroter Hero mit runden Überschriften und einem ziegelroten Button.">
+            ### Warm
+
+            Ziegelrot und Oliv auf Creme, runde Überschriften und größere Buttons.
+
+            <CardActions>
+                [Warm-Demo öffnen](https://demo-warm.sproutsite.dev/de/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card image={studioImage} imageAlt="Startseite der Ferncastle-IT-Demo im Theme Studio: ein heller Hero mit Punktraster, einer sehr großen schwarzen Überschrift und einem eckigen schwarzen Button.">
+            ### Studio
+
+            Ein heller Hero mit Punktraster, sehr große Titel und eckige Formen. Fast-Schwarz mit Zinnober-Akzent.
+
+            <CardActions>
+                [Studio-Demo öffnen](https://demo-studio.sproutsite.dev/de/)
             </CardActions>
         </Card>
     </Column>

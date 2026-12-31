@@ -5,4 +5,4 @@ type: small
 tone: brand
 ---
 
-Drei Live-Demos zeigen eine vollständige Sproutsite-Website der fiktiven IT-Firma Ferncastle IT, mit mehreren Seiten, Blog und zwei Sprachen.
+Fünf Live-Demos zeigen eine vollständige Sproutsite-Website der fiktiven IT-Firma Ferncastle IT, mit mehreren Seiten, Blog und zwei Sprachen. Darunter stehen öffentliche Websites, die mit Sproutsite laufen.
