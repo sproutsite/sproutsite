@@ -10,14 +10,15 @@ import minimalImage from './_assets/theme-minimal.de.jpg';
 import immersiveImage from './_assets/theme-immersive.de.jpg';
 import warmImage from './_assets/theme-warm.de.jpg';
 import studioImage from './_assets/theme-studio.de.jpg';
+import techImage from './_assets/theme-tech.de.jpg';
 import { Card, CardActions } from 'sproutsite/components';
 import { Column, Columns, Eyebrow } from 'sproutsite/components';
 
 <Eyebrow>Themes</Eyebrow>
 
-## Dieselbe Website in fünf Themes
+## Dieselbe Website in sechs Themes
 
-Sproutsite bringt fünf Themes mit. Seiten, Texte und Einstellungen sind in allen fünf Demos gleich; nur das Theme wechselt.
+Sproutsite bringt sechs Themes mit. Seiten, Texte und Einstellungen sind in allen sechs Demos gleich; nur das Theme wechselt.
 
 <Columns>
     <Column span={4}>
@@ -72,6 +73,17 @@ Sproutsite bringt fünf Themes mit. Seiten, Texte und Einstellungen sind in alle
 
             <CardActions>
                 [Studio-Demo öffnen](https://demo-studio.sproutsite.dev/de/)
+            </CardActions>
+        </Card>
+    </Column>
+    <Column span={4}>
+        <Card image={techImage} imageAlt="Startseite der Ferncastle-IT-Demo im Theme Tech: ein dunkler Hero mit feinem Linienraster, einer großen zentrierten Überschrift und einem Button mit Verlauf von Violett nach Cyan.">
+            ### Tech
+
+            Eine dunkle Seite mit Linienraster im Hero, Buttons mit Verlauf und Eyebrows in Monospace. Violett und Cyan auf fast Schwarz.
+
+            <CardActions>
+                [Tech-Demo öffnen](https://demo-tech.sproutsite.dev/de/)
             </CardActions>
         </Card>
     </Column>

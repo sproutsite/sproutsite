@@ -204,9 +204,9 @@ Create a new 16:9 Sproutsite Showcase card illustration for a content selector. 
 
 ## Theme demo screenshots
 
-Screenshots, not generated illustrations. Taken on 2026-12-31 with Playwright (Chromium, viewport 1440 × 810, device scale factor 1, JPEG quality 85) from the homepages of the first-party theme demos at `https://demo-<theme>.sproutsite.dev/` (English) and `/de/` (German), built from `github.com/sproutsite/demos` 0.3.0 with Sproutsite 0.8.21. Retaken when the Warm and Studio demos went online. The demo backgrounds come from the Sproutsite starter; see `site/public/NOTICE.txt` in that repository.
+Screenshots, not generated illustrations. Taken on 2026-12-31 with Playwright (Chromium, viewport 1440 × 810, device scale factor 1, JPEG quality 85) from the homepages of the first-party theme demos at `https://demo-<theme>.sproutsite.dev/` (English) and `/de/` (German), built from `github.com/sproutsite/demos` 0.3.0 with Sproutsite 0.8.21. Retaken when the Warm and Studio demos went online. `theme-tech.jpg` and `theme-tech.de.jpg` were taken the same way on 2026-12-31 from `https://demo-tech.sproutsite.dev/`, built from demos 0.4.0 with Sproutsite 0.8.23. The demo backgrounds come from the Sproutsite starter; see `site/public/NOTICE.txt` in that repository.
 
-Outputs: `src/content/pages/showcase/examples/_assets/theme-default.jpg`, `theme-minimal.jpg`, `theme-immersive.jpg`, `theme-warm.jpg`, `theme-studio.jpg` and their `.de.jpg` counterparts.
+Outputs: `src/content/pages/showcase/examples/_assets/theme-default.jpg`, `theme-minimal.jpg`, `theme-immersive.jpg`, `theme-warm.jpg`, `theme-studio.jpg`, `theme-tech.jpg` and their `.de.jpg` counterparts.
 
 `src/content/pages/showcase/_assets/themes.jpg` and `themes.de.jpg` combine the Default, Minimal and Immersive screenshots of 2026-12-13 for each language on a 1672 × 941 studio background. OpenAI's built-in ImageGen tool generated the background on 2026-12-13 from `src/content/pages/documentation/getting-started/your-website/_assets/hero.png`. The real screenshots were scaled proportionally and composited into matte white browser frames with Sharp, from back to front: Minimal at the top right, Default on the left, and Immersive at the bottom center. Retake the screenshots and recompose the overview cards when a theme or the demo homepage changes visibly.
 
