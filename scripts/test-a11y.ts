@@ -9,6 +9,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { parse } from 'yaml';
 import { loadSiteConfig } from '../src/lib/sproutsite/site-config.js';
 import { blogRouteFromId } from '../src/lib/sproutsite/urls.js';
+import { resolveColors, type PaletteName } from '../src/themes/base/colors.js';
 
 const distDirectory = fileURLToPath(new URL('../dist/', import.meta.url));
 const contentTypes: Record<string, string> = {
@@ -83,6 +84,14 @@ const requestedRoutes = process.env.SPROUTSITE_A11Y_ROUTES?.split(',');
 // src/content/site.yaml for the demo build.
 const builtTheme = process.env.SPROUTSITE_THEME ?? 'default';
 const overlayHeader = !['minimal', 'studio'].includes(builtTheme);
+
+/** Computed styles report colors as `rgb(r, g, b)`; palettes use `#rrggbb`. */
+function hexToRgb(hex: string): string {
+    const [r, g, b] = [1, 3, 5].map((start) =>
+        Number.parseInt(hex.slice(start, start + 2), 16),
+    );
+    return `rgb(${r}, ${g}, ${b})`;
+}
 if (requestedRoutes) {
     for (const route of requestedRoutes)
         assert.ok(routes.includes(route), `Unknown test route: ${route}`);
@@ -1631,7 +1640,12 @@ try {
                                         getComputedStyle(element)
                                             .backgroundColor,
                                 ),
-                            'rgb(19, 75, 112)',
+                            hexToRgb(
+                                resolveColors(
+                                    loadSiteConfig('en').colors,
+                                    builtTheme as PaletteName,
+                                ).primary.color,
+                            ),
                         );
                     }
                     if (index === 1) {
