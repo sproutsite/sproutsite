@@ -165,3 +165,29 @@ Edit this 16:9 blog cover as a locked studio photograph. Keep the exact existing
 ```text
 Edit this 16:9 blog cover as a locked studio photograph. Keep the exact existing background unchanged, pale blue-gray #d9e3eb upper wall, the same single broad navy-to-teal wave rising from mid-left to its smooth crest high at right and fading softly downward to the floor. Preserve the existing white oval plinth, sage leaves at left, matte ceramic surfaces, soft light, shadows, scale, camera, crop. Replace only the foreground motif. Keep objects prominent and close like the reference, centered with modest breathing room, group including plinth about 76% wide and 72% tall. No readable text, numbers, watermark or logo. Show one rounded white browser with navy top bar and three white dots. A contact form with two slim pale inset input rows, navy placeholder lines and a teal send button. In front at lower right a large white closed mail envelope with navy flap edges and an attached round emerald-green seal with a raised white check mark. Keep envelope and seal fully visible. Remove cookie banner, analytics chart and all other symbols.
 ```
+
+## January 1, 2027 — galleries, embedded media, and themes
+
+OpenAI ImageGen edited `src/content/blog/_assets/matomo-consent.png` separately for each cover. Both languages use the same unmodified output. Each prompt consists of this shared instruction followed by a space and the corresponding subject below.
+
+```text
+Edit the attached Sproutsite Matomo blog illustration for a companion 16:9 blog cover. Freeze the entire studio set: identical pale cool gray blue upper wall #d9e3eb, same single broad navy-to-teal wave rising from mid-left to its smooth crest high on the right, identical soft lower fade into the floor, same oval white plinth, little sage leaves, studio light, shadows and camera. Replace the whole foreground browser, chart and cookie controls. Keep the new central group prominent and close, about 68% width and 63% height, with the original scale and white matte beveled ceramic relief. No letters, text, numbers, logos or watermark.
+```
+
+### `src/content/blog/_assets/galleries-and-carousels.png`
+
+```text
+A white gallery board with six rounded miniature landscape thumbnails in two rows. In front, one large raised landscape photo showing snowcapped blue mountains, turquoise lake, white sun. On either side of the main photo a navy circular button with a white left or right chevron. Three small dots under the large landscape. Keep both arrows within the central 59% of the frame.
+```
+
+### `src/content/blog/_assets/maps-and-videos.png`
+
+```text
+One large white browser with three white dots in navy top bar. Left half shows a pale street map and teal location pin. Right half shows a video preview of hills with a large white triangular play icon on a navy circle. In the lower center a raised petrol shield with a white checkmark, leaving the pin and play button clearly visible.
+```
+
+### `src/content/blog/_assets/warm-studio-tech.png`
+
+```text
+Show three slightly overlapping substantial upright miniature web browser windows side by side, like design samples. Each has three tiny toolbar dots and a distinct visual style. Left: warm cream webpage with a brick red arch, olive hills and terracotta pill button. Center slightly in front: white minimalist architecture site with a sculptural angular building and a vermilion square button. Right: near black software webpage with violet line grid, cyan graph and purple button. Keep the three designs equally readable, using restrained theme accents only inside the windows.
+```
