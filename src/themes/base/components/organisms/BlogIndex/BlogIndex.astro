@@ -1,6 +1,8 @@
 ---
 import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
 import type { CollectionEntry } from 'astro:content';
+import { blogListRoute } from '../../../../../lib/sproutsite/blog-pagination.js';
+import type { BreadcrumbItem } from '../../../../../lib/sproutsite/breadcrumbs.js';
 import {
     blogFeedRoute,
     blogRouteFromId,
@@ -13,13 +15,27 @@ import Card from '#sproutsite/card';
 import CardActions from '#sproutsite/cardactions';
 import Icon from '#sproutsite/icon';
 import PageTitle from '#sproutsite/pagetitle';
+import Pagination from '../../molecules/Pagination/Pagination.astro';
 
 interface Props {
+    /** Articles of the current overview page, newest first. */
     posts: CollectionEntry<'blogPages'>[];
     site: SiteConfig;
+    /** Current overview page and page count from `blog.pagination`; one page when omitted. */
+    pagination?: { current: number; total: number };
+    /** Parent pages shown above the title from the second page on. */
+    breadcrumbs?: BreadcrumbItem[];
 }
 
-const { posts, site } = Astro.props;
+const {
+    posts,
+    site,
+    pagination = { current: 1, total: 1 },
+    breadcrumbs = [],
+} = Astro.props;
+const pageHrefs = Array.from({ length: pagination.total }, (_, index) =>
+    contentHref(blogListRoute(index + 1), site),
+);
 const locale = supportedLocale(site.i18n.locale);
 const hero = site.blog?.hero ?? {
     title: 'Blog',
@@ -48,6 +64,7 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
     description={hero.description}
     classes={site.hero.classes}
     variant="hero"
+    breadcrumbs={breadcrumbs}
 />
 <section
     class="tone-default ss-section ss-blog-index"
@@ -56,6 +73,13 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
     <div class="ss-section__inner site-shell">
         <div class="content-prose ss-blog-index__content">
             <h2 id="blog-overview">{heading}</h2>
+            {pagination.total > 1 && (
+                <p class="ss-blog-index__page">
+                    {t(locale, 'paginationStatus')
+                        .replace('{current}', String(pagination.current))
+                        .replace('{total}', String(pagination.total))}
+                </p>
+            )}
             <div class="ss-blog-index__grid">
                 {posts.map((post) => (
                     <Card image={post.data.image} imageAlt={post.data.imageAlt}>
@@ -81,6 +105,12 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
                     </Card>
                 ))}
             </div>
+            <Pagination
+                current={pagination.current}
+                total={pagination.total}
+                hrefs={pageHrefs}
+                site={site}
+            />
             {subscribe === 'simple' && (
                 <p class="ss-blog-index__feed ss-blog-index__feed--simple">
                     <a href={feedHref}>

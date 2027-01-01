@@ -91,6 +91,8 @@ export interface SiteConfig {
         articles?: { heading: string };
         /** Feed area below the article list; `off` when omitted. */
         subscribe?: 'off' | 'simple' | 'full';
+        /** Articles per overview page; `off` (default) lists all on one page. */
+        pagination?: 'off' | number;
     };
     header: { links: HeaderItem[] };
     search?: { enabled: boolean };

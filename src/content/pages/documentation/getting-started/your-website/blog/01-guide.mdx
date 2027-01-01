@@ -56,6 +56,24 @@ blog:
 
 Add `/blog/` to navigation when you want it visible there. Review the overview image and the article on mobile, then run your normal checks and build. For translations, keep a single article directory and add localized metadata, hero and sections as described under [languages](/documentation/getting-started/your-website/languages/).
 
+### Split the overview into pages
+
+With many articles, the overview can show a fixed number per page. Set `blog.pagination` to the number of articles per page:
+
+```yaml
+blog:
+    pagination: 9
+```
+
+- `off`: every article on one page. This is the default when the field is missing.
+- A whole number from 1 to 100: that many articles per page. The number of pages follows from your articles; with 19 articles and `pagination: 9` there are three.
+
+The first page stays at `/blog/`; the others follow as `/blog/2/`, `/blog/3/` and so on, in German for example `/de/blog/2/`. Below the articles, a navigation links to the previous and next page and to the page numbers; the line below the article heading says which page is open, for example “Page 2 of 3”. From the second page on, the title in the browser tab and the meta description end with that line, and breadcrumbs, when enabled, lead back to the blog.
+
+Every page is indexable, refers to itself as canonical URL and is listed in the sitemap. The RSS feed still contains every article. Each language counts its own articles, so the pages of a language can differ; the language switcher on a later page leads to the first overview page of the other language. Locale files inherit the setting and can override it.
+
+An article whose slug is a page number, such as `2026-12-01.2`, would use the same address as an overview page. The build then stops and names the article; rename its slug or change `blog.pagination`.
+
 ### RSS feed
 
 Sproutsite publishes an RSS feed for each language that has articles: `/blog/rss.xml` for the default language and, for example, `/de/blog/rss.xml` for German. It lists each article's title, description, publication date and link, newest first; the feed title and description come from the `blog` settings above. Every page announces it in its HTML head, so feed readers find it from your homepage address. Without articles, no feed is generated.

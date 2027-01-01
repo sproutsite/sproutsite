@@ -4,6 +4,12 @@ import { assemblePages, type AssembledPage } from '../lib/sproutsite/pages.js';
 import { loadSiteConfig } from '../lib/sproutsite/site-config.js';
 import { blogRouteFromId } from '../lib/sproutsite/urls.js';
 import {
+    blogListPageLabel,
+    blogListRoute,
+    paginateBlog,
+    type BlogListPage,
+} from '../lib/sproutsite/blog-pagination.js';
+import {
     breadcrumbTrail,
     type BreadcrumbItem,
 } from '../lib/sproutsite/breadcrumbs.js';
@@ -75,11 +81,34 @@ export async function getSproutsiteStaticPaths(
         (entry) => blogRouteFromId(logicalId(entry.id)),
         (entry) => logicalId(entry.id),
     );
+    const listPages = paginateBlog(posts, site.blog?.pagination);
+    if (listPages.length > 1) {
+        const listRoutes = new Set(
+            listPages.map((listPage) => blogListRoute(listPage.current)),
+        );
+        const collision = assembledPosts.find((post) =>
+            listRoutes.has(post.route),
+        );
+        if (collision)
+            throw new Error(
+                `Blog article ${logicalId(collision.entry.id)} (${locale}) uses ${collision.route}, which blog.pagination in site.yaml needs for an overview page. Rename the article directory's slug or change blog.pagination.`,
+            );
+    }
     const blogPaths = [
-        {
-            params: { slug: 'blog' },
-            props: { blogIndex: true, posts, locale },
-        },
+        ...listPages.map((listPage) => ({
+            params: { slug: blogListRoute(listPage.current).slice(1, -1) },
+            props: {
+                blogIndex: true,
+                posts: listPage.items,
+                listPage,
+                locale,
+                // The first page keeps its previous output without a trail.
+                breadcrumbs:
+                    listPage.current > 1
+                        ? breadcrumbsFor(blogListRoute(listPage.current))
+                        : [],
+            },
+        })),
         ...assembledPosts.map((post) => ({
             params: { slug: post.route.slice(1, -1) },
             props: { post, locale, breadcrumbs: breadcrumbsFor(post.route) },
@@ -93,13 +122,22 @@ interface Props {
     page?: AssembledPage;
     blogIndex?: boolean;
     posts?: CollectionEntry<'blogPages'>[];
+    listPage?: Omit<BlogListPage<unknown>, 'items'>;
     post?: AssembledPage<
         CollectionEntry<'blogPages'>,
         CollectionEntry<'blogDocuments'>
     >;
     breadcrumbs?: BreadcrumbItem[];
 }
-const { page, blogIndex, posts, post, locale, breadcrumbs = [] } = Astro.props;
+const {
+    page,
+    blogIndex,
+    posts,
+    listPage = { current: 1, total: 1 },
+    post,
+    locale,
+    breadcrumbs = [],
+} = Astro.props;
 const site = loadSiteConfig(locale);
 const hero = page?.hero ? await render(page.hero) : undefined;
 const sections = page
@@ -160,11 +198,25 @@ const postSections = post
 ) : blogIndex && posts ? (
     <PageLayout
         site={site}
-        title={blogTitle(site)}
-        description={blogDescription(site)}
-        route="/blog/"
+        title={
+            listPage.current > 1
+                ? `${blogTitle(site)} – ${blogListPageLabel(locale, listPage.current, listPage.total)}`
+                : blogTitle(site)
+        }
+        description={
+            listPage.current > 1
+                ? `${blogDescription(site)} ${blogListPageLabel(locale, listPage.current, listPage.total)}.`
+                : blogDescription(site)
+        }
+        route={blogListRoute(listPage.current)}
+        breadcrumbs={breadcrumbs}
     >
-        <BlogIndex posts={posts} site={site} />
+        <BlogIndex
+            posts={posts}
+            site={site}
+            pagination={listPage}
+            breadcrumbs={breadcrumbs}
+        />
     </PageLayout>
 ) : post && postHero ? (
     <PageLayout

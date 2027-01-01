@@ -267,7 +267,10 @@ for (const [file, html] of htmlByFile) {
         locale,
         website: new URL(withBase('/', site.base), site.url).href,
         home: file === 'dist/index.html',
-        article: /\/blog\/[^/]+\/$/.test(new URL(canonical).pathname),
+        // Later blog overview pages such as /blog/2/ share the article URL shape.
+        article:
+            /\/blog\/[^/]+\/$/.test(new URL(canonical).pathname) &&
+            !html.includes('ss-blog-index'),
         noindex: html.includes('name="robots" content="noindex, follow"'),
         breadcrumbs: [
             ...(

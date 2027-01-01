@@ -57,6 +57,24 @@ blog:
 
 Ergänze `/blog/` im Menü, wenn der Bereich dort erscheinen soll. Prüfe Übersichtsbild und Beitrag auf Mobilgeräten und führe die üblichen Prüfungen und den Build aus. Für Übersetzungen bleibt es bei einem Artikelverzeichnis mit sprachbezogenen Metadaten, Hero und Abschnitten; siehe [Weitere Sprachen](/dokumentation/einstieg/deine-website/sprachen/).
 
+### Übersicht auf mehrere Seiten verteilen
+
+Bei vielen Beiträgen kann die Übersicht eine feste Zahl pro Seite zeigen. Setze `blog.pagination` auf die Zahl der Beiträge pro Seite:
+
+```yaml
+blog:
+    pagination: 9
+```
+
+- `off`: alle Beiträge auf einer Seite. Das ist der Standard, wenn das Feld fehlt.
+- Eine ganze Zahl von 1 bis 100: so viele Beiträge pro Seite. Die Zahl der Seiten ergibt sich aus deinen Beiträgen; bei 19 Beiträgen und `pagination: 9` sind es drei.
+
+Die erste Seite bleibt `/blog/`; die weiteren folgen als `/blog/2/`, `/blog/3/` und so weiter, auf Deutsch zum Beispiel `/de/blog/2/`. Unter den Beiträgen führt eine Navigation zur vorherigen und nächsten Seite und zu den Seitenzahlen; die Zeile unter der Artikelüberschrift zeigt, welche Seite offen ist, zum Beispiel „Seite 2 von 3“. Ab der zweiten Seite enden Titel im Browser-Tab und Meta-Beschreibung mit dieser Zeile, und eingeschaltete Breadcrumbs führen zurück zum Blog.
+
+Jede Seite ist indexierbar, verweist als kanonische URL auf sich selbst und steht in der Sitemap. Der RSS-Feed enthält weiterhin alle Beiträge. Jede Sprache zählt ihre eigenen Beiträge, deshalb können sich die Seiten der Sprachen unterscheiden; der Sprachumschalter führt auf einer späteren Seite zur ersten Übersichtsseite der anderen Sprache. Sprachdateien erben die Einstellung und können sie überschreiben.
+
+Ein Beitrag, dessen Slug eine Seitenzahl ist, etwa `2026-12-01.2`, hätte dieselbe Adresse wie eine Übersichtsseite. Der Build bricht dann ab und nennt den Beitrag; benenne seinen Slug um oder ändere `blog.pagination`.
+
 ### RSS-Feed
 
 Sproutsite veröffentlicht für jede Sprache mit Beiträgen einen RSS-Feed: `/blog/rss.xml` für die Standardsprache und zum Beispiel `/de/blog/rss.xml` für Deutsch. Er enthält Titel, Beschreibung, Veröffentlichungsdatum und Link jedes Beitrags, die neuesten zuerst; Titel und Beschreibung des Feeds stammen aus den `blog`-Einstellungen oben. Jede Seite kündigt den Feed im HTML-Kopf an, sodass Feedreader ihn schon über die Adresse deiner Startseite finden. Ohne Beiträge entsteht kein Feed.

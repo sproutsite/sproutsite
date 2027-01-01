@@ -6,6 +6,7 @@ import type { SitemapItem } from '@astrojs/sitemap';
 import { assemblePages } from './pages.js';
 import { localeOf, logicalId } from './language-links.js';
 import { blogRouteFromId, canonicalUrl } from './urls.js';
+import { blogListRoute, paginateBlog } from './blog-pagination.js';
 import { loadSiteConfig } from './site-config.js';
 
 interface MetadataEntry {
@@ -123,6 +124,24 @@ export function createSitemapMetadata(root = process.cwd()) {
             url: canonicalUrl('/blog/', localizedSite),
             files: [...siteFiles, ...localizedPosts.map((post) => post.file)],
         });
+        // Later overview pages list each language's own articles, so their
+        // unique key links them only to themselves, like untranslated pages.
+        for (const listPage of paginateBlog(
+            localizedPosts,
+            localizedSite.blog?.pagination,
+        ).slice(1))
+            entries.push({
+                key: `blog-index:${locale}:${listPage.current}`,
+                locale,
+                url: canonicalUrl(
+                    blogListRoute(listPage.current),
+                    localizedSite,
+                ),
+                files: [
+                    ...siteFiles,
+                    ...localizedPosts.map((post) => post.file),
+                ],
+            });
     }
 
     const git = (args: string[]) => {

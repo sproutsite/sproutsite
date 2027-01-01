@@ -1,0 +1,77 @@
+---
+import { paginationItems } from '../../../../../lib/sproutsite/blog-pagination.js';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
+import { t } from '../../../i18n/index.js';
+import Icon from '#sproutsite/icon';
+
+interface Props {
+    /** 1-based number of the current page. */
+    current: number;
+    total: number;
+    /** Link targets of the pages, the first page first. */
+    hrefs: string[];
+    site: SiteConfig;
+}
+
+const { current, total, hrefs, site } = Astro.props;
+if (hrefs.length !== total || current < 1 || current > total)
+    throw new Error(
+        'Sproutsite Pagination: hrefs must list every page and current must be one of them.',
+    );
+const locale = supportedLocale(site.i18n.locale);
+const pageLabel = (page: number) =>
+    t(locale, 'paginationPage').replace('{page}', String(page));
+---
+
+{total > 1 && (
+    <nav class="ss-pagination" aria-label={t(locale, 'paginationLabel')}>
+        <ul class="ss-pagination__list">
+            {current > 1 && (
+                <li>
+                    <a
+                        class="ss-pagination__step btn"
+                        href={hrefs[current - 2]}
+                        rel="prev"
+                    >
+                        <Icon name="ChevronLeft" size={18} />
+                        {t(locale, 'paginationPrevious')}
+                    </a>
+                </li>
+            )}
+            {paginationItems(current, total).map((item) =>
+                item === 'gap' ? (
+                    <li class="ss-pagination__gap" aria-hidden="true">
+                        …
+                    </li>
+                ) : (
+                    <li>
+                        <a
+                            class:list={[
+                                'ss-pagination__page btn',
+                                { 'btn-primary': item === current },
+                            ]}
+                            href={hrefs[item - 1]}
+                            aria-label={pageLabel(item)}
+                            aria-current={item === current ? 'page' : undefined}
+                        >
+                            {item}
+                        </a>
+                    </li>
+                ),
+            )}
+            {current < total && (
+                <li>
+                    <a
+                        class="ss-pagination__step btn"
+                        href={hrefs[current]}
+                        rel="next"
+                    >
+                        {t(locale, 'paginationNext')}
+                        <Icon name="ChevronRight" size={18} />
+                    </a>
+                </li>
+            )}
+        </ul>
+    </nav>
+)}

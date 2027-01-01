@@ -10,6 +10,7 @@ import {
 } from './hero-background.js';
 import { brandingSchema, validateBrandingFiles } from './branding.js';
 import { siteColorsSchema } from './site-colors.js';
+import { maxArticlesPerPage } from './blog-pagination.js';
 import { formVariants, isFormAction } from './forms.js';
 
 /** Official themes that `theme` in site.yaml can select. */
@@ -180,6 +181,17 @@ const siteSchema = z.object({
                 .strict()
                 .optional(),
             subscribe: z.enum(['off', 'simple', 'full']).optional(),
+            pagination: z
+                .union(
+                    [
+                        z.literal('off'),
+                        z.number().int().min(1).max(maxArticlesPerPage),
+                    ],
+                    {
+                        message: `must be off or a whole number of articles per page from 1 to ${maxArticlesPerPage}`,
+                    },
+                )
+                .optional(),
         })
         .strict()
         .optional(),

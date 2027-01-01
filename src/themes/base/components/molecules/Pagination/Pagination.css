@@ -1,0 +1,27 @@
+@layer components {
+    .ss-pagination {
+        .ss-pagination__list {
+            @apply m-0 flex list-none flex-wrap items-center gap-2 p-0;
+
+            li {
+                @apply m-0 p-0;
+            }
+
+            .btn {
+                @apply min-h-11 no-underline;
+            }
+
+            .ss-pagination__page {
+                @apply min-w-11 px-3;
+            }
+
+            .ss-pagination__step {
+                @apply gap-1;
+            }
+
+            .ss-pagination__gap {
+                @apply px-1 text-base-content/70;
+            }
+        }
+    }
+}

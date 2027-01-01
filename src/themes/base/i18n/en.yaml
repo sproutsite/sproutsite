@@ -15,6 +15,11 @@ blogFeedCopy: Copy address
 blogFeedCopied: Address copied.
 blogFeedCopyFailed: Copying is not available. Please select and copy the address.
 blogFeedOpen: Open feed
+paginationLabel: Article pages
+paginationPrevious: Previous
+paginationNext: Next
+paginationPage: Page {page}
+paginationStatus: Page {current} of {total}
 foundationDefault: Default surface
 foundationMuted: Muted surface
 foundationBorder: Border color

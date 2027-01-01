@@ -9,6 +9,15 @@
                 }
             }
 
+            /* "Page 2 of 3" below the heading (blog.pagination). */
+            .ss-blog-index__page {
+                @apply mt-2 mb-0 text-sm text-base-content/70;
+            }
+
+            .ss-pagination {
+                @apply mt-10;
+            }
+
             /* Plain subscribe link (blog.subscribe: simple). */
             .ss-blog-index__feed--simple {
                 @apply mt-10 mb-0 text-sm text-base-content/70;

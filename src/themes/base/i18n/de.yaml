@@ -15,6 +15,11 @@ blogFeedCopy: Adresse kopieren
 blogFeedCopied: Adresse kopiert.
 blogFeedCopyFailed: Kopieren ist nicht verfügbar. Bitte markiere die Adresse und kopiere sie.
 blogFeedOpen: Feed öffnen
+paginationLabel: Beitragsseiten
+paginationPrevious: Zurück
+paginationNext: Weiter
+paginationPage: Seite {page}
+paginationStatus: Seite {current} von {total}
 foundationDefault: Standardfläche
 foundationMuted: Gedämpfte Fläche
 foundationBorder: Rahmenfarbe

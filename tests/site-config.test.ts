@@ -110,6 +110,19 @@ test('grouped configuration inherits object fields, replaces lists and keeps def
         });
         configure({ ...base, blog: { subscribe: 'box' } });
         assert.throws(() => loadSiteConfig(undefined, root), /subscribe/);
+        for (const pagination of ['off', 1, 9, 100] as const) {
+            configure({ ...base, blog: { pagination } });
+            assert.deepEqual(loadSiteConfig(undefined, root).blog, {
+                pagination,
+            });
+        }
+        for (const pagination of [0, 101, 2.5, 'on', false, '9']) {
+            configure({ ...base, blog: { pagination } });
+            assert.throws(
+                () => loadSiteConfig(undefined, root),
+                /blog\.pagination/,
+            );
+        }
         configure({ ...base, blog: { ...base.blog, title: 'Old title' } });
         assert.throws(() => loadSiteConfig(undefined, root), /mix flat blog/);
         configure({

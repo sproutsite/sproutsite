@@ -1,6 +1,7 @@
 import { assemblePages } from './pages.js';
 import { localeOf, logicalId } from './locales.js';
 import { blogRouteFromId } from './urls.js';
+import { blogListRoutePattern } from './blog-pagination.js';
 import type { SiteConfig } from './types.js';
 
 export { localeOf, logicalId };
@@ -44,9 +45,16 @@ export function languageLinks(
             { key: 'blog-index', locale, route: '/blog/' },
         ];
     });
-    const current = routes.find(
-        (page) => page.locale === currentLocale && page.route === currentRoute,
-    );
+    // Later overview pages list different articles in each language, so
+    // they lead to the other language's first overview page.
+    const current =
+        routes.find(
+            (page) =>
+                page.locale === currentLocale && page.route === currentRoute,
+        ) ??
+        (blogListRoutePattern.test(currentRoute)
+            ? { key: 'blog-index' }
+            : undefined);
     return locales.map((locale) => ({
         locale,
         route:
