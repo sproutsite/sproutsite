@@ -77,6 +77,15 @@ const fontSelectionSchema = z
     })
     .default({});
 
+/** `blog.pagination` and `blog.loadMore`: `off` or a whole number of articles. */
+const articleCount = (unit: string) =>
+    z.union(
+        [z.literal('off'), z.number().int().min(1).max(maxArticlesPerPage)],
+        {
+            message: `must be off or a whole number of ${unit} from 1 to ${maxArticlesPerPage}`,
+        },
+    );
+
 const siteSchema = z.object({
     forms: z
         .partialRecord(
@@ -181,17 +190,8 @@ const siteSchema = z.object({
                 .strict()
                 .optional(),
             subscribe: z.enum(['off', 'simple', 'full']).optional(),
-            pagination: z
-                .union(
-                    [
-                        z.literal('off'),
-                        z.number().int().min(1).max(maxArticlesPerPage),
-                    ],
-                    {
-                        message: `must be off or a whole number of articles per page from 1 to ${maxArticlesPerPage}`,
-                    },
-                )
-                .optional(),
+            pagination: articleCount('articles per page').optional(),
+            loadMore: articleCount('articles per step').optional(),
         })
         .strict()
         .optional(),
@@ -414,6 +414,14 @@ function parseConfig(
             `Invalid src/content/${filename}: ${parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`).join('; ')}`,
         );
     const config = parsed.data;
+    const blog = config.blog;
+    if (
+        typeof blog?.pagination === 'number' &&
+        typeof blog.loadMore === 'number'
+    )
+        throw new Error(
+            `Invalid src/content/${filename}: blog.pagination and blog.loadMore cannot both be set. Keep one of them, or set the other to off.`,
+        );
     validatePublicBackground(
         config.hero['background-image'],
         `src/content/${filename}`,

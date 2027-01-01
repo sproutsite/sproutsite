@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+    mkdirSync,
+    mkdtempSync,
+    readFileSync,
+    rmSync,
+    writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -123,6 +129,35 @@ test('grouped configuration inherits object fields, replaces lists and keeps def
                 /blog\.pagination/,
             );
         }
+        for (const loadMore of ['off', 1, 9, 100] as const) {
+            configure({ ...base, blog: { loadMore } });
+            assert.deepEqual(loadSiteConfig(undefined, root).blog, {
+                loadMore,
+            });
+        }
+        configure({ ...base, blog: { loadMore: 0 } });
+        assert.throws(() => loadSiteConfig(undefined, root), /blog\.loadMore/);
+        configure({ ...base, blog: { pagination: 9, loadMore: 9 } });
+        assert.throws(
+            () => loadSiteConfig(undefined, root),
+            /site\.yaml: blog\.pagination and blog\.loadMore cannot both be set/,
+        );
+        configure({ ...base, blog: { pagination: 9, loadMore: 'off' } });
+        assert.equal(loadSiteConfig(undefined, root).blog?.pagination, 9);
+        // The check runs on the merged locale configuration.
+        const germanFile = join(root, 'src/content/site.de.yaml');
+        const germanSource = readFileSync(germanFile, 'utf8');
+        configure({ blog: { loadMore: 6 } }, 'site.de.yaml');
+        assert.throws(
+            () => loadSiteConfig('de', root),
+            /site\.de\.yaml: blog\.pagination and blog\.loadMore cannot both be set/,
+        );
+        configure({ blog: { pagination: 'off', loadMore: 6 } }, 'site.de.yaml');
+        assert.deepEqual(loadSiteConfig('de', root).blog, {
+            pagination: 'off',
+            loadMore: 6,
+        });
+        writeFileSync(germanFile, germanSource);
         configure({ ...base, blog: { ...base.blog, title: 'Old title' } });
         assert.throws(() => loadSiteConfig(undefined, root), /mix flat blog/);
         configure({

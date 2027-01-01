@@ -74,6 +74,24 @@ Every page is indexable, refers to itself as canonical URL and is listed in the 
 
 An article whose slug is a page number, such as `2026-12-01.2`, would use the same address as an overview page. The build then stops and names the article; rename its slug or change `blog.pagination`.
 
+### Show more articles with a button
+
+Instead of separate pages, the overview can start with a few articles and show the next ones with a button. Set `blog.loadMore` to the number of articles shown at first and added per click:
+
+```yaml
+blog:
+    loadMore: 9
+```
+
+- `off`: every article is visible at once. This is the default when the field is missing.
+- A whole number from 1 to 100: that many articles at first, then a button such as “Show 9 more articles” below them. Each click adds that many, and the button disappears once every article is visible.
+
+The overview stays a single page at `/blog/`, and every article is already in its HTML: the button only reveals them. Search engines therefore find every article on that page, and visitors without JavaScript see all of them. After a click, the keyboard focus moves to the first new article and screen readers announce how many were added. When a visitor opens an article and returns with the back button, the same articles are visible again.
+
+Because the whole list is in one page, the button suits a blog with a few dozen articles. With hundreds of articles, the page becomes large; use `blog.pagination` instead.
+
+`blog.pagination` and `blog.loadMore` exclude each other. When both are set to a number, the build stops and names the file. A locale file that switches from pages to the button sets both fields, for example `pagination: off` and `loadMore: 9`. If you switch a published blog from pages to the button, redirect the former overview pages such as `/blog/2/` to `/blog/`, as described under [set up redirects for moved pages](/documentation/deployment/#build-set-up-redirects-for-moved-pages).
+
 ### RSS feed
 
 Sproutsite publishes an RSS feed for each language that has articles: `/blog/rss.xml` for the default language and, for example, `/de/blog/rss.xml` for German. It lists each article's title, description, publication date and link, newest first; the feed title and description come from the `blog` settings above. Every page announces it in its HTML head, so feed readers find it from your homepage address. Without articles, no feed is generated.

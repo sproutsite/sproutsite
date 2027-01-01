@@ -75,6 +75,24 @@ Jede Seite ist indexierbar, verweist als kanonische URL auf sich selbst und steh
 
 Ein Beitrag, dessen Slug eine Seitenzahl ist, etwa `2026-12-01.2`, hätte dieselbe Adresse wie eine Übersichtsseite. Der Build bricht dann ab und nennt den Beitrag; benenne seinen Slug um oder ändere `blog.pagination`.
 
+### Weitere Beiträge per Button anzeigen
+
+Statt eigener Seiten kann die Übersicht mit wenigen Beiträgen beginnen und die nächsten per Button zeigen. Setze `blog.loadMore` auf die Zahl der Beiträge, die zuerst erscheinen und pro Klick hinzukommen:
+
+```yaml
+blog:
+    loadMore: 9
+```
+
+- `off`: alle Beiträge sind sofort sichtbar. Das ist der Standard, wenn das Feld fehlt.
+- Eine ganze Zahl von 1 bis 100: so viele Beiträge zuerst, darunter ein Button wie „9 weitere Beiträge anzeigen“. Jeder Klick zeigt so viele weitere, und der Button verschwindet, sobald alle Beiträge sichtbar sind.
+
+Die Übersicht bleibt eine einzige Seite unter `/blog/`, und alle Beiträge stehen schon in ihrem HTML: Der Button blendet sie nur ein. Suchmaschinen finden deshalb jeden Beitrag auf dieser Seite, und Besucher ohne JavaScript sehen alle. Nach einem Klick springt der Tastaturfokus auf den ersten neuen Beitrag, und Screenreader sagen an, wie viele hinzugekommen sind. Öffnet jemand einen Beitrag und kehrt mit der Zurück-Taste zurück, sind dieselben Beiträge wieder sichtbar.
+
+Weil die ganze Liste in einer Seite steht, passt der Button zu einem Blog mit einigen Dutzend Beiträgen. Bei Hunderten wird die Seite groß; nutze dann `blog.pagination`.
+
+`blog.pagination` und `blog.loadMore` schließen sich aus. Sind beide auf eine Zahl gesetzt, bricht der Build ab und nennt die Datei. Eine Sprachdatei, die von Seiten auf den Button wechselt, setzt beide Felder, zum Beispiel `pagination: off` und `loadMore: 9`. Stellst du einen veröffentlichten Blog von Seiten auf den Button um, leite die bisherigen Übersichtsseiten wie `/blog/2/` auf `/blog/` weiter, wie unter [Verschobene Seiten weiterleiten](/de/dokumentation/veroeffentlichen/#build-verschobene-seiten-weiterleiten) beschrieben.
+
 ### RSS-Feed
 
 Sproutsite veröffentlicht für jede Sprache mit Beiträgen einen RSS-Feed: `/blog/rss.xml` für die Standardsprache und zum Beispiel `/de/blog/rss.xml` für Deutsch. Er enthält Titel, Beschreibung, Veröffentlichungsdatum und Link jedes Beitrags, die neuesten zuerst; Titel und Beschreibung des Feeds stammen aus den `blog`-Einstellungen oben. Jede Seite kündigt den Feed im HTML-Kopf an, sodass Feedreader ihn schon über die Adresse deiner Startseite finden. Ohne Beiträge entsteht kein Feed.

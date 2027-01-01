@@ -10,7 +10,7 @@ import {
     contentHref,
 } from '../../../../../lib/sproutsite/urls.js';
 import type { SiteConfig } from '../../../../../lib/sproutsite/types.js';
-import { t } from '../../../i18n/index.js';
+import { t, type MessageKey } from '../../../i18n/index.js';
 import Card from '#sproutsite/card';
 import CardActions from '#sproutsite/cardactions';
 import Icon from '#sproutsite/icon';
@@ -49,6 +49,16 @@ const feedHref = contentHref(blogFeedRoute, site);
 const feedUrl = canonicalUrl(blogFeedRoute, site);
 // Narrow screens may break the address only after a slash.
 const feedUrlParts = feedUrl.split(/(?<=\/)/);
+// blog.loadMore: every article stays in the HTML; the script below hides
+// all but the first ones and adds the button. Without JavaScript all show.
+const loadMoreStep =
+    typeof site.blog?.loadMore === 'number' &&
+    pagination.total === 1 &&
+    posts.length > site.blog.loadMore
+        ? site.blog.loadMore
+        : undefined;
+const countText = (one: MessageKey, other: MessageKey, count: number) =>
+    t(locale, count === 1 ? one : other).replace('{count}', String(count));
 const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
     day: '2-digit',
     month: 'long',
@@ -80,7 +90,7 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
                         .replace('{total}', String(pagination.total))}
                 </p>
             )}
-            <div class="ss-blog-index__grid">
+            <div class="ss-blog-index__grid" data-load-more={loadMoreStep}>
                 {posts.map((post) => (
                     <Card image={post.data.image} imageAlt={post.data.imageAlt}>
                         <time
@@ -105,6 +115,33 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
                     </Card>
                 ))}
             </div>
+            {loadMoreStep && (
+                <>
+                    <p class="ss-blog-index__more" hidden>
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            data-one={t(locale, 'blogShowMoreOne')}
+                            data-other={t(locale, 'blogShowMore')}
+                        >
+                            {countText(
+                                'blogShowMoreOne',
+                                'blogShowMore',
+                                Math.min(
+                                    loadMoreStep,
+                                    posts.length - loadMoreStep,
+                                ),
+                            )}
+                        </button>
+                    </p>
+                    <p
+                        class="ss-blog-index__more-status sr-only"
+                        role="status"
+                        data-one={t(locale, 'blogShownMoreOne')}
+                        data-other={t(locale, 'blogShownMore')}
+                    />
+                </>
+            )}
             <Pagination
                 current={pagination.current}
                 total={pagination.total}
@@ -160,6 +197,59 @@ const dateFormatter = new Intl.DateTimeFormat(site.i18n.locale, {
 </section>
 
 <script>
+    // blog.loadMore: show the first articles and reveal the next ones per
+    // click. The count survives the back button through history.state.
+    const countText = (element: HTMLElement, count: number) =>
+        (count === 1 ? element.dataset.one : element.dataset.other)?.replace(
+            '{count}',
+            String(count),
+        ) ?? '';
+    document
+        .querySelectorAll<HTMLElement>('.ss-blog-index__grid[data-load-more]')
+        .forEach((grid) => {
+            const step = Number(grid.dataset.loadMore);
+            // Astro may place a component script between the cards.
+            const cards = [
+                ...grid.querySelectorAll<HTMLElement>(':scope > :not(script)'),
+            ];
+            const more = grid.parentElement?.querySelector<HTMLElement>(
+                '.ss-blog-index__more',
+            );
+            const button = more?.querySelector('button');
+            const status = grid.parentElement?.querySelector<HTMLElement>(
+                '.ss-blog-index__more-status',
+            );
+            if (!more || !button || !status || !(step > 0)) return;
+            const stored = (history.state as { ssBlogShown?: unknown } | null)
+                ?.ssBlogShown;
+            let shown = Math.min(
+                Math.max(step, typeof stored === 'number' ? stored : 0),
+                cards.length,
+            );
+            const render = () => {
+                cards.forEach((card, index) => (card.hidden = index >= shown));
+                more.hidden = shown >= cards.length;
+                button.textContent = countText(
+                    button,
+                    Math.min(step, cards.length - shown),
+                );
+            };
+            render();
+            button.addEventListener('click', () => {
+                const first = shown;
+                shown = Math.min(shown + step, cards.length);
+                render();
+                history.replaceState(
+                    { ...(history.state as object | null), ssBlogShown: shown },
+                    '',
+                );
+                status.textContent = countText(status, shown - first);
+                // Continue with the first new article instead of losing focus
+                // when the button disappears after the last step.
+                cards[first]?.querySelector<HTMLElement>('a[href]')?.focus();
+            });
+        });
+
     // The copy button appears only where the browser offers the clipboard.
     document
         .querySelectorAll<HTMLElement>('.ss-blog-index__feed--full')

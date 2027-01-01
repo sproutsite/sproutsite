@@ -18,6 +18,15 @@
                 @apply mt-10;
             }
 
+            /* "Show 9 more articles" (blog.loadMore). */
+            .ss-blog-index__more {
+                @apply mt-10 mb-0;
+
+                .btn {
+                    @apply min-h-11;
+                }
+            }
+
             /* Plain subscribe link (blog.subscribe: simple). */
             .ss-blog-index__feed--simple {
                 @apply mt-10 mb-0 text-sm text-base-content/70;

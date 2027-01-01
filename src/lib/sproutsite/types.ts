@@ -93,6 +93,8 @@ export interface SiteConfig {
         subscribe?: 'off' | 'simple' | 'full';
         /** Articles per overview page; `off` (default) lists all on one page. */
         pagination?: 'off' | number;
+        /** Articles shown at first and per “Show more” click; `off` (default) shows all. */
+        loadMore?: 'off' | number;
     };
     header: { links: HeaderItem[] };
     search?: { enabled: boolean };

@@ -20,6 +20,10 @@ paginationPrevious: Previous
 paginationNext: Next
 paginationPage: Page {page}
 paginationStatus: Page {current} of {total}
+blogShowMore: Show {count} more articles
+blogShowMoreOne: Show 1 more article
+blogShownMore: '{count} more articles shown.'
+blogShownMoreOne: 1 more article shown.
 foundationDefault: Default surface
 foundationMuted: Muted surface
 foundationBorder: Border color

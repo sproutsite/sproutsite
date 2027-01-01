@@ -20,6 +20,10 @@ paginationPrevious: Zurück
 paginationNext: Weiter
 paginationPage: Seite {page}
 paginationStatus: Seite {current} von {total}
+blogShowMore: '{count} weitere Beiträge anzeigen'
+blogShowMoreOne: 1 weiteren Beitrag anzeigen
+blogShownMore: '{count} weitere Beiträge angezeigt.'
+blogShownMoreOne: 1 weiterer Beitrag angezeigt.
 foundationDefault: Standardfläche
 foundationMuted: Gedämpfte Fläche
 foundationBorder: Rahmenfarbe
