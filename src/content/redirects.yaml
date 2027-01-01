@@ -47,3 +47,11 @@ redirects:
       to: /de/showcase/beispiele/
     - from: /de/showcase/beispiel/leistungen/
       to: /de/showcase/beispiele/
+    - from: /blog/2
+      to: /blog/
+    - from: /blog/2/
+      to: /blog/
+    - from: /de/blog/2
+      to: /de/blog/
+    - from: /de/blog/2/
+      to: /de/blog/

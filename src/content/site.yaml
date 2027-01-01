@@ -205,8 +205,10 @@ blog:
     articles:
         heading: Sproutsite development journal
     subscribe: full
-    # Nine articles per overview page; off lists all of them on one page.
-    pagination: 9
+    # One overview page that shows nine articles and a button for the next
+    # nine. pagination: 9 would split the overview into pages instead.
+    pagination: off
+    loadMore: 9
 
 forms:
     contact: https://api.sproutsite.dev/contact
