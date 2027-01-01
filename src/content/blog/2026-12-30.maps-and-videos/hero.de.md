@@ -4,4 +4,4 @@ eyebrow: Sproutsite 0.8.10 – 0.8.18
 tone: brand
 ---
 
-Eine Musikschule zeigt auf ihrer Kontaktseite den Weg zum Eingang und ein Video vom letzten Konzert. Wer nur wissen möchte, wann das Büro öffnet, kann die Seite lesen, ohne eine Verbindung zum Kartendienst oder zu YouTube aufzubauen.
+Eine Seite mit Karte oder Video muss beim Öffnen keine Verbindung zu einem Kartendienst oder zu YouTube aufbauen. Sproutsite zeigt zuerst einen Platzhalter und lädt den Dienst erst, wenn Besucher ihn ausdrücklich laden.

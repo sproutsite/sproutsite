@@ -2,20 +2,20 @@
 tone: muted
 ---
 
-## Show what students will make
+## Place a photo beside the hero text
 
-As of 0.8.7, you can pair your chosen size with an [image beside the text](/showcase/heroes/image/). Save a photo of a finished bowl as `_assets/bowl.jpg` in the page folder. Here’s what the class page’s `hero.md` could look like.
+As of 0.8.7, you can pair your chosen size with an [image beside the text](/showcase/heroes/image/). A photo shows what the page is about before visitors scroll. Save it as `_assets/workshop.jpg` in the page folder. Here’s what the page’s `hero.md` could look like.
 
 ```markdown
 ---
-title: Make Your First Bowl
-eyebrow: Pottery for beginners
+title: Workshop for Beginners
+eyebrow: One-day workshop
 type: big
-image: ./_assets/bowl.jpg
-imageAlt: Hand-shaped red clay bowl with a turquoise glaze on the inside
+image: ./_assets/workshop.jpg
+imageAlt: Four participants working at a table with laptops and notes
 ---
 
-On Saturday, you’ll shape your bowl by hand and choose a glaze. We’ll fire it for you. You can pick it up two weeks later.
+In one day, you’ll learn the basics and apply them in short exercises. You’ll receive the materials by email afterward.
 ```
 
-Set `image` and `imageAlt` together. In this example, the alt text describes the clay and the glaze. For a decorative backdrop like the wave on this site, use `background-image`.
+Set `image` and `imageAlt` together. In this example, the alt text describes what the photo shows. For a decorative backdrop like the wave on this site, use `background-image`.

@@ -4,20 +4,20 @@ tone: muted
 
 ## Ein Foto neben dem Hero-Text platzieren
 
-Seit Sproutsite 0.8.7 kannst du bei allen drei Hero-Größen ein [Bild neben dem Text](/showcase/heroes/image/) anzeigen. Auf der Kursseite zeigt die Töpferei eine handgeformte Schale. So sehen Interessierte schon vor der Anmeldung, was sie selbst töpfern können.
+Seit Sproutsite 0.8.7 kannst du bei allen drei Hero-Größen ein [Bild neben dem Text](/showcase/heroes/image/) anzeigen. Ein Foto zeigt schon vor dem ersten Scrollen, worum es auf der Seite geht.
 
-Für dieses Beispiel speicherst du das Foto im Ordner der Kursseite unter `_assets/schale.jpg`. In der Datei `hero.md` gibst du den Bildpfad und den Alternativtext an.
+Für dieses Beispiel speicherst du das Foto im Ordner der Seite unter `_assets/workshop.jpg`. In der Datei `hero.md` gibst du den Bildpfad und den Alternativtext an.
 
 ```markdown
 ---
-title: Deine erste Schale
-eyebrow: Töpferkurs für Einsteiger
+title: Workshop für Einsteiger
+eyebrow: Eintägiger Workshop
 type: big
-image: ./_assets/schale.jpg
-imageAlt: Handgeformte Schale aus rotem Ton mit türkis glasierter Innenseite
+image: ./_assets/workshop.jpg
+imageAlt: Vier Teilnehmende arbeiten an einem Tisch mit Laptops und Notizen
 ---
 
-Am Samstag formst du deine Schale von Hand und wählst die Glasur aus. Wir brennen sie für dich. Zwei Wochen später kannst du sie abholen.
+An einem Tag lernst du die Grundlagen und wendest sie in kurzen Übungen an. Die Unterlagen erhältst du anschließend per E-Mail.
 ```
 
-`image` und `imageAlt` gehören zusammen. Im Beispiel beschreibt der Alternativtext das Material und die Glasur. Für eine rein dekorative Fläche wie die Welle auf dieser Website gibt es weiterhin `background-image`.
+`image` und `imageAlt` gehören zusammen. Im Beispiel beschreibt der Alternativtext, was auf dem Foto zu sehen ist. Für eine rein dekorative Fläche wie die Welle auf dieser Website gibt es weiterhin `background-image`.

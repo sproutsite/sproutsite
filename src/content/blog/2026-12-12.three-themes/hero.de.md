@@ -4,4 +4,4 @@ eyebrow: Sproutsite 0.7.0
 tone: brand
 ---
 
-Auf der Startseite einer Pension soll das Bergpanorama den ersten Eindruck bestimmen. Für die Anreise zählen vor allem die Wegbeschreibung und die Abfahrtszeiten. Wie wirkt beides im selben Design? Mit den drei offiziellen Themes kannst du das direkt vergleichen.
+Manche Seiten leben von einem großen Bild, andere von kompakten Angaben wie Adresse und Öffnungszeiten. Wie ein Design mit beidem umgeht, zeigt sich am besten an echten Inhalten. Mit den drei offiziellen Themes kannst du das direkt vergleichen.

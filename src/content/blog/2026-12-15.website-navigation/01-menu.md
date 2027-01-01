@@ -1,6 +1,6 @@
-## Group two subjects under one menu
+## Group related pages under one menu item
 
-Since 0.7.7, you can group related links in a [dropdown menu](/showcase/navigation/). Here’s how the school could set up navigation in `src/content/site.yaml`.
+Since 0.7.7, you can group related links in a [dropdown menu](/showcase/navigation/). Here’s an example navigation in `src/content/site.yaml`.
 
 ```yaml
 header:

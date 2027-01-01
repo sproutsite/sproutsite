@@ -4,4 +4,4 @@ eyebrow: Sproutsite 0.8.8 – 0.8.9
 tone: brand
 ---
 
-A furniture maker has photographed twelve dining tables. Shoppers want to compare shapes and wood types first. Once they find a table they like, the questions change. What does the edge look like? How does the table extend?
+Showing many similar products or projects calls for two views: an overview for comparing and a sequence of photos with the details of a single item. Sproutsite offers a gallery and a carousel for this, both with a full-size viewer.

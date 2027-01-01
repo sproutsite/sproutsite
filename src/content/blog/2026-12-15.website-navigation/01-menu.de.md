@@ -1,6 +1,6 @@
-## Zwei Kursbereiche unter einem Menüpunkt
+## Verwandte Seiten unter einem Menüpunkt
 
-Seit 0.7.7 kannst du verwandte Links in einem [Dropdown-Menü](/showcase/navigation/) bündeln. In `src/content/site.yaml` könnte die Navigation der Fotoschule so aussehen.
+Seit 0.7.7 kannst du verwandte Links in einem [Dropdown-Menü](/showcase/navigation/) bündeln. In `src/content/site.yaml` könnte die Navigation so aussehen.
 
 ```yaml
 header:

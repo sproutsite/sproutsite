@@ -4,4 +4,4 @@ eyebrow: Sproutsite 0.7.7
 tone: brand
 ---
 
-Wer auf der Startseite einer Fotoschule beginnt, sucht im Menü nach Workshops. Wer über eine Suchmaschine direkt beim Kurs für Nachtfotografie landet, möchte vielleicht alle Fotokurse sehen. Für diese beiden Wege gibt es in Sproutsite unterschiedliche Hilfen.
+Besucher kommen auf zwei Wegen auf eine Website: über die Startseite und das Menü oder über eine Suchmaschine direkt auf eine Unterseite. Für den ersten Weg gibt es in Sproutsite Dropdown-Menüs, für den zweiten Breadcrumbs, die zur übergeordneten Seite zurückführen.

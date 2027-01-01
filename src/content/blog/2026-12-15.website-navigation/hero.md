@@ -4,4 +4,4 @@ eyebrow: Sproutsite 0.7.7
 tone: brand
 ---
 
-Visitors who start on a photography school’s homepage look for workshops in the menu. Someone who finds a night photography class through a search engine may want to see the other photography classes. Sproutsite supports both paths.
+Visitors reach a website in two ways: through the homepage and its menu, or straight to a subpage from a search engine. Sproutsite supports the first with dropdown menus and the second with breadcrumbs that lead back to the parent page.
