@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.25] - 2027-01-01
+
 ### Added
 
 - `blog.loadMore` in `site.yaml` shows the blog overview with a button instead of pages: a whole number from 1 to 100 shows that many articles at first and adds as many per click, such as “Show 9 more articles”, until every article is visible; `off` (the default) shows all at once. Every article stays in the HTML of `/blog/`, so search engines and visitors without JavaScript see all of them. After a click, focus moves to the first new article and screen readers announce the added count; the back button restores the visible articles. `blog.pagination` and `blog.loadMore` exclude each other: when both are set to a number in the merged configuration of a language, the build stops and names the file.
@@ -14,6 +16,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Fixed
 
 - Blog pagination: on screens narrower than 640 px, “Previous” and “Next” show only their arrow, so the navigation stays on one row instead of wrapping “Next” onto a second line on websites with wider buttons. Screen readers still announce the labels, and every link keeps a 44 × 44 px target.
+
+### Changed
+
+- The Sproutsite `NOTICE` and the starter assets' `NOTICE.txt` name the copyright years 2026–2027.
 
 ## [0.8.24] - 2027-01-01
 
