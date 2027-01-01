@@ -154,6 +154,10 @@ export const baseComponents = {
         '../themes/base/components/atoms/ColorSwatch/ColorSwatch.astro',
         import.meta.url,
     ),
+    CallToAction: new URL(
+        '../themes/base/components/molecules/CallToAction/CallToAction.astro',
+        import.meta.url,
+    ),
     ContactCard: new URL(
         '../themes/base/components/molecules/ContactCard/ContactCard.astro',
         import.meta.url,

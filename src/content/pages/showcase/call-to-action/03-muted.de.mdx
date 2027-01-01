@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { CallToAction } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Eine ruhigere Box auf heller Fläche
+
+**Wann nutzen:** Auf Seiten, die schon kräftige Farbflächen haben, oder für ein zweitrangiges Anliegen wie eine Frage, bei dem eine dunkle Box zu viel Aufmerksamkeit bekäme.
+
+<Tabs label="Eine ruhigere Box auf heller Fläche: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <CallToAction href="/kontakt/" label="Frage stellen" tone="muted">
+            ### Noch Fragen offen?
+
+            Schick uns deine Frage, wir melden uns bei dir.
+        </CallToAction>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { CallToAction } from 'sproutsite/components';
+
+        <CallToAction href="/kontakt/" label="Frage stellen" tone="muted">
+            ### Noch Fragen offen?
+
+            Schick uns deine Frage, wir melden uns bei dir.
+        </CallToAction>
+        ```
+    </Tab>
+
+</Tabs>

@@ -1,0 +1,42 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { CallToAction } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## A clear next step at the end of the page
+
+**When to use:** At the end of a services, product or landing page, after visitors have read what you offer.
+
+**Ask your agent:** “Add a call to action at the end of the services page with the heading ‘Ready for the next step?’, one sentence and the buttons ‘Get in touch’ and ‘See prices’.”
+
+<Tabs label="A clear next step at the end of the page: Preview and code" variant="border">
+    <Tab title="Preview">
+        <CallToAction href="/contact/" label="Get in touch" secondaryHref="/showcase/pricing/" secondaryLabel="See prices">
+            ### Ready for the next step?
+
+            Tell us what you are planning. We will reply with a suggestion for how to proceed.
+        </CallToAction>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { CallToAction } from 'sproutsite/components';
+
+        <CallToAction
+            href="/contact/"
+            label="Get in touch"
+            secondaryHref="/showcase/pricing/"
+            secondaryLabel="See prices"
+        >
+            ### Ready for the next step?
+
+            Tell us what you are planning. We will reply with a suggestion for how to proceed.
+        </CallToAction>
+        ```
+    </Tab>
+
+</Tabs>

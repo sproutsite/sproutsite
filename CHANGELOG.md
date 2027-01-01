@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- `CallToAction` closes a page with a highlighted box: the heading and a short text as Markdown content, a main button from `href` and `label`, and an optional outlined second button from `secondaryHref` and `secondaryLabel`. `tone="brand"` (the default) uses the theme's dark brand surface, `tone="muted"` a light surface with a border. Both button targets are link-checked during the build. The new Showcase page `/showcase/call-to-action/` (`/de/showcase/handlungsaufruf/`) shows both variants with code. Independent themes may omit the new optional `CallToAction` slot; Sproutsite then uses its own component.
+
 ## [0.8.25] - 2027-01-01
 
 ### Added

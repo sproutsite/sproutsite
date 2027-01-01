@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="CallToAction properties">
+
+| Property         | Default   | Accepted values                                                       |
+| ---------------- | --------- | --------------------------------------------------------------------- |
+| `href`           | Required  | Target of the main button, for example `/contact/` or an external URL |
+| `label`          | Required  | Label of the main button, for example `Get in touch`                  |
+| `secondaryHref`  | None      | Target of a second, outlined button; needs `secondaryLabel`           |
+| `secondaryLabel` | None      | Label of the second button; needs `secondaryHref`                     |
+| `tone`           | `"brand"` | `"brand"` for the dark brand surface, `"muted"` for a light surface   |
+| Content          | Required  | A heading and one or two short paragraphs in Markdown                 |
+
+</ContentTable>
+
+Use one call to action per page, usually at the end. A button label names what happens next, such as “Get in touch” or “Book a call”, rather than “Click here”.
+
+Storybook shows the component under **Molecules/CallToAction**.

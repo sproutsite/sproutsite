@@ -136,6 +136,7 @@ const mdxComponents = new Set([
     'Avatar',
     'Badge',
     'Button',
+    'CallToAction',
     'Card',
     'CardActions',
     'Carousel',
@@ -2320,6 +2321,54 @@ function validateMdxLayout(
                         path,
                         'ColorSwatch requires an opaque hex color such as color="#134b70"; label is optional non-empty text, fill and hideValue are boolean flags, and fill with hideValue needs a label. It has no children: write <ColorSwatch color="#134b70" />',
                     );
+            } else if (mdxNode.name === 'CallToAction') {
+                usedComponents.add('CallToAction');
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const text = (name: string) => {
+                    const entry = value(name);
+                    return typeof entry === 'string' && entry.trim() !== '';
+                };
+                const target = (name: string) =>
+                    text(name) &&
+                    !/^(?:javascript:|data:|\/\/)/i.test(String(value(name)));
+                const tone = value('tone');
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            ![
+                                'href',
+                                'label',
+                                'secondaryHref',
+                                'secondaryLabel',
+                                'tone',
+                            ].includes(attribute.name ?? ''),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    !target('href') ||
+                    !text('label') ||
+                    (value('secondaryHref') === undefined) !==
+                        (value('secondaryLabel') === undefined) ||
+                    (value('secondaryHref') !== undefined &&
+                        (!target('secondaryHref') ||
+                            !text('secondaryLabel'))) ||
+                    (tone !== undefined &&
+                        (typeof tone !== 'string' ||
+                            !['brand', 'muted'].includes(tone))) ||
+                    !(mdxNode.children ?? []).some(
+                        (child) =>
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'CallToAction requires non-empty href and label for the main button and the heading and text as content; it accepts secondaryHref and secondaryLabel together for a second button and tone="brand" or tone="muted".',
+                    );
             } else if (mdxNode.name === 'ContactCard') {
                 usedComponents.add('ContactCard');
                 const attributes = mdxNode.attributes ?? [];
@@ -2943,18 +2992,28 @@ export function validateSproutsiteContent(
                 // Numbered IDs from before 0.6.4 remain valid link targets.
                 seen.add(`${prefixes.legacy}-${slug}`);
             }
-            const featureHref =
+            // Links in Markdown and the link props of Feature and CallToAction.
+            const jsx =
                 node.type === 'mdxJsxFlowElement' ||
                 node.type === 'mdxJsxTextElement'
-                    ? (node as unknown as MdxNode).name === 'Feature'
-                        ? (node as unknown as MdxNode).attributes?.find(
-                              (attribute) => attribute.name === 'href',
-                          )?.value
-                        : undefined
+                    ? (node as unknown as MdxNode)
                     : undefined;
-            if (node.type === 'link' || typeof featureHref === 'string') {
-                const href =
-                    node.type === 'link' ? node.url : String(featureHref);
+            const linkProps =
+                jsx?.name === 'Feature'
+                    ? ['href']
+                    : jsx?.name === 'CallToAction'
+                      ? ['href', 'secondaryHref']
+                      : [];
+            const linkTargets =
+                node.type === 'link'
+                    ? [node.url]
+                    : linkProps.flatMap((name) => {
+                          const value = jsx?.attributes?.find(
+                              (attribute) => attribute.name === name,
+                          )?.value;
+                          return typeof value === 'string' ? [value] : [];
+                      });
+            for (const href of linkTargets) {
                 if (
                     /^(?:javascript:|data:)/i.test(href) ||
                     href.startsWith('//')

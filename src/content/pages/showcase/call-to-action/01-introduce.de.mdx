@@ -1,0 +1,42 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { CallToAction } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Ein klarer nächster Schritt am Ende der Seite
+
+**Wann nutzen:** Am Ende einer Leistungs-, Produkt- oder Landingpage, nachdem Besucher dein Angebot kennengelernt haben.
+
+**So sagst du es deinem Agenten:** „Ergänze am Ende der Leistungsseite einen Handlungsaufruf mit der Überschrift ‚Bereit für den nächsten Schritt?‘, einem Satz und den Buttons ‚Jetzt anfragen‘ und ‚Preise ansehen‘.“
+
+<Tabs label="Ein klarer nächster Schritt am Ende der Seite: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <CallToAction href="/kontakt/" label="Jetzt anfragen" secondaryHref="/showcase/preise/" secondaryLabel="Preise ansehen">
+            ### Bereit für den nächsten Schritt?
+
+            Schreib uns, was du vorhast. Wir antworten mit einem Vorschlag für das weitere Vorgehen.
+        </CallToAction>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { CallToAction } from 'sproutsite/components';
+
+        <CallToAction
+            href="/kontakt/"
+            label="Jetzt anfragen"
+            secondaryHref="/showcase/preise/"
+            secondaryLabel="Preise ansehen"
+        >
+            ### Bereit für den nächsten Schritt?
+
+            Schreib uns, was du vorhast. Wir antworten mit einem Vorschlag für das weitere Vorgehen.
+        </CallToAction>
+        ```
+    </Tab>
+
+</Tabs>

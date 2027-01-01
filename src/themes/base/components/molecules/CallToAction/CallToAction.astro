@@ -1,0 +1,61 @@
+---
+import Button from '#sproutsite/button';
+
+type CallToActionTone = 'brand' | 'muted';
+
+/**
+ * A highlighted closing box with a heading, a short text and one or two
+ * buttons, for example at the end of a services page.
+ */
+interface Props {
+    /** Target of the main button, for example `/contact/`. */
+    href: string;
+    /** Label of the main button, for example “Get in touch”. */
+    label: string;
+    /** Target of an optional second button; set it together with `secondaryLabel`. */
+    secondaryHref?: string;
+    /** Label of the optional second button. */
+    secondaryLabel?: string;
+    /** `brand` uses the theme's dark brand surface, `muted` a light surface. */
+    tone?: CallToActionTone;
+}
+
+const {
+    href,
+    label,
+    secondaryHref,
+    secondaryLabel,
+    tone = 'brand',
+} = Astro.props;
+const toneClasses: Record<CallToActionTone, string> = {
+    brand: 'ss-call-to-action--brand',
+    muted: 'ss-call-to-action--muted',
+};
+---
+
+<div class:list={['ss-call-to-action', toneClasses[tone]]}>
+    <div class="ss-call-to-action__content">
+        {/* @slot The heading and a short text in Markdown. */}
+        <slot />
+    </div>
+    <div
+        class:list={[
+            'ss-call-to-action__actions',
+            tone === 'brand' && 'ss-button-group--outline-on-dark',
+        ]}
+    >
+        <Button href={href} size="lg">
+            {label}
+        </Button>
+        {secondaryHref && secondaryLabel && (
+            <Button
+                href={secondaryHref}
+                variant="secondary"
+                style="outline"
+                size="lg"
+            >
+                {secondaryLabel}
+            </Button>
+        )}
+    </div>
+</div>

@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Jeden Teil konfigurieren</Eyebrow>
+
+## Eigenschaften und passende Einsätze
+
+<ContentTable caption="Eigenschaften von CallToAction">
+
+| Eigenschaft      | Standard  | Erlaubte Werte                                                             |
+| ---------------- | --------- | -------------------------------------------------------------------------- |
+| `href`           | Pflicht   | Ziel des Haupt-Buttons, zum Beispiel `/kontakt/` oder eine externe Adresse |
+| `label`          | Pflicht   | Beschriftung des Haupt-Buttons, zum Beispiel `Jetzt anfragen`              |
+| `secondaryHref`  | Keiner    | Ziel eines zweiten, umrandeten Buttons; braucht `secondaryLabel`           |
+| `secondaryLabel` | Keiner    | Beschriftung des zweiten Buttons; braucht `secondaryHref`                  |
+| `tone`           | `"brand"` | `"brand"` für die dunkle Markenfläche, `"muted"` für eine helle Fläche     |
+| Inhalt           | Pflicht   | Eine Überschrift und ein oder zwei kurze Absätze in Markdown               |
+
+</ContentTable>
+
+Nutze einen Handlungsaufruf pro Seite, meist am Ende. Eine Button-Beschriftung nennt, was als Nächstes passiert, etwa „Jetzt anfragen“ oder „Termin vereinbaren“, statt „Hier klicken“.
+
+Storybook zeigt den Baustein unter **Molecules/CallToAction**.

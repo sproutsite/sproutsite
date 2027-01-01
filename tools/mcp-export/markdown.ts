@@ -467,6 +467,33 @@ export function normalizeMarkdown(
                         ? [paragraph(`Video: ${title}`)]
                         : [];
                 }
+                if (node.name === 'CallToAction') {
+                    const link = (
+                        href: string,
+                        label: string,
+                    ): RootContent => ({
+                        type: 'paragraph',
+                        children: [
+                            {
+                                type: 'link',
+                                url: resolveLink(href),
+                                children: [{ type: 'text', value: label }],
+                            },
+                        ],
+                    });
+                    const actions = [
+                        ['href', 'label'],
+                        ['secondaryHref', 'secondaryLabel'],
+                    ].flatMap(([hrefName, labelName]) => {
+                        const href = attribute(node, hrefName ?? '');
+                        const label = attribute(node, labelName ?? '');
+                        return typeof href === 'string' &&
+                            typeof label === 'string'
+                            ? [link(href, label)]
+                            : [];
+                    });
+                    return [...children, ...actions];
+                }
                 if (node.name === 'Button') {
                     const href = attribute(node, 'href');
                     if (typeof href === 'string')

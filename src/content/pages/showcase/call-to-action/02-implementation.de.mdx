@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details für die Umsetzung
+
+Die folgenden Beispiele dokumentieren jede Option für alle, die eine Website einrichten oder pflegen, und für Coding-Agenten. Jedes Beispiel öffnet mit einer Vorschau; der Tab „Code“ enthält das passende MDX mit Imports.
+
+**So ist die Box aufgebaut:**
+
+- Der Inhalt zwischen öffnendem und schließendem Tag ist normales Markdown: eine Überschrift und ein oder zwei kurze Absätze. Die Box zentriert den Text und begrenzt seine Breite, halte ihn also kurz.
+- `href` und `label` erzeugen den Haupt-Button. `secondaryHref` und `secondaryLabel` ergänzen einen umrandeten zweiten Button; setze beide oder keinen. Interne Ziele prüft der Build wie andere Links, externe Ziele folgen `links.external` in `site.yaml`.
+- `tone="brand"` (Standard) nutzt die dunkle Markenfläche des Themes wie im Hero. `tone="muted"` nutzt eine helle Fläche mit Rahmen. Setze die Box in eine Section mit Standardton, damit sie sich abhebt.
+- In einer eigenen Section kann die Box die Section eröffnen. Ihre Überschrift ist dann ein `##`, weil jede Section mit einer h2 beginnt:
+
+```mdx
+import { CallToAction } from 'sproutsite/components';
+
+<CallToAction href="/kontakt/" label="Jetzt anfragen">
+
+## Bereit für den nächsten Schritt?
+
+Schreib uns, was du vorhast.
+
+</CallToAction>
+```
+
+**Atomic Design:** Molekül `CallToAction`, aufgebaut aus dem Atom `Button`.
+
+Pfad innerhalb von `src/themes/base/components/`: `molecules/CallToAction/`.

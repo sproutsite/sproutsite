@@ -58,6 +58,7 @@ const componentPages: Record<string, string> = {
     VideoEmbed: 'showcase/videos',
     EmbedConsent: 'documentation/content',
     ColorSwatch: 'showcase/color-swatches',
+    CallToAction: 'showcase/call-to-action',
     ContactCard: 'showcase/contact-cards',
     OpeningTime: 'showcase/contact-cards',
     Pricing: 'showcase/pricing',

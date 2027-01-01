@@ -140,6 +140,9 @@ export interface ThemeComponentProps {
     ColorSwatch: ComponentProps<
         typeof import('../themes/base/components/atoms/ColorSwatch/ColorSwatch.astro').default
     >;
+    CallToAction: ComponentProps<
+        typeof import('../themes/base/components/molecules/CallToAction/CallToAction.astro').default
+    >;
     ContactCard: ComponentProps<
         typeof import('../themes/base/components/molecules/ContactCard/ContactCard.astro').default
     >;

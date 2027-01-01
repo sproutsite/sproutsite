@@ -1,0 +1,35 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { CallToAction } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## A quieter box on a light surface
+
+**When to use:** On pages that already have strong colored areas, or for a secondary request such as a question, where a dark box would draw too much attention.
+
+<Tabs label="A quieter box on a light surface: Preview and code" variant="border">
+    <Tab title="Preview">
+        <CallToAction href="/contact/" label="Ask a question" tone="muted">
+            ### Still have questions?
+
+            Send us your question, and we will get back to you.
+        </CallToAction>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import { CallToAction } from 'sproutsite/components';
+
+        <CallToAction href="/contact/" label="Ask a question" tone="muted">
+            ### Still have questions?
+
+            Send us your question, and we will get back to you.
+        </CallToAction>
+        ```
+    </Tab>
+
+</Tabs>

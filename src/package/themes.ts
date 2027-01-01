@@ -132,6 +132,7 @@ const optionalThemeComponents = [
     'ColorSwatch',
     'ContactCard',
     'OpeningTime',
+    'CallToAction',
 ] as const;
 type OptionalThemeComponent = (typeof optionalThemeComponents)[number];
 const isOptionalThemeComponent = (

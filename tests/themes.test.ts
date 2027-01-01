@@ -88,9 +88,16 @@ test('independent themes may omit components added in patch releases', (context)
         EmbedConsent,
         ContactCard,
         OpeningTime,
+        CallToAction,
         ...components
     } = defaultTheme.components;
-    assert.ok(VideoEmbed && EmbedConsent && ContactCard && OpeningTime);
+    assert.ok(
+        VideoEmbed &&
+            EmbedConsent &&
+            ContactCard &&
+            OpeningTime &&
+            CallToAction,
+    );
     const theme = { name: 'independent-0814', components };
     const result = resolveTheme(theme);
     assert.equal(result.components.VideoEmbed, undefined);
@@ -109,6 +116,7 @@ test('independent themes may omit components added in patch releases', (context)
         'EmbedConsent',
         'ContactCard',
         'OpeningTime',
+        'CallToAction',
     ])
         assert.ok(warnings[0]?.includes(name), name);
     const { Hero, ...withoutHero } = components;
