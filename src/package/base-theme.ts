@@ -158,6 +158,14 @@ export const baseComponents = {
         '../themes/base/components/molecules/CallToAction/CallToAction.astro',
         import.meta.url,
     ),
+    LogoStrip: new URL(
+        '../themes/base/components/molecules/LogoStrip/LogoStrip.astro',
+        import.meta.url,
+    ),
+    LogoStripItem: new URL(
+        '../themes/base/components/molecules/LogoStripItem/LogoStripItem.astro',
+        import.meta.url,
+    ),
     ContactCard: new URL(
         '../themes/base/components/molecules/ContactCard/ContactCard.astro',
         import.meta.url,

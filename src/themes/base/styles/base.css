@@ -73,6 +73,8 @@
 @import '../components/molecules/VideoEmbed/VideoEmbed.css';
 @import '../components/molecules/EmbedConsent/EmbedConsent.css';
 @import '../components/molecules/CallToAction/CallToAction.css';
+@import '../components/molecules/LogoStrip/LogoStrip.css';
+@import '../components/molecules/LogoStripItem/LogoStripItem.css';
 @import '../components/molecules/ContactCard/ContactCard.css';
 @import '../components/molecules/OpeningTime/OpeningTime.css';
 @import '../components/organisms/Header/Header.css';

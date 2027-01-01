@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Jeden Teil konfigurieren</Eyebrow>
+
+## Eigenschaften und passende Einsätze
+
+<ContentTable caption="Eigenschaften von LogoStrip">
+
+| Eigenschaft | Standard | Erlaubte Werte                                                        |
+| ----------- | -------- | --------------------------------------------------------------------- |
+| `size`      | `"md"`   | Logohöhe `"sm"` (2rem), `"md"` (2,5rem) oder `"lg"` (3,5rem)          |
+| `grayscale` | `false`  | `grayscale` oder `grayscale={true}` für gedämpfte Logos in Graustufen |
+| Inhalt      | Pflicht  | Ein oder mehrere Einträge `LogoStripItem`                             |
+
+</ContentTable>
+
+<ContentTable caption="Eigenschaften von LogoStripItem">
+
+| Eigenschaft | Standard | Erlaubte Werte                                                                              |
+| ----------- | -------- | ------------------------------------------------------------------------------------------- |
+| `image`     | Pflicht  | Ein importiertes lokales PNG, JPEG, WebP oder AVIF, am besten mit transparentem Hintergrund |
+| `name`      | Pflicht  | Name der Firma oder Organisation; wird zum Alternativtext                                   |
+| `href`      | Keiner   | Interner Pfad oder externe Adresse, auf die das Logo verlinkt                               |
+
+</ContentTable>
+
+Vier bis acht Logos lassen sich meist am besten erfassen. Setz eine kurze Überschrift über die Leiste, etwa „Kunden, die uns vertrauen“, damit Besucher wissen, wofür die Logos stehen.
+
+Storybook zeigt die Bausteine unter **Molecules/LogoStrip**.

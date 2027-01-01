@@ -156,6 +156,8 @@ const mdxComponents = new Set([
     'GalleryImage',
     'Icon',
     'LegalIdentity',
+    'LogoStrip',
+    'LogoStripItem',
     'MapEmbed',
     'Mockup',
     'OpeningTime',
@@ -305,6 +307,7 @@ function validateMdxLayout(
     const validatedStats = new Set<MdxNode>();
     const validatedPricingPlans = new Set<MdxNode>();
     const validatedOpeningTimes = new Set<MdxNode>();
+    const validatedLogoItems = new Set<MdxNode>();
     const validatedTimelineItems = new Set<MdxNode>();
     const localImageImports = new Set<string>();
     const validatedColumns = new Set<MdxNode>();
@@ -2369,6 +2372,89 @@ function validateMdxLayout(
                         path,
                         'CallToAction requires non-empty href and label for the main button and the heading and text as content; it accepts secondaryHref and secondaryLabel together for a second button and tone="brand" or tone="muted".',
                     );
+            } else if (mdxNode.name === 'LogoStrip') {
+                usedComponents.add('LogoStrip');
+                const attributes = mdxNode.attributes ?? [];
+                const children = mdxNode.children ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const size = value('size');
+                const grayscale = value('grayscale');
+                const items = children.filter(
+                    (child) =>
+                        child.type === 'mdxJsxFlowElement' &&
+                        child.name === 'LogoStripItem',
+                );
+                if (
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['size', 'grayscale'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    (size !== undefined &&
+                        (typeof size !== 'string' ||
+                            !['sm', 'md', 'lg'].includes(size))) ||
+                    (grayscale !== undefined &&
+                        grayscale !== null &&
+                        !(
+                            typeof grayscale === 'object' &&
+                            ['true', 'false'].includes(String(grayscale.value))
+                        )) ||
+                    items.length === 0 ||
+                    children.some(
+                        (child) =>
+                            !items.includes(child) &&
+                            !(child.type === 'text' && !child.value?.trim()),
+                    )
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'LogoStrip accepts size="sm", "md" or "lg" and grayscale; its only children are one or more LogoStripItem entries.',
+                    );
+                items.forEach((item) => validatedLogoItems.add(item));
+            } else if (mdxNode.name === 'LogoStripItem') {
+                const attributes = mdxNode.attributes ?? [];
+                const value = (name: string) =>
+                    attributes.find((attribute) => attribute.name === name)
+                        ?.value;
+                const image = value('image');
+                const name = value('name');
+                const href = value('href');
+                if (
+                    !validatedLogoItems.has(mdxNode) ||
+                    attributes.some(
+                        (attribute) =>
+                            attribute.type !== 'mdxJsxAttribute' ||
+                            !['image', 'name', 'href'].includes(
+                                attribute.name ?? '',
+                            ),
+                    ) ||
+                    new Set(attributes.map((attribute) => attribute.name))
+                        .size !== attributes.length ||
+                    !(
+                        image !== null &&
+                        typeof image === 'object' &&
+                        localImageImports.has(image?.value ?? '')
+                    ) ||
+                    typeof name !== 'string' ||
+                    !name.trim() ||
+                    (href !== undefined &&
+                        (typeof href !== 'string' ||
+                            !href.trim() ||
+                            /^(?:javascript:|data:|\/\/)/i.test(href))) ||
+                    (mdxNode.children?.length ?? 0) > 0
+                )
+                    fail(
+                        contentRoot,
+                        path,
+                        'LogoStripItem must be a direct child of LogoStrip and requires an imported local image and a non-empty name (the alternative text); it accepts an optional href and has no children.',
+                    );
             } else if (mdxNode.name === 'ContactCard') {
                 usedComponents.add('ContactCard');
                 const attributes = mdxNode.attributes ?? [];
@@ -2992,7 +3078,8 @@ export function validateSproutsiteContent(
                 // Numbered IDs from before 0.6.4 remain valid link targets.
                 seen.add(`${prefixes.legacy}-${slug}`);
             }
-            // Links in Markdown and the link props of Feature and CallToAction.
+            // Links in Markdown and the link props of Feature, CallToAction
+            // and LogoStripItem.
             const jsx =
                 node.type === 'mdxJsxFlowElement' ||
                 node.type === 'mdxJsxTextElement'
@@ -3003,7 +3090,9 @@ export function validateSproutsiteContent(
                     ? ['href']
                     : jsx?.name === 'CallToAction'
                       ? ['href', 'secondaryHref']
-                      : [];
+                      : jsx?.name === 'LogoStripItem'
+                        ? ['href']
+                        : [];
             const linkTargets =
                 node.type === 'link'
                     ? [node.url]

@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import company from './_assets/logo-company.png';
+import agency from './_assets/logo-agency.png';
+import studio from './_assets/logo-studio.png';
+import partner from './_assets/logo-partner.png';
+import network from './_assets/logo-network.png';
+import brand from './_assets/logo-brand.png';
+import { LogoStrip, LogoStripItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Calm logos in grayscale, with links
+
+**When to use:** When the logos have many different colors and would compete with your own design. In grayscale they stay in the background; a linked logo shows its own colors on hover and keyboard focus.
+
+Each logo can link to a case study on your website or to the customer's website. Move the pointer over a logo or press Tab to see the effect.
+
+<Tabs label="Calm logos in grayscale, with links: Preview and code" variant="border">
+    <Tab title="Preview">
+        <LogoStrip grayscale>
+            <LogoStripItem image={company} name="Company" href="/showcase/testimonials/" />
+            <LogoStripItem image={agency} name="Agency" href="/showcase/testimonials/" />
+            <LogoStripItem image={studio} name="Studio" href="/showcase/testimonials/" />
+            <LogoStripItem image={partner} name="Partner" href="/showcase/testimonials/" />
+            <LogoStripItem image={network} name="Network" href="/showcase/testimonials/" />
+            <LogoStripItem image={brand} name="Brand" href="/showcase/testimonials/" />
+        </LogoStrip>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import company from './_assets/logo-company.png';
+        import agency from './_assets/logo-agency.png';
+        import studio from './_assets/logo-studio.png';
+        import partner from './_assets/logo-partner.png';
+        import network from './_assets/logo-network.png';
+        import brand from './_assets/logo-brand.png';
+        import { LogoStrip, LogoStripItem } from 'sproutsite/components';
+
+        <LogoStrip grayscale>
+            <LogoStripItem image={company} name="Company" href="/showcase/testimonials/" />
+            <LogoStripItem image={agency} name="Agency" href="/showcase/testimonials/" />
+            <LogoStripItem image={studio} name="Studio" href="/showcase/testimonials/" />
+            <LogoStripItem image={partner} name="Partner" href="/showcase/testimonials/" />
+            <LogoStripItem image={network} name="Network" href="/showcase/testimonials/" />
+            <LogoStripItem image={brand} name="Brand" href="/showcase/testimonials/" />
+        </LogoStrip>
+        ```
+    </Tab>
+
+</Tabs>

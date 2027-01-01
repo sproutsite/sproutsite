@@ -467,6 +467,12 @@ export function normalizeMarkdown(
                         ? [paragraph(`Video: ${title}`)]
                         : [];
                 }
+                if (node.name === 'LogoStripItem') {
+                    const name = attribute(node, 'name');
+                    return typeof name === 'string'
+                        ? [paragraph(`Logo: ${name}`)]
+                        : [];
+                }
                 if (node.name === 'CallToAction') {
                     const link = (
                         href: string,

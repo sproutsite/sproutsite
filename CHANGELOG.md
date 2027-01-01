@@ -10,6 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Added
 
 - `CallToAction` closes a page with a highlighted box: the heading and a short text as Markdown content, a main button from `href` and `label`, and an optional outlined second button from `secondaryHref` and `secondaryLabel`. `tone="brand"` (the default) uses the theme's dark brand surface, `tone="muted"` a light surface with a border. Both button targets are link-checked during the build. The new Showcase page `/showcase/call-to-action/` (`/de/showcase/handlungsaufruf/`) shows both variants with code. Independent themes may omit the new optional `CallToAction` slot; Sproutsite then uses its own component.
+- `LogoStrip` with `LogoStripItem` entries shows customer or partner logos in one row at a shared height (`size` `sm`, `md` or `lg`), keeping each logo's proportions and wrapping on narrow screens. `name` is required and becomes the alternative text; `href` optionally links a logo and is link-checked during the build. `grayscale` mutes all logos, and linked logos regain their colors on hover and keyboard focus. The new Showcase page `/showcase/logo-strip/` (`/de/showcase/logoleiste/`) shows the variants with neutral example logos. Independent themes may omit the new optional `LogoStrip` and `LogoStripItem` slots.
 
 ## [0.8.25] - 2027-01-01
 

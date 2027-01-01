@@ -37,6 +37,8 @@ export { default as MapEmbed } from '../themes/base/components/molecules/MapEmbe
 export { default as VideoEmbed } from '../themes/base/components/molecules/VideoEmbed/VideoEmbed.astro';
 export { default as ColorSwatch } from '../themes/base/components/atoms/ColorSwatch/ColorSwatch.astro';
 export { default as CallToAction } from '../themes/base/components/molecules/CallToAction/CallToAction.astro';
+export { default as LogoStrip } from '../themes/base/components/molecules/LogoStrip/LogoStrip.astro';
+export { default as LogoStripItem } from '../themes/base/components/molecules/LogoStripItem/LogoStripItem.astro';
 export { default as ContactCard } from '../themes/base/components/molecules/ContactCard/ContactCard.astro';
 export { default as OpeningTime } from '../themes/base/components/molecules/OpeningTime/OpeningTime.astro';
 export { default as EmbedConsent } from '../themes/base/components/molecules/EmbedConsent/EmbedConsent.astro';

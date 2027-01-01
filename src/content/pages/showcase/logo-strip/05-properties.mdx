@@ -1,0 +1,37 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="LogoStrip properties">
+
+| Property    | Default  | Accepted values                                                |
+| ----------- | -------- | -------------------------------------------------------------- |
+| `size`      | `"md"`   | `"sm"` (2rem), `"md"` (2.5rem) or `"lg"` (3.5rem) logo height  |
+| `grayscale` | `false`  | `grayscale` or `grayscale={true}` for muted logos in grayscale |
+| Content     | Required | One or more `LogoStripItem` entries                            |
+
+</ContentTable>
+
+<ContentTable caption="LogoStripItem properties">
+
+| Property | Default  | Accepted values                                                                  |
+| -------- | -------- | -------------------------------------------------------------------------------- |
+| `image`  | Required | An imported local PNG, JPEG, WebP or AVIF, ideally with a transparent background |
+| `name`   | Required | Name of the company or organization; becomes the alternative text                |
+| `href`   | None     | Internal path or external URL the logo links to                                  |
+
+</ContentTable>
+
+Four to eight logos usually read best. Add a short heading above the strip, such as “Customers who trust us”, so visitors know what the logos stand for.
+
+Storybook shows the components under **Molecules/LogoStrip**.

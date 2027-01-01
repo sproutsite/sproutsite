@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import company from './_assets/logo-company.png';
+import agency from './_assets/logo-agency.png';
+import studio from './_assets/logo-studio.png';
+import partner from './_assets/logo-partner.png';
+import network from './_assets/logo-network.png';
+import brand from './_assets/logo-brand.png';
+import { LogoStrip, LogoStripItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Ruhige Logos in Graustufen, mit Links
+
+**Wann nutzen:** Wenn die Logos viele unterschiedliche Farben haben und mit deinem eigenen Design konkurrieren würden. In Graustufen treten sie zurück; ein verlinktes Logo zeigt beim Hover und beim Tastaturfokus seine eigenen Farben.
+
+Jedes Logo kann auf ein Projektbeispiel auf deiner Website oder auf die Website des Kunden verlinken. Fahr mit dem Mauszeiger über ein Logo oder drück die Tabulatortaste, um den Effekt zu sehen.
+
+<Tabs label="Ruhige Logos in Graustufen, mit Links: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <LogoStrip grayscale>
+            <LogoStripItem image={company} name="Company" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={agency} name="Agency" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={studio} name="Studio" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={partner} name="Partner" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={network} name="Network" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={brand} name="Brand" href="/showcase/kundenstimmen/" />
+        </LogoStrip>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import company from './_assets/logo-company.png';
+        import agency from './_assets/logo-agency.png';
+        import studio from './_assets/logo-studio.png';
+        import partner from './_assets/logo-partner.png';
+        import network from './_assets/logo-network.png';
+        import brand from './_assets/logo-brand.png';
+        import { LogoStrip, LogoStripItem } from 'sproutsite/components';
+
+        <LogoStrip grayscale>
+            <LogoStripItem image={company} name="Company" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={agency} name="Agency" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={studio} name="Studio" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={partner} name="Partner" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={network} name="Network" href="/showcase/kundenstimmen/" />
+            <LogoStripItem image={brand} name="Brand" href="/showcase/kundenstimmen/" />
+        </LogoStrip>
+        ```
+    </Tab>
+
+</Tabs>

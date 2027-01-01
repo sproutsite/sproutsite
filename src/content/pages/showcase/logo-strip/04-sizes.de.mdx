@@ -1,0 +1,61 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import company from './_assets/logo-company.png';
+import agency from './_assets/logo-agency.png';
+import studio from './_assets/logo-studio.png';
+import partner from './_assets/logo-partner.png';
+import network from './_assets/logo-network.png';
+import brand from './_assets/logo-brand.png';
+import { LogoStrip, LogoStripItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Kleinere oder größere Logos
+
+**Wann nutzen:** `size="sm"` passt zu einer langen Liste von Partnern oder zu einer Leiste in einer schmalen Spalte. `size="lg"` passt zu drei oder vier wichtigen Kunden. Der Standard `md` passt zu den meisten Seiten.
+
+<Tabs label="Kleinere oder größere Logos: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <LogoStrip size="sm">
+            <LogoStripItem image={company} name="Company" />
+            <LogoStripItem image={agency} name="Agency" />
+            <LogoStripItem image={studio} name="Studio" />
+            <LogoStripItem image={brand} name="Brand" />
+        </LogoStrip>
+
+        <LogoStrip size="lg">
+            <LogoStripItem image={partner} name="Partner" />
+            <LogoStripItem image={network} name="Network" />
+            <LogoStripItem image={company} name="Company" />
+        </LogoStrip>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import company from './_assets/logo-company.png';
+        import agency from './_assets/logo-agency.png';
+        import studio from './_assets/logo-studio.png';
+        import partner from './_assets/logo-partner.png';
+        import network from './_assets/logo-network.png';
+        import brand from './_assets/logo-brand.png';
+        import { LogoStrip, LogoStripItem } from 'sproutsite/components';
+
+        <LogoStrip size="sm">
+            <LogoStripItem image={company} name="Company" />
+            <LogoStripItem image={agency} name="Agency" />
+            <LogoStripItem image={studio} name="Studio" />
+            <LogoStripItem image={brand} name="Brand" />
+        </LogoStrip>
+
+        <LogoStrip size="lg">
+            <LogoStripItem image={partner} name="Partner" />
+            <LogoStripItem image={network} name="Network" />
+            <LogoStripItem image={company} name="Company" />
+        </LogoStrip>
+        ```
+    </Tab>
+
+</Tabs>

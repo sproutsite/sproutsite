@@ -59,6 +59,8 @@ const componentPages: Record<string, string> = {
     EmbedConsent: 'documentation/content',
     ColorSwatch: 'showcase/color-swatches',
     CallToAction: 'showcase/call-to-action',
+    LogoStrip: 'showcase/logo-strip',
+    LogoStripItem: 'showcase/logo-strip',
     ContactCard: 'showcase/contact-cards',
     OpeningTime: 'showcase/contact-cards',
     Pricing: 'showcase/pricing',

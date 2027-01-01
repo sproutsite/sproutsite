@@ -1,0 +1,55 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import company from './_assets/logo-company.png';
+import agency from './_assets/logo-agency.png';
+import studio from './_assets/logo-studio.png';
+import partner from './_assets/logo-partner.png';
+import network from './_assets/logo-network.png';
+import brand from './_assets/logo-brand.png';
+import { LogoStrip, LogoStripItem } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+## Zeigen, mit wem du arbeitest
+
+**Wann nutzen:** Auf der Startseite unter der Einleitung, auf einer Referenzseite oder neben Kundenstimmen, überall dort, wo Interessenten sehen wollen, wer dir schon vertraut.
+
+**So sagst du es deinem Agenten:** „Ergänze unter der Einleitung der Startseite eine Logoleiste mit unseren sechs Kundenlogos aus `_assets/` und der Überschrift ‚Kunden, die uns vertrauen‘.“
+
+<Tabs label="Zeigen, mit wem du arbeitest: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <LogoStrip>
+            <LogoStripItem image={company} name="Company" />
+            <LogoStripItem image={agency} name="Agency" />
+            <LogoStripItem image={studio} name="Studio" />
+            <LogoStripItem image={partner} name="Partner" />
+            <LogoStripItem image={network} name="Network" />
+            <LogoStripItem image={brand} name="Brand" />
+        </LogoStrip>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import company from './_assets/logo-company.png';
+        import agency from './_assets/logo-agency.png';
+        import studio from './_assets/logo-studio.png';
+        import partner from './_assets/logo-partner.png';
+        import network from './_assets/logo-network.png';
+        import brand from './_assets/logo-brand.png';
+        import { LogoStrip, LogoStripItem } from 'sproutsite/components';
+
+        <LogoStrip>
+            <LogoStripItem image={company} name="Company" />
+            <LogoStripItem image={agency} name="Agency" />
+            <LogoStripItem image={studio} name="Studio" />
+            <LogoStripItem image={partner} name="Partner" />
+            <LogoStripItem image={network} name="Network" />
+            <LogoStripItem image={brand} name="Brand" />
+        </LogoStrip>
+        ```
+    </Tab>
+
+</Tabs>

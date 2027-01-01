@@ -89,6 +89,8 @@ test('independent themes may omit components added in patch releases', (context)
         ContactCard,
         OpeningTime,
         CallToAction,
+        LogoStrip,
+        LogoStripItem,
         ...components
     } = defaultTheme.components;
     assert.ok(
@@ -96,7 +98,9 @@ test('independent themes may omit components added in patch releases', (context)
             EmbedConsent &&
             ContactCard &&
             OpeningTime &&
-            CallToAction,
+            CallToAction &&
+            LogoStrip &&
+            LogoStripItem,
     );
     const theme = { name: 'independent-0814', components };
     const result = resolveTheme(theme);
@@ -117,6 +121,8 @@ test('independent themes may omit components added in patch releases', (context)
         'ContactCard',
         'OpeningTime',
         'CallToAction',
+        'LogoStrip',
+        'LogoStripItem',
     ])
         assert.ok(warnings[0]?.includes(name), name);
     const { Hero, ...withoutHero } = components;

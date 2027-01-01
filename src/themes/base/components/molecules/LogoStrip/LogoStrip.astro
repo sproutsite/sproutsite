@@ -1,0 +1,30 @@
+---
+type LogoStripSize = 'sm' | 'md' | 'lg';
+
+/** A row of customer or partner logos at one shared height. */
+interface Props {
+    /** Display height of every logo: `sm`, `md` (default) or `lg`. */
+    size?: LogoStripSize;
+    /** Shows the logos in grayscale; linked logos regain their color on hover and focus. */
+    grayscale?: boolean;
+}
+
+const { size = 'md', grayscale = false } = Astro.props;
+const sizeClasses: Record<LogoStripSize, string> = {
+    sm: 'ss-logo-strip--sm',
+    md: 'ss-logo-strip--md',
+    lg: 'ss-logo-strip--lg',
+};
+---
+
+<ul
+    class:list={[
+        'ss-logo-strip',
+        'not-prose',
+        sizeClasses[size],
+        grayscale && 'ss-logo-strip--grayscale',
+    ]}
+>
+    {/* @slot LogoStripItem entries. */}
+    <slot />
+</ul>

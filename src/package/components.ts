@@ -37,6 +37,8 @@ export { default as MapEmbed } from '#sproutsite/mapembed';
 export { default as VideoEmbed } from '#sproutsite/videoembed';
 export { default as ColorSwatch } from '#sproutsite/colorswatch';
 export { default as CallToAction } from '#sproutsite/calltoaction';
+export { default as LogoStrip } from '#sproutsite/logostrip';
+export { default as LogoStripItem } from '#sproutsite/logostripitem';
 export { default as ContactCard } from '#sproutsite/contactcard';
 export { default as OpeningTime } from '#sproutsite/openingtime';
 export { default as EmbedConsent } from '#sproutsite/embedconsent';

@@ -1,0 +1,15 @@
+/* A wrapping row of logos; each LogoStripItem reads --ss-logo-height. */
+@layer components {
+    .ss-logo-strip {
+        --ss-logo-height: 2.5rem;
+        @apply my-8 flex list-none flex-wrap items-center justify-center gap-x-10 gap-y-8 p-0 sm:gap-x-14;
+
+        &.ss-logo-strip--sm {
+            --ss-logo-height: 2rem;
+        }
+
+        &.ss-logo-strip--lg {
+            --ss-logo-height: 3.5rem;
+        }
+    }
+}

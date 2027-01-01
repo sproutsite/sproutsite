@@ -143,6 +143,12 @@ export interface ThemeComponentProps {
     CallToAction: ComponentProps<
         typeof import('../themes/base/components/molecules/CallToAction/CallToAction.astro').default
     >;
+    LogoStrip: ComponentProps<
+        typeof import('../themes/base/components/molecules/LogoStrip/LogoStrip.astro').default
+    >;
+    LogoStripItem: ComponentProps<
+        typeof import('../themes/base/components/molecules/LogoStripItem/LogoStripItem.astro').default
+    >;
     ContactCard: ComponentProps<
         typeof import('../themes/base/components/molecules/ContactCard/ContactCard.astro').default
     >;

@@ -1,0 +1,52 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { supportedLocale } from '../../../../../lib/sproutsite/locales.js';
+import {
+    contentHref,
+    externalLinkAttributes,
+    secureLinkRel,
+} from '../../../../../lib/sproutsite/urls.js';
+import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
+
+/** One logo inside LogoStrip, optionally linked. */
+interface Props {
+    /** Imported local logo with a transparent background. */
+    image: ImageMetadata;
+    /** Name of the company or organization; used as the alternative text. */
+    name: string;
+    /** Optional target, for example the partner's website or a case study. */
+    href?: string;
+}
+
+const { image, name, href } = Astro.props;
+if (!name?.trim()) throw new Error('LogoStripItem requires a non-empty name.');
+const site = loadSiteConfig(supportedLocale(Astro.currentLocale));
+const external = href ? externalLinkAttributes(href, site) : {};
+const rel = secureLinkRel(external.target, external.rel);
+// Twice the largest display height (lg, 3.5rem) keeps edges sharp.
+const imageProps = {
+    src: image,
+    alt: name,
+    height: 112,
+    format: 'webp',
+    quality: 90,
+    loading: 'lazy',
+    decoding: 'async',
+    class: 'ss-logo-item__image',
+} as const;
+---
+
+<li class="ss-logo-item">
+    {href ? (
+        <a
+            class="ss-logo-item__link ss-link--icon-only"
+            href={contentHref(href, site)}
+            {...{ ...external, rel }}
+        >
+            <Image {...imageProps} />
+        </a>
+    ) : (
+        <Image {...imageProps} />
+    )}
+</li>

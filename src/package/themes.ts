@@ -133,6 +133,8 @@ const optionalThemeComponents = [
     'ContactCard',
     'OpeningTime',
     'CallToAction',
+    'LogoStrip',
+    'LogoStripItem',
 ] as const;
 type OptionalThemeComponent = (typeof optionalThemeComponents)[number];
 const isOptionalThemeComponent = (

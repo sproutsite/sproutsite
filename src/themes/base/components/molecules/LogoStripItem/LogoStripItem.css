@@ -1,0 +1,36 @@
+/* One logo at the strip's shared height, optionally linked. */
+@layer components {
+    .ss-logo-item {
+        .ss-logo-item__image {
+            display: block;
+            width: auto;
+            height: var(--ss-logo-height, 2.5rem);
+            max-width: min(12rem, 40vw);
+            object-fit: contain;
+        }
+
+        .ss-logo-item__link {
+            display: block;
+            border-radius: 0.25rem;
+        }
+    }
+
+    /* Muted logos; a linked logo shows its own colors on hover and focus. */
+    .ss-logo-strip--grayscale .ss-logo-item {
+        .ss-logo-item__image {
+            filter: grayscale(1);
+            opacity: 0.75;
+
+            @media (prefers-reduced-motion: no-preference) {
+                transition:
+                    filter 0.2s ease,
+                    opacity 0.2s ease;
+            }
+        }
+
+        .ss-logo-item__link:is(:hover, :focus-visible) .ss-logo-item__image {
+            filter: none;
+            opacity: 1;
+        }
+    }
+}

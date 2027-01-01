@@ -126,8 +126,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
     3. **Mermaid diagrams** for documentation and blog pages. Agents write Mermaid reliably. Render them to SVG at build time rather than in the browser. Check the dependency weight first: common build-time plugins need Playwright.
     4. **Charts** (Chart.js or similar). These are needed only now and then. Prefer static SVG generated at build time over browser JavaScript. Always include the data as a table alternative for accessibility.
     5. **Smaller sections:**
-        - a logo strip for customers or partners.
-        - `CallToAction` has shipped (`/showcase/call-to-action/`); its overview card on `/showcase/` still needs an image (`_assets/call-to-action.png`, following `docs/assets/README.md`).
+        - `LogoStrip` has shipped (`/showcase/logo-strip/`); its overview card on `/showcase/` still needs an image (`_assets/logo-strip.png`). Follow-up to decide: allow SVG imports for logos, which extends the MDX image contract beyond raster files.
     6. **More DaisyUI-based components** (proposed 2026-12-30, not yet decided):
         - **`Kbd`** for keyboard shortcuts in documentation and blog articles, for example <kbd>Ctrl</kbd> + <kbd>K</kbd> for search. An inline component, so check how MDX validation handles inline components first.
         - **Single form fields** beyond the fixed `Form` variants, for example a select or a date field. Only useful together with a form endpoint that accepts them; decide after the next form request from a real website.

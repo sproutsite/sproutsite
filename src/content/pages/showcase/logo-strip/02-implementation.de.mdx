@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>Für die Umsetzung</Eyebrow>
+
+## Details für die Umsetzung
+
+Die folgenden Beispiele dokumentieren jede Option für alle, die eine Website einrichten oder pflegen, und für Coding-Agenten. Jedes Beispiel öffnet mit einer Vorschau; der Tab „Code“ enthält das passende MDX mit Imports.
+
+**So ist die Leiste aufgebaut:**
+
+- `LogoStrip` ist eine Liste; jedes `LogoStripItem` ist ein Eintrag. Die Logos haben eine gemeinsame Höhe und behalten ihre Proportionen, so stehen ein quadratisches Zeichen und ein breiter Schriftzug ruhig nebeneinander. Auf schmalen Bildschirmen bricht die Reihe um und bleibt zentriert.
+- `image` ist ein importiertes lokales Bild. Nutze ein PNG oder WebP mit transparentem Hintergrund, eng um das Logo zugeschnitten; Sproutsite wandelt es in WebP in passender Größe um. SVG-Dateien lassen sich in MDX-Inhalten noch nicht importieren.
+- `name` ist der Name der Firma oder Organisation. Er wird zum Alternativtext, schreib also „Company“ und nicht „Logo von Company“.
+- `href` verlinkt das Logo, zum Beispiel auf ein Projektbeispiel auf deiner Website oder auf die Website des Kunden. Externe Links folgen `links.external` in `site.yaml`; die Leiste ergänzt an Logos kein Pfeilsymbol. Interne Ziele prüft der Build.
+- `grayscale` zeigt alle Logos gedämpft in Graustufen. Verlinkte Logos zeigen beim Hover und beim Tastaturfokus wieder ihre Farben; ohne Link bleiben sie grau.
+
+**Einverständnis:** Logos sind Marken ihrer Inhaber. Zeig ein Logo nur, wenn der Kunde oder Partner einverstanden ist, und nutze die Fassung, die er dir gibt.
+
+**Atomic Design:** Moleküle `LogoStrip` und `LogoStripItem`; `LogoStripItem` wird nur innerhalb von `LogoStrip` verwendet.
+
+Pfade innerhalb von `src/themes/base/components/`: `molecules/LogoStrip/` und `molecules/LogoStripItem/`.
+
+Die Beispiellogos auf dieser Seite sind neutrale Platzhalter, die für Sproutsite gezeichnet wurden, keine Logos echter Firmen.

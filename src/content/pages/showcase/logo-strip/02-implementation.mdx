@@ -1,0 +1,30 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+
+<Eyebrow>For implementation</Eyebrow>
+
+## Details for implementation
+
+The following examples document every option for the people who set up or maintain a website, and for coding agents. Each example opens with a preview; the Code tab contains the matching MDX and imports.
+
+**How the strip is built:**
+
+- `LogoStrip` is a list; each `LogoStripItem` is one entry. The logos share one height and keep their proportions, so a square emblem and a wide wordmark sit calmly side by side. On narrow screens the row wraps and stays centered.
+- `image` is an imported local image. Use a PNG or WebP with a transparent background, cropped close to the logo; Sproutsite converts it to WebP at a suitable size. SVG files cannot be imported in MDX content yet.
+- `name` is the name of the company or organization. It becomes the alternative text, so write “Company”, not “Company logo”.
+- `href` links the logo, for example to a case study on your website or to the customer's website. External links follow `links.external` in `site.yaml`; the strip adds no arrow icon to logos. Internal targets are checked during the build.
+- `grayscale` shows all logos in muted grayscale. Linked logos regain their colors on hover and keyboard focus; without a link they stay gray.
+
+**Permission:** Logos are trademarks of their owners. Show a logo only if the customer or partner agrees, and use the version they provide.
+
+**Atomic Design:** Molecules `LogoStrip` and `LogoStripItem`; `LogoStripItem` is used only inside `LogoStrip`.
+
+Component paths within `src/themes/base/components/`: `molecules/LogoStrip/` and `molecules/LogoStripItem/`.
+
+The example logos on this page are neutral placeholders drawn for Sproutsite, not logos of real companies.
