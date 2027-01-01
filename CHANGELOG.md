@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.8.24] - 2027-01-01
+
 ### Added
 
 - `blog.pagination` in `site.yaml` splits the blog overview into pages: `off` (the default) keeps every article on one page, a whole number from 1 to 100 sets the articles per page. The first page stays at `/blog/`, later pages follow as `/blog/2/`, `/blog/3/` and so on, each with its own canonical URL, sitemap entry and a title ending in “Page 2 of 3”. A navigation below the articles links the pages. The build stops when an article slug such as `2` would take the address of an overview page. Independent themes with their own `BlogIndex` receive the current page's articles and the new optional `pagination` and `breadcrumbs` props.
