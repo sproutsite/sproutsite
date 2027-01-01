@@ -141,7 +141,7 @@ header:
 footer:
     background-image: /backgrounds/footer-waves.svg
     text: Open-source static CMS for Astro.
-    copyright: © 2026 Sproutsite
+    copyright: © 2026–2027 Sproutsite
     showVersion: true
     builtWith: false
     languageSwitcher: true
