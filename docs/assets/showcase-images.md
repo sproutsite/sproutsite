@@ -370,3 +370,11 @@ Edit the attached Sproutsite Buttons illustration in place for a Call to action 
 ## Logo strip example logos — January 2, 2027
 
 The six example logos in `src/content/pages/showcase/logo-strip/_assets/logo-*.png` are first-party placeholders drawn for Sproutsite by `scripts/generate-showcase-logos.ts`: simple geometric symbols plus generic words (Company, Agency, Studio, Partner, Network, Brand) set in Figtree and converted to outlines (SIL Open Font License, `scripts/assets/figtree/`). They intentionally avoid invented company names and any resemblance to real brands. Regenerate them with `node --import tsx scripts/generate-showcase-logos.ts`. The Showcase overview card for the logo strip has no image yet.
+
+## Logo strip — January 2, 2027
+
+OpenAI ImageGen edited `src/content/pages/showcase/_assets/buttons.png` to produce `src/content/pages/showcase/_assets/logo-strip.png`. Both locales use the same PNG without further edits.
+
+```text
+Edit the attached Sproutsite Buttons illustration in place for a Logo strip card, 16:9 landscape. Lock the studio outside the board face: keep exactly the same pale cool gray blue upper wall #d9e3eb, same single broad navy-to-petrol wave silhouette rising to its high crest on the right, soft lower fade into the floor, same oval white plinth, little sage leaves, shadows and camera. Keep the matte white rounded ceramic board at precisely the same prominent scale and angle. Remove the four buttons and pointer. In the center of the face create one elegant horizontal strip of THREE distinct invented sculptural partner emblems, equal size, separated by two slim vertical pale blue divider strokes. Left: deep navy geometric twin mountain peaks. Center: petrol teal six-petal rosette with a white center. Right: muted blue faceted isometric cube. Place the marks directly on the white board without frames or tiles. Keep the emblems bold, compact and beautifully legible, centered within the middle 43% width of the canvas for narrow crops. Softly beveled matte 3D ceramic relief with delicate shadows, like the reference. No letters, words, numbers, real brands, pointer, extra props, dark upper sky or extra waves.
+```
