@@ -15,8 +15,14 @@
                 @apply min-w-11 px-3;
             }
 
+            /* Narrow screens show only the arrow, so the steps and page
+               numbers stay on one row; screen readers keep the label. */
             .ss-pagination__step {
-                @apply gap-1;
+                @apply min-w-11 gap-1 px-3;
+
+                .ss-pagination__label {
+                    @apply sr-only sm:not-sr-only;
+                }
             }
 
             .ss-pagination__gap {

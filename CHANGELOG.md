@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Fixed
+
+- Blog pagination: on screens narrower than 640 px, “Previous” and “Next” show only their arrow, so the navigation stays on one row instead of wrapping “Next” onto a second line on websites with wider buttons. Screen readers still announce the labels, and every link keeps a 44 × 44 px target.
+
 ## [0.8.24] - 2027-01-01
 
 ### Added

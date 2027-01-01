@@ -35,7 +35,9 @@ const pageLabel = (page: number) =>
                         rel="prev"
                     >
                         <Icon name="ChevronLeft" size={18} />
-                        {t(locale, 'paginationPrevious')}
+                        <span class="ss-pagination__label">
+                            {t(locale, 'paginationPrevious')}
+                        </span>
                     </a>
                 </li>
             )}
@@ -67,7 +69,9 @@ const pageLabel = (page: number) =>
                         href={hrefs[current]}
                         rel="next"
                     >
-                        {t(locale, 'paginationNext')}
+                        <span class="ss-pagination__label">
+                            {t(locale, 'paginationNext')}
+                        </span>
                         <Icon name="ChevronRight" size={18} />
                     </a>
                 </li>
