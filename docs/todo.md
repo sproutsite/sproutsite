@@ -144,6 +144,7 @@ Suggestions from a feature review of version 0.6.4 that go beyond content work. 
 
 ## Related projects
 
+- **create-sproutsite starters on 0.8.25.** Set the pin in `scripts/import-starter.ts` to the 0.8.25 release commit `dfa837e7ff40fa7cc49d128b3afc518bd573ea8b`, raise the range to `~0.8.25` (import script, `scripts/test-starter.ts`, README), run `npm run starter:import`, and release create-sproutsite. This brings `blog.loadMore` to new websites and the 2026–2027 copyright into `templates/starter/common/NOTICE-SPROUTSITE` and `public/NOTICE.txt`. _Needs:_ the maintainer's go-ahead after benkert.life.
 - **Example repository with several websites.** Create a small public repository, for example `sproutsite/example-agency`, that follows the guide `documentation/getting-started/your-website/multiple-websites/` (`/de/dokumentation/einstieg/deine-website/mehrere-websites/`): an npm workspace with two genuinely different starter websites in `sites/`, shared CSS and images in `shared/` (one MDX image imported with several `../`), the copy script for shared public files, and CI that runs `npm run check` and `npm run build` for every website. Link it from the guide. Keep it separate from `sproutsite/demos`: the theme demos are one website built in three themes, and splitting them into three copies of the same content would duplicate every text and prove the opposite of the guide. _Needs:_ the maintainer's approval to create the repository and its content.
 
 ## Code quality
