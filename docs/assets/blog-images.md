@@ -191,3 +191,11 @@ One large white browser with three white dots in navy top bar. Left half shows a
 ```text
 Show three slightly overlapping substantial upright miniature web browser windows side by side, like design samples. Each has three tiny toolbar dots and a distinct visual style. Left: warm cream webpage with a brick red arch, olive hills and terracotta pill button. Center slightly in front: white minimalist architecture site with a sculptural angular building and a vermilion square button. Right: near black software webpage with violet line grid, cyan graph and purple button. Keep the three designs equally readable, using restrained theme accents only inside the windows.
 ```
+
+## January 1, 2027 — Growing your blog
+
+`src/content/blog/_assets/growing-your-blog.png` is shared by the English and German articles. Generated with OpenAI ImageGen using `src/content/blog/_assets/matomo-consent.png` as the sole reference. The PNG is the original output.
+
+```text
+Edit the attached Sproutsite Matomo blog illustration for a companion 16:9 blog cover. Freeze the entire studio set: identical pale cool gray blue upper wall #d9e3eb, same single broad navy-to-teal wave rising from mid-left to its smooth crest high on the right, identical soft lower fade into the floor, same oval white plinth, little sage leaves, studio light, shadows and camera. Replace the whole foreground browser, chart and cookie controls. Keep the new central group prominent and close, about 62% width and 63% height, with the original scale and white matte beveled ceramic relief. One white browser window with a navy toolbar and three white dots. Inside, a tidy row of three separate raised article cards with small landscape thumbnails of layered blue and teal hills and two short horizontal placeholder strokes below each. Centered underneath them a prominent raised teal rounded rectangular button with a single white plus symbol, to show more articles. No letters, text, numbers, logos or watermark.
+```
