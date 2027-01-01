@@ -4,7 +4,28 @@
         /* Keeps the visually hidden link text inside the scrolling row. */
         position: relative;
         margin: 0;
-        scroll-snap-align: start;
+        scroll-snap-align: var(--ss-carousel-snap, start);
+        /* Carousel layout="center" shrinks and dims every image except the current one. */
+        opacity: var(--ss-carousel-rest-opacity, 1);
+        transform: scale(var(--ss-carousel-rest-scale, 1));
+        /* Neighbors shrink toward the current image, so the gaps stay even. */
+        transform-origin: right center;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition:
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                transform-origin 0.3s ease;
+        }
+
+        &[data-ss-carousel-current] {
+            opacity: 1;
+            transform: none;
+        }
+
+        &[data-ss-carousel-current] ~ & {
+            transform-origin: left center;
+        }
 
         .ss-carousel-image__figure {
             margin: 0;

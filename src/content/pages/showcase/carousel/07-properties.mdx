@@ -1,0 +1,33 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import { Eyebrow } from 'sproutsite/components';
+import { ContentTable } from 'sproutsite/components';
+
+<Eyebrow>Configure each part</Eyebrow>
+
+## Properties and suitable uses
+
+<ContentTable caption="Carousel properties">
+
+| Component     | Property   | Default          | Accepted values                                                                                    |
+| ------------- | ---------- | ---------------- | -------------------------------------------------------------------------------------------------- |
+| Carousel      | `layout`   | `row`            | `row` shows `columns` pictures side by side; `center` shows the current one large in the middle    |
+| Carousel      | `columns`  | `2`              | `{1}`, `{2}` or `{3}` in the `row` layout; pictures visible from 48rem, phones show one and a part |
+| Carousel      | `aspect`   | `landscape`      | `square`, `landscape` (4:3) or `portrait` (3:4)                                                    |
+| Carousel      | `label`    | “Image carousel” | Non-empty name for screen readers                                                                  |
+| Carousel      | `autoplay` | None             | `{3}` to `{30}` seconds; adds a progress bar and a pause button                                    |
+| Carousel      | Children   | Required         | 2 to 24 direct `CarouselImage` elements                                                            |
+| CarouselImage | `src`      | Required         | Imported local image (AVIF, JPEG, PNG or WebP)                                                     |
+| CarouselImage | `alt`      | Required         | Meaningful alternative text                                                                        |
+| CarouselImage | `caption`  | None             | Non-empty text below the picture and in the enlarged view                                          |
+
+</ContentTable>
+
+Use a carousel when a row of pictures should take little height. To show all pictures at once, use the [gallery](/showcase/gallery/). Describe in `alt` what the picture shows; the caption adds context such as a place or a date and does not replace the alternative text.
+
+Storybook shows the components under **Molecules/Carousel**.

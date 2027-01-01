@@ -81,6 +81,14 @@ test('validates Carousel options and CarouselImage children', () => {
         );
         validate(`<Carousel autoplay={3}>\n${images}\n</Carousel>`, imports);
         validate(
+            `<Carousel layout="center" aspect="square" autoplay={5}>\n${images}\n</Carousel>`,
+            imports,
+        );
+        validate(
+            `<Carousel layout="row" columns={3}>\n${images}\n</Carousel>`,
+            imports,
+        );
+        validate(
             `<Carousel columns={1} autoplay={30}>\n${images}\n</Carousel>`,
             imports,
         );
@@ -92,6 +100,9 @@ test('validates Carousel options and CarouselImage children', () => {
             `<Carousel autoplay="6">\n${images}\n</Carousel>`,
             `<Carousel autoplay>\n${images}\n</Carousel>`,
             `<Carousel columns={4}>\n${images}\n</Carousel>`,
+            `<Carousel layout="stage">\n${images}\n</Carousel>`,
+            `<Carousel layout={'center'}>\n${images}\n</Carousel>`,
+            `<Carousel layout="center" columns={2}>\n${images}\n</Carousel>`,
             `<Carousel columns="2">\n${images}\n</Carousel>`,
             `<Carousel aspect="wide">\n${images}\n</Carousel>`,
             `<Carousel label="">\n${images}\n</Carousel>`,

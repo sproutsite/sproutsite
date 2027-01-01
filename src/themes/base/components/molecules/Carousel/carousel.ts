@@ -4,6 +4,9 @@
 // while the pointer or the focus is inside, while it is off screen or the tab
 // is hidden, stops for good once a visitor swipes, uses a button or opens an
 // image, and never starts when reduced motion is requested.
+// In the center layout the script marks the image nearest to the middle as
+// current; the buttons move one image at a time, and a click or the keyboard
+// focus on a neighbor first brings it to the middle instead of opening it.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function enhance(carousel: HTMLElement) {
@@ -28,7 +31,49 @@ function enhance(carousel: HTMLElement) {
         next.setAttribute('aria-disabled', String(track.scrollLeft >= max - 1));
     };
 
+    const center = carousel.classList.contains('ss-carousel--center');
+    const items = () =>
+        [...track.children].filter(
+            (child): child is HTMLElement => child instanceof HTMLElement,
+        );
+    const behavior = (): ScrollBehavior =>
+        reducedMotion.matches ? 'auto' : 'smooth';
+    const offsetFromMiddle = (item: HTMLElement) => {
+        const itemBox = item.getBoundingClientRect();
+        const trackBox = track.getBoundingClientRect();
+        return (
+            itemBox.left +
+            itemBox.width / 2 -
+            (trackBox.left + trackBox.width / 2)
+        );
+    };
+    const current = () =>
+        items().reduce<HTMLElement | undefined>(
+            (nearest, item) =>
+                !nearest ||
+                Math.abs(offsetFromMiddle(item)) <
+                    Math.abs(offsetFromMiddle(nearest))
+                    ? item
+                    : nearest,
+            undefined,
+        );
+    const scrollToMiddle = (item: HTMLElement) =>
+        track.scrollBy({ left: offsetFromMiddle(item), behavior: behavior() });
+    const markCurrent = (nearest = current()) => {
+        for (const item of items())
+            item.toggleAttribute('data-ss-carousel-current', item === nearest);
+    };
+
     const scrollByItem = (direction: 1 | -1) => {
+        if (center) {
+            const from = current();
+            const to =
+                direction === 1
+                    ? from?.nextElementSibling
+                    : from?.previousElementSibling;
+            if (to instanceof HTMLElement) scrollToMiddle(to);
+            return;
+        }
         const item = track.firstElementChild as HTMLElement | null;
         if (!item) return;
         const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -51,6 +96,46 @@ function enhance(carousel: HTMLElement) {
     track.addEventListener('scroll', update, { passive: true });
     new ResizeObserver(update).observe(track);
     update();
+
+    if (!center) return;
+    let frame = 0;
+    const scheduleMark = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => markCurrent());
+    };
+    track.addEventListener('scroll', scheduleMark, { passive: true });
+    new ResizeObserver(scheduleMark).observe(track);
+    markCurrent();
+    const imageOf = (target: EventTarget | null) =>
+        target instanceof Element
+            ? target.closest<HTMLElement>('.ss-carousel-image')
+            : null;
+    // Runs before the lightbox, which listens on the track while bubbling.
+    track.addEventListener(
+        'click',
+        (event) => {
+            const item = imageOf(event.target);
+            if (!item || item.hasAttribute('data-ss-carousel-current')) return;
+            event.preventDefault();
+            event.stopPropagation();
+            autoplay?.stop();
+            scrollToMiddle(item);
+        },
+        { capture: true },
+    );
+    // Tab to a neighbor brings it to the middle, so Enter opens that image.
+    track.addEventListener('focusin', (event) => {
+        // A mouse press also focuses the link; the click handler covers it.
+        if (
+            !(event.target instanceof Element) ||
+            !event.target.matches(':focus-visible')
+        )
+            return;
+        const item = imageOf(event.target);
+        if (!item || item.hasAttribute('data-ss-carousel-current')) return;
+        scrollToMiddle(item);
+        markCurrent(item);
+    });
 }
 
 function setUpAutoplay(

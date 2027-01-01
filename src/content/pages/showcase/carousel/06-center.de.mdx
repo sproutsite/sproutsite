@@ -1,0 +1,52 @@
+---
+tone:
+    odd: default
+    even: muted
+fullWidth: true
+---
+
+import heroesImage from '../_assets/hero-variants.png';
+import mockupsImage from '../_assets/mockups.png';
+import imagesImage from '../_assets/images.png';
+import typographyImage from '../_assets/typography.png';
+import { Carousel, CarouselImage } from 'sproutsite/components';
+import { Eyebrow } from 'sproutsite/components';
+import { Tabs, Tab } from 'sproutsite/components';
+
+<Eyebrow>Ein Bild hervorheben</Eyebrow>
+
+## Großes Bild in der Mitte
+
+**Wann nutzen:** Für ein Portfolio oder eine Galerie von Projekten, wenn ein Bild hervorstechen soll und die Nachbarn trotzdem zeigen, dass weitere folgen. Das aktuelle Bild steht groß in der Mitte; die Bilder daneben sind kleiner und gedimmt.
+
+Die Pfeile und das Wischen bewegen jeweils ein Bild weiter. Ein Klick auf ein Nachbarbild holt es in die Mitte, ein Klick auf das mittlere Bild öffnet die Großansicht. Mit der Tastatur springt die Tabulatortaste zum nächsten Bild und holt es in die Mitte; Enter öffnet es.
+
+**So sagst du es deinem Agenten:** „Füge ein Karussell mit unseren vier Projektfotos ein, das aktuelle groß in der Mitte und die anderen kleiner daneben.“
+
+<Tabs label="Großes Bild in der Mitte: Vorschau und Code" variant="border">
+    <Tab title="Vorschau">
+        <Carousel layout="center">
+            <CarouselImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" />
+            <CarouselImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" />
+        </Carousel>
+    </Tab>
+    <Tab title="Code">
+        ```mdx
+        import heroesImage from '../_assets/hero-variants.png';
+        import mockupsImage from '../_assets/mockups.png';
+        import imagesImage from '../_assets/images.png';
+        import typographyImage from '../_assets/typography.png';
+        import { Carousel, CarouselImage } from 'sproutsite/components';
+
+        <Carousel layout="center">
+            <CarouselImage src={heroesImage} alt="Browserfenster mit drei unterschiedlich hohen Hero-Bereichen" />
+            <CarouselImage src={mockupsImage} alt="Browser und Smartphone mit weißen Rahmen zeigen dieselbe Website-Gestaltung" />
+            <CarouselImage src={imagesImage} alt="Dreidimensionale Bildrahmen mit Landschaften in breitem, quadratischem und hohem Format" />
+            <CarouselImage src={typographyImage} alt="Dreidimensionale Typografie-Tafel mit Buchstabenformen, Überschriften, Textzeilen und einer Liste" />
+        </Carousel>
+        ```
+    </Tab>
+
+</Tabs>

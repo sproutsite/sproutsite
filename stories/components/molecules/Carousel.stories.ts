@@ -49,6 +49,12 @@ export default {
         slots: { default: pictures },
     },
     argTypes: {
+        layout: {
+            control: 'inline-radio',
+            options: ['row', 'center'],
+            description:
+                'row shows columns pictures side by side; center shows the current picture large with smaller, dimmed neighbors.',
+        },
         columns: {
             control: 'inline-radio',
             options: [1, 2, 3],
@@ -80,6 +86,10 @@ export const OneAtATime = {
 };
 export const ThreeSquare = {
     args: { columns: 3, aspect: 'square', label: 'Showcase illustrations' },
+};
+// columns applies only to the row layout.
+export const Center = {
+    args: { layout: 'center', columns: undefined },
 };
 export const Autoplay = {
     args: { columns: 1, autoplay: 6, slots: { default: pictures.slice(0, 4) } },

@@ -5,9 +5,15 @@ import { loadSiteConfig } from '../../../../../lib/sproutsite/site-config.js';
 import { t } from '../../../i18n/index.js';
 
 const aspects = ['square', 'landscape', 'portrait'] as const;
+const layouts = ['row', 'center'] as const;
 
 interface Props {
-    /** Images visible at once from 48rem viewport width; phones show one and a part of the next. */
+    /**
+     * `row` (default) shows `columns` images side by side. `center` shows the
+     * current image large in the middle with smaller, dimmed neighbors.
+     */
+    layout?: (typeof layouts)[number];
+    /** Images visible at once from 48rem viewport width in the `row` layout; phones show one and a part of the next. */
     columns?: 1 | 2 | 3;
     /** Crop of the images in the row; the enlarged view always shows the whole image. */
     aspect?: (typeof aspects)[number];
@@ -19,7 +25,17 @@ interface Props {
      */
     autoplay?: number;
 }
-const { columns = 2, aspect = 'landscape', label, autoplay } = Astro.props;
+const {
+    layout = 'row',
+    columns = 2,
+    aspect = 'landscape',
+    label,
+    autoplay,
+} = Astro.props;
+if (!(layouts as readonly string[]).includes(layout))
+    throw new Error('Carousel layout must be row or center.');
+if (layout === 'center' && Astro.props.columns !== undefined)
+    throw new Error('Carousel columns apply only to the row layout.');
 if (![1, 2, 3].includes(columns))
     throw new Error('Carousel columns must be 1, 2 or 3.');
 if (!(aspects as readonly string[]).includes(aspect))
@@ -38,7 +54,9 @@ const locale = supportedLocale(loadSiteConfig(Astro.currentLocale).i18n.locale);
     class:list={[
         'ss-carousel',
         'not-prose',
-        `ss-carousel--columns-${columns}`,
+        layout === 'center'
+            ? 'ss-carousel--center'
+            : `ss-carousel--columns-${columns}`,
         `ss-carousel--${aspect}`,
     ]}
     role="group"

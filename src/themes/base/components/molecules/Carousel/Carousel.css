@@ -127,6 +127,32 @@
             }
         }
 
+        /* The current image sits large in the middle; the padding lets the
+           first and last image reach the center. The script marks the
+           current image, so without it all images keep full size. */
+        &.ss-carousel--center {
+            --ss-carousel-item: 80cqi;
+            --ss-carousel-snap: center;
+            container-type: inline-size;
+
+            .ss-carousel__track {
+                /* 0.25rem matches the focus padding of the track. */
+                padding-inline: calc(
+                    (100cqi - var(--ss-carousel-item)) / 2 + 0.25rem
+                );
+                scroll-padding-inline: 0;
+            }
+
+            &[data-ss-carousel-enhanced] {
+                --ss-carousel-rest-scale: 0.86;
+                --ss-carousel-rest-opacity: 0.5;
+            }
+
+            @media (width >= 48rem) {
+                --ss-carousel-item: 64cqi;
+            }
+        }
+
         @media (width >= 48rem) {
             &.ss-carousel--columns-1 {
                 --ss-carousel-item: 100%;

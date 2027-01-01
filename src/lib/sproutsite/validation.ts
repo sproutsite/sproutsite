@@ -815,6 +815,7 @@ function validateMdxLayout(
                 const value = (name: string) =>
                     attributes.find((attribute) => attribute.name === name)
                         ?.value;
+                const layout = value('layout');
                 const columns = value('columns');
                 const aspect = value('aspect');
                 const label = value('label');
@@ -834,6 +835,7 @@ function validateMdxLayout(
                         (attribute) =>
                             attribute.type !== 'mdxJsxAttribute' ||
                             ![
+                                'layout',
                                 'columns',
                                 'aspect',
                                 'label',
@@ -842,6 +844,10 @@ function validateMdxLayout(
                     ) ||
                     new Set(attributes.map((attribute) => attribute.name))
                         .size !== attributes.length ||
+                    (layout !== undefined &&
+                        (typeof layout !== 'string' ||
+                            !['row', 'center'].includes(layout))) ||
+                    (layout === 'center' && columns !== undefined) ||
                     (columns !== undefined &&
                         ![1, 2, 3].includes(columnsNumber)) ||
                     (aspect !== undefined &&
@@ -866,7 +872,7 @@ function validateMdxLayout(
                     fail(
                         contentRoot,
                         path,
-                        'Carousel accepts optional columns={1}, {2} or {3}, aspect (square, landscape or portrait), a non-empty label and autoplay={3} to {30} seconds, and requires 2 to 24 direct CarouselImage children.',
+                        'Carousel accepts optional layout (row or center), columns={1}, {2} or {3} for the row layout only, aspect (square, landscape or portrait), a non-empty label and autoplay={3} to {30} seconds, and requires 2 to 24 direct CarouselImage children.',
                     );
                 images.forEach((image) => validatedCarouselImages.add(image));
             } else if (mdxNode.name === 'CarouselImage') {
